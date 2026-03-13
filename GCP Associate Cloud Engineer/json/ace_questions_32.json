@@ -1,0 +1,806 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "Pb8Sr4bBTQdL4AtV89rI",
+        "answer_images": [],
+        "question_id": 156,
+        "answers_community": [
+          "B (95%)",
+          "5%"
+        ],
+        "timestamp": "2023-08-02 20:47:00",
+        "question_text": "You are responsible for a web application on Compute Engine. You want your support team to be notified automatically if users experience high latency for at least 5 minutes. You need a Google-recommended solution with no development cost. What should you do?",
+        "topic": "1",
+        "unix_timestamp": 1691002020,
+        "discussion": [
+          {
+            "content": "Selected Answer: B\n\"No development cost\" : BigQuery and GAE out\n\"Automatically\" : Option D out (\"take necessary actions\")\nLeft with option B",
+            "comment_id": "1017720",
+            "poster": "rahulrauki",
+            "timestamp": "1711461900.0",
+            "upvote_count": "9"
+          },
+          {
+            "comment_id": "1331398",
+            "content": "Selected Answer: C\nSet up an Alerting Policy:\n\nGo to the Cloud Monitoring Console.\nNavigate to Alerting under the \"Monitoring\" section.\nCreate a new alerting policy.\nChoose a metric that reflects the latency you want to monitor (e.g., http/request_latencies).\nSet the threshold for high latency (e.g., a latency value that signifies an issue).\nDefine the duration of the condition (e.g., 5 minutes). This will ensure the alert triggers only if the latency remains high for a sustained period.\nSet up Notification Channels:\n\nUnder the alerting policy, configure a notification channel to send alerts to your support team (e.g., via email, SMS, or through a Google Cloud Pub/Sub topic if you want more advanced options).\nYou can configure multiple notification channels to ensure the support team is notified promptly.\n\nso if we have to send notifications (email, msg etc ) to entire team, then I think C is right option",
+            "upvote_count": "1",
+            "poster": "Jayz1992",
+            "timestamp": "1735109100.0"
+          },
+          {
+            "upvote_count": "3",
+            "poster": "PiperMe",
+            "timestamp": "1725396300.0",
+            "comment_id": "1165142",
+            "content": "Selected Answer: B\nB. Cloud Monitoring's alerting policies are designed specifically for this scenario"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1710343680.0",
+            "poster": "ExamsFR",
+            "comment_id": "1006665",
+            "content": "Selected Answer: B\n\"You need a Google-recommended solution with no development cost\""
+          },
+          {
+            "content": "Selected Answer: B\nhttps://cloud.google.com/monitoring/alerts#alerting-example",
+            "comment_id": "975808",
+            "poster": "3arle",
+            "timestamp": "1707413160.0",
+            "upvote_count": "4"
+          },
+          {
+            "content": "Selected Answer: B\nB seems to be the best answer",
+            "comment_id": "970466",
+            "timestamp": "1706906820.0",
+            "poster": "gpais",
+            "upvote_count": "2"
+          }
+        ],
+        "isMC": true,
+        "url": "https://www.examtopics.com/discussions/google/view/117153-exam-associate-cloud-engineer-topic-1-question-239/",
+        "answer_description": "",
+        "exam_id": 1,
+        "answer": "B",
+        "question_images": [],
+        "answer_ET": "B",
+        "choices": {
+          "B": "Create an alert policy to send a notification when the HTTP response latency exceeds the specified threshold.",
+          "D": "Use the Cloud Monitoring dashboard to observe latency and take the necessary actions when the response latency exceeds the specified threshold.",
+          "C": "Implement an App Engine service which invokes the Cloud Monitoring API and sends a notification in case of anomalies.",
+          "A": "Export Cloud Monitoring metrics to BigQuery and use a Looker Studio dashboard to monitor your web application’s latency."
+        }
+      },
+      {
+        "id": "pLTvwkjUURNN0gfgmxpQ",
+        "answers_community": [
+          "A (82%)",
+          "C (18%)"
+        ],
+        "question_id": 157,
+        "answer_images": [],
+        "topic": "1",
+        "question_text": "You have a project for your App Engine application that serves a development environment. The required testing has succeeded and you want to create a new project to serve as your production environment. What should you do?",
+        "timestamp": "2020-03-15 20:13:00",
+        "unix_timestamp": 1584299580,
+        "url": "https://www.examtopics.com/discussions/google/view/16693-exam-associate-cloud-engineer-topic-1-question-24-discussion/",
+        "discussion": [
+          {
+            "comments": [
+              {
+                "comment_id": "128082",
+                "content": "you're missing one thing. D isn't about using deployment manager to copy the configuration, instead, using the configuration file to copy the configuration from test project.",
+                "comments": [
+                  {
+                    "comment_id": "1013466",
+                    "content": "A is correct since the documentation here explicitly mentioned the roles of external editors https://cloud.google.com/iam/docs/job-functions/auditing#scenario_external_auditors",
+                    "upvote_count": "2",
+                    "poster": "AdelElagawany",
+                    "timestamp": "1726963860.0"
+                  }
+                ],
+                "upvote_count": "6",
+                "timestamp": "1625593500.0",
+                "poster": "manu202020"
+              }
+            ],
+            "upvote_count": "80",
+            "timestamp": "1615835580.0",
+            "poster": "coldpar",
+            "comment_id": "64438",
+            "content": "Correct is A.\nOption B is wrong as the option to use gcloud app cp does not exist.\nOption C is wrong as Deployment Manager does not copy the application, but allows you to specify all the resources needed for your application in a declarative format using yaml\nOption D is wrong as gcloud app deploy would not create a new project. The project should be created before usage"
+          },
+          {
+            "comment_id": "81800",
+            "content": "Correct answer is A as gcloud can be used to create a new project and the gcloud app deploy can point to the new project.Refer GCP documentation - GCloud App Deploy. \nOption B is wrong as the option to use gcloud app cp does not exist\n.Option C is wrong as Deployment Manager does not copy the application, but allows you to specify all the resources needed for your application in a declarative format using yaml\nOption D is wrong as gcloud app deploy would not create a new project. The project should be created before usage.",
+            "upvote_count": "15",
+            "timestamp": "1619804400.0",
+            "poster": "leba"
+          },
+          {
+            "comment_id": "1573987",
+            "content": "Selected Answer: A\nA. You cannot copy app engine applications. You need to create the new prod project and then will need to gcloud app deploy --project <new proj name> with all the source to create a fesh instal of the same app.",
+            "upvote_count": "1",
+            "timestamp": "1748794320.0",
+            "poster": "kewgard"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1748788320.0",
+            "poster": "kewgard",
+            "comment_id": "1573958",
+            "content": "Selected Answer: A\nA: Use gcloud to create the new project, and then deploy your application to the new project. You need to CREATE a new project. You cant copy an app using gcloud."
+          },
+          {
+            "comment_id": "1563369",
+            "content": "Selected Answer: A\nThe correct answer is: A. Use gcloud to create the new project, and then deploy your application to the new project.\n\nExplanation:\nTo move from a development environment to a production environment in Google App Engine, you can’t directly copy deployments between projects.",
+            "upvote_count": "2",
+            "timestamp": "1745504460.0",
+            "poster": "kdvn"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "Trundul",
+            "timestamp": "1733504820.0",
+            "comment_id": "1089570",
+            "content": "Selected Answer: C\nthe correct answer is C"
+          },
+          {
+            "comment_id": "1019132",
+            "content": "Selected Answer: A\nThe correct answer is A.\n\nThis is the simplest and most straightforward way to create a new production environment. It is also the most efficient way, because it does not require you to copy the deployed application to the new project.\n\nThe other options are not as good:\n\n* Option B is not as good, because it requires you to copy the deployed application to the new project. This can be time-consuming and error-prone.\n* Option C is not as good, because it requires you to create a Deployment Manager configuration file. This can be complex and time-consuming.\n* Option D is not as good, because it does not allow you to create a new project.",
+            "upvote_count": "3",
+            "timestamp": "1727460660.0",
+            "poster": "YourCloudGuru"
+          },
+          {
+            "comment_id": "996205",
+            "content": "Selected Answer: A\noption A seems more correct as in B copy command don't exist",
+            "upvote_count": "1",
+            "poster": "Captain1212",
+            "timestamp": "1725205980.0"
+          },
+          {
+            "upvote_count": "3",
+            "poster": "Bb_master",
+            "timestamp": "1713290220.0",
+            "comment_id": "872004",
+            "content": "Selected Answer: C\nAs this is test on cloud infra then definitely the question is about creating instance with all the configuration which was present in the development environment. I think C is correct because we can copy the existing configuration from deployment manager to the new project."
+          },
+          {
+            "poster": "Buruguduystunstugudunstuy",
+            "timestamp": "1708313580.0",
+            "upvote_count": "9",
+            "content": "Selected Answer: A\nThe correct answer is A. Use gcloud to create the new project, and then deploy your application to the new project.\n\nAnswer B, copying the deployed application to the new project, is not a recommended method for creating a new project since it can lead to inconsistencies and compatibility issues between the old and new projects.\n\nAnswer C, using a Deployment Manager configuration file to copy the current App Engine deployment to a new project, is also not recommended. Deployment Manager is a service that automates the deployment of infrastructure and applications, but it's not intended to copy a deployed application to a new project.\n\nAnswer D, deploying your application again using gcloud and specifying the project parameter with the new project name, is not recommended. This method will create a new deployment of your application in the same project as the development environment, rather than in a separate project for the production environment.",
+            "comment_id": "813696"
+          },
+          {
+            "content": "A, one project can only have one deployment",
+            "comment_id": "702085",
+            "poster": "leogor",
+            "timestamp": "1698057540.0",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1694247300.0",
+            "poster": "ale_brd_111",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\ncloud can be used to create a new project and the gcloud app deploy can point to the new project.",
+            "comment_id": "664362"
+          },
+          {
+            "content": "A is correct \n\nYou can deploy to a different project by using –project flag.\nBy default, the service is deployed the current project configured via:\n$ gcloud config set core/project PROJECT\nTo override this value for a single deployment, use the –project flag:\n$ gcloud app deploy ~/my_app/app.yaml –project=PROJECT\n\nRef: https://cloud.google.com/sdk/gcloud/reference/app/deploy",
+            "comment_id": "647489",
+            "timestamp": "1692167280.0",
+            "poster": "gcp_world123",
+            "upvote_count": "2"
+          },
+          {
+            "content": "A is right",
+            "comment_id": "620618",
+            "timestamp": "1687466220.0",
+            "poster": "AzureDP900",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "haroldbenites",
+            "timestamp": "1684789860.0",
+            "comment_id": "605717",
+            "content": "go for A"
+          },
+          {
+            "upvote_count": "3",
+            "poster": "onyb",
+            "timestamp": "1670773080.0",
+            "comment_id": "499485",
+            "content": "Although the answer is not worded correctly, I think C is the right answer . Command is \ngcloud app deploy ~/my_app/app.yaml --project=PROJECT (https://cloud.google.com/sdk/gcloud/reference/app/deploy)"
+          },
+          {
+            "poster": "shawnkkk",
+            "timestamp": "1668844440.0",
+            "upvote_count": "1",
+            "content": "A. Use gcloud to create the new project, and then deploy your application to the new project.",
+            "comment_id": "481469"
+          },
+          {
+            "poster": "vishnukumartr",
+            "timestamp": "1668838560.0",
+            "upvote_count": "1",
+            "content": "A. Use gcloud to create the new project, and then deploy your application to the new project.",
+            "comment_id": "481388"
+          },
+          {
+            "comment_id": "481147",
+            "content": "Correct is A",
+            "upvote_count": "1",
+            "poster": "Jaira1256",
+            "timestamp": "1668809280.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1654835820.0",
+            "poster": "vmart",
+            "comment_id": "378720",
+            "content": "A is correct answer"
+          },
+          {
+            "comments": [
+              {
+                "timestamp": "1663501560.0",
+                "poster": "didilmfs",
+                "upvote_count": "1",
+                "content": "1 project only have 1 app engine. 1 app engine/project. the rule. cmiiw",
+                "comment_id": "447056"
+              }
+            ],
+            "upvote_count": "3",
+            "timestamp": "1654236780.0",
+            "poster": "Umesh09",
+            "comment_id": "373280",
+            "content": "I would have gone with D if the project was an existing project then option D is the best choice since it would have been one step process. Now since the new project has to be created Option A seems to be better choice with the two step process. First create a new project and then deploy your application hence my choice Option A"
+          },
+          {
+            "content": "A is correct option",
+            "comment_id": "354328",
+            "timestamp": "1652246460.0",
+            "poster": "mcaromit",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "EABDAJA",
+            "timestamp": "1646754300.0",
+            "upvote_count": "1",
+            "content": "A. Use gcloud to create the new project, and then deploy your application to the new project.",
+            "comment_id": "305800"
+          },
+          {
+            "content": "A. Use gcloud to create the new project, and then deploy your application to the new project.\nThe only option that meet the requirements of the questions.",
+            "comment_id": "295376",
+            "timestamp": "1645388880.0",
+            "poster": "GCP_Student1",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1643425440.0",
+            "poster": "DucSiu",
+            "comment_id": "278974",
+            "content": "Correct is A."
+          },
+          {
+            "comment_id": "276462",
+            "content": "I will go with A",
+            "upvote_count": "1",
+            "poster": "INASR",
+            "timestamp": "1643159040.0"
+          },
+          {
+            "content": "A is Correct",
+            "comment_id": "276214",
+            "poster": "EABDAJA",
+            "timestamp": "1643134260.0",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "Vineetkumar",
+            "timestamp": "1640083800.0",
+            "comment_id": "249230",
+            "content": "Does Google team provides answer or should we go with majority votes as in option A for this"
+          },
+          {
+            "content": "A is simple and best !",
+            "comment_id": "246223",
+            "poster": "Bhagirathi",
+            "timestamp": "1639719480.0",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "comments": [
+              {
+                "timestamp": "1639378920.0",
+                "poster": "alpharomeo9",
+                "upvote_count": "2",
+                "content": "most of the people say A and some of them even provided GCP documentation links. So I would go with A.",
+                "comment_id": "242318"
+              }
+            ],
+            "poster": "Bhagirathi",
+            "timestamp": "1638705540.0",
+            "comment_id": "235690",
+            "content": "very confusing - you guys have different opinions and understanding...not sure, whether A ? C ? D ?"
+          },
+          {
+            "comment_id": "222499",
+            "content": "Correct answer is A as gcloud can be used to create a new project and the gcloud app deploy can point to the new project.Refer GCP documentation - GCloud App Deploy--project=&lt;var&gt;PROJECT_ID&lt;/var&gt;The Google Cloud Platform project name to use for this invocation. If omitted, then the current project is assumed; the current project can be listed using gcloud config list --format='text(core.project)' and can be set using gcloud config set project PROJECTID.--project and its fallback core/project property play two roles in the invocation. It specifies the project of the resource to operate on. It also specifies the project for API enablement check, quota, and billing. To specify a different project for quota and billing, use --billing-project or billing/quota_project property.Option B is wrong as the option to use gcloud app cp does not exist.Option C is wrong as Deployment Manager does not copy the application, but allows you to specify all the resources needed for your application in a declarative format using yamlOption D is wrong as gcloud app deploy would not create a new project. The project should be created before usage.",
+            "upvote_count": "2",
+            "timestamp": "1637304180.0",
+            "poster": "cecocenov"
+          },
+          {
+            "comment_id": "219755",
+            "content": "Agreed with A.. Just need to create the new project and in console make sure set the config to new project. \ncloud projects create <new-project-name>\ngcloud deployment-manager deployments create <deployment-name>",
+            "upvote_count": "3",
+            "timestamp": "1636988220.0",
+            "poster": "satish2010a"
+          },
+          {
+            "poster": "swatititame",
+            "timestamp": "1636816620.0",
+            "upvote_count": "2",
+            "content": "• A. Use gcloud to create the new project, and then deploy your application to the new project.",
+            "comment_id": "218576"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "Surya1",
+            "timestamp": "1635621480.0",
+            "comment_id": "209586",
+            "content": "'A' Correct"
+          },
+          {
+            "comment_id": "195393",
+            "content": "The answer is A. Please, modify it.",
+            "upvote_count": "1",
+            "timestamp": "1633624620.0",
+            "poster": "tanito83"
+          },
+          {
+            "comment_id": "195060",
+            "content": "A. Use gcloud to create the new project, and then deploy your application to the new project.",
+            "upvote_count": "4",
+            "timestamp": "1633598580.0",
+            "poster": "glam"
+          },
+          {
+            "comments": [
+              {
+                "content": "aNSWER IS A",
+                "comment_id": "194274",
+                "poster": "prasanu",
+                "timestamp": "1633520700.0",
+                "upvote_count": "1"
+              }
+            ],
+            "upvote_count": "1",
+            "timestamp": "1633520160.0",
+            "poster": "prasanu",
+            "comment_id": "194269",
+            "content": "answer is D"
+          },
+          {
+            "comment_id": "178188",
+            "content": "A. You can check on Certbolt.",
+            "upvote_count": "1",
+            "timestamp": "1631447040.0",
+            "poster": "Athanasia"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "SSPC",
+            "timestamp": "1629881280.0",
+            "comment_id": "165842",
+            "content": "A is correct"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "mbiy",
+            "timestamp": "1628322360.0",
+            "comment_id": "152410",
+            "content": "All the 4 options creates new projects, but the cleanest way to deploy application is to use deployment management. Option C is correct."
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1626956520.0",
+            "poster": "rambest",
+            "comment_id": "141123",
+            "content": "Correct Answer is A"
+          },
+          {
+            "comment_id": "106638",
+            "content": "A is correct one as we can not create multiple projects in APP engine.",
+            "upvote_count": "2",
+            "poster": "poogcp",
+            "timestamp": "1623316860.0"
+          },
+          {
+            "content": "Correct is A. You can only have one App Engine application per project. So you need to create a new project and deploy there.",
+            "comment_id": "103778",
+            "timestamp": "1622985120.0",
+            "poster": "mlantonis",
+            "comments": [
+              {
+                "comment_id": "128080",
+                "content": "That's why option C asks to copy the deployment into a 'new' project.",
+                "upvote_count": "2",
+                "timestamp": "1625593320.0",
+                "poster": "manu202020"
+              }
+            ],
+            "upvote_count": "4"
+          },
+          {
+            "content": "A is correct\nas per google docs.\nhttps://cloud.google.com/sdk/gcloud/reference/projects/create\nthe way to create a new project is using the command:\ngcloud projects create <new-project-name>\n\nas per google docs.\nhttps://cloud.google.com/sdk/gcloud/reference/deployment-manager/deployments/create\nthe way to deploy a depolyment file after selecting the project\ngcloud deployment-manager deployments create <deployment-name>",
+            "comment_id": "92418",
+            "poster": "Khaled_Rashwan",
+            "timestamp": "1621463100.0",
+            "upvote_count": "5"
+          },
+          {
+            "comment_id": "83386",
+            "content": "Correct Answer is A",
+            "upvote_count": "3",
+            "poster": "YashBindlish",
+            "timestamp": "1620099900.0"
+          },
+          {
+            "comment_id": "82411",
+            "content": "A is correct",
+            "upvote_count": "2",
+            "timestamp": "1619911200.0",
+            "poster": "ankit89"
+          },
+          {
+            "comments": [
+              {
+                "comments": [
+                  {
+                    "content": "D would have worked with the existing project. But here a new project need to be created first.",
+                    "comment_id": "133071",
+                    "poster": "berserkersyco",
+                    "timestamp": "1626107880.0",
+                    "upvote_count": "3"
+                  }
+                ],
+                "upvote_count": "3",
+                "timestamp": "1625593560.0",
+                "poster": "manu202020",
+                "comment_id": "128085",
+                "content": "gcloud will help you create new project. requirement is more than that.\nD provides complete solution."
+              }
+            ],
+            "upvote_count": "2",
+            "timestamp": "1615842180.0",
+            "poster": "googlelearning",
+            "comment_id": "64471",
+            "content": "I would agree with option A"
+          }
+        ],
+        "isMC": true,
+        "exam_id": 1,
+        "answer_description": "",
+        "question_images": [],
+        "answer": "A",
+        "choices": {
+          "C": "Create a Deployment Manager configuration file that copies the current App Engine deployment into a new project.",
+          "A": "Use gcloud to create the new project, and then deploy your application to the new project.",
+          "B": "Use gcloud to create the new project and to copy the deployed application to the new project.",
+          "D": "Deploy your application again using gcloud and specify the project parameter with the new project name to create the new project."
+        },
+        "answer_ET": "A"
+      },
+      {
+        "id": "vzzDwG7ZNoTtQvCJ3Lif",
+        "answer_description": "",
+        "exam_id": 1,
+        "url": "https://www.examtopics.com/discussions/google/view/117154-exam-associate-cloud-engineer-topic-1-question-240/",
+        "discussion": [
+          {
+            "comment_id": "1027013",
+            "content": "Selected Answer: D\nHere's why option D is the most appropriate:\n\n->Compute Engine: Compute Engine provides virtual machines (VMs) that closely resemble traditional on-premises servers. It allows you to migrate your existing application as-is to the Google Cloud platform.\n\n->Instance Scheduling: You can schedule the VM instance to start and stop at specific times, such as midnight, to align with your existing processing schedule. This ensures that the application runs at the required time, similar to the on-premises setup.\n\n->Minimal Effort and Cost: The \"lift and shift\" approach minimizes the need for code modifications or containerization, reducing migration complexity. It also allows you to use the same binaries and configurations as your on-premises setup, saving development effort. You only pay for the VM's compute resources when it's running, making it cost-effective.",
+            "upvote_count": "8",
+            "timestamp": "1712454480.0",
+            "poster": "taylz876"
+          },
+          {
+            "comments": [
+              {
+                "poster": "VijKall",
+                "timestamp": "1714689120.0",
+                "upvote_count": "1",
+                "content": "Cost will reduce as D option is starting VM at midnight for the job and stop after completion.",
+                "comment_id": "1061007"
+              }
+            ],
+            "upvote_count": "5",
+            "timestamp": "1710499320.0",
+            "poster": "joao_01",
+            "comment_id": "1008284",
+            "content": "Selected Answer: D\nThis one is a tough one. Ill consider this in my answers:\nCost --> Both are more the same (the process will run at the same frequency)\nEffort --> Create the image in A takes more effort then to option D.\n\nWith this in mind ill choose D. (before i was choosing A)."
+          },
+          {
+            "comment_id": "1348868",
+            "content": "Selected Answer: D\nPretty easy, containers designed for something light, 1gb-16gb is not light\nminimal effort -> lift and shift",
+            "upvote_count": "1",
+            "poster": "peddyua",
+            "timestamp": "1738201980.0"
+          },
+          {
+            "content": "D - perfect solution, but expensive!\nCloud run maximum execution limit time 60 mins (very close to the 45 mins..risky!)\nThe maximum execution limit time for the cloud function is 9 mins (less than 45)",
+            "comment_id": "1329282",
+            "poster": "halifax",
+            "timestamp": "1734668640.0",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1725177240.0",
+            "poster": "kuracpalac",
+            "upvote_count": "1",
+            "content": "For my 2c I think I would have selected A, but D is a possibility.\n\nA because in the long run Cloud Run should cost less than D I believe, as it would take less CPU time through a period of time if data is from 1-16GB.\n\nD could be because it potentially requires \"less\" effort compared to CR.",
+            "comment_id": "1163379"
+          },
+          {
+            "comment_id": "1088602",
+            "content": "I think the answer is C.\n\nCloud Run is ideal for applications that have short running times and variable workloads, like this data analytics application. Also, Lifting and shifting the application to a VM on Compute Engine would require to manage the VM by a person, including tasks like patching the operating system, managing security updates, and scaling the VM. This is more effort than using Cloud Run.",
+            "upvote_count": "1",
+            "comments": [
+              {
+                "timestamp": "1717623720.0",
+                "poster": "carlalap",
+                "upvote_count": "3",
+                "content": "Sorry, I must correct, I think it's A.",
+                "comment_id": "1088878"
+              }
+            ],
+            "poster": "carlalap",
+            "timestamp": "1717594560.0"
+          },
+          {
+            "content": "Selected Answer: D\nD is the correct answer.",
+            "comment_id": "1023715",
+            "poster": "SinghAnc",
+            "timestamp": "1712128500.0",
+            "upvote_count": "4"
+          },
+          {
+            "content": "Selected Answer: D\nD is the correct answer as it requires the minimoal effort",
+            "comment_id": "1003179",
+            "poster": "Captain1212",
+            "timestamp": "1709993640.0",
+            "upvote_count": "3"
+          },
+          {
+            "poster": "scanner2",
+            "timestamp": "1709884800.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nA is correct answer.",
+            "comment_id": "1002166"
+          },
+          {
+            "content": "Selected Answer: D\nminimal effort is to lift and shift to VM\nminimal cost is to use schedule to start and stop the instance",
+            "comment_id": "984061",
+            "timestamp": "1708220640.0",
+            "poster": "tczorro",
+            "upvote_count": "4"
+          },
+          {
+            "content": "Selected Answer: A\nThings to consider:\n1. can cloud functions run binary file?\n2. Data file size varies from 1 to 16 GB. so how to determine the VM spec?",
+            "comment_id": "978450",
+            "timestamp": "1707646800.0",
+            "poster": "rsvd",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "975822",
+            "content": "i've made mistake, should be D",
+            "upvote_count": "3",
+            "timestamp": "1707413880.0",
+            "poster": "3arle"
+          },
+          {
+            "content": "Selected Answer: D\nI would choose D because I want to migrate this application to Google Cloud with minimal effort and cost. \nCloud Run requires to create a container image and this means some kind of development and testing.",
+            "comment_id": "973297",
+            "poster": "qannik",
+            "timestamp": "1707165960.0",
+            "upvote_count": "4"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1706907180.0",
+            "poster": "gpais",
+            "comment_id": "970472",
+            "content": "Selected Answer: A\nA seems to be the less disruptive solution with lower costs"
+          }
+        ],
+        "isMC": true,
+        "answer_ET": "D",
+        "choices": {
+          "D": "Lift and shift to a VM on Compute Engine. Use an instance schedule to start and stop the instance.",
+          "B": "Create a container for the set of binaries. Deploy the container to Google Kubernetes Engine (GKE) and use the Kubernetes scheduler to start the application.",
+          "A": "Create a container for the set of binaries. Use Cloud Scheduler to start a Cloud Run job for the container.",
+          "C": "Upload the code to Cloud Functions. Use Cloud Scheduler to start the application."
+        },
+        "answer": "D",
+        "question_images": [],
+        "timestamp": "2023-08-02 20:53:00",
+        "topic": "1",
+        "question_text": "You have an on-premises data analytics set of binaries that processes data files in memory for about 45 minutes every midnight. The sizes of those data files range from 1 gigabyte to 16 gigabytes. You want to migrate this application to Google Cloud with minimal effort and cost. What should you do?",
+        "answer_images": [],
+        "answers_community": [
+          "D (84%)",
+          "A (16%)"
+        ],
+        "question_id": 158,
+        "unix_timestamp": 1691002380
+      },
+      {
+        "id": "D49ooTFEFHlbBaMq5VRV",
+        "question_text": "You used the gcloud container clusters command to create two Google Cloud Kubernetes (GKE) clusters: prod-cluster and dev-cluster.\n\n• prod-cluster is a standard cluster.\n• dev-cluster is an auto-pilot cluster.\n\nWhen you run the kubectl get nodes command, you only see the nodes from prod-cluster. Which commands should you run to check the node status for dev-cluster?",
+        "topic": "1",
+        "timestamp": "2023-08-01 21:31:00",
+        "question_id": 159,
+        "answers_community": [
+          "A (100%)"
+        ],
+        "answer_images": [],
+        "unix_timestamp": 1690918260,
+        "exam_id": 1,
+        "answer_description": "",
+        "discussion": [
+          {
+            "content": "Selected Answer: A\ngcloud container clusters get-credentials updates a kubeconfig file with appropriate credentials and endpoint information to point kubectl at a specific cluster in Google Kubernetes Engine",
+            "comment_id": "989024",
+            "poster": "pritampanda1988",
+            "timestamp": "1692868440.0",
+            "upvote_count": "6"
+          },
+          {
+            "timestamp": "1728634380.0",
+            "poster": "denno22",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\ngcloud container clusters get-credentials updates a kubeconfig file with appropriate credentials and endpoint information to point kubectl at a specific cluster in Google Kubernetes Engine.\nhttps://cloud.google.com/sdk/gcloud/reference/container/clusters/get-credentials",
+            "comment_id": "1295914"
+          },
+          {
+            "content": "Selected Answer: A\nIts the A",
+            "comment_id": "1008495",
+            "timestamp": "1694786220.0",
+            "poster": "joao_01",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1694261760.0",
+            "poster": "Captain1212",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nA is the correct answer as it , updated the config file",
+            "comment_id": "1003181"
+          },
+          {
+            "comment_id": "976331",
+            "content": "Selected Answer: A\ngcloud container clusters get-credentials updates a kubeconfig file with appropriate credentials and endpoint information to point kubectl at a specific cluster in Google Kubernetes Engine",
+            "upvote_count": "3",
+            "poster": "3arle",
+            "timestamp": "1691564280.0"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1691261340.0",
+            "poster": "qannik",
+            "comment_id": "973298",
+            "content": "Selected Answer: A\nThe gcloud container clusters get-credentials command sets the Kubernetes context to the specified cluster (in this case, dev-cluster). This ensures that the subsequent kubectl commands will be executed against the dev-cluster.\nAfter setting the context, the kubectl get nodes command is used to retrieve the node status for the dev-cluster, showing the list of nodes in the cluster."
+          },
+          {
+            "comment_id": "969332",
+            "content": "It should be A",
+            "upvote_count": "2",
+            "poster": "Speridian",
+            "timestamp": "1690918260.0"
+          }
+        ],
+        "isMC": true,
+        "url": "https://www.examtopics.com/discussions/google/view/117006-exam-associate-cloud-engineer-topic-1-question-241/",
+        "choices": {
+          "D": "kubectl config set-credentials dev-cluster\nkubectl cluster-info",
+          "B": "gcloud container clusters update -generate-password dev-cluster kubectl get nodes",
+          "A": "gcloud container clusters get-credentials dev-cluster\nkubectl get nodes",
+          "C": "kubectl config set-context dev-cluster\nkubectl cluster-info"
+        },
+        "answer_ET": "A",
+        "question_images": [],
+        "answer": "A"
+      },
+      {
+        "id": "BWfEDH1LIIaWNkfwO0n5",
+        "exam_id": 1,
+        "answer_description": "",
+        "isMC": true,
+        "discussion": [
+          {
+            "upvote_count": "5",
+            "timestamp": "1722883860.0",
+            "poster": "qannik",
+            "comment_id": "973300",
+            "content": "Selected Answer: C\nYou can use an org policy to enforce a 24-hour lifetime for service account keys.\nYou can use an org policy to deny service account key creation, with an exception for the pj-sa project.\nThis is a Google-recommended solution and it is relatively inexpensive."
+          },
+          {
+            "comment_id": "1008504",
+            "content": "Selected Answer: C\nIts C, makes sense",
+            "upvote_count": "3",
+            "poster": "joao_01",
+            "timestamp": "1726409040.0"
+          },
+          {
+            "poster": "Captain1212",
+            "timestamp": "1725884220.0",
+            "upvote_count": "3",
+            "content": "c is the coorect answer",
+            "comment_id": "1003183"
+          },
+          {
+            "comment_id": "1002176",
+            "content": "Selected Answer: C\nC is correct.\nhttps://cloud.google.com/resource-manager/docs/organization-policy/restricting-service-accounts#limit_key_expiry\nhttps://cloud.google.com/resource-manager/docs/organization-policy/restricting-service-accounts#disable_service_account_key_creation",
+            "upvote_count": "3",
+            "timestamp": "1725775740.0",
+            "poster": "scanner2"
+          },
+          {
+            "comment_id": "976334",
+            "content": "Selected Answer: C\nit should be C",
+            "upvote_count": "3",
+            "poster": "3arle",
+            "timestamp": "1723186920.0"
+          },
+          {
+            "upvote_count": "3",
+            "poster": "niedobry",
+            "timestamp": "1722704100.0",
+            "comment_id": "971326",
+            "content": "Answer is C. Constraint: constraints/iam.serviceAccountKeyExpiryHours does not accept DENY values so D can not be correct."
+          }
+        ],
+        "url": "https://www.examtopics.com/discussions/google/view/117267-exam-associate-cloud-engineer-topic-1-question-242/",
+        "choices": {
+          "D": "Enforce a DENY org policy constraint over the lifetime of service account keys for 24 hours. Disable attachment of service accounts to resources in all projects with an exception to pj-sa.",
+          "B": "Implement a Kubernetes CronJob to rotate all service account keys periodically. Disable attachment of service accounts to resources in all projects with an exception to pj-sa.",
+          "A": "Implement a Cloud Run job to rotate all service account keys periodically in pj-sa. Enforce an org policy to deny service account key creation with an exception to pj-sa.",
+          "C": "Enforce an org policy constraint allowing the lifetime of service account keys to be 24 hours. Enforce an org policy constraint denying service account key creation with an exception on pj-sa."
+        },
+        "answer_ET": "C",
+        "question_images": [],
+        "answer": "C",
+        "topic": "1",
+        "question_text": "You recently discovered that your developers are using many service account keys during their development process. While you work on a long term improvement, you need to quickly implement a process to enforce short-lived service account credentials in your company. You have the following requirements:\n\n• All service accounts that require a key should be created in a centralized project called pj-sa.\n• Service account keys should only be valid for one day.\n\nYou need a Google-recommended solution that minimizes cost. What should you do?",
+        "timestamp": "2023-08-03 18:55:00",
+        "question_id": 160,
+        "answers_community": [
+          "C (100%)"
+        ],
+        "answer_images": [],
+        "unix_timestamp": 1691081700
+      }
+    ],
+    "exam": {
+      "lastUpdated": "05 Aug 2025",
+      "numberOfQuestions": 302,
+      "isImplemented": true,
+      "isBeta": false,
+      "isMCOnly": true,
+      "name": "Associate Cloud Engineer",
+      "provider": "Google",
+      "id": 1
+    },
+    "currentPage": 32
+  },
+  "__N_SSP": true
+}

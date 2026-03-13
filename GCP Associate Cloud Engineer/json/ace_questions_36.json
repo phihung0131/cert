@@ -1,0 +1,1525 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "HkQxHEF0kdSmDQeknV2q",
+        "choices": {
+          "C": "Install Kibana on a compute instance. Create a log sink to forward Cloud Audit Logs filtered for firewalls and compute instances to Pub/Sub. Target the Pub/Sub topic to push messages to the Kibana instance. Analyze the logs on Kibana in real time.",
+          "B": "Use Cloud Logging filters to create log-based metrics for firewall and instance actions. Monitor the changes and set up reasonable alerts.",
+          "D": "Turn on Google Cloud firewall rules logging, and set up alerts for any insert, update, or delete events.",
+          "A": "Create a log sink to forward Cloud Audit Logs filtered for firewalls and compute instances to Cloud Storage. Use BigQuery to periodically analyze log events in the storage bucket."
+        },
+        "timestamp": "2023-12-31 18:35:00",
+        "url": "https://www.examtopics.com/discussions/google/view/130017-exam-associate-cloud-engineer-topic-1-question-257/",
+        "question_text": "After a recent security incident, your startup company wants better insight into what is happening in the Google Cloud environment. You need to monitor unexpected firewall changes and instance creation. Your company prefers simple solutions. What should you do?",
+        "discussion": [
+          {
+            "comment_id": "1135875",
+            "poster": "Stargazer11",
+            "upvote_count": "6",
+            "timestamp": "1706624460.0",
+            "content": "Selected Answer: B\nlog sink is advanced and it is used for routing logs to specific destinations. \nso answer B"
+          },
+          {
+            "poster": "Pime13",
+            "upvote_count": "1",
+            "timestamp": "1724074080.0",
+            "content": "Selected Answer: D\nhttps://cloud.google.com/firewall/docs/firewall-rules-logging",
+            "comments": [
+              {
+                "comment_id": "1349203",
+                "poster": "peddyua",
+                "upvote_count": "1",
+                "timestamp": "1738266120.0",
+                "content": "doesn't cover VM actions create|start|stop|terminate etc."
+              }
+            ],
+            "comment_id": "1268713"
+          },
+          {
+            "comment_id": "1250673",
+            "poster": "BuenaCloudDE",
+            "timestamp": "1721333520.0",
+            "content": "Selected Answer: B\nI think that key-words is \"After a recent security incident\", you need be notified if something happening with so important thing like secure.",
+            "upvote_count": "3"
+          },
+          {
+            "comment_id": "1155140",
+            "poster": "blackBeard33",
+            "timestamp": "1708479480.0",
+            "upvote_count": "3",
+            "content": "Selected Answer: B\nB is a simple solution."
+          },
+          {
+            "comment_id": "1123536",
+            "timestamp": "1705338240.0",
+            "content": "Selected Answer: A\nthis is simple.",
+            "upvote_count": "1",
+            "poster": "interesting_owl"
+          },
+          {
+            "content": "Selected Answer: B\nPer ChatGPT, Option B provides a simple and effective solution using native Google Cloud services (Cloud Logging and log-based metrics) to monitor unexpected firewall changes and instance creation, while also allowing for the setup of reasonable alerts to ensure timely response to any security incidents.",
+            "upvote_count": "2",
+            "timestamp": "1704044100.0",
+            "poster": "KelvinToo",
+            "comment_id": "1110741"
+          }
+        ],
+        "answer_images": [],
+        "answer": "B",
+        "unix_timestamp": 1704044100,
+        "exam_id": 1,
+        "answers_community": [
+          "B (88%)",
+          "6%"
+        ],
+        "answer_description": "",
+        "question_id": 176,
+        "isMC": true,
+        "question_images": [],
+        "topic": "1",
+        "answer_ET": "B"
+      },
+      {
+        "id": "EEVDUOK1cB7ZonYBZY9L",
+        "answer_ET": "D",
+        "question_images": [],
+        "topic": "1",
+        "question_id": 177,
+        "isMC": true,
+        "exam_id": 1,
+        "answer_description": "",
+        "answers_community": [
+          "D (75%)",
+          "A (17%)",
+          "8%"
+        ],
+        "answer_images": [],
+        "unix_timestamp": 1703915760,
+        "answer": "D",
+        "question_text": "You are configuring service accounts for an application that spans multiple projects. Virtual machines (VMs) running in the web-applications project need access to BigQuery datasets in the crm-databases project. You want to follow Google-recommended practices to grant access to the service account in the web-applications project. What should you do?",
+        "discussion": [
+          {
+            "comment_id": "1116373",
+            "poster": "Gocool28",
+            "upvote_count": "5",
+            "content": "Selected Answer: D\nD is the least privilege and Google's recommended practices.",
+            "timestamp": "1704686160.0"
+          },
+          {
+            "comment_id": "1413867",
+            "content": "Selected Answer: C\nC option is not the best in part \"project owner\", but at least Project Owner will enable possibility to grant roles on this project. Option D is more confusion to me. Why in option D we \"Grant roles/bigquery.dataViewer role to crm-databases\"? Should not it be granted to the service account of the web-applications project as it supposed to need to access to datasets on crm-databases?",
+            "upvote_count": "1",
+            "timestamp": "1743382620.0",
+            "poster": "85c887f"
+          },
+          {
+            "comment_id": "1295171",
+            "poster": "yomi95",
+            "upvote_count": "1",
+            "timestamp": "1728480060.0",
+            "content": "Selected Answer: D\nThe question does not describe any project requiring \"owner\" role access, hence granting that role to any of the project would violate least privilege. \nCan argue that crm-databases should have full access hence need owner role, but question does not mention specifically, and we only assume that."
+          },
+          {
+            "poster": "d52e44d",
+            "content": "Selected Answer: A\nI had my exam today and select A. I did only because of these sentence \"service accounts for an application that spans multiple projects .\" not 100% sure if it's correct but service account for web apps needs permissions to span projects. Maybe I got it wrong but A makes sense.\nIt's tricky cause you don't know if web-apps will also do some updates on BigQuery or not.",
+            "upvote_count": "1",
+            "timestamp": "1713986280.0",
+            "comment_id": "1201597"
+          },
+          {
+            "poster": "PiperMe",
+            "upvote_count": "2",
+            "content": "Selected Answer: D\nD is the best answer and, for me, it was a process of elimination. The Project Owner role grants far-reaching permissions beyond what's needed for reading BQ datasets, violating the principle of least privilege.",
+            "timestamp": "1709572140.0",
+            "comment_id": "1165832"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1704244560.0",
+            "content": "Selected Answer: A\nInterpreting 'Project Owner' as the responsible entity, and not as the 'Project Owner' IAM role in Google Cloud: In this case, the instruction directs the person or entity managing the 'web-applications' project to grant appropriate roles for accessing the 'crm-databases' project. If this interpretation aligns with the intent of Option A, then it would indeed be a correct approach. Otherwise, none of the provided options would be correct.",
+            "comments": [
+              {
+                "poster": "RKS_2021",
+                "upvote_count": "1",
+                "content": "We need to assign roles to the service account. It should have read access on the crm project.\n\nD is correct.",
+                "timestamp": "1726535460.0",
+                "comment_id": "1284996"
+              },
+              {
+                "poster": "LautaroBarone",
+                "timestamp": "1707231420.0",
+                "content": "You're managing the service accounts, why would you grant any role to 'web-applications' project owner? The most appropiate should be D, because you are granting a wrong role to the service accounts in 'crm-databases' project, but then the option says that appropiate roles will be granted to service accounts in 'web-applications' project.",
+                "upvote_count": "4",
+                "comment_id": "1142277"
+              }
+            ],
+            "poster": "Cynthia2023",
+            "comment_id": "1112399"
+          },
+          {
+            "comment_id": "1111312",
+            "upvote_count": "4",
+            "content": "It is 116 question. The answer is D.",
+            "timestamp": "1704123120.0",
+            "poster": "dan12q"
+          },
+          {
+            "timestamp": "1704044040.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nPer ChatGPT, Option D aligns with the principle of least privilege, provides separation of concerns between projects, and allows for granular access control, making it the best choice for granting access to the service account in the web-applications project to access BigQuery datasets in the crm-databases project while following Google-recommended practices.",
+            "comments": [
+              {
+                "upvote_count": "2",
+                "content": "why give the role to the project crm-databases, it makes no sense.",
+                "timestamp": "1704244200.0",
+                "poster": "Cynthia2023",
+                "comment_id": "1112397"
+              }
+            ],
+            "poster": "KelvinToo",
+            "comment_id": "1110739"
+          },
+          {
+            "comment_id": "1109454",
+            "poster": "shiowbah",
+            "upvote_count": "2",
+            "content": "D. Grant roles/bigquery.dataViewer role to crm-databases and appropriate roles to web-applications.",
+            "timestamp": "1703915760.0"
+          }
+        ],
+        "url": "https://www.examtopics.com/discussions/google/view/129843-exam-associate-cloud-engineer-topic-1-question-258/",
+        "timestamp": "2023-12-30 06:56:00",
+        "choices": {
+          "B": "Grant \"project owner\" role to crm-databases and the web-applications project.",
+          "C": "Grant \"project owner\" role to crm-databases and roles/bigquery.dataViewer role to web-applications.",
+          "A": "Grant \"project owner\" for web-applications appropriate roles to crm-databases.",
+          "D": "Grant roles/bigquery.dataViewer role to crm-databases and appropriate roles to web-applications."
+        }
+      },
+      {
+        "id": "tcCwriFNb8tB1T1WTjvH",
+        "discussion": [
+          {
+            "comment_id": "1112811",
+            "poster": "apb98",
+            "comments": [
+              {
+                "comment_id": "1138043",
+                "poster": "ashiqnazeem",
+                "timestamp": "1706837400.0",
+                "upvote_count": "4",
+                "content": "not the same question. \nQuestion #: 259 : \"There are no private IP addresses available in the subnetwork\"\nQuestion #: 129 : \"There are no private IP addresses available in the VPC network.\""
+              },
+              {
+                "comment_id": "1133936",
+                "poster": "Arjun727",
+                "upvote_count": "1",
+                "timestamp": "1706430900.0",
+                "content": "Modify is not equals to Expanding"
+              }
+            ],
+            "timestamp": "1704290160.0",
+            "content": "Selected Answer: A\nA. Same as question 129. Option A involves modifying the subnet range of the existing VPC network to increase the number of available IP addresses. By changing the subnet range to 172.16.20.0/24, you will have a larger IP address range to allocate to new VMs, allowing them to communicate with the Dataproc cluster.\n\nTo expand the IP range of a Compute Engine subnetwork, you can use:\ngcloud compute networks subnets expand-ip-range NAME",
+            "upvote_count": "9"
+          },
+          {
+            "comment_id": "1432990",
+            "poster": "Jordarlu",
+            "content": "Selected Answer: A\npls refer to https://cloud.google.com/blog/products/gcp/subnetwork-expansion-adds-even-more-flexibility-to-your-google-cloud-platform-private-networks",
+            "timestamp": "1743706200.0",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "1402201",
+            "poster": "longph8",
+            "upvote_count": "2",
+            "timestamp": "1742722500.0",
+            "content": "Selected Answer: B\nalthough “modifying” (expanding) the primary range might be an option in some cases, the recommended solution in this scenario is Option B, as it is simpler, safer, and minimizes any potential disruptions to your existing resources."
+          },
+          {
+            "comment_id": "1362719",
+            "content": "Selected Answer: B\nB. Create a new Secondary IP Range in the VPC and configure the VMs to use that range.",
+            "upvote_count": "2",
+            "timestamp": "1740688440.0",
+            "poster": "Esteban08"
+          },
+          {
+            "poster": "1826c27",
+            "timestamp": "1739091840.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nA is incorrect because: \"You can expand the primary IPv4 range of an existing subnet by modifying its subnet mask, setting the prefix length to a smaller number\". PREFIX!",
+            "comment_id": "1353810"
+          },
+          {
+            "timestamp": "1728639720.0",
+            "content": "Selected Answer: A\ngcloud compute networks subnets expand-ip-range - expand the IP range of a Compute Engine subnetwork",
+            "upvote_count": "1",
+            "poster": "denno22",
+            "comment_id": "1295939"
+          },
+          {
+            "comment_id": "1213004",
+            "poster": "omunoz",
+            "upvote_count": "2",
+            "content": "The question state \"using the minimum number of steps\" , then it should be A.",
+            "timestamp": "1715970060.0"
+          },
+          {
+            "comment_id": "1165497",
+            "poster": "kuracpalac",
+            "timestamp": "1709547540.0",
+            "upvote_count": "1",
+            "content": "I would say A is the answer, but I have no idea what the Q means when specifying \"You want to add new VMs to communicate with your cluster using the minimum number of steps.\" \n\nDoes it mean that you want to add VMs and use the same subnet or add new VMs and use another subnet and then want those VMs communicating with the VMs in the other subnet?"
+          },
+          {
+            "content": "Selected Answer: C\nThe reason A isn't correct is because you can only expand a subnet by \"setting the prefix length to a smaller number\"\nSee: https://cloud.google.com/vpc/docs/create-modify-vpc-networks#expand-subnet\n\nThe reason B isn't correct is because you can only use a secondary (aka 'alias') IP address when there is a primary already in place. In this scenario this isn't possible to do for the new VMs because there are no primary IP addresses available.\n\nTherefore C seems like a feasible approach, with fewer steps than D (even if D is possible, which I don't know).",
+            "timestamp": "1706789280.0",
+            "upvote_count": "2",
+            "poster": "STEVE_PEGLEG",
+            "comment_id": "1137593"
+          },
+          {
+            "poster": "JB28",
+            "upvote_count": "3",
+            "timestamp": "1705262940.0",
+            "content": "The correct answer is **A**.\n\nTo add new VMs to communicate with your Dataproc cluster using the minimum number of steps, you should:\n- **Modify the existing subnet range** to 172.16.20.0/24. This will expand the range of available IP addresses in the subnet, allowing you to add new VMs.\n\nThe other options (B, C, and D) are not correct because they involve more steps than necessary (such as creating a new Secondary IP Range, a new VPC network, or enabling VPC Peering), which is not aligned with the requirement of using the minimum number of steps.",
+            "comment_id": "1122796"
+          },
+          {
+            "comment_id": "1112021",
+            "poster": "venomblade",
+            "content": "Answer is A",
+            "upvote_count": "3",
+            "timestamp": "1704211020.0"
+          },
+          {
+            "comment_id": "1111506",
+            "poster": "kaby1987",
+            "timestamp": "1704153300.0",
+            "upvote_count": "2",
+            "content": "Selected Answer: C\nOption C is right one as we dont have additional private ips left\nFor option D, This option is viable but is more complex than simply creating a new VPC and establishing VPC Peering."
+          },
+          {
+            "poster": "KelvinToo",
+            "content": "Selected Answer: B\nPer ChatGPT, Option B aligns with the requirement of adding new VMs to communicate with the Dataproc cluster using the minimum number of steps while addressing the constraint of no available private IP addresses in the existing subnetwork.",
+            "timestamp": "1704043980.0",
+            "upvote_count": "2",
+            "comment_id": "1110738"
+          },
+          {
+            "content": "B. Create a new Secondary IP Range in the VPC and configure the VMs to use that range.",
+            "upvote_count": "2",
+            "timestamp": "1703915760.0",
+            "poster": "shiowbah",
+            "comment_id": "1109455"
+          }
+        ],
+        "question_text": "Your Dataproc cluster runs in a single Virtual Private Cloud (VPC) network in a single subnetwork with range 172.16.20.128/25. There are no private IP addresses available in the subnetwork. You want to add new VMs to communicate with your cluster using the minimum number of steps. What should you do?",
+        "url": "https://www.examtopics.com/discussions/google/view/129844-exam-associate-cloud-engineer-topic-1-question-259/",
+        "timestamp": "2023-12-30 06:56:00",
+        "choices": {
+          "A": "Modify the existing subnet range to 172.16.20.0/24.",
+          "D": "Create a new VPC network for the VMs with a subnet of 172.32.0.0/16. Enable VPC network Peering between the Dataproc VPC network and the VMs VPC network. Configure a custom Route exchange.",
+          "B": "Create a new Secondary IP Range in the VPC and configure the VMs to use that range.",
+          "C": "Create a new VPC network for the VMs. Enable VPC Peering between the VMs'VPC network and the Dataproc cluster VPC network."
+        },
+        "answer_ET": "A",
+        "question_images": [],
+        "topic": "1",
+        "isMC": true,
+        "question_id": 178,
+        "answers_community": [
+          "A (50%)",
+          "B (27%)",
+          "C (23%)"
+        ],
+        "answer_description": "",
+        "exam_id": 1,
+        "unix_timestamp": 1703915760,
+        "answer": "A",
+        "answer_images": []
+      },
+      {
+        "id": "DHGmn5r0FU0VDdyZXT5J",
+        "question_id": 179,
+        "isMC": true,
+        "answer_ET": "C",
+        "topic": "1",
+        "question_images": [],
+        "answer_images": [],
+        "unix_timestamp": 1584306660,
+        "answer": "C",
+        "exam_id": 1,
+        "answer_description": "",
+        "answers_community": [
+          "C (96%)",
+          "2%"
+        ],
+        "question_text": "You need to set up permissions for a set of Compute Engine instances to enable them to write data into a particular Cloud Storage bucket. You want to follow\nGoogle-recommended practices. What should you do?",
+        "discussion": [
+          {
+            "poster": "coldpar",
+            "comments": [
+              {
+                "comment_id": "623067",
+                "poster": "johnconnor",
+                "comments": [
+                  {
+                    "content": "In the Document, it includes https://www.googleapis.com/auth/devstorage.read_write scope",
+                    "upvote_count": "1",
+                    "timestamp": "1672071420.0",
+                    "poster": "Bedmed",
+                    "comment_id": "757644"
+                  },
+                  {
+                    "content": "There is no scope called write-only, as per the reference document.",
+                    "timestamp": "1685333820.0",
+                    "upvote_count": "1",
+                    "poster": "CVGCP",
+                    "comment_id": "909033"
+                  },
+                  {
+                    "poster": "karim1321",
+                    "upvote_count": "2",
+                    "timestamp": "1686750000.0",
+                    "content": "In the Document, 'write -only' does not exist. Just read-only",
+                    "comment_id": "923253"
+                  }
+                ],
+                "timestamp": "1656307200.0",
+                "content": "Check here, it is A-> https://cloud.google.com/storage/docs/authentication\nhttps://cloud.google.com/storage/docs/authentication",
+                "upvote_count": "1"
+              },
+              {
+                "comments": [
+                  {
+                    "poster": "gielda211",
+                    "timestamp": "1649092200.0",
+                    "content": "it doesn't exist. show us this on official google website",
+                    "upvote_count": "2",
+                    "comment_id": "580854"
+                  },
+                  {
+                    "comment_id": "445886",
+                    "content": "No it doesn't. You have read-only, read-write, full-control and others... but \"write-only\" is not a thing.\n\nhttps://cloud.google.com/storage/docs/authentication",
+                    "upvote_count": "4",
+                    "timestamp": "1631791320.0",
+                    "poster": "peter77"
+                  }
+                ],
+                "upvote_count": "2",
+                "timestamp": "1606933920.0",
+                "content": "The scope does exist - https://download.huihoo.com/google/gdgdevkit/DVD1/developers.google.com/compute/docs/api/how-tos/authorization.html",
+                "poster": "robor97",
+                "comment_id": "233286"
+              }
+            ],
+            "timestamp": "1584306660.0",
+            "content": "As per as the least privileage recommended by google, C is the correct Option, A is incorrect because the scope doesnt exist. B incorrect because it will give him full of control",
+            "upvote_count": "60",
+            "comment_id": "64477"
+          },
+          {
+            "comment_id": "128774",
+            "timestamp": "1594113420.0",
+            "content": "In reviewing this, it looks to be a multiple answer question. According to Best Practices in this Google Doc (https://cloud.google.com/compute/docs/access/create-enable-service-accounts-for-instances#best_practices) you grant the instance the scope and the permissions are determined by the IAM roles of the service account. In this case, you would grant the instance the scope and the role (storage.objectCreator) to the service account.\n\nAns B and C\n\nRole from GCP Console:\nID = roles/storage.objectCreator\nRole launch stage = General Availability\nDescription = Access to create objects in GCS.\n\n3 assigned permissions\nresourcemanager.projects.get\nresourcemanager.projects.list\nstorage.objects.create",
+            "upvote_count": "18",
+            "comments": [
+              {
+                "comment_id": "641049",
+                "upvote_count": "1",
+                "timestamp": "1659416460.0",
+                "content": "There are many access scopes available to choose from, but a best practice is to set the cloud-platform access scope, which is an OAuth scope for most Google Cloud services, and then control the service account's access by granting it IAM roles..you have an app that reads and writes files on Cloud Storage, it must first authenticate to the Cloud Storage API. You can create an instance with the cloud-platform scope and attach a service account to the instance\nhttps://cloud.google.com/compute/docs/access/service-accounts",
+                "poster": "nickyshil"
+              },
+              {
+                "poster": "ryumada",
+                "timestamp": "1659425880.0",
+                "content": "Reading the second point of the best practice. You should grant your VM the https://www.googleapis.com/auth/cloud-platform scope to allow access to most of Google Cloud APIs.\n\nSo, that the IAM permissions are completely determined by the IAM roles you granted to the service account.\n\nThe conclusion is you should not mess up with the VM scopes to grant access to Google Services, instead you should grant the access via IAM roles of the service account you attached to the VM.\n\nhttps://cloud.google.com/compute/docs/access/create-enable-service-accounts-for-instances#best_practices",
+                "upvote_count": "2",
+                "comment_id": "641149"
+              }
+            ],
+            "poster": "XRiddlerX"
+          },
+          {
+            "content": "Selected Answer: C\nC. As you want to use predefined roles. and Admin give more permissions than asked for. ie just need to write permissions so storage.objectCreator only is needed.",
+            "upvote_count": "1",
+            "timestamp": "1748794140.0",
+            "poster": "kewgard",
+            "comment_id": "1573986"
+          },
+          {
+            "comment_id": "1336738",
+            "poster": "Hanu17",
+            "upvote_count": "1",
+            "timestamp": "1736077380.0",
+            "content": "Selected Answer: B\nThe reason why A is not an answer.\n\nThe Activity log in the GCP Console is part of the Cloud Audit Logs but focuses on high-level admin activities, not specific data access or detailed operations like viewing files or adding metadata labels",
+            "comments": [
+              {
+                "poster": "Hanu17",
+                "content": "You have sensitive data stored in three Cloud Storage buckets and have enabled data access logging. You want to verify activities for a particular user for these buckets, using the fewest possible steps. You need to verify the addition of metadata labels and which files have been viewed from those buckets. What should you do?",
+                "timestamp": "1736077500.0",
+                "upvote_count": "1",
+                "comment_id": "1336740"
+              }
+            ]
+          },
+          {
+            "timestamp": "1727023560.0",
+            "content": "C because of 'storage.objectCreator'",
+            "upvote_count": "2",
+            "poster": "Enamfrancis",
+            "comment_id": "1287861"
+          },
+          {
+            "poster": "andreiboaghe95",
+            "upvote_count": "2",
+            "timestamp": "1718021700.0",
+            "content": "Selected Answer: C\nCorrect answer is C",
+            "comment_id": "1227851"
+          },
+          {
+            "poster": "BAofBK",
+            "upvote_count": "1",
+            "content": "Correct answer is D",
+            "timestamp": "1699223460.0",
+            "comment_id": "1063349"
+          },
+          {
+            "poster": "gsmasad",
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nstorage.objectCreator contains sufficient privileges to do the job & so admin is not required",
+            "timestamp": "1698830700.0",
+            "comment_id": "1059494"
+          },
+          {
+            "comment_id": "1019919",
+            "poster": "YourCloudGuru",
+            "content": "Selected Answer: C\nThe correct answer is C. \n\nThe other options are not accurate and go against the principle of giving least required access. \n\nA is incorrect as there is no role as write_only\nB is not a good option as it gives full control of google cloud services where as we are looking for write data into a particular cloud storage bucket\nD. is not a good option as it gives full control over objects\n\nSources:\nhttps://cloud.google.com/storage/docs/authentication\nhttps://cloud.google.com/storage/docs/access-control/iam-roles",
+            "upvote_count": "4",
+            "timestamp": "1695908640.0"
+          },
+          {
+            "comment_id": "996213",
+            "upvote_count": "1",
+            "timestamp": "1693583820.0",
+            "content": "Selected Answer: C\nc seems more correct, you need to go iam to provide the permissions , b and d will give it more or full access",
+            "poster": "Captain1212"
+          },
+          {
+            "timestamp": "1689910320.0",
+            "upvote_count": "2",
+            "content": "Associate Cloud Engineer exam booked very soon. kindly share the all the questions and any other support exam to clear this",
+            "comments": [
+              {
+                "content": "Hi Neha, Please let me know how your exam was? I am taking the exam soon. Thanks",
+                "timestamp": "1691053260.0",
+                "upvote_count": "1",
+                "poster": "Shubha1",
+                "comment_id": "970923"
+              }
+            ],
+            "poster": "Neha_Pallavi",
+            "comment_id": "958022"
+          },
+          {
+            "poster": "ExamsFR",
+            "upvote_count": "1",
+            "timestamp": "1689851040.0",
+            "content": "Selected Answer: C\nC is correct",
+            "comment_id": "957431"
+          },
+          {
+            "poster": "rosh199",
+            "timestamp": "1689776700.0",
+            "content": "C is correct",
+            "upvote_count": "1",
+            "comment_id": "956728"
+          },
+          {
+            "comment_id": "909032",
+            "poster": "CVGCP",
+            "timestamp": "1685333700.0",
+            "upvote_count": "3",
+            "content": "Selected Answer: C\nC is correct answer"
+          },
+          {
+            "poster": "trainingexam",
+            "upvote_count": "2",
+            "timestamp": "1685289360.0",
+            "content": "Selected Answer: C\nThe ask is how the “Compute Engine instances to enable them to write data into a particular Cloud Storage bucket”. A service account is a special kind of account used by an application or compute workload, rather than a person. When you set up an instance to run as a service account, you determine the level of access the service account has by the IAM roles that you grant to the service account. If the service account has no IAM roles, then no resources can be accessed using the service account on that instance.\nThe best Practice suggested by Google is refer in this link: https://cloud.google.com/compute/docs/access/service-accounts#scopes_best_practice https://cloud.google.com/storage/docs/access-control/iam-roles shows that storage.objectCreator is best choice of the role for this problem statement.",
+            "comment_id": "908722"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nThe correct answer is C. \n\nThere is no role as write only its read only hence A is incorrect.",
+            "timestamp": "1682452740.0",
+            "poster": "Praxii",
+            "comment_id": "880819"
+          },
+          {
+            "comment_id": "860597",
+            "poster": "Ashish_Tayal",
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nIAM Work on Principal of least privilege,",
+            "timestamp": "1680580560.0"
+          },
+          {
+            "content": "Option C is the correct answer. To grant a set of Compute Engine instances permissions to write data to a particular Cloud Storage bucket, you should create a service account and add it to the IAM role 'storage.objectCreator' for that bucket. This IAM role allows the service account to create new objects in the bucket, but it does not allow it to modify or delete existing objects. Option A is incorrect because the access scope 'https://www.googleapis.com/auth/devstorage.write_only' does not exist. Option B is incorrect because the access scope 'https://www.googleapis.com/auth/cloud-platform' grants permissions for all Google Cloud Platform services, which is overly broad and not recommended. Option D is incorrect because the IAM role 'storage.objectAdmin' provides full control over the bucket, which is more access than necessary to allow the Compute Engine instances to write data to the bucket.",
+            "upvote_count": "3",
+            "timestamp": "1679196660.0",
+            "poster": "smanoj85",
+            "comment_id": "843397"
+          },
+          {
+            "timestamp": "1679128020.0",
+            "content": "Selected Answer: C\nAccording to least priviliges, the correct answer is C",
+            "upvote_count": "1",
+            "poster": "red_panda",
+            "comment_id": "842582"
+          },
+          {
+            "poster": "ch2023",
+            "comments": [
+              {
+                "comment_id": "857910",
+                "timestamp": "1680353580.0",
+                "content": "C is the correct answer",
+                "upvote_count": "1",
+                "poster": "ch2023"
+              }
+            ],
+            "upvote_count": "1",
+            "timestamp": "1678930440.0",
+            "content": "Selected Answer: A\nshould be A\nhttps://cloud.google.com/iam/docs/job-functions/auditing#scenario_external_auditors",
+            "comment_id": "840474"
+          },
+          {
+            "poster": "matiascoca",
+            "upvote_count": "2",
+            "content": "Selected Answer: C\nC is the correct answer",
+            "timestamp": "1678450920.0",
+            "comment_id": "834953"
+          },
+          {
+            "content": "Selected Answer: C\nTo allow a Compute Engine instance to write to a Cloud Storage bucket, you can create a service account and add it to the IAM role storage.objectCreator for that bucket. \n\nThis will grant the service account permission to create objects in the bucket. Therefore, Answer C is correct.",
+            "upvote_count": "4",
+            "timestamp": "1676779440.0",
+            "poster": "Buruguduystunstugudunstuy",
+            "comment_id": "813729"
+          },
+          {
+            "comment_id": "753830",
+            "upvote_count": "1",
+            "timestamp": "1671766860.0",
+            "content": "A. There is no scope as devstorage.write_only'\nB. cloud-platform gives full access\nC. correct\nD. gives full access",
+            "poster": "nanhukumari"
+          },
+          {
+            "comment_id": "743020",
+            "poster": "glanshima",
+            "content": "Selected Answer: C\nBest practice says, give minimum access that is required for the job and storage creator is minimum when you put it against admin who can do everything",
+            "upvote_count": "2",
+            "timestamp": "1670861700.0"
+          },
+          {
+            "comment_id": "705914",
+            "upvote_count": "1",
+            "timestamp": "1666901580.0",
+            "content": "How is the right answer D? It should be C. You just need creator rights to write a file there. No way should admin be granted.",
+            "poster": "dennydream"
+          },
+          {
+            "comment_id": "702097",
+            "content": "C, storage.objectCreator",
+            "upvote_count": "1",
+            "timestamp": "1666522380.0",
+            "poster": "leogor"
+          },
+          {
+            "comment_id": "700525",
+            "poster": "Untamables",
+            "content": "Selected Answer: C\nC is the best choice.\nhttps://cloud.google.com/iam/docs/understanding-service-accounts#using_service_accounts_with_compute_engine",
+            "upvote_count": "1",
+            "timestamp": "1666329540.0"
+          },
+          {
+            "poster": "Sgegmund",
+            "upvote_count": "2",
+            "content": "Selected Answer: C\nLeast Privileges",
+            "timestamp": "1664373120.0",
+            "comment_id": "681761"
+          },
+          {
+            "comment_id": "677705",
+            "content": "ANSWER IS D",
+            "timestamp": "1664011680.0",
+            "upvote_count": "1",
+            "poster": "adil114"
+          },
+          {
+            "comment_id": "664416",
+            "upvote_count": "1",
+            "content": "Selected Answer: C\naccess scope are legacy way and not anymore the best practice even though they can still be used.",
+            "timestamp": "1662719400.0",
+            "poster": "ale_brd_111"
+          },
+          {
+            "comment_id": "656489",
+            "content": "Selected Answer: C\nC is the correct answer",
+            "timestamp": "1662052680.0",
+            "upvote_count": "1",
+            "poster": "sandipk91"
+          },
+          {
+            "comment_id": "641406",
+            "upvote_count": "2",
+            "content": "Selected Answer: C\nqweqweqweqweqweqw",
+            "timestamp": "1659464220.0",
+            "poster": "gandor"
+          },
+          {
+            "comment_id": "640246",
+            "poster": "AllMaaya",
+            "comments": [
+              {
+                "poster": "ryumada",
+                "upvote_count": "5",
+                "timestamp": "1659426540.0",
+                "content": "No, it's not. The question ask us to grant write object permission. You should not give a more broader permission as asked because it's against the principle of least privilege.\n\nobjectCreator has this description:\nAllows users to create objects. Does not give permission to view, delete, or replace objects.\n\nobjectAdmin has this description:\nGrants full control over objects, including listing, creating, viewing, and deleting objects.\n\nThe objectAdmin has unnecessary permissions that doesn't needed by the question context.\n\nhttps://cloud.google.com/storage/docs/access-control/iam-roles",
+                "comment_id": "641154"
+              }
+            ],
+            "timestamp": "1659303000.0",
+            "content": "D must be correct , Since its gives ONLY Object.admin , not Storage Admin",
+            "upvote_count": "2"
+          },
+          {
+            "comments": [
+              {
+                "comment_id": "641158",
+                "poster": "ryumada",
+                "content": "Object Creator has the ability to create data which called object in this description. Object Storage is a storage type that called their stuffs as objects. objectCreator has this ability to create this object or what you call it data. A data is an object in the Object Storage type.\n\nhttps://cloud.google.com/learn/what-is-object-storage\nhttps://cloud.google.com/storage/docs/access-control/iam-roles",
+                "upvote_count": "1",
+                "timestamp": "1659426960.0"
+              }
+            ],
+            "timestamp": "1656863940.0",
+            "content": "objectCreator role does not gives permission to write the data and the question says they need to write the data, so I guess Answer is D",
+            "upvote_count": "1",
+            "poster": "poloarbear",
+            "comment_id": "626629"
+          },
+          {
+            "poster": "RanjithK",
+            "content": "Answer is D",
+            "upvote_count": "1",
+            "timestamp": "1656740880.0",
+            "comment_id": "625968"
+          },
+          {
+            "poster": "AzureDP900",
+            "timestamp": "1655930040.0",
+            "upvote_count": "1",
+            "content": "C is the correct answer",
+            "comment_id": "620616"
+          },
+          {
+            "upvote_count": "2",
+            "content": "Selected Answer: C\nC is the correct answer",
+            "timestamp": "1654831020.0",
+            "poster": "Ranjith2709",
+            "comment_id": "614307"
+          },
+          {
+            "comment_id": "605723",
+            "poster": "haroldbenites",
+            "content": "Go for C\nhttps://cloud.google.com/storage/docs/access-control/iam-roles",
+            "timestamp": "1653256320.0",
+            "upvote_count": "2"
+          },
+          {
+            "poster": "Akash7",
+            "upvote_count": "3",
+            "timestamp": "1650794400.0",
+            "content": "Answer is C, access scope are a legacy way....",
+            "comment_id": "590973"
+          },
+          {
+            "comment_id": "580856",
+            "poster": "gielda211",
+            "content": "Selected Answer: C\nhttps://cloud.google.com/storage/docs/access-control/iam-roles",
+            "timestamp": "1649092260.0",
+            "upvote_count": "2"
+          },
+          {
+            "poster": "Nlmupdy01",
+            "content": "I think correct answer is B",
+            "timestamp": "1644896400.0",
+            "upvote_count": "2",
+            "comment_id": "547510"
+          },
+          {
+            "comment_id": "521682",
+            "content": "C is right",
+            "timestamp": "1641923940.0",
+            "upvote_count": "1",
+            "poster": "Raz0r"
+          },
+          {
+            "poster": "gcpAllCerts",
+            "upvote_count": "1",
+            "timestamp": "1641231600.0",
+            "content": "Selected Answer: C\nQuestion is about permissions and specifically IAM roles \nAns: C",
+            "comment_id": "515937"
+          },
+          {
+            "timestamp": "1641030060.0",
+            "upvote_count": "6",
+            "content": "following least privilege :\nStorage Object Creator (roles/storage.objectCreator) : Allows users to create objects. Does not give permission to view, delete, or replace objects.\nwhile\nStorage Object Admin (roles/storage.objectAdmin) Grants full control over objects, including listing, creating, viewing, and deleting objects.",
+            "poster": "gs23mi",
+            "comment_id": "514453"
+          },
+          {
+            "upvote_count": "7",
+            "timestamp": "1639137060.0",
+            "content": "Correct is C. Why not use access scopes:\n\"Access scopes are coarse-grained. For example, by using the https://www.googleapis.com/auth/devstorage.read_only scope, you can restrict access to Cloud Storage read-only operations, but you can't restrict access to specific buckets. Therefore, access scopes aren't a suitable replacement for fine-grained IAM policies.\"\nhttps://cloud.google.com/iam/docs/best-practices-for-securing-service-accounts#access-scopes\nSince the question asks for a specific buket write access (Fine-grained) the access scope does not apply.",
+            "poster": "wh1t4k3r",
+            "comment_id": "498575"
+          },
+          {
+            "comment_id": "495812",
+            "content": "Selected Answer: C\nhttps://cloud.google.com/storage/docs/access-control/iam, the admin role can delete objects and that is not specify on the requirements",
+            "timestamp": "1638868560.0",
+            "upvote_count": "2",
+            "poster": "AndresBayona"
+          },
+          {
+            "comment_id": "492889",
+            "content": "Selected Answer: C\nanswer is c",
+            "timestamp": "1638495840.0",
+            "upvote_count": "2",
+            "poster": "Jfrei"
+          },
+          {
+            "comment_id": "492392",
+            "poster": "itznotme",
+            "timestamp": "1638444540.0",
+            "upvote_count": "2",
+            "content": "Selected Answer: C\nhttps://cloud.google.com/iam/docs/job-functions/auditing#scenario_external_auditors"
+          },
+          {
+            "poster": "koxow74213",
+            "upvote_count": "1",
+            "timestamp": "1638102480.0",
+            "content": "I know you can add roles to a service account. But can you add service account to a role??",
+            "comment_id": "489115"
+          },
+          {
+            "comment_id": "488100",
+            "poster": "STomar",
+            "content": "Answer should be C. \nRefer: https://cloud.google.com/storage/docs/access-control/iam\nFor example, the storage.objects.create permission allows you to create objects. This permission is found in roles such as Storage Object Creator, where it is the only permission, and Storage Object Admin, where many permissions are bundled together. If you grant the Storage Object Creator role to a principal for a specific bucket, they can only create objects in that bucket. If you grant another principal the Storage Object Admin role for the bucket, they can do additional tasks, such as deleting objects, but still only within that bucket.",
+            "upvote_count": "1",
+            "timestamp": "1638014580.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1637325060.0",
+            "content": "Ans: C",
+            "poster": "alaahakim",
+            "comment_id": "481632"
+          },
+          {
+            "comment_id": "481472",
+            "timestamp": "1637308620.0",
+            "upvote_count": "1",
+            "content": "C. Create a service account and add it to the IAM role ג€˜storage.objectCreatorג€™ for that bucket.",
+            "poster": "shawnkkk"
+          },
+          {
+            "timestamp": "1637302920.0",
+            "content": "C. Create a service account and add it to the IAM role ג€˜storage.objectCreatorג€™ for that bucket.",
+            "upvote_count": "1",
+            "poster": "vishnukumartr",
+            "comment_id": "481392"
+          },
+          {
+            "comment_id": "481150",
+            "timestamp": "1637273700.0",
+            "content": "My option is C",
+            "upvote_count": "1",
+            "poster": "Jaira1256"
+          },
+          {
+            "poster": "TenshiD",
+            "content": "C\nStorage Object Creator: Allows users to create objects. Does not give permission to view, delete, or replace objects.",
+            "timestamp": "1635804660.0",
+            "upvote_count": "2",
+            "comment_id": "471422"
+          },
+          {
+            "comment_id": "459916",
+            "poster": "Killamsetti",
+            "upvote_count": "1",
+            "content": "I go for option C",
+            "timestamp": "1633846920.0"
+          },
+          {
+            "comment_id": "451585",
+            "content": "D is correct.\nAccess scopes are the legacy method. You should IAM roles.\nIn this scenario, you need to be granted permission for listing, creating, viewing, and deleting objects.\n\nhttps://cloud.google.com/storage/docs/access-control/iam-roles",
+            "timestamp": "1632609000.0",
+            "upvote_count": "4",
+            "poster": "ankatsu2010"
+          },
+          {
+            "comment_id": "430653",
+            "poster": "sudav",
+            "timestamp": "1629798480.0",
+            "content": "B - is Correct, cloud-platform role lets you view and manage data across all Google Cloud services. For Cloud Storage, this is the same as devstorage.full-control which allows full control over data, including the ability to modify IAM policies.\nRef: https://cloud.google.com/storage/docs/authentication \n\nC and D are incorrect\nYou can’t add a service account to a role. The relationship is the other way round. You grant roles to the service account. See below a screenshot of the role. Ref: https://cloud.google.com/iam/docs/granting-roles-to-service-accounts",
+            "upvote_count": "3"
+          },
+          {
+            "content": "I will also go for C as the correct choice.",
+            "upvote_count": "2",
+            "timestamp": "1629342120.0",
+            "poster": "Chotebhaisahab",
+            "comment_id": "427174"
+          },
+          {
+            "comment_id": "412312",
+            "upvote_count": "1",
+            "content": "following google's recommandation : \"least privileage\"\nhttps://cloud.google.com/storage/docs/access-control/iam-roles",
+            "timestamp": "1627018200.0",
+            "poster": "YAS007"
+          },
+          {
+            "poster": "ChrisBelt5",
+            "content": "Answer is C. D also works but doesn't meet \"least privilege\" Google's recommendation.",
+            "upvote_count": "4",
+            "timestamp": "1626969600.0",
+            "comment_id": "411789"
+          },
+          {
+            "comment_id": "357574",
+            "poster": "Agraved",
+            "content": "Should be a combination of B+C, but individually should be C. Because scopes provide least priviledge, but are not mandatory it is a google best practice.",
+            "timestamp": "1621052640.0",
+            "upvote_count": "3"
+          },
+          {
+            "content": "C is correct, access scopes are associated with a VM instance & not the service account attached with the instance",
+            "upvote_count": "3",
+            "timestamp": "1620712080.0",
+            "poster": "mcaromit",
+            "comment_id": "354350"
+          },
+          {
+            "comment_id": "352459",
+            "poster": "ri_unhou119",
+            "upvote_count": "6",
+            "content": "Option C is correct.\nA. [devstorage.write_only] option does not exist, only devstorage.read_only.\nB. The authority is too large.\nD. Excessive authority. In addition to write permissions, it also has permissions such as delete.\n\nhttps://cloud.google.com/compute/docs/access/service-accounts?hl=ja#accesscopesiam",
+            "timestamp": "1620460080.0"
+          },
+          {
+            "comment_id": "345642",
+            "poster": "here2help",
+            "timestamp": "1619725500.0",
+            "upvote_count": "1",
+            "content": "The correct answer is C. D gives the user too much access and violates the least privilege principle. The benefit to using access scopes is in the case where you already created a service account for a VM and it is running and need to add access. This gives you the benefit of not needing to rebuild the VM with a newly defined service account. In the case of the question you have not created the VM yet, so no need to mess with access scopes. Just create the SA with the right access and assign it to the VM you'll create."
+          },
+          {
+            "content": "Answer is B\nGrant the instance the https://www.googleapis.com/auth/cloud-platform scope to allow full access to all Google Cloud APIs, so that the IAM permissions of the instance are completely determined by the IAM roles that you granted to the instance's service account. The service account can only execute API methods that are allowed by both the access scope and the service account's specific IAM roles.",
+            "upvote_count": "1",
+            "timestamp": "1619351160.0",
+            "poster": "SaPa2021",
+            "comment_id": "342512"
+          },
+          {
+            "comment_id": "334412",
+            "upvote_count": "3",
+            "timestamp": "1618289160.0",
+            "content": "Answer.. A",
+            "poster": "r1ck"
+          },
+          {
+            "poster": "maddy5835",
+            "timestamp": "1617960540.0",
+            "upvote_count": "3",
+            "content": "C is the correct answere as Google Cloud now uses IAM, not access scopes, to specify permissions for Compute Engine instances. Moreover .admin role does not follow the google best practice hence D is incorrect",
+            "comment_id": "331853"
+          },
+          {
+            "comment_id": "315357",
+            "poster": "HSKR",
+            "upvote_count": "2",
+            "content": "correct answer is C\nIt asks just to provide permission to write on to the object, so roles/storage.objectCreator meet the requirement\nRefer - https://cloud.google.com/storage/docs/access-control/iam-role",
+            "timestamp": "1616214120.0"
+          },
+          {
+            "comment_id": "311906",
+            "poster": "sumanshu",
+            "content": "Vote for C",
+            "timestamp": "1615858560.0",
+            "upvote_count": "2"
+          },
+          {
+            "poster": "drizzydroo",
+            "content": "After some testing...When you CREATE a service account you DO NOT have the ability to set individual access scopes. You must give your service account the proper IAM permissions to perform operations. I would choose (C) as admin is outside the range of permissions necessary in this instance. Please tell me if you disagree with this.",
+            "upvote_count": "4",
+            "timestamp": "1615821420.0",
+            "comment_id": "311546"
+          },
+          {
+            "poster": "drizzydroo",
+            "upvote_count": "1",
+            "content": "Can someone please enlighten me on where you find these addresses for the Service account Access scopes? Example: https://www.googleapis.com/auth/devstorage.write_only. \nI understand that you can set access scopes for different services for the service account such as write only to cloud storage but I don't know how to identify these scopes based on the addresses and I would like to understand that.",
+            "timestamp": "1615820340.0",
+            "comment_id": "311536"
+          },
+          {
+            "comment_id": "302716",
+            "upvote_count": "1",
+            "timestamp": "1614786780.0",
+            "content": "C should be the correct answer\nhttps://cloud.google.com/storage/docs/access-control/iam-roles\n\nStorage Object Creator (roles/storage.objectCreator) Allows users to create objects. Does not give permission to view, delete, or replace objects.",
+            "poster": "Hi2ALL"
+          },
+          {
+            "comment_id": "301051",
+            "poster": "cloud_hunk",
+            "upvote_count": "1",
+            "timestamp": "1614561000.0",
+            "content": "B is correct because the actual access cope to r/w is compute but since it not present the other answer is compute-platform though it is giving full access. \nfrom docs: \nAlternatively, you can choose to set specific scopes that permit access to the particular API methods that the service will call. For example, to call the instances.insert method requires authorization with either the https://www.googleapis.com/auth/compute scope or the https://www.googleapis.com/auth/cloud-platform scope as well as an IAM role that grants access to that method."
+          },
+          {
+            "comment_id": "300047",
+            "poster": "JackGlemins",
+            "content": "A: This scope doesnt exist: https://cloud.google.com/storage/docs/authentication#oauth-scopes.\nB: This scope is wrong: View and manage data across all Google Cloud services. For Cloud Storage, this is the same as devstorage.full-control.\n\nC: Is rigth: https://cloud.google.com/storage/docs/access-control/iam-roles#standard-roles.\nStorage Object Creator (roles/storage.objectCreator) Allows users to create objects. Does not give permission to view, delete, or replace objects. \n\nD:Too much access: Storage Object Admin (roles/storage.objectAdmin) Grants full control over objects, including listing, creating, viewing, and deleting objects.",
+            "upvote_count": "3",
+            "timestamp": "1614394860.0"
+          },
+          {
+            "comment_id": "295609",
+            "poster": "Eyeza",
+            "timestamp": "1613894160.0",
+            "upvote_count": "3",
+            "content": "C is the correct answer. It says it in black and white here: https://cloud.google.com/iam/docs/understanding-service-accounts."
+          },
+          {
+            "comment_id": "293010",
+            "timestamp": "1613614140.0",
+            "upvote_count": "1",
+            "content": "i would go with Option: C . Scopes are not recommended as per Google. - You can grant IAM roles to service accounts to define what they can access. In many cases you won't need to rely on scopes anymore . Option D - we can give full access. so i would go with Option C.",
+            "poster": "ShakthiGCP"
+          },
+          {
+            "content": "It is either A or C. Scopes actually exists. https://www.googleapis.com/auth/devstorage.write_only seems to be deprecated.\nhttps://download.huihoo.com/google/gdgdevkit/DVD1/developers.google.com/compute/docs/api/how-tos/authorization.html",
+            "upvote_count": "1",
+            "timestamp": "1612891140.0",
+            "poster": "_batman_",
+            "comment_id": "287001"
+          },
+          {
+            "content": "C should be the right answer. The only operation allowed to the cloud storage according to the question is write access to the bucket which implies access to create objects within the bucket. D gives both read, write, delete .... access to the bucket.",
+            "timestamp": "1611920880.0",
+            "upvote_count": "1",
+            "poster": "Joh3o8an",
+            "comment_id": "279282"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1611623520.0",
+            "content": "C is correct, you only need to write",
+            "poster": "INASR",
+            "comment_id": "276469"
+          },
+          {
+            "comment_id": "276455",
+            "poster": "JackGlemins",
+            "timestamp": "1611622200.0",
+            "content": "I think B is correct.\n\nhttps://cloud.google.com/compute/docs/access/create-enable-service-accounts-for-instances\n\nBest practices:\n\n1.-Create a new service account rather than using the Compute Engine default service account.\n2.-Grant IAM roles to that service account for only the resources that it needs.\n3.-Configure the instance to run as that service account.\n4.-Grant the instance the https://www.googleapis.com/auth/cloud-platform scope to allow full access to all Google Cloud APIs, so that the IAM permissions of the instance are completely determined by the IAM roles that you granted to the instance's service account. The service account can only execute API methods that are allowed by both the access scope and the service account's specific IAM roles.\n\nPlus: https://cloud.google.com/compute/docs/access/service-accounts",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "GCP_Student1",
+            "comments": [
+              {
+                "comment_id": "295436",
+                "poster": "GCP_Student1",
+                "upvote_count": "6",
+                "content": "I'll take it back, correct answer is C.",
+                "timestamp": "1613863860.0"
+              }
+            ],
+            "timestamp": "1611527040.0",
+            "upvote_count": "1",
+            "content": "Option B is correct: \nhttps://cloud.google.com/compute/docs/access/create-enable-service-accounts-for-instances#best_practices",
+            "comment_id": "275534"
+          },
+          {
+            "comment_id": "273498",
+            "poster": "victory108",
+            "timestamp": "1611296220.0",
+            "content": "C - Create a service account and add it to the IAM role \"˜storage.objectCreator' for that bucket.",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "nherrerab",
+            "content": "C is correct.\nhttps://cloud.google.com/storage/docs/access-control/iam-roles",
+            "upvote_count": "2",
+            "timestamp": "1610667600.0",
+            "comment_id": "267503"
+          },
+          {
+            "poster": "mohdafiuddin",
+            "timestamp": "1609109220.0",
+            "upvote_count": "4",
+            "content": "The correct answer is C.\n\nExplanation - \nLet's look at the key requirements from the question - \n1. Set up permissions for a set of Compute Engine instances to enable them to ***write data*** into a particular Cloud Storage bucket. \n2.Follow Google-recommended practices.\n\nA. There is no such scope - https://www.googleapis.com/auth/devstorage.write_only (From the Official Google Docs - https://cloud.google.com/storage/docs/authentication#oauth-scopes).\nB. The scope 'https://www.googleapis.com/auth/cloud-platform' is too broad and breaks the principle of least privilege. so Not Feasible.\nC. Create a service account and add it to the IAM role \"˜storage.objectCreator' for that bucket. - > Seems like the right option because we just need to write into the bucket. so objectCreator should be enough.\nD. Just looking at the word ˜storage.objectAdmin' says Too many privileges and breaks the principle of least privilege. so Not Feasible.",
+            "comment_id": "253689"
+          },
+          {
+            "comment_id": "246979",
+            "poster": "andyhandles",
+            "timestamp": "1608254040.0",
+            "content": "Should be C. It is referring to a permissions on Compute Engine that writes to cloud storage. As per google docs at https://cloud.google.com/storage/docs/access-control/iam-roles, c is the closest.",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1607170740.0",
+            "content": "C seems correct.\nA role is made from combinations of scope\ngroups are made from combination of users\nroles assigned to group. so here A & B wrong ...D not good.",
+            "upvote_count": "1",
+            "poster": "Bhagirathi",
+            "comment_id": "235704"
+          },
+          {
+            "comment_id": "228279",
+            "poster": "nadav1",
+            "comments": [
+              {
+                "timestamp": "1609206780.0",
+                "upvote_count": "1",
+                "content": "I think this link hits the nail in the head:\nA best practice is to set the full cloud-platform access scope on the instance, then securely limit the service account's API access with IAM roles.",
+                "poster": "magistrum",
+                "comment_id": "254483"
+              }
+            ],
+            "content": "Access scopes are the legacy method of specifying permissions for your instance. Access scopes are not a security mechanism:\nhttps://cloud.google.com/compute/docs/access/service-accounts#accesscopesiam",
+            "timestamp": "1606392720.0",
+            "upvote_count": "2"
+          },
+          {
+            "poster": "Bhagirathi",
+            "content": "do not confuse everyone. the answer is here\nhttps://cloud.google.com/compute/docs/access/create-enable-service-accounts-for-instances\ncorrect answer is B",
+            "timestamp": "1605941880.0",
+            "upvote_count": "1",
+            "comment_id": "224217"
+          },
+          {
+            "comment_id": "224084",
+            "poster": "WillCloud",
+            "content": "C for sure. \nhttps://cloud.google.com/compute/docs/access/service-accounts#accesscopesiam\nAccess scopes\nAccess scopes are the legacy method of specifying permissions for your instance. Access scopes are not a security mechanism. Instead, they define the default OAuth scopes used in requests from the gcloud tool or the client libraries. Note that they have no effect when making requests not authenticated through OAuth, such as gRPC or the SignBlob APIs.\n\nYou must set up access scopes when you configure an instance to run as a service account.\n\nA best practice is to set the full cloud-platform access scope on the instance, then securely limit the service account's API access with IAM roles.\n\nroles/storage.objectCreator：Allows users to create objects. Does not give permission to view, delete, or overwrite objects. (https://cloud.google.com/iam/docs/understanding-roles)",
+            "upvote_count": "3",
+            "timestamp": "1605924120.0"
+          },
+          {
+            "poster": "cecocenov",
+            "content": "B is correct.\n\nEveryone points on write permission and least privileges BUT I will make it simple:\n\nhttps://www.googleapis.com/auth/devstorage.read_write\n\nand not as in the example just \"write\" it does not exist.",
+            "timestamp": "1605772140.0",
+            "upvote_count": "1",
+            "comment_id": "222555"
+          },
+          {
+            "content": "C. Create a service account and add it to the IAM role \"˜storage.objectCreator' for that bucket.",
+            "upvote_count": "1",
+            "timestamp": "1605415560.0",
+            "poster": "swatititame",
+            "comment_id": "219497"
+          },
+          {
+            "content": "Really confused with all comments. But website says expert reviewed..",
+            "upvote_count": "2",
+            "timestamp": "1605361260.0",
+            "poster": "Kamalg",
+            "comment_id": "219140"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1605355740.0",
+            "content": "Access scopes are the legacy method of specifying permissions for your VM instance (not SA), answer is C",
+            "poster": "ayj",
+            "comment_id": "219101"
+          },
+          {
+            "poster": "gh999l",
+            "upvote_count": "4",
+            "content": "I have gone thru official guide of ACE exam and will go with option C. one must provide access as per exact requirements, additional access is a security breach and considering it as mcq option C is the most accurate one.",
+            "timestamp": "1604789820.0",
+            "comment_id": "214918"
+          },
+          {
+            "comment_id": "206301",
+            "poster": "ayj",
+            "upvote_count": "1",
+            "content": "based on the link given https://towardsdatascience.com/enlightened-datalab-notebooks-35ce8ef374c0 \n\nAnswer is D",
+            "timestamp": "1603721760.0"
+          },
+          {
+            "comment_id": "205579",
+            "poster": "nwk",
+            "upvote_count": "1",
+            "content": "Allows users to create objects. Does not give permission to view, delete, or replace objects.\n\n(A) no such scope. closet to \"write\" is https://www.googleapis.com/auth/devstorage.read_write\n(B) Scope is too wide. \"View and manage your data across Google Cloud Platform services\"\n(D) Scope is too wide. We need WRITE access only. \"Grants full control over objects, including listing, creating, viewing, and deleting objects.\" \n\nSo Answer is (C) Allows users to create objects. Does not give permission to view, delete, or replace objects.",
+            "timestamp": "1603625340.0"
+          },
+          {
+            "comment_id": "204094",
+            "poster": "glam",
+            "upvote_count": "4",
+            "content": "Final selection after more analysis:\nC. Create a service account and add it to the IAM role \"˜storage.objectCreator' for that bucket.",
+            "timestamp": "1603352220.0"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1602928440.0",
+            "content": "Create a service account with an access scope --> Please take a note that you do not set access scope on service accounts. It is set for VM. This eliminates A and B. With Google best practices of least privilege option C is right.",
+            "poster": "Ravihonnagiri",
+            "comment_id": "201480"
+          },
+          {
+            "comments": [
+              {
+                "content": "The requirement seems to be 'Write' access for VM's to already created buckets. There could be multiple 'write' actions. As 'C' won't give access to overwrite but only create object, would vote for 'D' which will enable 'write' access for an already created buckets.\nD. Create a service account and add it to the IAM role \"˜storage.objectAdmin' for that bucket.",
+                "upvote_count": "2",
+                "timestamp": "1602916380.0",
+                "poster": "glam",
+                "comment_id": "201384"
+              }
+            ],
+            "upvote_count": "1",
+            "timestamp": "1602658020.0",
+            "content": "B. Create a service account with an access scope. Use the access scope \"˜https://www.googleapis.com/auth/cloud-platform'.",
+            "poster": "glam",
+            "comment_id": "199591"
+          },
+          {
+            "poster": "[Removed]",
+            "timestamp": "1602623280.0",
+            "content": "If it is a MCQ then correct answers are B and C.\nSource: https://cloud.google.com/compute/docs/access/create-enable-service-accounts-for-instances#best_practices",
+            "upvote_count": "1",
+            "comment_id": "199413"
+          },
+          {
+            "timestamp": "1601192580.0",
+            "content": "Ans is C",
+            "upvote_count": "2",
+            "poster": "AZahid",
+            "comment_id": "188194"
+          },
+          {
+            "content": "D is the correct answer. See https://cloud.google.com/iam/docs/understanding-roles#cloud-storage-roles\n\nroles/storage.objectCreator - Allows users to create objects. Does NOT give permission to view, delete, or \"OVERWRITE\" objects.\n\nroles/storage.objectAdmin - Grants full control of objects, including listing, creating, viewing, and deleting objects. Permission includes \"storage.objects.*\"",
+            "timestamp": "1600858380.0",
+            "upvote_count": "1",
+            "comments": [
+              {
+                "poster": "cpd",
+                "timestamp": "1602428340.0",
+                "content": "Question is NOT asking for \"view, delete, or \"OVERWRITE\" objects\". Only write so as you pointed out, ans should be C",
+                "upvote_count": "1",
+                "comment_id": "197779"
+              }
+            ],
+            "poster": "vlodia",
+            "comment_id": "185201"
+          },
+          {
+            "upvote_count": "3",
+            "content": "C is correct",
+            "timestamp": "1598163840.0",
+            "poster": "SSPC",
+            "comment_id": "164186"
+          },
+          {
+            "comment_id": "164018",
+            "poster": "ESP_SAP",
+            "content": "Correct Answer is (C)\n\nCreating and enabling service accounts for instances\nApps running on your instances can authorize and interact with Google Cloud APIs through a service account. Service accounts with the necessary Compute Engine IAM roles can allow your app code to execute specific API requests.\n\nTo learn more about service accounts, read the service accounts overview.\n\n\nhttps://cloud.google.com/compute/docs/access/create-enable-service-accounts-for-instances\n\nStorage Object Creator (roles/storage.objectCreator) Allows users to create objects. Does not give permission to view, delete, or overwrite objects. resourcemanager.projects.get\nresourcemanager.projects.list\nstorage.objects.create\n\nhttps://cloud.google.com/storage/docs/access-control/iam-roles#standard-roles",
+            "upvote_count": "2",
+            "timestamp": "1598145060.0"
+          },
+          {
+            "comment_id": "156092",
+            "timestamp": "1597201860.0",
+            "upvote_count": "2",
+            "content": "Answer B is correct:\n\nif you write an app that reads and writes files on Cloud Storage, it must first authenticate to the Cloud Storage API. You can create a service account and grant the service account access to the Cloud Storage API.",
+            "poster": "NiravSahu"
+          },
+          {
+            "comments": [
+              {
+                "poster": "samvegas",
+                "timestamp": "1595476740.0",
+                "upvote_count": "1",
+                "content": "For example, the following command assigns the service account my-sa-123@my-project-123.iam.gserviceaccount.com to an instance called example-instance and sets access scopes on that instance to allow read-write access to Compute Engine and read-only access to Cloud Storage:",
+                "comment_id": "141635"
+              },
+              {
+                "comment_id": "161603",
+                "poster": "AmitKM",
+                "content": "But this will let you write to any bucket instead of that specific bucket.",
+                "timestamp": "1597850640.0",
+                "upvote_count": "3"
+              }
+            ],
+            "timestamp": "1595476680.0",
+            "content": "Answer is B- Check this out - \nhttps://cloud.google.com/compute/docs/access/create-enable-service-accounts-for-instances#gcloud_1\nIt shows the example as well:\ngcloud compute instances set-service-account example-instance \\\n --service-account my-sa-123@my-project-123.iam.gserviceaccount.com \\\n --scopes compute-rw,storage-rw",
+            "upvote_count": "1",
+            "poster": "samvegas",
+            "comment_id": "141634"
+          },
+          {
+            "timestamp": "1595421000.0",
+            "content": "Correct answer is C, as per Google recommended practice of least privileges of creating objects\nOption D gives admin access along with create it gives other access also which are not required for Service Account as per the question.",
+            "upvote_count": "3",
+            "poster": "rambest",
+            "comment_id": "141134"
+          },
+          {
+            "poster": "manu202020",
+            "timestamp": "1594058760.0",
+            "upvote_count": "3",
+            "content": "B.\nThe scope allows the storage bucket to be mounted to VM which will allow the service account to write to the mounted bucket.",
+            "comment_id": "128116"
+          },
+          {
+            "comment_id": "124488",
+            "timestamp": "1593631020.0",
+            "content": "Answer is B. There are no such roles as in C and D as they are in format of 'storage.objects.create' and there's no such thing as 'storage.objects.admin'. So only leaves A or B, of which B is correct",
+            "upvote_count": "2",
+            "comments": [
+              {
+                "comment_id": "124489",
+                "poster": "spudleymcdudley",
+                "comments": [
+                  {
+                    "poster": "damiendify",
+                    "upvote_count": "3",
+                    "content": "Your link shows IAM permissions, not roles.\nMentioned roles are actually available (see: https://cloud.google.com/storage/docs/access-control/iam-roles), so answer C should be correct.",
+                    "timestamp": "1602516120.0",
+                    "comment_id": "198516"
+                  }
+                ],
+                "timestamp": "1593631080.0",
+                "upvote_count": "3",
+                "content": "https://cloud.google.com/storage/docs/access-control/iam-permissions"
+              }
+            ],
+            "poster": "spudleymcdudley"
+          },
+          {
+            "poster": "saurabh1805",
+            "upvote_count": "1",
+            "timestamp": "1591277880.0",
+            "content": "to be honest both B and D seems to be correct. Although it provide more permission than expected but it satisy question requirement.\n\nA is wrong as there is no permission like that.\nC is wrong as it does not provide adequate permission.",
+            "comment_id": "102405"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1590673440.0",
+            "content": "Ans: B\nhttps://developers.google.com/identity/protocols/oauth2/scopes?_gac=1.216345250.1590581833.EAIaIQobChMIp_bN-4LU6QIVyYXVCh3fggAMEAAYASAAEgJL9fD_BwE&_ga=2.120321167.669314444.1590423185-1070529131.1587974206#storage",
+            "poster": "veeresh",
+            "comment_id": "97594"
+          },
+          {
+            "comment_id": "86511",
+            "content": "Its Ans C\nRef : https://cloud.google.com/storage/docs/authentication",
+            "timestamp": "1589106900.0",
+            "upvote_count": "3",
+            "poster": "Raj22"
+          },
+          {
+            "poster": "zukko78",
+            "upvote_count": "6",
+            "timestamp": "1588713900.0",
+            "content": "Answer C, we can create but nothing others\n1) gsutil cp .bash_history gs://mybucket-$DEVSHELL_PROJECT_ID/\nCopying file://.bash_history [Content-Type=application/octet-stream]...\n/ [1 files][ 1.1 KiB/ 1.1 KiB] \nOperation completed over 1 objects/1.1 KiB. \n\n2) gsutil ls gs://mybucket-$DEVSHELL_PROJECT_ID/*\nAccessDeniedException: 403 bigquery-xxxx@xxxx-gcp-02-2c89cbef36bc.iam.gserviceaccount.com does not have storage.objects.list access to mybucket-xx1qw-gcp-\n02-2c89cbef36bc.",
+            "comments": [
+              {
+                "comment_id": "84917",
+                "poster": "YashBindlish",
+                "comments": [
+                  {
+                    "poster": "Verve",
+                    "upvote_count": "1",
+                    "content": "Correct! B is the right answer, as per https://cloud.google.com/compute/docs/access/service-accounts#service_account_permissions",
+                    "timestamp": "1596045540.0",
+                    "comment_id": "146740"
+                  },
+                  {
+                    "content": "B is incorrect. because as the document stated cloud-platform for Cloud Storage, is the same as devstorage.full-control. has more access than requested in the question including the ability to modify the IAM policy which is not desired based on google recommended policy. So C is the best option.",
+                    "upvote_count": "3",
+                    "timestamp": "1600180140.0",
+                    "poster": "rezavage",
+                    "comment_id": "179900"
+                  }
+                ],
+                "upvote_count": "2",
+                "timestamp": "1588841700.0",
+                "content": "Answer is B Only. There are many access scopes that you can choose from but you can also just set the cloud-platform access scope, which is an OAuth scope for all Google Cloud services, and then securely limit the service account's access by granting it IAM roles. https://cloud.google.com/compute/docs/access/service-accounts"
+              }
+            ],
+            "comment_id": "84283"
+          },
+          {
+            "comment_id": "83785",
+            "poster": "ReyBan",
+            "upvote_count": "4",
+            "content": "C is closest answer",
+            "timestamp": "1588620840.0"
+          },
+          {
+            "comment_id": "83387",
+            "poster": "YashBindlish",
+            "upvote_count": "3",
+            "timestamp": "1588564140.0",
+            "content": "Correct Answer is B"
+          },
+          {
+            "comment_id": "82940",
+            "poster": "vnxt",
+            "content": "B is the correct answer. https://cloud.google.com/compute/docs/access/create-enable-service-accounts-for-instances",
+            "timestamp": "1588494360.0",
+            "upvote_count": "7",
+            "comments": [
+              {
+                "comment_id": "172471",
+                "upvote_count": "2",
+                "timestamp": "1599115500.0",
+                "content": "This documment says: \"You can create and set up a new service account using IAM. After creating an account, grant the account one or more IAM roles.\nThen right answer is C.",
+                "poster": "Ale1973"
+              }
+            ]
+          },
+          {
+            "comment_id": "79626",
+            "comments": [
+              {
+                "comment_id": "174399",
+                "poster": "mwwoodm",
+                "upvote_count": "3",
+                "timestamp": "1599379680.0",
+                "content": "It's not clear how this answer limits access to \"a particular Cloud Storage bucket\""
+              }
+            ],
+            "upvote_count": "4",
+            "content": "A best practice is to set the full cloud-platform access scope on the instance, then securely limit the service account's API access with Cloud IAM roles.\nSo, correct answer is B",
+            "timestamp": "1587849000.0",
+            "poster": "Nischay"
+          },
+          {
+            "poster": "Agents89",
+            "content": "For create service account, you cannot use scope. So A & B is not correct. The question says permission to administer already created bucket. \"storage.objectCreator\" is for creating bucket while \"storage.objectAdmin\" is permission to manage the buckets.\n\n The correct answer is D",
+            "timestamp": "1586966760.0",
+            "upvote_count": "3",
+            "comments": [
+              {
+                "comment_id": "105942",
+                "poster": "mlantonis",
+                "timestamp": "1591702680.0",
+                "content": "I agree with your explanation, but the correct answer is C. You just want to write data on bucket, not full access.",
+                "upvote_count": "3"
+              },
+              {
+                "poster": "anony1234567",
+                "timestamp": "1599601440.0",
+                "content": "Permission is only to write data and nothing else, so D is incorrect and C is correct.+ FYI, Storage object creator role is not for creating buckets.",
+                "upvote_count": "3",
+                "comment_id": "176123"
+              }
+            ],
+            "comment_id": "74926"
+          }
+        ],
+        "timestamp": "2020-03-15 22:11:00",
+        "choices": {
+          "A": "Create a service account with an access scope. Use the access scope 'https://www.googleapis.com/auth/devstorage.write_only'.",
+          "D": "Create a service account and add it to the IAM role 'storage.objectAdmin' for that bucket.",
+          "B": "Create a service account with an access scope. Use the access scope 'https://www.googleapis.com/auth/cloud-platform'.",
+          "C": "Create a service account and add it to the IAM role 'storage.objectCreator' for that bucket."
+        },
+        "url": "https://www.examtopics.com/discussions/google/view/16698-exam-associate-cloud-engineer-topic-1-question-26-discussion/"
+      },
+      {
+        "id": "N7JneYrjqEH6ntPKulJf",
+        "discussion": [
+          {
+            "poster": "apb98",
+            "timestamp": "1704290400.0",
+            "upvote_count": "7",
+            "content": "Selected Answer: A\nA. Key is “large volume of global transactions”, so Cloud Spanner would be a good choice.",
+            "comment_id": "1112818"
+          },
+          {
+            "upvote_count": "4",
+            "content": "Selected Answer: A\nPiperMe perfectly summed it up. Rember: Global + SQL = Cloud Spanner",
+            "timestamp": "1724776140.0",
+            "poster": "Timfdklfajlksdjlakf",
+            "comment_id": "1273582"
+          },
+          {
+            "comment_id": "1165906",
+            "timestamp": "1709578320.0",
+            "upvote_count": "4",
+            "content": "Selected Answer: A\nA. Global + SQL = Cloud Spanner",
+            "poster": "PiperMe"
+          },
+          {
+            "comment_id": "1110737",
+            "timestamp": "1704043920.0",
+            "content": "Selected Answer: A\nPer ChatGPT, Option A, creating a multi-region Cloud Spanner instance with an optimized schema, is the best choice for building a highly available and scalable data store that can efficiently handle global transactions and support SQL queries for analysis.",
+            "upvote_count": "4",
+            "poster": "KelvinToo"
+          },
+          {
+            "comment_id": "1109456",
+            "poster": "shiowbah",
+            "content": "A. Create a multi-region Cloud Spanner instance with an optimized schema.",
+            "upvote_count": "4",
+            "timestamp": "1703915760.0"
+          }
+        ],
+        "question_text": "You are building a backend service for an ecommerce platform that will persist transaction data from mobile and web clients. After the platform is launched, you expect a large volume of global transactions. Your business team wants to run SQL queries to analyze the data. You need to build a highly available and scalable data store for the platform. What should you do?",
+        "url": "https://www.examtopics.com/discussions/google/view/129845-exam-associate-cloud-engineer-topic-1-question-260/",
+        "timestamp": "2023-12-30 06:56:00",
+        "choices": {
+          "A": "Create a multi-region Cloud Spanner instance with an optimized schema.",
+          "D": "Create a multi-region BigQuery dataset with optimized tables.",
+          "B": "Create a multi-region Firestore database with aggregation query enabled.",
+          "C": "Create a multi-region Cloud SQL for PostgreSQL database with optimized indexes."
+        },
+        "answer_ET": "A",
+        "question_images": [],
+        "topic": "1",
+        "isMC": true,
+        "question_id": 180,
+        "answers_community": [
+          "A (100%)"
+        ],
+        "answer_description": "",
+        "exam_id": 1,
+        "unix_timestamp": 1703915760,
+        "answer": "A",
+        "answer_images": []
+      }
+    ],
+    "exam": {
+      "provider": "Google",
+      "isImplemented": true,
+      "lastUpdated": "05 Aug 2025",
+      "name": "Associate Cloud Engineer",
+      "id": 1,
+      "isBeta": false,
+      "numberOfQuestions": 302,
+      "isMCOnly": true
+    },
+    "currentPage": 36
+  },
+  "__N_SSP": true
+}

@@ -1,0 +1,797 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "oaNjOHaRCWFNLArerxvX",
+        "url": "https://www.examtopics.com/discussions/google/view/54233-exam-professional-cloud-devops-engineer-topic-1-question-8/",
+        "question_images": [],
+        "answer_ET": "C",
+        "answer_description": "",
+        "question_text": "You support a high-traffic web application and want to ensure that the home page loads in a timely manner. As a first step, you decide to implement a Service\nLevel Indicator (SLI) to represent home page request latency with an acceptable page load time set to 100 ms. What is the Google-recommended way of calculating this SLI?",
+        "question_id": 181,
+        "choices": {
+          "B": "Bucketize the request latencies into ranges, and then compute the median and 90th percentiles.",
+          "A": "Bucketize the request latencies into ranges, and then compute the percentile at 100 ms.",
+          "C": "Count the number of home page requests that load in under 100 ms, and then divide by the total number of home page requests.",
+          "D": "Count the number of home page request that load in under 100 ms, and then divide by the total number of all web application requests."
+        },
+        "exam_id": 7,
+        "answer": "C",
+        "timestamp": "2021-06-02 16:46:00",
+        "unix_timestamp": 1622645160,
+        "discussion": [
+          {
+            "timestamp": "1640734260.0",
+            "poster": "Charun",
+            "comment_id": "393254",
+            "comments": [
+              {
+                "comment_id": "421452",
+                "upvote_count": "8",
+                "content": "https://sre.google/workbook/implementing-slos/\nIn the SRE principles book, it's recommended treating the SLI as the ratio of two numbers: the number of good events divided by the total number of events. For example:\nNumber of successful HTTP requests / total HTTP requests (success rate)",
+                "comments": [
+                  {
+                    "poster": "AzureDP900",
+                    "timestamp": "1682307000.0",
+                    "upvote_count": "1",
+                    "content": "C is right",
+                    "comment_id": "702666"
+                  }
+                ],
+                "timestamp": "1644295740.0",
+                "poster": "raf2121"
+              }
+            ],
+            "content": "I have submitted C answer",
+            "upvote_count": "17"
+          },
+          {
+            "poster": "danchoif2",
+            "timestamp": "1646070840.0",
+            "upvote_count": "9",
+            "content": "A, B and D: aren't specific to home page, so they are incorrect.\n\nC is correct.",
+            "comment_id": "434712"
+          },
+          {
+            "comment_id": "1102961",
+            "content": "Selected Answer: C\nC is the way to go.",
+            "upvote_count": "1",
+            "timestamp": "1718995920.0",
+            "poster": "Raz0r"
+          },
+          {
+            "comment_id": "772028",
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nAnswer C",
+            "timestamp": "1689043320.0",
+            "poster": "JonathanSJ"
+          },
+          {
+            "poster": "floppino",
+            "timestamp": "1687583460.0",
+            "content": "Ans: C\n\nExam passed and taken on 19/12/2022, 50/50 from this dump without buying the full access and looking for 'devops' word here: https://www.examtopics.com/discussions/google/1/",
+            "upvote_count": "1",
+            "comment_id": "754745"
+          },
+          {
+            "timestamp": "1676358300.0",
+            "poster": "GCP72",
+            "comment_id": "646567",
+            "content": "Selected Answer: C\nThe correct answer is 'C'",
+            "upvote_count": "3"
+          },
+          {
+            "content": "C is the answer",
+            "upvote_count": "1",
+            "comment_id": "613468",
+            "poster": "Alpha121",
+            "timestamp": "1670532540.0"
+          },
+          {
+            "timestamp": "1654423140.0",
+            "poster": "alaahakim",
+            "comment_id": "494295",
+            "upvote_count": "1",
+            "content": "Ans: C"
+          },
+          {
+            "timestamp": "1640185500.0",
+            "poster": "WakandaF",
+            "comment_id": "387987",
+            "upvote_count": "1",
+            "content": "B or C?"
+          },
+          {
+            "comment_id": "387770",
+            "upvote_count": "6",
+            "content": "Ans C",
+            "timestamp": "1640170560.0",
+            "poster": "TNT87"
+          },
+          {
+            "timestamp": "1639966980.0",
+            "poster": "francisco_guerra",
+            "comment_id": "385835",
+            "comments": [
+              {
+                "upvote_count": "3",
+                "content": "The correct answer is \"C\", you can confirm it here, https://sre.google/workbook/slo-document/\n\nLatency\n\nThe proportion of sufficiently fast requests, as measured from the load balancer metrics.\n\n“Sufficiently fast” is defined as < 400 ms, or < 850 ms.\n\ncount of \"api\" http_requests with\na duration less than or equal to\n\"0.4\" seconds\ndivided by\ncount of all \"api\" http_requests",
+                "comment_id": "408971",
+                "poster": "Dark_Lord",
+                "timestamp": "1642520160.0"
+              },
+              {
+                "poster": "francisco_guerra",
+                "timestamp": "1639967040.0",
+                "content": "and if this is not enough for you check how google calculate Availability and latency\n\nAvailability\n\nsum(rate(http_requests_total{host=\"api\", status!~\"5..\"}[7d]))\n/\nsum(rate(http_requests_total{host=\"api\"}[7d])\n\nLatency\nhistogram_quantile(0.9, rate(http_request_duration_seconds_bucket[7d]))\nhistogram_quantile(0.99, rate(http_request_duration_seconds_bucket[7d]))\n\nhttps://sre.google/workbook/implementing-slos/\nhttps://cloud.google.com/architecture/adopting-slos/",
+                "upvote_count": "1",
+                "comments": [
+                  {
+                    "upvote_count": "2",
+                    "content": "The commands shared create a histogram that demonstrates the latency distribution for 90 and 99 % of the requests. Does not define how to measure the SLI.",
+                    "comment_id": "532789",
+                    "poster": "pddddd",
+                    "timestamp": "1658824080.0"
+                  }
+                ],
+                "comment_id": "385836"
+              },
+              {
+                "timestamp": "1642408800.0",
+                "poster": "Dark_Lord",
+                "comment_id": "408291",
+                "content": "Still not sure about B",
+                "upvote_count": "1"
+              }
+            ],
+            "content": "Ans is B\nAfter a lot of research i find out this:\n\nThe SLI for availability indicates whether the service is working. The SLI for availability is defined as follows:\nThe proportion of valid requests served successfully. (good request / total request)\n\nThe SLI for latency (sometimes called speed) indicates whether the service is fast enough. \nThe proportion of valid requests served faster than a threshold.\nLatency is commonly measured as a distribution. Given a distribution, you can measure various percentiles. For example, you might measure the number of requests that are slower than the historical 99th percentile. In this case, we consider good events to be events that are faster than this threshold, which was set by examining the historical distribution. You can also set this threshold based on product requirements. You can even set multiple latency SLOs, for example typical latency versus tail latency.",
+            "upvote_count": "4"
+          },
+          {
+            "upvote_count": "5",
+            "content": "Answer -C\n\nSLI = good events/valid events X 100",
+            "comment_id": "380277",
+            "poster": "akg001",
+            "timestamp": "1639300140.0"
+          },
+          {
+            "content": "Answer -C\n\nSLI = good events/good events X 100",
+            "upvote_count": "4",
+            "comment_id": "380276",
+            "poster": "akg001",
+            "timestamp": "1639300080.0"
+          },
+          {
+            "poster": "devopsbatch",
+            "timestamp": "1638463560.0",
+            "content": "answer C",
+            "upvote_count": "5",
+            "comment_id": "372794"
+          }
+        ],
+        "topic": "1",
+        "answers_community": [
+          "C (100%)"
+        ],
+        "isMC": true,
+        "answer_images": []
+      },
+      {
+        "id": "UZOLt6pp5XitBcyTXKCJ",
+        "answer_ET": "DE",
+        "answer_description": "",
+        "question_text": "You support a user-facing web application. When analyzing the application's error budget over the previous six months, you notice that the application has never consumed more than 5% of its error budget in any given time window. You hold a Service Level Objective (SLO) review with business stakeholders and confirm that the SLO is set appropriately. You want your application's SLO to more closely reflect its observed reliability. What steps can you take to further that goal while balancing velocity, reliability, and business needs? (Choose two.)",
+        "url": "https://www.examtopics.com/discussions/google/view/65115-exam-professional-cloud-devops-engineer-topic-1-question-80/",
+        "question_images": [],
+        "choices": {
+          "D": "Implement and measure additional Service Level Indicators (SLIs) fro the application.",
+          "C": "Tighten the SLO match the application's observed reliability.",
+          "E": "Announce planned downtime to consume more error budget, and ensure that users are not depending on a tighter SLO.",
+          "A": "Add more serving capacity to all of your application's zones.",
+          "B": "Have more frequent or potentially risky application releases."
+        },
+        "exam_id": 7,
+        "question_id": 182,
+        "topic": "1",
+        "answers_community": [
+          "DE (57%)",
+          "BE (33%)",
+          "10%"
+        ],
+        "answer": "DE",
+        "timestamp": "2021-10-30 10:40:00",
+        "unix_timestamp": 1635583200,
+        "discussion": [
+          {
+            "timestamp": "1635931080.0",
+            "poster": "Trony",
+            "comment_id": "471995",
+            "comments": [
+              {
+                "comments": [
+                  {
+                    "upvote_count": "2",
+                    "content": "Risk isn't necessarily bad. The SRE book specifically mentions to embrace risk. \n\nThe question constraint is to \"balance velocity, reliability and business needs\". If the application only ever consumes 5% of its error budget, then that allows for more frequent updates (frequency and business needs). And since the application already is very reliable there is room to focus on feature development. \n\nRemember focusing too much on reliability can slow down feature development to a halt, and likewise focusing too much on feature development can cause an unreliable system.",
+                    "comment_id": "1233035",
+                    "poster": "SahandJ",
+                    "timestamp": "1718820780.0"
+                  }
+                ],
+                "content": "there is no mention of innovation, only \"risky\"..hence not a right choices",
+                "upvote_count": "1",
+                "comment_id": "500935",
+                "poster": "Biden",
+                "timestamp": "1639434900.0"
+              }
+            ],
+            "upvote_count": "27",
+            "content": "I would go for B+D:\n-A: no, there's no reason to add capacity if we are barely scratching error budget;\n-B: everything seems fine, so it's ok to dare with more innovative/risky releases;\n-C: no, stakeholders said SLO is ok;\n-D: adding additional SLIs (and so SLOs) might be a way to reflect observer reliability more closely;\n-E: put the servers down for no reason is a no-no."
+          },
+          {
+            "timestamp": "1642670280.0",
+            "poster": "Sekierer",
+            "comment_id": "528281",
+            "upvote_count": "13",
+            "content": "Selected Answer: DE\nI vote for D+E if you read \"The Global Chubby Planned Outage\"\nhttps://sre.google/sre-book/service-level-objectives/"
+          },
+          {
+            "timestamp": "1701525720.0",
+            "poster": "jomonkp",
+            "comment_id": "1086240",
+            "content": "Selected Answer: BD\nOption B and D",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1678512420.0",
+            "poster": "izekc",
+            "comment_id": "835681",
+            "upvote_count": "1",
+            "content": "Selected Answer: BE\nBE is correct"
+          },
+          {
+            "timestamp": "1677183540.0",
+            "poster": "Catweazle1983",
+            "comment_id": "819700",
+            "content": "Selected Answer: BE\nB is correct because when you dont use your error budget you can increase the release frequency. In the question it even mentions \"balancing velocity, reliability, and business needs\". The balance here can shift from reliability to velocity and business needs.\nD is correct as multiple other users already mentioned because of: \"The Global Chubby Planned Outage\" https://sre.google/sre-book/service-level-objectives/",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1673830440.0",
+            "poster": "JonathanSJ",
+            "comment_id": "777223",
+            "upvote_count": "2",
+            "content": "Selected Answer: DE\nI will go with D and E.\nOption B sounds good, but introducing new changes could add errors, that do not match the current objectives \"You want your application's SLO to more closely reflect its observed reliability. \"\n\nA doesn't make sense.\nC neither, because the SLO has been reviewed and its ok."
+          },
+          {
+            "upvote_count": "2",
+            "content": "B and E:\nA. not relevant\nB. Yes because we have a lot of budget. Risky isn't necessary a negative word in SRE because what we learn from SRE is to embrace risk and failure.\nC. SLO is set appropriately they say.\nD. adding more SLI doesn't necessarily help.\nE. SRE practice suggest that we can have planned downtime.",
+            "comment_id": "762697",
+            "poster": "Greg123123",
+            "timestamp": "1672502580.0"
+          },
+          {
+            "comment_id": "755319",
+            "content": "This was asked on (12/24/22), passed the exam . I opted for D & E",
+            "upvote_count": "3",
+            "timestamp": "1671925920.0",
+            "poster": "shefalia"
+          },
+          {
+            "content": "B and E.\nWhen you only consume 5% of your error budget consistently it means that you can take more risk by releasing features more often (B) and/or bring down service to set user expectation close to SLO (and business has confirmed that this SLO is appropriate)",
+            "upvote_count": "4",
+            "comment_id": "753129",
+            "poster": "JayDeng",
+            "timestamp": "1671701100.0"
+          },
+          {
+            "timestamp": "1670927100.0",
+            "poster": "eks4x",
+            "comment_id": "743887",
+            "upvote_count": "4",
+            "content": "Selected Answer: BE\nB+E \nB because this if you constantly have a lot of spare error budgets it is an indication that you are not taking enough risk ie releasing new features. And you are ultimately depriving the users of new functionalities by being too cautious.\nE: Everyone agrees on E as it was mentioned in the SRE book as part of the The Global Chubby Planned Outage\n\nRe: why not D) The review indicated that the existing SLOs are good. So adding more SLIs not useful here plus does nothing to the user perceived reliability."
+          },
+          {
+            "poster": "dobby_elf",
+            "timestamp": "1660602420.0",
+            "upvote_count": "2",
+            "content": "Selected Answer: DE\nDE - You want your application's SLO to more closely reflect its observed reliability.",
+            "comment_id": "647376"
+          },
+          {
+            "poster": "eliC",
+            "timestamp": "1655470380.0",
+            "content": "Selected Answer: BD\nB & D are correct.",
+            "upvote_count": "3",
+            "comment_id": "617716"
+          },
+          {
+            "content": "D+E\nYou want the application's SLO to more closely reflect it's observed reliability. The key here is error budget never goes over 5%. This means they can have additional downtime and still stay within their budget. \nE is correct as per Google SRE handbook (https://sre.google/sre-book/service-level-objectives/) \n'You can avoid over-dependence by deliberately taking the system offline occasionally (Google’s Chubby service introduced planned outages in response to being overly available)'\nD is a good answer because with more SLI's, this may more accurately reflect the system's reliability.\nA is wrong because adding more serving capacity would make the system even more available.\nC is wrong because: The question states 'The SLO is set appropriately'.",
+            "upvote_count": "5",
+            "comment_id": "575478",
+            "poster": "[Removed]",
+            "timestamp": "1648292400.0"
+          },
+          {
+            "comment_id": "553025",
+            "upvote_count": "3",
+            "content": "Selected Answer: DE\nchekc link from Sekierer for why E is valid (https://sre.google/sre-book/service-level-objectives/)\nThen D is logical as well.",
+            "timestamp": "1645462200.0",
+            "poster": "zygomar"
+          },
+          {
+            "poster": "PhilipKoku",
+            "timestamp": "1644763440.0",
+            "upvote_count": "7",
+            "content": "Selected Answer: BE\nB - You can increase the frequency of your releases and take higher risks as you have never exceeded your error budget.\nE - Planned downtime to use some of your error budget will help to make sure end users don’t get use a higher availability of your service.",
+            "comment_id": "546503"
+          },
+          {
+            "comment_id": "511401",
+            "content": "https://cloud.google.com/blog/products/management-tools/sre-error-budgets-and-maintenance-windows This is the link to the answers of this question",
+            "upvote_count": "2",
+            "timestamp": "1640713620.0",
+            "poster": "TNT87"
+          },
+          {
+            "upvote_count": "4",
+            "content": "Selected Answer: DE\nThese are the correct choices",
+            "comment_id": "510203",
+            "poster": "TNT87",
+            "timestamp": "1640598660.0"
+          },
+          {
+            "comment_id": "501722",
+            "upvote_count": "2",
+            "content": "Ask is \"You want your application's SLO to MORE CLOSELY REFLECT its observed reliability\".\nBased on that C is correct, and also agree going ahead for a risky release.\nHence B&C !?",
+            "comments": [
+              {
+                "timestamp": "1648292220.0",
+                "poster": "[Removed]",
+                "comment_id": "575477",
+                "content": "No. You never change the SLO to match reliability and they have already said the SLO is set correctly in the question.",
+                "upvote_count": "2"
+              }
+            ],
+            "timestamp": "1639524540.0",
+            "poster": "Biden"
+          },
+          {
+            "timestamp": "1639434780.0",
+            "poster": "Biden",
+            "comment_id": "500934",
+            "content": "C&D would be the closest correct answer.. risky release should never be considered - hence B is out.",
+            "upvote_count": "2"
+          },
+          {
+            "poster": "Biden",
+            "timestamp": "1639434720.0",
+            "content": "A doesnt make sense ..why to add more when there is no issue and the error budget is hardly utilized ?",
+            "upvote_count": "1",
+            "comment_id": "500933"
+          },
+          {
+            "content": "Ans A,D\nIts not always the case that they post wrong answers here, some of them are correct and this is one of the few correct answers. go and read SRE book",
+            "upvote_count": "1",
+            "comment_id": "494952",
+            "poster": "TNT87",
+            "timestamp": "1638773520.0"
+          },
+          {
+            "timestamp": "1637490600.0",
+            "poster": "azuretestingpoc",
+            "comment_id": "483178",
+            "content": "in example global chubby outage plan they mentioned planned outages. \nAlso to increase the additional parameters in SLI\nhttps://sre.google/sre-book/service-level-objectives/\nI think it D & E",
+            "upvote_count": "2"
+          },
+          {
+            "poster": "sindra",
+            "timestamp": "1636707360.0",
+            "comments": [
+              {
+                "timestamp": "1637018280.0",
+                "poster": "Biden",
+                "comment_id": "479059",
+                "upvote_count": "1",
+                "content": "Though B says \"risky releases...\" , B&D seems to be the least controversial option."
+              }
+            ],
+            "content": "I think its B and D\n\nB because we can innovate since the error budget only hit 5% \nD it will help to obserb realitbiity better",
+            "upvote_count": "4",
+            "comment_id": "476808"
+          },
+          {
+            "comment_id": "476646",
+            "comments": [
+              {
+                "poster": "muk5658",
+                "timestamp": "1638054180.0",
+                "upvote_count": "1",
+                "content": "The question says - You hold a Service Level Objective (SLO) review with business stakeholders and confirm that the SLO is set appropriately. Which means we should not make any changes to SLO. I would go with B and D - Adopt more risky releases and add more SLI's to better measure system.",
+                "comment_id": "488561"
+              }
+            ],
+            "upvote_count": "3",
+            "content": "\"You want your application's SLO to more closely reflect its observed reliability.\"\n CD should be answer",
+            "timestamp": "1636686720.0",
+            "poster": "Manh"
+          },
+          {
+            "poster": "Shasha1",
+            "timestamp": "1636535700.0",
+            "content": "AD \nC is not correct, If you implement the tighter SLO, you'll be permanently out of SLO and subject to your error budget policy. In this situation, you can make the refined SLO. \nA ; - can add more zone to increase velocity, \nD : can push new releases if error budget allows",
+            "upvote_count": "3",
+            "comment_id": "475299"
+          },
+          {
+            "poster": "MBA_1",
+            "timestamp": "1636092900.0",
+            "content": "B+D. No way E because noone expects a downtime.",
+            "upvote_count": "1",
+            "comment_id": "472904"
+          },
+          {
+            "comments": [
+              {
+                "poster": "TNT87",
+                "timestamp": "1640713680.0",
+                "upvote_count": "1",
+                "content": "True....",
+                "comment_id": "511403"
+              }
+            ],
+            "content": "D+E, if SLO is ok for the business you have to increase the error budget using less resource or adding SLI monitoring other resourses",
+            "upvote_count": "2",
+            "comment_id": "470157",
+            "poster": "giammydell",
+            "timestamp": "1635583200.0"
+          }
+        ],
+        "answer_images": [],
+        "isMC": true
+      },
+      {
+        "id": "agHMh5RW0nnELWvvPj6h",
+        "exam_id": 7,
+        "choices": {
+          "A": "Make the service's SLO more strict.",
+          "B": "Increase the service's deployment velocity and/or risk.",
+          "C": "Shift engineering time to other services that need more reliability.",
+          "E": "Change the implementation of your Service Level Indicators (SLIs) to increase coverage.",
+          "D": "Get the product team to prioritize reliability work over new features."
+        },
+        "question_id": 183,
+        "answer_ET": "BC",
+        "question_text": "You support a service with a well-defined Service Level Objective (SLO). Over the previous 6 months, your service has consistently met its SLO and customer satisfaction has been consistently high. Most of your service's operations tasks are automated and few repetitive tasks occur frequently. You want to optimize the balance between reliability and deployment velocity while following site reliability engineering best practices. What should you do? (Choose two.)",
+        "answer_description": "",
+        "url": "https://www.examtopics.com/discussions/google/view/65116-exam-professional-cloud-devops-engineer-topic-1-question-81/",
+        "question_images": [],
+        "answer_images": [],
+        "isMC": true,
+        "topic": "1",
+        "answers_community": [
+          "BC (100%)"
+        ],
+        "answer": "BC",
+        "timestamp": "2021-10-30 10:49:00",
+        "unix_timestamp": 1635583740,
+        "discussion": [
+          {
+            "comment_id": "470959",
+            "comments": [
+              {
+                "comment_id": "473790",
+                "upvote_count": "3",
+                "content": "yes B and C",
+                "timestamp": "1636268460.0",
+                "poster": "MF2C"
+              },
+              {
+                "content": "NXD, thank you for posting the link. The answer is explicitly stated in the post. The SLO matrix listed there is also great for future use cases. I personally love reading the discussions and posts to fully understand the concepts and services. Thanks again.",
+                "upvote_count": "3",
+                "comment_id": "618432",
+                "poster": "FunkyB",
+                "timestamp": "1655591280.0"
+              },
+              {
+                "upvote_count": "3",
+                "content": "Agree with BC",
+                "comment_id": "476659",
+                "poster": "Manh",
+                "timestamp": "1636688520.0"
+              },
+              {
+                "poster": "JonathanSJ",
+                "timestamp": "1673831400.0",
+                "content": "Agree with BC",
+                "upvote_count": "1",
+                "comment_id": "777234"
+              }
+            ],
+            "upvote_count": "24",
+            "content": "BC\n\nhttps://sre.google/workbook/implementing-slos/#slo-decision-matrix\n\nA: wrong – SLO is already well-defined, customer satisfaction is high.\nE: wrong – change SLI means how SLO, which is already well-defined.\n\nCD are valid, but the best option is C because current product is already quite reliable.",
+            "timestamp": "1635722760.0",
+            "poster": "NXD"
+          },
+          {
+            "poster": "TNT87",
+            "timestamp": "1640598960.0",
+            "upvote_count": "6",
+            "content": "Selected Answer: BC\nThese are the correct answers. Thank me later. \n\nAll the best guys",
+            "comment_id": "510206"
+          },
+          {
+            "content": "Selected Answer: BC\nB. Increase the service's deployment velocity and/or risk.\n\nWith the current high reliability and consistent SLO adherence, you have room to increase the deployment velocity. This means you can deploy updates and new features more frequently, which can help in rapidly delivering value to your customers and staying competitive. As long as you monitor the impact on your SLO and maintain your reliability standards, this approach can optimize both reliability and deployment velocity.\n\nC. Shift engineering time to other services that need more reliability.\n\nSince your current service is already stable and meeting its SLOs, you can allocate some of the engineering resources to other services that might be struggling with reliability. This will help improve the overall reliability of your organization's services and make better use of your engineering talent.",
+            "upvote_count": "1",
+            "comment_id": "1232364",
+            "poster": "thewalker",
+            "timestamp": "1718706000.0"
+          },
+          {
+            "comments": [
+              {
+                "timestamp": "1689462660.0",
+                "poster": "aswani",
+                "comment_id": "952755",
+                "content": "Are the questions still relavant?",
+                "upvote_count": "1"
+              }
+            ],
+            "upvote_count": "1",
+            "content": "Selected Answer: BC\nAgree with BC",
+            "comment_id": "952332",
+            "poster": "LaxmanTiwari",
+            "timestamp": "1689422280.0"
+          },
+          {
+            "comment_id": "755320",
+            "content": "This was asked on (12/24/22), passed the exam . I opted for B & E",
+            "upvote_count": "2",
+            "timestamp": "1671925920.0",
+            "poster": "shefalia"
+          },
+          {
+            "timestamp": "1669972740.0",
+            "poster": "Angel_O",
+            "comment_id": "733599",
+            "content": "Agree with BC",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "zellck",
+            "timestamp": "1666508640.0",
+            "upvote_count": "3",
+            "content": "Selected Answer: BC\nBC is the answer.\n\nhttps://sre.google/workbook/implementing-slos/#slo-decision-matrix\n \nChoose to (a) relax release and deployment processes and increase velocity, or (b) step back from the engagement and focus engineering time on services that need more reliability.",
+            "comment_id": "701974"
+          },
+          {
+            "comment_id": "647377",
+            "content": "Selected Answer: BC\nletter B and C",
+            "upvote_count": "1",
+            "timestamp": "1660602600.0",
+            "poster": "dobby_elf"
+          },
+          {
+            "timestamp": "1658841540.0",
+            "poster": "Rupo7",
+            "comment_id": "637427",
+            "content": "As mentioned by others, we can see in the SRE book table here https://sre.google/workbook/implementing-slos/#slo-decision-matrix that when:\nSLO=Met\nToil=Low\nCustomer Satisfaction=High\nthen:\nChoose to (a) relax release and deployment processes and increase velocity, or (b) step back from the engagement and focus engineering time on services that need more reliability.\nThis matches only B and C.",
+            "upvote_count": "2"
+          },
+          {
+            "poster": "zygomar",
+            "timestamp": "1645479000.0",
+            "upvote_count": "4",
+            "content": "Selected Answer: BC\nas NXD 's link shows (https://sre.google/workbook/implementing-slos/#slo-decision-matrix)\nanswer is B C. See link.",
+            "comment_id": "553283"
+          },
+          {
+            "poster": "Sekierer",
+            "timestamp": "1642670640.0",
+            "content": "Selected Answer: BC\nB and C",
+            "upvote_count": "3",
+            "comment_id": "528284"
+          },
+          {
+            "timestamp": "1640430360.0",
+            "poster": "TNT87",
+            "comment_id": "509063",
+            "content": "After perusing the SRE book...\nD, E Is correct, there is a question that is almost this very question but the wording is different",
+            "upvote_count": "3",
+            "comments": [
+              {
+                "timestamp": "1640599020.0",
+                "poster": "TNT87",
+                "comment_id": "510207",
+                "content": "B C, ,,,, D; E Are for the previous question, number 80",
+                "upvote_count": "1"
+              }
+            ]
+          },
+          {
+            "timestamp": "1638862680.0",
+            "poster": "TNT87",
+            "comment_id": "495740",
+            "content": "Ans C; D are correct.",
+            "upvote_count": "1",
+            "comments": []
+          },
+          {
+            "poster": "Alaaelanwr",
+            "timestamp": "1636661340.0",
+            "content": "i think BC",
+            "upvote_count": "3",
+            "comment_id": "476472"
+          },
+          {
+            "comment_id": "475303",
+            "upvote_count": "2",
+            "content": "i think CD are correct \nregarding E i am not sure we can modify SLI after we defined",
+            "timestamp": "1636536600.0",
+            "poster": "Shasha1"
+          },
+          {
+            "timestamp": "1635583740.0",
+            "poster": "giammydell",
+            "comment_id": "470159",
+            "upvote_count": "2",
+            "content": "I think B and E:\nA No: SLO is well defined\nB YES: the service met the SLO so you have error budget available for DEPLOY\nC I think NO, you will reduce your team number\nD NO higher reliability is unnecessary (SLO well defined)\nE YES you can modify SLI to extend coverage"
+          }
+        ]
+      },
+      {
+        "id": "fZGJFs08OKe6owxITyvv",
+        "isMC": true,
+        "answer_images": [],
+        "timestamp": "2023-10-01 07:48:00",
+        "discussion": [
+          {
+            "comment_id": "1022029",
+            "content": "Answer Should B",
+            "upvote_count": "8",
+            "timestamp": "1727761680.0",
+            "poster": "ManishKS"
+          },
+          {
+            "content": "Selected Answer: B\nB makes the most sense",
+            "upvote_count": "2",
+            "comment_id": "1070429",
+            "poster": "Andrei_Z",
+            "timestamp": "1731592680.0"
+          },
+          {
+            "timestamp": "1730909460.0",
+            "poster": "mshafa",
+            "comment_id": "1064033",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nB is correct."
+          },
+          {
+            "timestamp": "1729569660.0",
+            "poster": "nhiguchi",
+            "comment_id": "1050194",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nAnswer is B"
+          },
+          {
+            "poster": "nhiguchi",
+            "timestamp": "1729569600.0",
+            "upvote_count": "1",
+            "content": "Answer is B",
+            "comment_id": "1050193"
+          }
+        ],
+        "unix_timestamp": 1696139280,
+        "answer": "B",
+        "answers_community": [
+          "B (100%)"
+        ],
+        "topic": "1",
+        "question_id": 184,
+        "exam_id": 7,
+        "choices": {
+          "A": "Identify engineers responsible for the incident and escalate to the senior management.",
+          "B": "Ensure that test cases that catch errors of this type are run successfully before new software releases.",
+          "C": "Follow up with the employees who reviewed the changes and prescribe practices they should follow in the future.",
+          "D": "Design a policy that will require on-call teams to immediately call engineers and management to discuss a plan of action if an incident occurs."
+        },
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/122000-exam-professional-cloud-devops-engineer-topic-1-question-82/",
+        "question_text": "Your company follows Site Reliability Engineering principles. You are writing a postmortem for an incident, triggered by a software change that severely affected users. You want to prevent severe incident from happening in the future. What should you do?",
+        "answer_description": "",
+        "answer_ET": "B"
+      },
+      {
+        "id": "ptPSJhGZDXXf56TOxs0v",
+        "answer": "CE",
+        "discussion": [
+          {
+            "poster": "ManishKS",
+            "timestamp": "1711950780.0",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "content": "I initially chose B & C, but now looking again, B says for developer to merge their own change and rollback if things go wrong, this doesn't mention things like peer review which is very risky if each developer just go do their own merges.",
+                "comment_id": "1133431",
+                "poster": "4246cd7",
+                "timestamp": "1722085740.0"
+              }
+            ],
+            "content": "Answer should be C and E\nTo revise the change approval process and eliminate any negative impact on software delivery performance, you should consider the following approaches:\n\nC. Move to a peer-review based process for individual changes that is enforced at code check-in time and supported by automated tests: Implementing a peer-review process ensures that changes are reviewed by team members, which can catch issues early in the development process. Automated tests can provide additional confidence in the quality of changes. This approach encourages collaboration and reduces the need for a formal CAB.\n\nE. Ensure that the team's development platform enables developers to get fast feedback on the impact of their changes: Fast feedback mechanisms, such as automated testing and continuous integration pipelines, allow developers to quickly identify and address issues with their changes. This reduces the need for a formal approval board like CAB and promotes a culture of ownership and responsibility among developers.",
+            "upvote_count": "5",
+            "comment_id": "1022032"
+          },
+          {
+            "comment_id": "1144341",
+            "upvote_count": "1",
+            "content": "Selected Answer: CE\nhttps://dora.dev/devops-capabilities/process/streamlining-change-approval/#:~:text=Use%20peer%20review,well%20as%20defects",
+            "timestamp": "1723103940.0",
+            "poster": "alpha_canary"
+          },
+          {
+            "timestamp": "1717512660.0",
+            "poster": "filipemotta",
+            "comment_id": "1087783",
+            "upvote_count": "1",
+            "content": "Selected Answer: BC\nRegarding E, it is important, but it doesn't directly address the bottleneck caused by the CAB process."
+          },
+          {
+            "timestamp": "1715688000.0",
+            "poster": "Andrei_Z",
+            "comment_id": "1070432",
+            "upvote_count": "1",
+            "content": "Selected Answer: CE\nI would go for C E"
+          },
+          {
+            "timestamp": "1713758580.0",
+            "poster": "nhiguchi",
+            "comment_id": "1050195",
+            "upvote_count": "3",
+            "content": "Selected Answer: CE\nC and E"
+          },
+          {
+            "upvote_count": "2",
+            "content": "C and E seems correct\nhttps://cloud.google.com/architecture/devops/devops-process-streamlining-change-approval",
+            "comment_id": "1028415",
+            "poster": "tuanuv1",
+            "timestamp": "1712629200.0"
+          }
+        ],
+        "unix_timestamp": 1696139580,
+        "timestamp": "2023-10-01 07:53:00",
+        "topic": "1",
+        "answers_community": [
+          "CE (83%)",
+          "BC (17%)"
+        ],
+        "isMC": true,
+        "answer_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/122001-exam-professional-cloud-devops-engineer-topic-1-question-83/",
+        "question_images": [],
+        "answer_ET": "CE",
+        "question_text": "Your organization uses a change advisory board (CAB) to approve all changes to an existing service. You want to revise this process to eliminate any negative impact on the software delivery performance. What should you do? (Choose two.)",
+        "answer_description": "",
+        "question_id": 185,
+        "exam_id": 7,
+        "choices": {
+          "E": "Ensure that the team's development platform enables developers to get fast feedback on the impact of their changes.",
+          "C": "Move to a peer-review based process for individual changes that is enforced at code check-in time and supported by automated tests.",
+          "B": "Let developers merge their own changes, but ensure that the team's deployment platform can roll back changes if any issues are discovered.",
+          "A": "Replace the CAB with a senior manager to ensure continuous oversight from development to deployment.",
+          "D": "Batch changes into larger but less frequent software releases."
+        }
+      }
+    ],
+    "exam": {
+      "isImplemented": true,
+      "name": "Professional Cloud DevOps Engineer",
+      "numberOfQuestions": 202,
+      "isMCOnly": true,
+      "isBeta": false,
+      "provider": "Google",
+      "id": 7,
+      "lastUpdated": "05 Aug 2025"
+    },
+    "currentPage": 37
+  },
+  "__N_SSP": true
+}

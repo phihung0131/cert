@@ -1,0 +1,420 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "yuDqQkAbBPeiFpXhsHqQ",
+        "unix_timestamp": 1711203420,
+        "answer": "C",
+        "exam_id": 32,
+        "topic": "1",
+        "answer_images": [],
+        "discussion": [
+          {
+            "content": "Selected Answer: C\nA - Requires a separate Lambda function to preprocess and publish transformed data to multiple queues. Unnecessary.\nB - SNS filtering operates at the subscription level, not the event transformation level, making it harder to customize data subsets for specific Lambda functions.\nC - Amazon EventBridge: event-driven systems. Input Transformer: ensures each receives only the required subset of data.\nD - Synchronous invocation adds tighter coupling between Lambda functions and the validation steps.",
+            "comment_id": "1332305",
+            "upvote_count": "2",
+            "poster": "LeonSauveterre",
+            "timestamp": "1735287240.0"
+          },
+          {
+            "timestamp": "1726819680.0",
+            "poster": "MatAlves",
+            "comment_id": "1286716",
+            "upvote_count": "4",
+            "content": "SNS and Message Filtering\n- With SNS, message filtering allows you to control which subscribers receive messages based on attributes. However, the entire message is sent to each subscribed Lambda function; only those that match the filter criteria are processed.\n\nEventBridge and Input Transformation\n- EventBridge enables you to define rules that transform or modify events before they reach their targets. This allows you to customize the event payload, ensuring each validation step receives only the relevant information.\n\n\"The company wants to ensure that each validation step Lambda function has access to only the information from the order event that the function requires.\"\n\nTherefore, C is the answer."
+          },
+          {
+            "poster": "Johnoppong101",
+            "timestamp": "1723790280.0",
+            "content": "Selected Answer: C\nEvent-driven Architecture + Each validation step needs ONLY a subset of the order EVENT created. Best way to transform this order even is EB Transformer.",
+            "upvote_count": "2",
+            "comment_id": "1266863"
+          },
+          {
+            "timestamp": "1717873620.0",
+            "poster": "Scheldon",
+            "comment_id": "1226892",
+            "upvote_count": "3",
+            "content": "Selected Answer: C\nAnswer C\n\nI wasn't sure but looks like EB with Input Transformation will allow for sending data which were choosed per destination\n\nhttps://docs.aws.amazon.com/eventbridge/latest/userguide/eb-pipes-input-transformation.html"
+          },
+          {
+            "upvote_count": "4",
+            "comment_id": "1213839",
+            "content": "Selected Answer: C\nnot B because SNS cannot make messages manipulation, the option \"message body filtering\" will make discard or forward the FULL message if there is a matching field:\nhttps://docs.aws.amazon.com/sns/latest/dg/sns-message-filtering.html\nC - eventbus instead can manipulate event:\nhttps://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-bus.html\nD - Works, but too much operation IMO",
+            "timestamp": "1716129420.0",
+            "poster": "TwinSpark"
+          },
+          {
+            "poster": "88f8032",
+            "timestamp": "1714656120.0",
+            "content": "Why can't it be B?",
+            "comment_id": "1205569",
+            "upvote_count": "3"
+          },
+          {
+            "timestamp": "1714625880.0",
+            "poster": "BBR01",
+            "upvote_count": "1",
+            "comment_id": "1205301",
+            "content": "Selected Answer: D\nIt is D. It is one order event, not \"events from many sources\"\nThe main lambda parse the info to pieces, then makes synchronous invocations of the validation step Lambda functions on separate threads, and wait them to complete."
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "1195068",
+            "content": "Selected Answer: C\nIMO, C\n\n\"An event bus is a router that receives events and delivers them to zero or more destinations, or targets. Event buses are well-suited for routing events from many sources to many targets, with optional transformation of events prior to delivery to a target.\"",
+            "timestamp": "1713029760.0",
+            "poster": "waldirlsantos"
+          },
+          {
+            "comment_id": "1183060",
+            "upvote_count": "2",
+            "content": "Option C",
+            "timestamp": "1711432140.0",
+            "poster": "TruthWS"
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "1180926",
+            "content": "Selected Answer: C\nhttps://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-bus.html",
+            "timestamp": "1711203420.0",
+            "poster": "Kaula"
+          }
+        ],
+        "choices": {
+          "C": "Create an Amazon EventBridge event bus. Create an event rule for each validation step. Configure the input transformer to send only the required data to each target validation step Lambda function.",
+          "A": "Create an Amazon Simple Queue Service (Amazon SQS) queue for each validation step. Create a new Lambda function to transform the order data to the format that each validation step requires and to publish the messages to the appropriate SQS queues. Subscribe each validation step Lambda function to its corresponding SQS queue.",
+          "B": "Create an Amazon Simple Notification Service (Amazon SNS) topic. Subscribe the validation step Lambda functions to the SNS topic. Use message body filtering to send only the required data to each subscribed Lambda function.",
+          "D": "Create an Amazon Simple Queue Service (Amazon SQS) queue. Create a new Lambda function to subscribe to the SQS queue and to transform the order data to the format that each validation step requires. Use the new Lambda function to perform synchronous invocations of the validation step Lambda functions in parallel on separate threads."
+        },
+        "answers_community": [
+          "C (94%)",
+          "6%"
+        ],
+        "question_text": "A company is designing an event-driven order processing system. Each order requires multiple validation steps after the order is created. An idempotent AWS Lambda function performs each validation step. Each validation step is independent from the other validation steps. Individual validation steps need only a subset of the order event information.\n\nThe company wants to ensure that each validation step Lambda function has access to only the information from the order event that the function requires. The components of the order processing system should be loosely coupled to accommodate future business changes.\n\nWhich solution will meet these requirements?",
+        "answer_ET": "C",
+        "isMC": true,
+        "question_images": [],
+        "timestamp": "2024-03-23 15:17:00",
+        "answer_description": "",
+        "question_id": 836,
+        "url": "https://www.examtopics.com/discussions/amazon/view/137000-exam-aws-certified-solutions-architect-associate-saa-c03/"
+      },
+      {
+        "id": "J83TH0REHU1V8Et1Kcge",
+        "answer_images": [],
+        "topic": "1",
+        "choices": {
+          "A": "Import the data into an Amazon DynamoDB table with provisioned capacity. Refactor the application to use DynamoDB for reports.",
+          "C": "Create an Amazon Aurora MySQL Multi-AZ DB cluster with multiple read replicas. Configure the application to use the reader endpoint for reports.",
+          "B": "Create the database on a compute optimized Amazon EC2 instance. Ensure compute resources exceed the on-premises database.",
+          "D": "Create an Amazon Aurora MySQL Multi-AZ DB cluster. Configure the application to use the backup instance of the cluster as an endpoint for the reports."
+        },
+        "discussion": [
+          {
+            "content": "Selected Answer: C\nreal-time reports - > read replica",
+            "upvote_count": "6",
+            "comment_id": "1188888",
+            "poster": "xBUGx",
+            "timestamp": "1712175480.0"
+          },
+          {
+            "timestamp": "1718526420.0",
+            "poster": "KennethNg923",
+            "upvote_count": "1",
+            "comment_id": "1231263",
+            "content": "Selected Answer: C\ncaused by users generating different real-time reports -> read replica"
+          },
+          {
+            "timestamp": "1717874160.0",
+            "poster": "Scheldon",
+            "upvote_count": "3",
+            "comment_id": "1226895",
+            "content": "Selected Answer: C\nAnswer C\n\nAny replica of Amazon Aurora Db will be read-only replica (even backup one). Option C is better then D because we will use multiple replicas which when used will signicially allow to increase performance for creating reports. In the same time no write operation should be affected.\n\nhttps://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Replication.html"
+          }
+        ],
+        "exam_id": 32,
+        "answer": "C",
+        "unix_timestamp": 1712175480,
+        "answer_description": "",
+        "timestamp": "2024-04-03 22:18:00",
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/137842-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_id": 837,
+        "isMC": true,
+        "answer_ET": "C",
+        "question_text": "A company is migrating a three-tier application to AWS. The application requires a MySQL database. In the past, the application users reported poor application performance when creating new entries. These performance issues were caused by users generating different real-time reports from the application during working hours.\n\nWhich solution will improve the performance of the application when it is moved to AWS?",
+        "answers_community": [
+          "C (100%)"
+        ]
+      },
+      {
+        "id": "DRMhNag6nPLAzM52HNCz",
+        "answers_community": [
+          "C (68%)",
+          "A (32%)"
+        ],
+        "isMC": true,
+        "answer_ET": "C",
+        "question_text": "A company is expanding a secure on-premises network to the AWS Cloud by using an AWS Direct Connect connection. The on-premises network has no direct internet access. An application that runs on the on-premises network needs to use an Amazon S3 bucket.\n\nWhich solution will meet these requirements MOST cost-effectively?",
+        "question_images": [],
+        "answer_description": "",
+        "timestamp": "2024-03-23 15:26:00",
+        "question_id": 838,
+        "url": "https://www.examtopics.com/discussions/amazon/view/137001-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "unix_timestamp": 1711203960,
+        "exam_id": 32,
+        "answer": "C",
+        "topic": "1",
+        "answer_images": [],
+        "discussion": [
+          {
+            "timestamp": "1744550460.0",
+            "poster": "0c21057",
+            "comment_id": "1560315",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nAWS Direct Connect links your internal network to an AWS Direct Connect location over a standard Ethernet fiber-optic cable. One end of the cable is connected to your router, and the other to an AWS Direct Connect router. With this connection, you can create virtual interfaces directly to public AWS services (for example, to Amazon S3) or to Amazon VPC, bypassing internet service providers in your network path. An AWS Direct Connect location provides access to AWS in the Region with which it is associated. You can use a single connection in a public Region or AWS GovCloud (US) to access public AWS services in all other public Regions."
+          },
+          {
+            "content": "Selected Answer: A\nhttps://aws.amazon.com/blogs/networking-and-content-delivery/optimizing-amazon-s3-data-transfers-over-direct-connect/",
+            "upvote_count": "1",
+            "comment_id": "1336118",
+            "poster": "Salilgen",
+            "timestamp": "1735930620.0"
+          },
+          {
+            "poster": "LeonSauveterre",
+            "timestamp": "1735288080.0",
+            "content": "Selected Answer: C\nA - Public VIFs route traffic over the public internet, but on-premises network has no direct internet access.\nB - NAT gateways provide internet access for resources within a VPC, but, again, on-premises network has no direct internet access.\nC - The traffic stays within AWS and the Direct Connect connection, ensuring security and compliance with the no-internet requirement. Also, this is cost-effective because it avoids the need for additional NAT gateways or public VIFs.\nD - Peering connections don't even support access to AWS public services like S3.",
+            "comment_id": "1332312",
+            "upvote_count": "3"
+          },
+          {
+            "comments": [
+              {
+                "comment_id": "1330809",
+                "upvote_count": "1",
+                "content": "https://aws.amazon.com/privatelink/pricing/",
+                "timestamp": "1734957120.0",
+                "poster": "EllenLiu"
+              }
+            ],
+            "poster": "EllenLiu",
+            "timestamp": "1734957060.0",
+            "content": "Selected Answer: A\npublic VIF allows on-premises networks to access AWS public services, like S3\nit eliminates the need for internet access & interface endpoints while being cost-effective",
+            "upvote_count": "2",
+            "comment_id": "1330808"
+          },
+          {
+            "content": "Selected Answer: A\nOption A is the correct answer:\n1) I need to connect to public services only, thus public VIF will be enough.\n2) Interface endpoints is charged per hour, not cost effective.",
+            "comment_id": "1317131",
+            "upvote_count": "2",
+            "poster": "AMEJack",
+            "timestamp": "1732468500.0"
+          },
+          {
+            "timestamp": "1717874760.0",
+            "poster": "Scheldon",
+            "upvote_count": "4",
+            "comment_id": "1226901",
+            "content": "Selected Answer: C\nAnswerC\n\nAmazon S3 interface endpoint seems to be the best and only option as we are forced to use Private IP addressation.\n\nInterface endpoints for Amazon S3\nYour network traffic remains on the AWS network.\nUse private IP addresses from your VPC to access Amazon S3\nRequire endpoint-specific Amazon S3 DNS names\nAllow access from on premises\nAllow access from a VPC in another AWS Region by using VPC peering or AWS Transit Gateway\n\nhttps://docs.aws.amazon.com/AmazonS3/latest/userguide/privatelink-interface-endpoints.html#types-of-vpc-endpoints-for-s3"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1215462",
+            "content": "A. https://repost.aws/knowledge-center/s3-bucket-access-direct-connect",
+            "timestamp": "1716358320.0",
+            "poster": "0bdf3af",
+            "comments": [
+              {
+                "poster": "elmyth",
+                "timestamp": "1725986940.0",
+                "content": "This article says \"Use a private IP address over Direct Connect (with an interface VPC endpoint)\" - C",
+                "upvote_count": "3",
+                "comment_id": "1281675"
+              }
+            ]
+          },
+          {
+            "content": "A. public VIF is the way you can connect on-premise with S3 via DirectConnect",
+            "comment_id": "1214808",
+            "upvote_count": "1",
+            "poster": "0bdf3af",
+            "timestamp": "1716279000.0"
+          },
+          {
+            "comment_id": "1195066",
+            "upvote_count": "4",
+            "content": "Selected Answer: C\nB Need internet \nA,D doesn't conect to the s3\nIMO, C is the solution for this question.",
+            "timestamp": "1713029160.0",
+            "poster": "waldirlsantos"
+          },
+          {
+            "content": "Option C",
+            "comment_id": "1182979",
+            "upvote_count": "2",
+            "poster": "TruthWS",
+            "timestamp": "1711423920.0"
+          },
+          {
+            "content": "Selected Answer: C\nhttps://docs.aws.amazon.com/AmazonS3/latest/userguide/privatelink-interface-endpoints.html",
+            "comment_id": "1180930",
+            "upvote_count": "2",
+            "poster": "Kaula",
+            "timestamp": "1711203960.0"
+          }
+        ],
+        "choices": {
+          "D": "Create a VPC peering connection between the on-premises network and Direct Connect. Route the AWS traffic over the peering connection.",
+          "A": "Create a public virtual interface (VIF). Route the AWS traffic over the public VIF.",
+          "C": "Create a VPC and an Amazon S3 interface endpoint. Route the AWS traffic from the on-premises network to the S3 interface endpoint.",
+          "B": "Create a VPC and a NAT gateway. Route the AWS traffic from the on-premises network to the NAT gateway."
+        }
+      },
+      {
+        "id": "l1b3DuOfpQOCgnuOhTd2",
+        "question_images": [],
+        "timestamp": "2024-03-23 15:31:00",
+        "answer_description": "",
+        "url": "https://www.examtopics.com/discussions/amazon/view/137002-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_id": 839,
+        "question_text": "A company serves its website by using an Auto Scaling group of Amazon EC2 instances in a single AWS Region. The website does not require a database.\n\nThe company is expanding, and the company's engineering team deploys the website to a second Region. The company wants to distribute traffic across both Regions to accommodate growth and for disaster recovery purposes. The solution should not serve traffic from a Region in which the website is unhealthy.\n\nWhich policy or resource should the company use to meet these requirements?",
+        "answer_ET": "B",
+        "isMC": true,
+        "answers_community": [
+          "B (100%)"
+        ],
+        "answer_images": [],
+        "topic": "1",
+        "choices": {
+          "B": "An Amazon Route 53 multivalue answer routing policy",
+          "C": "An Application Load Balancer in one Region with a target group that specifies the EC2 instance IDs from both Regions",
+          "A": "An Amazon Route 53 simple routing policy",
+          "D": "An Application Load Balancer in one Region with a target group that specifies the IP addresses of the EC2 instances from both Regions"
+        },
+        "discussion": [
+          {
+            "content": "Selected Answer: B\n53 with multivalue is the best option for this case\n\nMultivalue answer routing lets you configure Amazon Route 53 to return multiple values, such as IP addresses for your web servers, in response to DNS queries. You can specify multiple values for almost any record, but multivalue answer routing also lets you check the health of each resource, so Route 53 returns only values for healthy resources. It's not a substitute for a load balancer, but the ability to return multiple health-checkable IP addresses is a way to use DNS to improve availability and load balancing.",
+            "comment_id": "1195064",
+            "upvote_count": "5",
+            "poster": "waldirlsantos",
+            "timestamp": "1713028860.0"
+          },
+          {
+            "comment_id": "1300282",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nC and D are wrong because need serve traffic across both region.\nB seems correct",
+            "timestamp": "1729400460.0",
+            "poster": "mk168898"
+          },
+          {
+            "timestamp": "1726820880.0",
+            "poster": "MatAlves",
+            "comment_id": "1286724",
+            "upvote_count": "1",
+            "content": "A - Doesn't provide health check\nC and D - Only work within a single zone."
+          },
+          {
+            "content": "Selected Answer: B\nYes, is the option b.",
+            "comment_id": "1205980",
+            "upvote_count": "1",
+            "poster": "Sergiuss95",
+            "timestamp": "1714722480.0"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1182977",
+            "content": "Option B",
+            "timestamp": "1711423860.0",
+            "poster": "TruthWS"
+          },
+          {
+            "poster": "Kaula",
+            "timestamp": "1711204260.0",
+            "content": "Selected Answer: B\nhttps://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-multivalue.html",
+            "upvote_count": "3",
+            "comment_id": "1180933"
+          }
+        ],
+        "exam_id": 32,
+        "answer": "B",
+        "unix_timestamp": 1711204260
+      },
+      {
+        "id": "BszIzeZq1wwiDkJ0ije5",
+        "unix_timestamp": 1712175720,
+        "topic": "1",
+        "answer_images": [],
+        "discussion": [
+          {
+            "poster": "freedafeng",
+            "timestamp": "1721679960.0",
+            "comments": [
+              {
+                "content": "For Option A (S3 bucket): While S3 is great for storing large files, accessing files directly from S3 would require the employees to switch to a different interface, making it inconvenient and not aligned with the requirement to access files from the EC2 instances.",
+                "comment_id": "1320281",
+                "upvote_count": "2",
+                "poster": "JA2018",
+                "timestamp": "1732981140.0"
+              }
+            ],
+            "content": "my question is, why not A?\nI am fine with C",
+            "upvote_count": "6",
+            "comment_id": "1253267"
+          },
+          {
+            "content": "Selected Answer: C\ncross many EC2 instances and across multiple Availability Zones = EFS",
+            "comment_id": "1188889",
+            "upvote_count": "6",
+            "poster": "xBUGx",
+            "timestamp": "1712175720.0"
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "1300283",
+            "content": "Selected Answer: C\n\"files must be available across many EC2 instances\" means need some sort of shared system\nimmediately i look for EFS",
+            "timestamp": "1729400580.0",
+            "poster": "mk168898"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "1249943",
+            "content": "Selected Answer: C\ncross many EC2 instances and across multiple Availability Zones = EFS",
+            "timestamp": "1721244360.0",
+            "poster": "muhammadahmer36"
+          }
+        ],
+        "choices": {
+          "A": "Migrate all the files to an Amazon S3 bucket. Instruct the employees to access the files from the S3 bucket.",
+          "B": "Take a snapshot of the existing EBS volume. Mount the snapshot as an EBS volume across the EC2 instances. Instruct the employees to access the files from the EC2 instances.",
+          "C": "Mount an Amazon Elastic File System (Amazon EFS) file system across all the EC2 instances. Instruct the employees to access the files from the EC2 instances.",
+          "D": "Create an Amazon Machine Image (AMI) from the EC2 instances. Configure new EC2 instances from the AMI that use an instance store volume. Instruct the employees to access the files from the EC2 instances."
+        },
+        "exam_id": 32,
+        "answer": "C",
+        "answers_community": [
+          "C (100%)"
+        ],
+        "question_images": [],
+        "answer_description": "",
+        "timestamp": "2024-04-03 22:22:00",
+        "question_id": 840,
+        "url": "https://www.examtopics.com/discussions/amazon/view/137843-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "isMC": true,
+        "answer_ET": "C",
+        "question_text": "A company runs its applications on Amazon EC2 instances that are backed by Amazon Elastic Block Store (Amazon EBS). The EC2 instances run the most recent Amazon Linux release. The applications are experiencing availability issues when the company's employees store and retrieve files that are 25 GB or larger. The company needs a solution that does not require the company to transfer files between EC2 instances. The files must be available across many EC2 instances and across multiple Availability Zones.\n\nWhich solution will meet these requirements?"
+      }
+    ],
+    "exam": {
+      "isBeta": false,
+      "name": "AWS Certified Solutions Architect - Associate SAA-C03",
+      "id": 32,
+      "lastUpdated": "06 Aug 2025",
+      "provider": "Amazon",
+      "isImplemented": true,
+      "isMCOnly": true,
+      "numberOfQuestions": 1019
+    },
+    "currentPage": 168
+  },
+  "__N_SSP": true
+}

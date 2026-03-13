@@ -1,0 +1,821 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "GRMNgljjX0nkZD2TbHwT",
+        "discussion": [
+          {
+            "content": "Selected Answer: A\nB C :Private Service Connect is designed to enable you to securely access Google-provided services (such as Cloud SQL and Cloud Storage) or services provided by Google Cloud partners using private IP addresses. These services are preconfigured and accessible to users through PSC. So B C incorrect。\nD:Too costly and difficult to control\n\nA:There may also be some issues such as network segment conflicts, but compared to other options, this may be the best solution.",
+            "comment_id": "1594964",
+            "upvote_count": "1",
+            "timestamp": "1754354820.0",
+            "poster": "GP123123"
+          },
+          {
+            "comment_id": "1592822",
+            "content": "Selected Answer: A\nA is better",
+            "upvote_count": "1",
+            "timestamp": "1753961280.0",
+            "poster": "kleranti"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "1582382",
+            "content": "Selected Answer: A\nA. Create a separate VPC for each department, and connect the VPCs with VPC Network Peering\nThis is the best solution because:\n\nRight level of isolation: Department-level separation provides security boundaries without excessive fragmentation\nScalable: VPC peering can handle growth from few to many departments\nMinimal management: One VPC per department is manageable, not one per application\nFlexible: Teams can create subnets, configure routing, and manage applications within their department VPC\nNative connectivity: VPC peering provides high-performance, low-latency connections",
+            "timestamp": "1751439540.0",
+            "poster": "maurer"
+          },
+          {
+            "content": "Selected Answer: D\nI'm Guessing D",
+            "comment_id": "1574535",
+            "upvote_count": "1",
+            "timestamp": "1748962560.0",
+            "poster": "Duke_CT"
+          }
+        ],
+        "answer": "A",
+        "exam_id": 7,
+        "answer_ET": "A",
+        "answers_community": [
+          "A (80%)",
+          "D (20%)"
+        ],
+        "unix_timestamp": 1748962560,
+        "timestamp": "2025-06-03 16:56:00",
+        "question_id": 116,
+        "answer_description": "",
+        "question_text": "Your company is creating a new cloud-native Google Cloud organization. You expect this Google Cloud organization to first be used by a small number of departments and then expand to be used by a large number of departments. Each department has a large number of applications that range in size. You need to design the VPC network architecture. Your solution must minimize the amount of management required, while remaining flexible enough for development teams to quickly adapt to their evolving needs. What should you do?",
+        "topic": "1",
+        "answer_images": [],
+        "choices": {
+          "B": "Create a separate VPC for each department. Use Private Service Connect to connect the VPCs.",
+          "A": "Create a separate VPC for each department, and connect the VPCs with VPC Network Peering.",
+          "C": "Create a separate VPC for each application. Use Private Service Connect to connect the VPCs.",
+          "D": "Create a separate VPC for each department, and connect the VPCs with Cloud VPN."
+        },
+        "isMC": true,
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/304436-exam-professional-cloud-devops-engineer-topic-1-question-202/"
+      },
+      {
+        "id": "8QTV9YDy44CYbvi041Q7",
+        "discussion": [
+          {
+            "poster": "francisco_guerra",
+            "timestamp": "1640578680.0",
+            "comments": [
+              {
+                "content": "OK but doesn't it make more sense to use this $TAG to include the release version tag in the application image?\n\nI would go with B.",
+                "comment_id": "443963",
+                "upvote_count": "5",
+                "poster": "cetanx",
+                "timestamp": "1647180360.0",
+                "comments": [
+                  {
+                    "upvote_count": "2",
+                    "comment_id": "470760",
+                    "content": "Agree. Cloud Build provides a variable for the tag, when we push the image, we must supply the variable to tag the image.",
+                    "timestamp": "1651328700.0",
+                    "poster": "danchoif2"
+                  },
+                  {
+                    "content": "Sorry, I meant \"to use this $TAG as a parameter within the image name?\"",
+                    "comment_id": "443966",
+                    "upvote_count": "2",
+                    "timestamp": "1647180480.0",
+                    "poster": "cetanx"
+                  }
+                ]
+              }
+            ],
+            "content": "Ans C\nCloud Build provides the following default substitutions:\n$TAG_NAME: build.Source.RepoSource.Revision.TagName",
+            "comment_id": "391687",
+            "upvote_count": "23"
+          },
+          {
+            "upvote_count": "5",
+            "comment_id": "772093",
+            "content": "Selected Answer: C\nBoth option B and C are valid ways to ensure that a specific version of an application is deployed based on the release version tagged in source control, but option C is likely to be the more robust and flexible solution for managing your application deployments.\n\nWith option B, Supply the source control tag as a parameter within the image name, you have to manually include the source control tag when you push the image to GCR. This can make it more prone to human error and also could require more manual work to keep track of the different versions and their correspondance with the codebase.\n\nOn the other hand, option C, Use Cloud Build to include the release version tag in the application image, allows you to automate the process of adding the release version tag to the application image during the build process. This can make it easier to track the different versions of your application and their association with the codebase. Additionally, Cloud Build allows you to automate different steps of the build and deployment process, such as building, testing and deploying the images, making it easier to manage and keep track of your deployments.",
+            "timestamp": "1689047880.0",
+            "poster": "JonathanSJ"
+          },
+          {
+            "comment_id": "1331130",
+            "content": "Selected Answer: C\nC seems ok",
+            "upvote_count": "1",
+            "timestamp": "1735047180.0",
+            "poster": "leeban99"
+          },
+          {
+            "content": "Selected Answer: D\nimho D cause Using GCR digest versioning involves using the SHA256 digest of the image as the unique identifier for the image. This ensures that the image can be reliably referenced and identified regardless of any tags that may be applied to it.",
+            "comment_id": "1165869",
+            "upvote_count": "1",
+            "timestamp": "1725466080.0",
+            "poster": "BleHi"
+          },
+          {
+            "timestamp": "1717305000.0",
+            "poster": "jomonkp",
+            "comment_id": "1085842",
+            "content": "option C",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Selected Answer: C\nAns: C\n\nExam passed and taken on 19/12/2022, 50/50 from this dump without buying the full access and looking for 'devops' word here: https://www.examtopics.com/discussions/google/1/",
+            "comment_id": "755472",
+            "upvote_count": "1",
+            "timestamp": "1687670460.0",
+            "poster": "floppino"
+          },
+          {
+            "timestamp": "1676377980.0",
+            "poster": "GCP72",
+            "content": "Selected Answer: C\nThe correct answer is C",
+            "comment_id": "646700",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1671099240.0",
+            "poster": "nuthanj800",
+            "upvote_count": "2",
+            "content": "C is a right option",
+            "comment_id": "616618"
+          },
+          {
+            "timestamp": "1655398020.0",
+            "poster": "meetplanet",
+            "content": "I go for B\nhttps://cloud.google.com/container-registry/docs/pushing-and-pulling",
+            "comment_id": "503126",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1654435140.0",
+            "poster": "alaahakim",
+            "comment_id": "494452",
+            "content": "Ans: C",
+            "upvote_count": "3"
+          },
+          {
+            "timestamp": "1640395440.0",
+            "poster": "guruguru",
+            "comment_id": "389988",
+            "content": "C. tag your images with the sourced code release version.",
+            "upvote_count": "3"
+          },
+          {
+            "poster": "JuanitoNN",
+            "timestamp": "1640223060.0",
+            "comments": [
+              {
+                "timestamp": "1640223540.0",
+                "poster": "JuanitoNN",
+                "upvote_count": "1",
+                "content": "https://cloud.google.com/container-registry/docs/pushing-and-pulling",
+                "comment_id": "388377"
+              }
+            ],
+            "comment_id": "388375",
+            "content": "I think is B, is the normal process in this cases",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "372845",
+            "content": "C inside cloudbuil.yml file can include release version",
+            "upvote_count": "5",
+            "timestamp": "1638467220.0",
+            "poster": "devopsbatch"
+          }
+        ],
+        "answer": "C",
+        "exam_id": 7,
+        "answer_ET": "C",
+        "answers_community": [
+          "C (90%)",
+          "10%"
+        ],
+        "timestamp": "2021-06-02 17:47:00",
+        "question_id": 117,
+        "unix_timestamp": 1622648820,
+        "answer_description": "",
+        "question_text": "Your application images are built using Cloud Build and pushed to Google Container Registry (GCR). You want to be able to specify a particular version of your application for deployment based on the release version tagged in source control. What should you do when you push the image?",
+        "isMC": true,
+        "url": "https://www.examtopics.com/discussions/google/view/54250-exam-professional-cloud-devops-engineer-topic-1-question-21/",
+        "question_images": [],
+        "topic": "1",
+        "answer_images": [],
+        "choices": {
+          "B": "Supply the source control tag as a parameter within the image name.",
+          "A": "Reference the image digest in the source control tag.",
+          "C": "Use Cloud Build to include the release version tag in the application image.",
+          "D": "Use GCR digest versioning to match the image to the tag in source control."
+        }
+      },
+      {
+        "id": "tDDi4yFnFOe0zVSqdD7U",
+        "answer_description": "",
+        "question_text": "You are on-call for an infrastructure service that has a large number of dependent systems. You receive an alert indicating that the service is failing to serve most of its requests and all of its dependent systems with hundreds of thousands of users are affected. As part of your Site Reliability Engineering (SRE) incident management protocol, you declare yourself Incident Commander (IC) and pull in two experienced people from your team as Operations Lead (OL) and\nCommunications Lead (CL). What should you do next?",
+        "answer_images": [],
+        "choices": {
+          "C": "Establish a communication channel where incident responders and leads can communicate with each other.",
+          "D": "Start a postmortem, add incident information, circulate the draft internally, and ask internal stakeholders for input.",
+          "B": "Contact the affected service owners and update them on the status of the incident.",
+          "A": "Look for ways to mitigate user impact and deploy the mitigations to production."
+        },
+        "topic": "1",
+        "isMC": true,
+        "url": "https://www.examtopics.com/discussions/google/view/54251-exam-professional-cloud-devops-engineer-topic-1-question-22/",
+        "question_images": [],
+        "answers_community": [
+          "C (82%)",
+          "A (18%)"
+        ],
+        "discussion": [
+          {
+            "upvote_count": "15",
+            "content": "C is the answer",
+            "comment_id": "393445",
+            "timestamp": "1640756880.0",
+            "poster": "Charun"
+          },
+          {
+            "comment_id": "388302",
+            "content": "Ans: C\nPrepare Beforehand\nIn addition to incident response training, it helps to prepare for an incident beforehand. Use the following tips and strategies to be better prepared.\n\nDecide on a communication channel\nDecide and agree on a communication channel (Slack, a phone bridge, IRC, HipChat, etc.) beforehand.\n\nKeep your audience informed\nUnless you acknowledge that an incident is happening and actively being addressed, people will automatically assume nothing is being done to resolve the issue. Similarly, if you forget to call off the response once the issue has been mitigated or resolved, people will assume the incident is ongoing. You can preempt this dynamic by keeping your audience informed throughout the incident with regular status updates. Having a prepared list of contacts (see the next tip) saves valuable time and ensures you don’t miss anyone.\n\nhttps://sre.google/workbook/incident-response/",
+            "upvote_count": "14",
+            "timestamp": "1640215620.0",
+            "poster": "francisco_guerra",
+            "comments": [
+              {
+                "upvote_count": "2",
+                "content": "Agreed, C is right.",
+                "comment_id": "702645",
+                "timestamp": "1682304840.0",
+                "poster": "AzureDP900"
+              }
+            ]
+          },
+          {
+            "timestamp": "1717305540.0",
+            "poster": "jomonkp",
+            "upvote_count": "1",
+            "content": "Option C",
+            "comment_id": "1085857"
+          },
+          {
+            "comments": [
+              {
+                "upvote_count": "1",
+                "comment_id": "1100411",
+                "content": "Answer is C.\nAbout Option B, it should be done by the Communications Lead. The statement doesn't say the Communications Lead was the same person than the Incident Commander, what it could be in another situation.",
+                "timestamp": "1718775120.0",
+                "poster": "Feliphus"
+              }
+            ],
+            "timestamp": "1689048060.0",
+            "poster": "JonathanSJ",
+            "upvote_count": "1",
+            "comment_id": "772096",
+            "content": "Selected Answer: C\nAnswer is C.\nWhen an incident occurs and you are on-call, it is important to act quickly and efficiently to minimize user impact. One of the first steps in incident management is to establish clear and efficient communication among the incident responders and leads.\nThe incident commander (IC) should establish a communication channel, such as a conference call or chat room, where incident responders and leads can communicate with each other and update each other on the status of the incident and any mitigation efforts. This is essential for ensuring that all incident responders are aware of the current status and can coordinate their efforts effectively.\n\nOption A, Look for ways to mitigate user impact and deploy the mitigations to production, is also an important step but should be done in parallel with establishing a communication channel.\nOption B, Contact the affected service owners and update them on the status of the incident is also important but should be done during the incident management process.\nOption D, Start a postmortem, is important and should be done later once the incident is resolved."
+          },
+          {
+            "comment_id": "755473",
+            "content": "Selected Answer: C\nAns: C\n\nExam passed and taken on 19/12/2022, 50/50 from this dump without buying the full access and looking for 'devops' word here: https://www.examtopics.com/discussions/google/1/",
+            "upvote_count": "1",
+            "timestamp": "1687670460.0",
+            "poster": "floppino"
+          },
+          {
+            "content": "Selected Answer: C\n\"The Ops lead works with the incident commander to respond to the incident by applying operational tools to the task at hand. The operations team should be the 'only' group modifying the system during an incident.\" \nHas to be C",
+            "comment_id": "722292",
+            "upvote_count": "1",
+            "timestamp": "1684532880.0",
+            "poster": "moitsu"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "702649",
+            "content": "based on my experience with daily incidents it should be C followed by A",
+            "timestamp": "1682305200.0",
+            "poster": "AzureDP900"
+          },
+          {
+            "comment_id": "687568",
+            "content": "C is correct answer",
+            "upvote_count": "1",
+            "timestamp": "1680765240.0",
+            "poster": "atkhan"
+          },
+          {
+            "timestamp": "1677915780.0",
+            "poster": "EricaZhao",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nCorrect answer is A",
+            "comment_id": "658981"
+          },
+          {
+            "timestamp": "1677915660.0",
+            "poster": "EricaZhao",
+            "upvote_count": "2",
+            "content": "the correct Answer is A, i took a google training of this professional DevOps Engineer, the teacher said C communication channel is important, but the most of import thing is A. Look for ways to mitigate user impact and deploy the mitigations to production. solve the issue and reduce the impact of the users.",
+            "comment_id": "658980"
+          },
+          {
+            "timestamp": "1676378100.0",
+            "poster": "GCP72",
+            "content": "Selected Answer: C\nThe correct answer is C",
+            "comment_id": "646701",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1666334820.0",
+            "poster": "gomezzang",
+            "comment_id": "589150",
+            "content": "Selected Answer: C\nYou are IC. \nhttps://sre.google/sre-book/managing-incidents/",
+            "upvote_count": "3"
+          },
+          {
+            "timestamp": "1662726240.0",
+            "poster": "ric79",
+            "comment_id": "564078",
+            "content": "In this case there are 3 different peoples. The mitigation is for the OL. The IC must coordinate and setup a living Incident State Document which is the the communication channel for the operational group",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1661108760.0",
+            "poster": "zygomar",
+            "comment_id": "553263",
+            "content": "Selected Answer: C\nagree with rinkeshgala1: \"mitigating the issue is not the job of Incident commander but of Operation Lead.\nIncident commander should setup common communication channel , so option C\"",
+            "upvote_count": "4"
+          },
+          {
+            "comments": [
+              {
+                "upvote_count": "1",
+                "content": "I Agree. This statement is asking the roles of an incident team, not which it is role more important, which it would be recovering the service (A) asap",
+                "comment_id": "1100416",
+                "timestamp": "1718775360.0",
+                "poster": "Feliphus"
+              }
+            ],
+            "timestamp": "1660579080.0",
+            "poster": "buldas",
+            "upvote_count": "3",
+            "comment_id": "547916",
+            "content": "Selected Answer: C\nAns A is a task for Operation Lead"
+          },
+          {
+            "timestamp": "1660295100.0",
+            "poster": "PhilipKoku",
+            "content": "Selected Answer: A\nA - Stop the impact to Production and end users ASAP.",
+            "comment_id": "545774",
+            "upvote_count": "2"
+          },
+          {
+            "content": "I will pick C https://sre.google/sre-book/managing-incidents/\nIn Unmanaged Incidents exmple:\n on-call engineer Mary try to fix problem, but the technical task at hand was overwhelming.\nPoor Communication:other engineers who could have lent a hand in debugging or fixing the issue weren’t used effectively",
+            "comment_id": "520723",
+            "upvote_count": "2",
+            "timestamp": "1657432560.0",
+            "poster": "pondai"
+          },
+          {
+            "comment_id": "504253",
+            "content": "Selected Answer: C\nAns A is not, cause it means:”man solve the problem”, it is not your task solve it, you are IC not technician, C for sure",
+            "upvote_count": "4",
+            "timestamp": "1655554440.0",
+            "poster": "Wwhite44"
+          },
+          {
+            "timestamp": "1654435200.0",
+            "poster": "alaahakim",
+            "comment_id": "494453",
+            "content": "Ans: C",
+            "upvote_count": "3"
+          },
+          {
+            "upvote_count": "6",
+            "comment_id": "492917",
+            "content": "Correct Answer is A:\n\nBest Practices for Incident Management\nPrioritize.Stop the bleeding, restore service, and preserve the evidence for root-causing.\n\nPrepare.Develop and document your incident management procedures in advance, in consultation with incident participants.\n\nTrust.Give full autonomy within the assigned role to all incident participants.\n\nIntrospect.Pay attention to your emotional state while responding to an incident. If you start to feel panicky or overwhelmed, solicit more support.\n\nConsider alternatives.Periodically consider your options and re-evaluate whether it still makes sense to continue what you’re doing or whether you should be taking another tack in incident response.\n\nPractice.Use the process routinely so it becomes second nature.\n\nChange it around.Were you incident commander last time? Take on a different role this time. Encourage every team member to acquire familiarity with each role.",
+            "timestamp": "1654218420.0",
+            "poster": "ESP_SAP"
+          },
+          {
+            "poster": "Manh",
+            "timestamp": "1652143560.0",
+            "comments": [
+              {
+                "timestamp": "1652360760.0",
+                "poster": "tee_dee26",
+                "comment_id": "477011",
+                "content": "Took the exam a couple of days ago (passed).\nAnswer I chose was A.\n\nThe answer can't be C because communication channel and templates are create prior to incident occurrences",
+                "upvote_count": "3"
+              }
+            ],
+            "content": "C is answer\n\nAppoint one person to be in charge of the response\n● They delegate necessary tasks to others and coordinate\n● Handoff carefully if necessary until incident over\n● Maintain a log of the incident state and response\nCommunicate\n● Let those affected know you're responding\n● Make it clear who to contact if you want to help\nClean up any loose ends left during incident response\nPrepare a postmortem report\n● Determine root causes\n● Update playbooks, consider adding DR drills",
+            "comment_id": "475182",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1646231280.0",
+            "poster": "danchoif2",
+            "comment_id": "437864",
+            "content": "Check the example at https://sre.google/sre-book/managing-incidents/\nyou will find the sentence: mitigated the problem, closed the incident, and started work on the postmortem.\n\nSo A is correct.",
+            "upvote_count": "4"
+          },
+          {
+            "poster": "raf2121",
+            "timestamp": "1644717360.0",
+            "comments": [
+              {
+                "content": "The deploy in production part of ans A is not something we want to straightaway",
+                "comment_id": "425630",
+                "upvote_count": "1",
+                "timestamp": "1645000860.0",
+                "poster": "gcpengineer",
+                "comments": [
+                  {
+                    "comment_id": "437859",
+                    "content": "A doesn't mean that IC will deploy but he will ask the right person to deploy the mitigation.\nSo, for me A is the correct answer.",
+                    "upvote_count": "3",
+                    "timestamp": "1646230560.0",
+                    "poster": "danchoif2"
+                  }
+                ]
+              }
+            ],
+            "content": "Point for discussion - \nCore SRE principles states -\nWhen you declare an incident\n1. Assemble Team\n2. Triage the Incident\n3. Start Communicating\n\nAnd SRE principle says \"Communication channel\" should be decided before an incident occurs and when incident is declared\n\nConsidering this , my guess is \"A\" as the answer rather than C\nWill",
+            "comment_id": "423955",
+            "upvote_count": "4"
+          },
+          {
+            "timestamp": "1639905180.0",
+            "poster": "ralf_cc",
+            "comment_id": "385308",
+            "content": "C - First step",
+            "upvote_count": "2"
+          },
+          {
+            "content": "I think is \"\"A\"\" Because \"\" The IC may either hand off their role to someone else and assume the OL role, or assign the OL role to someone else. The OL works to respond to the incident by applying operational tools to mitigate or resolve the incident.\"\". The most important thing is mitigate the impact.",
+            "comment_id": "384492",
+            "upvote_count": "3",
+            "timestamp": "1639792560.0",
+            "poster": "JuanitoNN"
+          },
+          {
+            "timestamp": "1638907740.0",
+            "poster": "akg001",
+            "upvote_count": "1",
+            "content": "option C is the correct answer as per the SRE principle.",
+            "comment_id": "376967"
+          },
+          {
+            "comments": [
+              {
+                "timestamp": "1638813240.0",
+                "poster": "rinkeshgala1",
+                "upvote_count": "7",
+                "content": "mitigating the issue is not the job of Incident commander but of Operation Lead. \nIncident commander should setup common communication channel , so option C is correct i guess",
+                "comment_id": "376180"
+              }
+            ],
+            "poster": "devopsbatch",
+            "timestamp": "1638467340.0",
+            "upvote_count": "3",
+            "content": "A first we need to mitigate issue before creating postmortem",
+            "comment_id": "372846"
+          }
+        ],
+        "answer": "C",
+        "answer_ET": "C",
+        "exam_id": 7,
+        "unix_timestamp": 1622648940,
+        "question_id": 118,
+        "timestamp": "2021-06-02 17:49:00"
+      },
+      {
+        "id": "fvlCAmZi0y1uLCz4evdF",
+        "answers_community": [
+          "D (100%)"
+        ],
+        "discussion": [
+          {
+            "upvote_count": "25",
+            "comment_id": "393446",
+            "content": "D 100%",
+            "timestamp": "1640756880.0",
+            "poster": "Charun"
+          },
+          {
+            "timestamp": "1659004620.0",
+            "poster": "vijaigcp",
+            "comments": [
+              {
+                "content": "Definitely D is right without any second thought.",
+                "comment_id": "702641",
+                "upvote_count": "3",
+                "timestamp": "1682304660.0",
+                "poster": "AzureDP900"
+              }
+            ],
+            "content": "Selected Answer: D\nAnswer - D \nWhen you want to manage metrics for multiple projects, we recommend that you create a project to be the scoping project for that metrics scope.\nhttps://cloud.google.com/monitoring/settings/multiple-projects",
+            "comment_id": "534686",
+            "upvote_count": "13"
+          },
+          {
+            "timestamp": "1731398400.0",
+            "poster": "habla2019pasta",
+            "upvote_count": "1",
+            "comment_id": "1210138",
+            "content": "Selected Answer: D\nD because the recommendation is that you create a separate project for monitoring your GCP projects."
+          },
+          {
+            "content": "option D",
+            "comment_id": "1085864",
+            "upvote_count": "2",
+            "timestamp": "1717305720.0",
+            "poster": "jomonkp"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nD for sure",
+            "comment_id": "870649",
+            "timestamp": "1697345880.0",
+            "poster": "feholen210"
+          },
+          {
+            "timestamp": "1689048240.0",
+            "poster": "JonathanSJ",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nAnswer is D.",
+            "comment_id": "772105"
+          },
+          {
+            "timestamp": "1688740200.0",
+            "poster": "singularis",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nD 100%",
+            "comment_id": "768723"
+          },
+          {
+            "upvote_count": "2",
+            "content": "Selected Answer: D\nAns: D\n\nExam passed and taken on 19/12/2022, 50/50 from this dump without buying the full access and looking for 'devops' word here: https://www.examtopics.com/discussions/google/1/",
+            "comment_id": "755474",
+            "timestamp": "1687670460.0",
+            "poster": "floppino"
+          },
+          {
+            "content": "Selected Answer: D\nD is the answer.\n\nhttps://cloud.google.com/monitoring/settings#create-multi\nWe recommend that you use a new Cloud project or one without resources as the scoping project when you want to view metrics for multiple Cloud projects or AWS accounts.",
+            "comment_id": "703072",
+            "upvote_count": "1",
+            "timestamp": "1682344080.0",
+            "poster": "zellck"
+          },
+          {
+            "timestamp": "1680765720.0",
+            "poster": "atkhan",
+            "upvote_count": "1",
+            "comment_id": "687574",
+            "content": "D is correct answer"
+          },
+          {
+            "timestamp": "1674582720.0",
+            "poster": "GCP72",
+            "comment_id": "636112",
+            "content": "Selected Answer: D\nD for sure",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "633936",
+            "content": "Selected Answer: D\nsounds like D is the best",
+            "timestamp": "1674209100.0",
+            "poster": "Bill831231"
+          },
+          {
+            "timestamp": "1668016140.0",
+            "poster": "Ananda",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nSubmitted D",
+            "comment_id": "599125"
+          },
+          {
+            "timestamp": "1657737960.0",
+            "poster": "helg",
+            "upvote_count": "1",
+            "comment_id": "523116",
+            "content": "D- new project with a stackdriver workspace (clean) + least privilege when giving read access to relevant members .."
+          },
+          {
+            "upvote_count": "7",
+            "comment_id": "384136",
+            "content": "D it is",
+            "timestamp": "1639747800.0",
+            "poster": "ralf_cc"
+          },
+          {
+            "content": "C answer",
+            "comment_id": "372848",
+            "upvote_count": "2",
+            "poster": "devopsbatch",
+            "timestamp": "1638467460.0",
+            "comments": [
+              {
+                "timestamp": "1638967980.0",
+                "poster": "syslog",
+                "upvote_count": "9",
+                "content": "I think D because when I choose to add other project to mine, without create a new project, Google tells me: \"A Project can host many Projects and appear in many Projects, but it can only be used as the scoping project once. We recommend that you create a new Project for the purpose of having multiple Projects in the same scope.\"",
+                "comment_id": "377441"
+              }
+            ]
+          }
+        ],
+        "answer": "D",
+        "answer_ET": "D",
+        "exam_id": 7,
+        "unix_timestamp": 1622649060,
+        "question_id": 119,
+        "timestamp": "2021-06-02 17:51:00",
+        "question_text": "You are developing a strategy for monitoring your Google Cloud Platform (GCP) projects in production using Stackdriver Workspaces. One of the requirements is to be able to quickly identify and react to production environment issues without false alerts from development and staging projects. You want to ensure that you adhere to the principle of least privilege when providing relevant team members with access to Stackdriver Workspaces. What should you do?",
+        "answer_description": "",
+        "answer_images": [],
+        "choices": {
+          "D": "Create a new GCP monitoring project and create a Stackdriver Workspace inside it. Attach the production projects to this workspace. Grant relevant team members read access to the Stackdriver Workspace.",
+          "C": "Choose an existing GCP production project to host the monitoring workspace. Attach the production projects to this workspace. Grant relevant team members read access to the Stackdriver Workspace.",
+          "A": "Grant relevant team members read access to all GCP production projects. Create Stackdriver workspaces inside each project.",
+          "B": "Grant relevant team members the Project Viewer IAM role on all GCP production projects. Create Stackdriver workspaces inside each project."
+        },
+        "topic": "1",
+        "isMC": true,
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/54252-exam-professional-cloud-devops-engineer-topic-1-question-23/"
+      },
+      {
+        "id": "rtsEnpJtdfApruLkvrIc",
+        "answer_description": "",
+        "question_text": "You currently store the virtual machine (VM) utilization logs in Stackdriver. You need to provide an easy-to-share interactive VM utilization dashboard that is updated in real time and contains information aggregated on a quarterly basis. You want to use Google Cloud Platform solutions. What should you do?",
+        "answer_images": [],
+        "choices": {
+          "C": "1. Export VM utilization logs from Stackdriver to BigQuery. 2. From BigQuery, export the logs to a CSV file. 3. Import the CSV file into Google Sheets. 4. Build a dashboard in Google Sheets and share it with your stakeholders.",
+          "D": "1. Export VM utilization logs from Stackdriver to a Cloud Storage bucket. 2. Enable the Cloud Storage API to pull the logs programmatically. 3. Build a custom data visualization application. 4. Display the pulled logs in a custom dashboard.",
+          "B": "1. Export VM utilization logs from Stackdriver to Cloud Pub/Sub. 2. From Cloud Pub/Sub, send the logs to a Security Information and Event Management (SIEM) system. 3. Build the dashboards in the SIEM system and share with your stakeholders.",
+          "A": "1. Export VM utilization logs from Stackdriver to BigQuery. 2. Create a dashboard in Data Studio. 3. Share the dashboard with your stakeholders."
+        },
+        "topic": "1",
+        "isMC": true,
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/54255-exam-professional-cloud-devops-engineer-topic-1-question-24/",
+        "answers_community": [
+          "A (100%)"
+        ],
+        "discussion": [
+          {
+            "upvote_count": "22",
+            "comment_id": "393447",
+            "content": "A is correct",
+            "timestamp": "1640756940.0",
+            "poster": "Charun"
+          },
+          {
+            "comment_id": "423329",
+            "content": "A for sure",
+            "upvote_count": "12",
+            "timestamp": "1644591660.0",
+            "poster": "kai324"
+          },
+          {
+            "timestamp": "1731398340.0",
+            "poster": "habla2019pasta",
+            "content": "A for sure",
+            "comment_id": "1210137",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "3",
+            "content": "Selected Answer: A\noption A",
+            "comment_id": "1085876",
+            "timestamp": "1717305960.0",
+            "poster": "jomonkp"
+          },
+          {
+            "timestamp": "1689207540.0",
+            "poster": "JonathanSJ",
+            "content": "Selected Answer: A\nA is correct",
+            "comment_id": "774022",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "768725",
+            "content": "Selected Answer: A\nA for sure",
+            "upvote_count": "2",
+            "timestamp": "1688740320.0",
+            "poster": "singularis"
+          },
+          {
+            "upvote_count": "4",
+            "content": "Selected Answer: A\nAns: A\n\nExam passed and taken on 19/12/2022, 50/50 from this dump without buying the full access and looking for 'devops' word here: https://www.examtopics.com/discussions/google/1/",
+            "comment_id": "755475",
+            "timestamp": "1687670460.0",
+            "poster": "floppino"
+          },
+          {
+            "comments": [
+              {
+                "upvote_count": "2",
+                "content": "Agreed, A is right",
+                "comment_id": "702635",
+                "timestamp": "1682304420.0",
+                "poster": "AzureDP900"
+              }
+            ],
+            "poster": "atkhan",
+            "timestamp": "1680765780.0",
+            "upvote_count": "3",
+            "content": "A is correct because google cloud studio is build to provide real time metric data and it can be directly integrated with BigQuery",
+            "comment_id": "687576"
+          },
+          {
+            "timestamp": "1674582840.0",
+            "poster": "GCP72",
+            "comment_id": "636118",
+            "content": "Selected Answer: A\nA is correct",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1668016140.0",
+            "poster": "Ananda",
+            "comment_id": "599124",
+            "content": "Selected Answer: A\nA is correct",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1659006240.0",
+            "poster": "vijaigcp",
+            "upvote_count": "3",
+            "comment_id": "534699",
+            "content": "Selected Answer: A\nAnswer - A\nB & C are ruled out straight away. Between A & D, as the ask is real time, D can be ruled out.\nhttps://cloud.google.com/logging/docs/export/configure_export_v2"
+          },
+          {
+            "comment_id": "523119",
+            "content": "A \nStackdriver -- BQ -- DataStudio",
+            "upvote_count": "3",
+            "timestamp": "1657738200.0",
+            "poster": "helg"
+          },
+          {
+            "comment_id": "494458",
+            "content": "Ans: A",
+            "upvote_count": "2",
+            "timestamp": "1654435560.0",
+            "poster": "alaahakim"
+          },
+          {
+            "timestamp": "1639747860.0",
+            "poster": "ralf_cc",
+            "upvote_count": "4",
+            "comment_id": "384137",
+            "content": "A - no doubt"
+          },
+          {
+            "comments": [
+              {
+                "timestamp": "1638606660.0",
+                "poster": "DucLee3110",
+                "comment_id": "374129",
+                "content": "A is correct. It mentioned clearly in the questions: \"You want to use Google Cloud Platform solutions\"",
+                "upvote_count": "8"
+              },
+              {
+                "timestamp": "1639389540.0",
+                "poster": "akg001",
+                "content": "In the question it is asking for VM utilisation not the security events. so answer is A",
+                "comment_id": "380937",
+                "upvote_count": "2"
+              }
+            ],
+            "poster": "devopsbatch",
+            "timestamp": "1638468120.0",
+            "upvote_count": "3",
+            "content": "answer B. because SEIM helps realtime analysis of security and also export logs into pubsub is realtime transactions.",
+            "comment_id": "372861"
+          }
+        ],
+        "answer": "A",
+        "exam_id": 7,
+        "answer_ET": "A",
+        "unix_timestamp": 1622649720,
+        "question_id": 120,
+        "timestamp": "2021-06-02 18:02:00"
+      }
+    ],
+    "exam": {
+      "isMCOnly": true,
+      "isImplemented": true,
+      "numberOfQuestions": 202,
+      "isBeta": false,
+      "lastUpdated": "05 Aug 2025",
+      "id": 7,
+      "provider": "Google",
+      "name": "Professional Cloud DevOps Engineer"
+    },
+    "currentPage": 24
+  },
+  "__N_SSP": true
+}

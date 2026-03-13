@@ -1,0 +1,841 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "yShXLzKL3n1SE2ukyZ0N",
+        "answer_description": "",
+        "question_text": "You have an application running in Google Kubernetes Engine. The application invokes multiple services per request but responds too slowly. You need to identify which downstream service or services are causing the delay. What should you do?",
+        "isMC": true,
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/64835-exam-professional-cloud-devops-engineer-topic-1-question-75/",
+        "answer_images": [],
+        "choices": {
+          "D": "Use a distributed tracing framework such as OpenTelemetry or Stackdriver Trace.",
+          "C": "Create a Dataflow pipeline to analyze service metrics in real time.",
+          "A": "Analyze VPC flow logs along the path of the request.",
+          "B": "Investigate the Liveness and Readiness probes for each service."
+        },
+        "topic": "1",
+        "answers_community": [
+          "D (86%)",
+          "14%"
+        ],
+        "discussion": [
+          {
+            "comment_id": "468185",
+            "content": "D, opentelemetry",
+            "upvote_count": "22",
+            "timestamp": "1666803360.0",
+            "poster": "job_search83"
+          },
+          {
+            "upvote_count": "9",
+            "content": "Selected Answer: D\nThis is the major usecase for Cloud Trace",
+            "comment_id": "568266",
+            "timestamp": "1678873800.0",
+            "poster": "junn8"
+          },
+          {
+            "content": "Selected Answer: D\nOption D",
+            "comment_id": "1086216",
+            "upvote_count": "1",
+            "timestamp": "1733147100.0",
+            "poster": "jomonkp"
+          },
+          {
+            "comment_id": "777009",
+            "content": "Selected Answer: D\nD. Use a distributed tracing framework such as OpenTelemetry or Stackdriver Trace. Distributed tracing allows you to trace the path of a request as it travels through multiple services and identify where delays may be occurring. This can provide detailed information about the request and response timings for each service, making it easier to pinpoint which services are causing delays in your application. OpenTelemetry and Stackdriver Trace are both available on GCP, and provide easy integration with Kubernetes and other GCP services.",
+            "upvote_count": "2",
+            "timestamp": "1705347780.0",
+            "poster": "JonathanSJ"
+          },
+          {
+            "content": "Selected Answer: D\nD is the answer.\n\nhttps://cloud.google.com/trace/docs/overview\nCloud Trace, a distributed tracing system for Google Cloud, helps you understand how long it takes your application to handle incoming requests from users or other applications, and how long it takes to complete operations like RPC calls performed when handling the requests.",
+            "comment_id": "702047",
+            "upvote_count": "2",
+            "timestamp": "1698055020.0",
+            "poster": "zellck"
+          },
+          {
+            "timestamp": "1697877060.0",
+            "poster": "pradoUA",
+            "comment_id": "700662",
+            "content": "Selected Answer: D\nCloud Trace is a distributed tracing system that collects latency data from your applications and displays it in the Google Cloud Console.",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1679937120.0",
+            "poster": "maddy94",
+            "comment_id": "576352",
+            "content": "Selected Answer: D\nD is correct",
+            "upvote_count": "3"
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "535529",
+            "content": "Selected Answer: C\nCorrect answer is C. \nCheck this link - https://cloud.google.com/architecture/processing-logs-at-scale-using-dataflow?hl=en\nD cannot be the answer because Strackdriver tracing is useful in troubleshooting a single application ( providing a lot of information). Here ques is about multiple services in the downstream. Read the ques carefully.",
+            "timestamp": "1675003800.0",
+            "poster": "cyrus86"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "528215",
+            "content": "D is correct",
+            "timestamp": "1674198960.0",
+            "poster": "Sekierer"
+          },
+          {
+            "timestamp": "1670460180.0",
+            "poster": "TNT87",
+            "comment_id": "496426",
+            "content": "https://cloud.google.com/dataflow/docs/guides/using-monitoring-intf",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1670438040.0",
+            "poster": "TNT87",
+            "upvote_count": "1",
+            "comment_id": "496242",
+            "content": "This solution also explains how you can change the pipeline to run in streaming mode, for low-latency, asynchronous log processing"
+          },
+          {
+            "timestamp": "1670437800.0",
+            "poster": "TNT87",
+            "comments": [
+              {
+                "content": "Dataflow is for logs. Here we need metrics",
+                "comment_id": "564157",
+                "upvote_count": "2",
+                "timestamp": "1678378500.0",
+                "poster": "ric79"
+              }
+            ],
+            "content": "https://cloud.google.com/architecture/processing-logs-at-scale-using-dataflow?hl=en\nKindly read this and say why is C wrong",
+            "comment_id": "496241",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1667375280.0",
+            "poster": "giammydell",
+            "upvote_count": "4",
+            "comment_id": "471536",
+            "content": "Ans: D"
+          },
+          {
+            "timestamp": "1667324160.0",
+            "poster": "Dreamingjin",
+            "content": "B is correct",
+            "comment_id": "471346",
+            "upvote_count": "1"
+          }
+        ],
+        "answer": "D",
+        "exam_id": 7,
+        "answer_ET": "D",
+        "question_id": 176,
+        "timestamp": "2021-10-26 18:56:00",
+        "unix_timestamp": 1635267360
+      },
+      {
+        "id": "61FcLUcjtn1TbNalwRZs",
+        "discussion": [
+          {
+            "comments": [
+              {
+                "comments": [
+                  {
+                    "timestamp": "1668218820.0",
+                    "poster": "Manh",
+                    "upvote_count": "3",
+                    "content": "https://sre.google/sre-book/example-postmortem/",
+                    "comment_id": "476621"
+                  }
+                ],
+                "timestamp": "1668218640.0",
+                "poster": "Manh",
+                "upvote_count": "5",
+                "comment_id": "476618",
+                "content": "Agree with A"
+              }
+            ],
+            "timestamp": "1667469480.0",
+            "poster": "Trony",
+            "upvote_count": "13",
+            "content": "A is correct. Each action item should have one owner.",
+            "comment_id": "472012"
+          },
+          {
+            "timestamp": "1733147160.0",
+            "poster": "jomonkp",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\noption A",
+            "comment_id": "1086219"
+          },
+          {
+            "timestamp": "1706085540.0",
+            "poster": "taqihurr",
+            "upvote_count": "2",
+            "comment_id": "786325",
+            "content": "Selected Answer: A\nA. Assign one owner for each action item and any necessary collaborators.\nIt is important to have a clear ownership for each action item, so that there is no confusion about who is responsible for the task and it will be easier to track the progress and follow up if there is any delay. The owner should also be given the necessary authority and resources to carry out the task. The necessary collaborators should also be assigned to support the owner in completing the task efficiently."
+          },
+          {
+            "timestamp": "1705347960.0",
+            "poster": "JonathanSJ",
+            "comment_id": "777010",
+            "content": "Selected Answer: A\nA. Assign one owner for each action item and any necessary collaborators. This will ensure clear accountability and ownership for each action item, and the necessary collaborators can provide support and expertise to the owner in completing the action item. This approach allows for clear communication and delegation of responsibilities, which can help ensure that the action items are handled quickly and efficiently.",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "739492",
+            "content": "task list can indeed have a done, even if he is not the one to execute it, this does not place the blame on anyone.\nhttps://medium.com/thumbtack-engineering/blameless-incident-postmortems-at-thumbtack-c9a47e29efc4",
+            "timestamp": "1702071660.0",
+            "poster": "leandrojpg"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nA is the answer.",
+            "comment_id": "702045",
+            "timestamp": "1698054660.0",
+            "poster": "zellck"
+          },
+          {
+            "timestamp": "1676996820.0",
+            "poster": "zygomar",
+            "upvote_count": "2",
+            "comment_id": "553012",
+            "content": "Selected Answer: A\nTNT87 explains it well\n\"Actions items without clear owners are less likely to be resolved.\nIt’s better to have a single owner and multiple collaborators.\""
+          },
+          {
+            "timestamp": "1674199020.0",
+            "poster": "Sekierer",
+            "content": "A is correct",
+            "comment_id": "528217",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1672134180.0",
+            "poster": "TNT87",
+            "comment_id": "510199",
+            "content": "The fact that the the question STRESSES that the outage is OVER ust give you a clue.\nCheck what google SRE book says\n\nMissing ownership\nDeclaring official ownership results in accountability, which leads to action. Our example postmortem contains several examples of missing ownership:\n\nThe postmortem lists four owners. Ideally, an owner is a single point of contact who is responsible for the postmortem, follow-up, and completion.\nThe Action Items section has little or no ownership for its entries. Actions items without clear owners are less likely to be resolved.\nIt’s better to have a single owner and multiple collaborators.",
+            "upvote_count": "4"
+          },
+          {
+            "comments": [
+              {
+                "timestamp": "1671970200.0",
+                "poster": "TNT87",
+                "comment_id": "509097",
+                "content": "Missing ownership\nDeclaring official ownership results in accountability, which leads to action. Our example postmortem contains several examples of missing ownership:\n\nThe postmortem lists four owners. Ideally, an owner is a single point of contact who is responsible for the postmortem, follow-up, and completion.\nThe Action Items section has little or no ownership for its entries. Actions items without clear owners are less likely to be resolved.\nIt’s better to have a single owner and multiple collaborators.",
+                "upvote_count": "1"
+              }
+            ],
+            "timestamp": "1671969660.0",
+            "poster": "TNT87",
+            "upvote_count": "1",
+            "comment_id": "509093",
+            "content": "https://devops.com/when-it-disaster-strikes-part-3-conducting-a-blameless-post-mortem/\nthen its A"
+          },
+          {
+            "timestamp": "1670391300.0",
+            "poster": "Freemiums",
+            "upvote_count": "1",
+            "content": "Either A or C, \nFor answer C, the principles of postmortem culture it's blameless\nBlameless postmortems are a tenet of SRE culture. For a postmortem to be truly blameless, it must focus on identifying the contributing causes of the incident without indicting any individual or team for bad or inappropriate behavior. \nhttps://sre.google/sre-book/postmortem-culture/\n\nHowever looking at the postmortem example, each assignment has an owner\nhttps://sre.google/sre-book/example-postmortem/",
+            "comment_id": "495647"
+          },
+          {
+            "upvote_count": "4",
+            "comment_id": "468187",
+            "content": "C, https://sre.google/sre-book/postmortem-culture/",
+            "comments": [
+              {
+                "comments": [
+                  {
+                    "timestamp": "1670248500.0",
+                    "poster": "TNT87",
+                    "comment_id": "494391",
+                    "content": "the answer is C because this must be kept blameless...",
+                    "upvote_count": "1"
+                  }
+                ],
+                "timestamp": "1668218760.0",
+                "poster": "Manh",
+                "upvote_count": "2",
+                "comment_id": "476620",
+                "content": "ans is A, mate"
+              }
+            ],
+            "poster": "job_search83",
+            "timestamp": "1666803600.0"
+          }
+        ],
+        "answer": "A",
+        "exam_id": 7,
+        "answer_ET": "A",
+        "answers_community": [
+          "A (100%)"
+        ],
+        "timestamp": "2021-10-26 19:00:00",
+        "question_id": 177,
+        "unix_timestamp": 1635267600,
+        "answer_description": "",
+        "question_text": "You are creating and assigning action items in a postmodern for an outage. The outage is over, but you need to address the root causes. You want to ensure that your team handles the action items quickly and efficiently. How should you assign owners and collaborators to action items?",
+        "isMC": true,
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/64837-exam-professional-cloud-devops-engineer-topic-1-question-76/",
+        "topic": "1",
+        "answer_images": [],
+        "choices": {
+          "B": "Assign multiple owners for each item to guarantee that the team addresses items quickly.",
+          "A": "Assign one owner for each action item and any necessary collaborators.",
+          "C": "Assign collaborators but no individual owners to the items to keep the postmortem blameless.",
+          "D": "Assign the team lead as the owner for all action items because they are in charge of the SRE team."
+        }
+      },
+      {
+        "id": "SDgl9Zp63rqu2HkXQjvC",
+        "topic": "1",
+        "answer_images": [],
+        "choices": {
+          "A": "Introduce the new version of the API. Announce deprecation of the old version of the API. Deprecate the old version of the API. Contact remaining users of the old API. Provide best effort support to users of the old API. Turn down the old version of the API.",
+          "B": "Announce deprecation of the old version of the API. Introduce the new version of the API. Contact remaining users on the old API. Deprecate the old version of the API. Turn down the old version of the API. Provide best effort support to users of the old API.",
+          "D": "Introduce the new version of the API. Contact remaining users of the old API. Announce deprecation of the old version of the API. Deprecate the old version of the API. Turn down the old version of the API. Provide best effort support to users of the old API.",
+          "C": "Announce deprecation of the old version of the API. Contact remaining users on the old API. Introduce the new version of the API. Deprecate the old version of the API. Provide best effort support to users of the old API. Turn down the old version of the API."
+        },
+        "isMC": true,
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/65247-exam-professional-cloud-devops-engineer-topic-1-question-77/",
+        "question_text": "Your development team has created a new version of their service's API. You need to deploy the new versions of the API with the least disruption to third-party developers and end users of third-party installed applications. What should you do?",
+        "answer_description": "",
+        "unix_timestamp": 1635720900,
+        "timestamp": "2021-10-31 23:55:00",
+        "question_id": 178,
+        "answer": "A",
+        "discussion": [
+          {
+            "comments": [
+              {
+                "comments": [
+                  {
+                    "comment_id": "503780",
+                    "content": "It's not been turned off yet, so they will still be able to use it",
+                    "upvote_count": "2",
+                    "timestamp": "1655475240.0",
+                    "poster": "not_thanos"
+                  }
+                ],
+                "timestamp": "1655241120.0",
+                "poster": "Biden",
+                "upvote_count": "3",
+                "content": "no use contacting the users after the API is deprecated - they will come to know anyway when the API fails. Hence A is INCORRECT !!",
+                "comment_id": "501716"
+              }
+            ],
+            "poster": "Dreamingjin",
+            "timestamp": "1651398840.0",
+            "upvote_count": "17",
+            "content": "A. Introduce new API ahead",
+            "comment_id": "471172"
+          },
+          {
+            "timestamp": "1657970220.0",
+            "poster": "KyubiBlaze",
+            "comments": [
+              {
+                "timestamp": "1685250960.0",
+                "poster": "Jay_Krish",
+                "upvote_count": "1",
+                "comment_id": "728842",
+                "content": "Why not? All major software companies announce when their old software will be deprecated so this helps in planning for the users. I think it is B but I'm confused why so many have opted for A"
+              }
+            ],
+            "comment_id": "524957",
+            "content": "Selected Answer: A\nLet's start with Eliminating, as I see a lot of you are confused here.\nYou cannot deprecate or announce depreciation before introducing the newer version. This easily eliminates B and C options.\nNow between A and D, A fully follows the pattern of API deprecation. Deprecate, but have not stopped yet, trying to provide support till it is totally closed. No support after that.\nGo with A. Hope this helps all.",
+            "upvote_count": "13"
+          },
+          {
+            "timestamp": "1718738880.0",
+            "poster": "Meyucho",
+            "content": "Selected Answer: D\nLess disruption means that you need to contact users of OLD API before deprecate it!!!! No way can be B. for me first you should announce the new version so is D",
+            "comment_id": "1100051",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1717329060.0",
+            "poster": "jomonkp",
+            "content": "Selected Answer: A\nOption A",
+            "comment_id": "1086227",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "998230",
+            "content": "A. Introduce new API ahead, then Contact remaining users on the old API.",
+            "upvote_count": "1",
+            "timestamp": "1709536860.0",
+            "poster": "jacknguyen"
+          },
+          {
+            "comment_id": "978768",
+            "content": "I think is A, because you deprecate the old version, but the old version will be functional yet. Deprecate is not turn down, so the API works with the old version until the moment it is turned off. In general, this occurs with a message indicated that your version in use is deprecated, but your API or application works correctly.",
+            "upvote_count": "1",
+            "timestamp": "1707673020.0",
+            "poster": "juliansierra"
+          },
+          {
+            "timestamp": "1689459660.0",
+            "poster": "JonathanSJ",
+            "comments": [
+              {
+                "comment_id": "1102820",
+                "content": "In C option you contact remaining users on the old API previous introduce the new version of the API, that can not be possible, \"remaining users\", it should say only \"users\"",
+                "upvote_count": "1",
+                "timestamp": "1718985180.0",
+                "poster": "Feliphus"
+              }
+            ],
+            "content": "Selected Answer: C\nC. Announce deprecation of the old version of the API. Contact remaining users on the old API. Introduce the new version of the API. Deprecate the old version of the API. Provide best effort support to users of the old API. Turn down the old version of the API.\n\nIt is important to announce the deprecation of the old version of the API before implementing the new one, so that third-party developers can prepare for the change and avoid disruptions to their service. It is also important to contact remaining users of the old API to provide them with assistance and support during the transition to the new version.",
+            "comment_id": "777202",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nA is the answer.",
+            "comment_id": "702044",
+            "timestamp": "1682243340.0",
+            "poster": "zellck"
+          },
+          {
+            "content": "Selected Answer: A\nA is correct",
+            "comment_id": "617710",
+            "upvote_count": "2",
+            "timestamp": "1671288300.0",
+            "poster": "eliC"
+          },
+          {
+            "timestamp": "1664299500.0",
+            "poster": "maddy94",
+            "content": "Selected Answer: A\nA is correct",
+            "comment_id": "576358",
+            "upvote_count": "2"
+          },
+          {
+            "content": "Selected Answer: A\nagree with KyubiBlaze and Wwhite44 arguments. Introduce first. this eliminates B and C.\nthen is between A and D.",
+            "comment_id": "553017",
+            "upvote_count": "1",
+            "timestamp": "1661092500.0",
+            "poster": "zygomar"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "528219",
+            "content": "Selected Answer: A\nA should be correct",
+            "timestamp": "1658294400.0",
+            "poster": "Sekierer"
+          },
+          {
+            "timestamp": "1656316080.0",
+            "poster": "TNT87",
+            "comment_id": "510201",
+            "content": "Selected Answer: B\nhttps://httptoolkit.tech/blog/how-to-turn-off-your-old-apis/\nC the second action doesnt make sense, you will be supporting remaining users of what?",
+            "upvote_count": "1"
+          },
+          {
+            "comments": [
+              {
+                "timestamp": "1655921340.0",
+                "poster": "smoaz",
+                "content": "You can't contact the remaining users before you depreciate the old version of the API",
+                "comment_id": "507354",
+                "upvote_count": "1"
+              },
+              {
+                "comments": [
+                  {
+                    "comment_id": "509082",
+                    "content": "B is correct",
+                    "upvote_count": "1",
+                    "timestamp": "1656150180.0",
+                    "poster": "TNT87"
+                  }
+                ],
+                "poster": "smoaz",
+                "timestamp": "1655921100.0",
+                "upvote_count": "1",
+                "comment_id": "507352",
+                "content": "after you depreciate the old version of the Api. you must provide the support to the remaining users"
+              }
+            ],
+            "poster": "smoaz",
+            "timestamp": "1655920440.0",
+            "upvote_count": "1",
+            "content": "A. Is correct 100%",
+            "comment_id": "507346"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "501719",
+            "content": "Sorry friends ignore my previous comments..upon re-reading \"A\" makes more sense. \"Deprecated\" = function still works but not supported or recommended. \nHence Introduction --> Announce Deprecation --> Deprecate --> Best effort support --> Turn OFF ...makes perfect sense",
+            "timestamp": "1655241480.0",
+            "poster": "Biden"
+          },
+          {
+            "comment_id": "500925",
+            "content": "A - Incorrect - No use contacting the users of the old API after depreciating \n B - Correct - since users are contacted before depreciation\n C & D: Sequence doesnt make sense",
+            "upvote_count": "3",
+            "timestamp": "1655151120.0",
+            "poster": "Biden",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "comment_id": "509083",
+                "content": "B is correct",
+                "timestamp": "1656150240.0",
+                "poster": "TNT87"
+              }
+            ]
+          },
+          {
+            "timestamp": "1654430520.0",
+            "poster": "TNT87",
+            "content": "Ans B\nhttps://httptoolkit.tech/blog/how-to-turn-off-your-old-apis/",
+            "comment_id": "494399",
+            "upvote_count": "4"
+          },
+          {
+            "timestamp": "1652678280.0",
+            "poster": "Wwhite44",
+            "comment_id": "479219",
+            "content": "It is not possible announce deprecation without introduce a new version, so B and C are not good. After new version introduction you cannot contact remaining old version user, you must before announce deprecation, so D is not good. My opinion, A is good",
+            "upvote_count": "4"
+          },
+          {
+            "content": "https://cloud.google.com/migrate/compute-engine/support/lifecycle\nB is correct, announce must be first, best effort support to the last because after API sunset, no more patch to be released to support only based on best effort",
+            "comment_id": "473779",
+            "upvote_count": "4",
+            "timestamp": "1651898520.0",
+            "poster": "MF2C"
+          },
+          {
+            "poster": "MBA_1",
+            "timestamp": "1651723680.0",
+            "comments": [
+              {
+                "timestamp": "1651723740.0",
+                "poster": "MBA_1",
+                "upvote_count": "4",
+                "content": "Sorry, it should be A. First it should be introduced and then the old version should be depreciated",
+                "comment_id": "472898"
+              }
+            ],
+            "comment_id": "472896",
+            "content": "Answer is C - The correct sequence is provided.",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1651352100.0",
+            "poster": "NXD",
+            "content": "C\n\nTurn down the old version of the API must be the last step\nContact users must be before deprecate the old version.",
+            "comment_id": "470947",
+            "upvote_count": "3"
+          }
+        ],
+        "exam_id": 7,
+        "answer_ET": "A",
+        "answers_community": [
+          "A (84%)",
+          "Other"
+        ]
+      },
+      {
+        "id": "iufFYf67iIfsxEROnLhZ",
+        "unix_timestamp": 1635582300,
+        "question_id": 179,
+        "timestamp": "2021-10-30 10:25:00",
+        "answers_community": [
+          "A (82%)",
+          "B (18%)"
+        ],
+        "exam_id": 7,
+        "answer_ET": "A",
+        "discussion": [
+          {
+            "timestamp": "1667803500.0",
+            "poster": "MF2C",
+            "upvote_count": "11",
+            "content": "reformer is Fluentd plugin to add or replace fields of a event record, so ans is A",
+            "comment_id": "473783"
+          },
+          {
+            "content": "Selected Answer: A\nSeems both A and B will work. \nHowever i will go with A, since it is included in the fluentd core and does not require installing a new plugin \n\n\"The filter_record_transformer filter plugin mutates/transforms incoming event streams in a versatile manner. If there is a need to add/delete/modify events, this plugin is the first filter to try.\nIt is included in the Fluentd's core.\"\n\nhttps://docs.fluentd.org/filter/record_transformer",
+            "comment_id": "503786",
+            "upvote_count": "6",
+            "poster": "not_thanos",
+            "timestamp": "1671294120.0",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "comment_id": "503787",
+                "content": "https://cloud.google.com/logging/docs/agent/logging/configuration#modifying_log_records",
+                "timestamp": "1671294300.0",
+                "poster": "not_thanos"
+              }
+            ]
+          },
+          {
+            "timestamp": "1733147820.0",
+            "poster": "jomonkp",
+            "upvote_count": "1",
+            "comment_id": "1086234",
+            "content": "Selected Answer: A\nOption A"
+          },
+          {
+            "content": "Selected Answer: A\nA. Use the filter-record-transformer Fluentd filter plugin to remove the fields from the log entries in flight.\n\nFluentd is a log collector and processor that is commonly used with Google Cloud Platform. The filter-record-transformer plugin for Fluentd can be used to modify log entries as they are being collected, allowing you to remove sensitive fields from the log entries in real-time before they are written to Stackdriver. This can be done quickly, as it doesn't require changes on the application code.",
+            "comment_id": "777210",
+            "upvote_count": "1",
+            "timestamp": "1705364820.0",
+            "poster": "JonathanSJ"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "736435",
+            "content": "Ans A.\nSource - https://docs.fluentd.org/filter/record_transformer",
+            "timestamp": "1701822900.0",
+            "poster": "DoodleDo"
+          },
+          {
+            "content": "Selected Answer: B\nAppeared in 07/11/2022 exam\n\nkeys : Option-A has the filter name wrong. It should be filter_record_transformer not filter-record-transformer",
+            "comment_id": "713796",
+            "upvote_count": "3",
+            "timestamp": "1699443840.0",
+            "poster": "mudot"
+          },
+          {
+            "comments": [
+              {
+                "upvote_count": "2",
+                "content": "IF the answer 'A' is not a typo (- instead of _), then B is correct",
+                "comment_id": "712294",
+                "timestamp": "1699274040.0",
+                "poster": "mudot"
+              }
+            ],
+            "timestamp": "1699273860.0",
+            "poster": "mudot",
+            "upvote_count": "3",
+            "content": "Selected Answer: A\nfilter_record_transformer enables you to:\n\n - Add new fields to log entries\n - Update fields in log entries\n - Delete fields in log entries\n\nThe fluent-plugin-record-reformer output plugin provides functionality similar to the filter_record_transformer filter plugin, except that it also allows you to modify log tags. \n\nWe dont need to modify the filters here .. hence A",
+            "comment_id": "712291"
+          },
+          {
+            "timestamp": "1698054420.0",
+            "poster": "zellck",
+            "upvote_count": "1",
+            "comment_id": "702043",
+            "content": "Selected Answer: A\nA is the answer.\n\nhttps://cloud.google.com/logging/docs/agent/logging/configuration#modifying_log_records\nFluentd provides built-in filter plugins that can be used to modify log entries.\nThe most commonly used filter plugin is filter_record_transformer. It enables you to:\n- Delete fields in log entries"
+          },
+          {
+            "comment_id": "614440",
+            "content": "Ans: B \nhttps://cloud.google.com/logging/docs/agent/logging/configuration According to this link \nA is wrong as correct plugin name is filter_record_transformer and not filter-record-transformer \nB is Correct as \"The fluent-plugin-record-reformer output plugin provides functionality similar to the filter_record_transformer filter plugin, except that it also allows you to modify log tags. More resource usage is expected with this plugin: each time a log tag is updated, it generates a new log entry with the new tag.\"",
+            "upvote_count": "2",
+            "timestamp": "1686389940.0",
+            "poster": "esandips"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nA is correct",
+            "comment_id": "576359",
+            "timestamp": "1679938020.0",
+            "poster": "maddy94"
+          },
+          {
+            "upvote_count": "4",
+            "content": "It's B. \nhttps://cloud.google.com/logging/docs/agent/logging/configuration#cloud-fluentd-config: is filter_record_transformer not filter-record-transformer. fluent-plugin-record-reformer is the right name",
+            "comment_id": "564166",
+            "comments": [
+              {
+                "content": "That is right , Both options does the job , however filter_record_transformer is the correct name. not filter-record-transformer",
+                "comment_id": "588391",
+                "upvote_count": "2",
+                "timestamp": "1681951740.0",
+                "poster": "Sreedharveluru"
+              }
+            ],
+            "timestamp": "1678380000.0",
+            "poster": "ric79"
+          },
+          {
+            "timestamp": "1674199440.0",
+            "poster": "Sekierer",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nA is correct",
+            "comment_id": "528221"
+          },
+          {
+            "timestamp": "1667628780.0",
+            "poster": "MBA_1",
+            "upvote_count": "3",
+            "content": "Yes, its A and not B as fluent-plugin-google-cloud from https://cloud.google.com/logging/docs/agent/logging/configuration#cloud-fluentd-config\n\n\nBesides the list of default logs that the Logging agent streams by default, you can customize the Logging agent to send additional logs to Logging or to adjust agent settings by adding input configurations.\n\nThe configuration definitions in these sections apply to the fluent-plugin-google-cloud output plugin only and specify how logs are transformed and ingested into Cloud Logging.",
+            "comment_id": "472902"
+          },
+          {
+            "timestamp": "1667125500.0",
+            "poster": "giammydell",
+            "comment_id": "470150",
+            "content": "I think A because The fluent-plugin-record-reformer output plugin provides functionality similar to the filter_record_transformer filter plugin, except that it also allows you to modify log tags",
+            "upvote_count": "3"
+          }
+        ],
+        "answer": "A",
+        "choices": {
+          "C": "Wait for the application developers to patch the application, and then verify that the log entries are no longer exposing PII.",
+          "D": "Stage log entries to Cloud Storage, and then trigger a Cloud Function to remove the fields and write the entries to Stackdriver via the Stackdriver Logging API.",
+          "B": "Use the fluent-plugin-record-reformer Fluentd output plugin to remove the fields from the log entries in flight.",
+          "A": "Use the filter-record-transformer Fluentd filter plugin to remove the fields from the log entries in flight."
+        },
+        "answer_images": [],
+        "topic": "1",
+        "url": "https://www.examtopics.com/discussions/google/view/65112-exam-professional-cloud-devops-engineer-topic-1-question-78/",
+        "question_images": [],
+        "isMC": true,
+        "answer_description": "",
+        "question_text": "You are running an application on Compute Engine and collecting logs through Stackdriver. You discover that some personally identifiable information (PII) is leaking into certain log entry fields. You want to prevent these fields from being written in new log entries as quickly as possible. What should you do?"
+      },
+      {
+        "id": "TysjbQKAJF636UpH0xlQ",
+        "answer_ET": "B",
+        "exam_id": 7,
+        "discussion": [
+          {
+            "upvote_count": "7",
+            "comment_id": "534951",
+            "content": "Will go with B",
+            "timestamp": "1674938640.0",
+            "poster": "jagadeeshs"
+          },
+          {
+            "timestamp": "1733147880.0",
+            "poster": "jomonkp",
+            "upvote_count": "2",
+            "comment_id": "1086237",
+            "content": "Selected Answer: B\nOption B"
+          },
+          {
+            "timestamp": "1705364580.0",
+            "poster": "JonathanSJ",
+            "comment_id": "777205",
+            "content": "Selected Answer: B\nB. Focus on identifying the contributing causes of the incident rather than the individual responsible for the cause.\n\nAccording to Site Reliability Engineering (SRE) practices, the goal of a post-mortem is to identify the underlying causes of the incident in order to take steps to prevent it from happening again in the future. This involves looking for patterns and issues in the system rather than looking for a specific person to blame. It's important to have a focus on learning and continuous improvement, rather than assigning blame.",
+            "upvote_count": "3"
+          },
+          {
+            "timestamp": "1701944580.0",
+            "poster": "WhyIronMan",
+            "comment_id": "737729",
+            "content": "Selected Answer: B\nB) Makes sense",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1698088920.0",
+            "poster": "ssmb",
+            "upvote_count": "1",
+            "content": "B is the correct answer.",
+            "comment_id": "702423"
+          },
+          {
+            "comment_id": "701980",
+            "content": "Selected Answer: B\nB is the answer.",
+            "upvote_count": "1",
+            "timestamp": "1698045960.0",
+            "poster": "zellck"
+          },
+          {
+            "timestamp": "1692065580.0",
+            "poster": "dobby_elf",
+            "upvote_count": "2",
+            "comment_id": "646984",
+            "content": "Selected Answer: B\nB is correct BBB"
+          },
+          {
+            "content": "B is correct",
+            "comment_id": "528265",
+            "upvote_count": "1",
+            "timestamp": "1674204180.0",
+            "poster": "Sekierer"
+          },
+          {
+            "timestamp": "1669116120.0",
+            "poster": "arunraveendran",
+            "upvote_count": "4",
+            "content": "Ans: B",
+            "comment_id": "484119"
+          },
+          {
+            "timestamp": "1668243420.0",
+            "poster": "sindra",
+            "upvote_count": "2",
+            "content": "Agreed B",
+            "comment_id": "476811"
+          },
+          {
+            "upvote_count": "3",
+            "content": "Ans: B",
+            "comment_id": "475755",
+            "timestamp": "1668109020.0",
+            "poster": "Alaaelanwr"
+          },
+          {
+            "timestamp": "1667143680.0",
+            "poster": "sindra",
+            "upvote_count": "2",
+            "comment_id": "470249",
+            "content": "Confirm B"
+          },
+          {
+            "timestamp": "1667126040.0",
+            "poster": "giammydell",
+            "upvote_count": "2",
+            "content": "Ans B, yes",
+            "comment_id": "470154"
+          },
+          {
+            "timestamp": "1666954680.0",
+            "poster": "TNT87",
+            "comment_id": "469196",
+            "content": "Ans B,yes",
+            "upvote_count": "3"
+          }
+        ],
+        "answer": "B",
+        "answers_community": [
+          "B (100%)"
+        ],
+        "unix_timestamp": 1635418680,
+        "timestamp": "2021-10-28 12:58:00",
+        "question_id": 180,
+        "answer_description": "",
+        "question_text": "You support a service that recently had an outage. The outage was caused by a new release that exhausted the service memory resources. You rolled back the release successfully to mitigate the impact on users. You are now in charge of the post-mortem for the outage. You want to follow Site Reliability Engineering practices when developing the post-mortem. What should you do?",
+        "topic": "1",
+        "choices": {
+          "D": "Use the Git history to find the related code commit. Prevent the engineer who made that commit from working on production services.",
+          "C": "Plan individual meetings with all the engineers involved. Determine who approved and pushed the new release to production.",
+          "A": "Focus on developing new features rather than avoiding the outages from recurring.",
+          "B": "Focus on identifying the contributing causes of the incident rather than the individual responsible for the cause."
+        },
+        "answer_images": [],
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/65005-exam-professional-cloud-devops-engineer-topic-1-question-79/",
+        "isMC": true
+      }
+    ],
+    "exam": {
+      "name": "Professional Cloud DevOps Engineer",
+      "provider": "Google",
+      "lastUpdated": "05 Aug 2025",
+      "id": 7,
+      "isBeta": false,
+      "isMCOnly": true,
+      "numberOfQuestions": 202,
+      "isImplemented": true
+    },
+    "currentPage": 36
+  },
+  "__N_SSP": true
+}

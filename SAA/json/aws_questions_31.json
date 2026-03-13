@@ -1,0 +1,1345 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "Z0T6gP8OmTT62T4JQRnc",
+        "url": "https://www.examtopics.com/discussions/amazon/view/95040-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "discussion": [
+          {
+            "comment_id": "775965",
+            "timestamp": "1689365220.0",
+            "content": "Selected Answer: B\nStep 1: S3 inventory to get object list\nStep 2 (If needed): Use S3 Select to filter\nStep 3: S3 object operations to encrypt the unencrypted objects.\n\nOn the going object use default encryption.",
+            "upvote_count": "17",
+            "poster": "Parsons",
+            "comments": [
+              {
+                "comment_id": "775970",
+                "timestamp": "1689365640.0",
+                "content": "Useful ref link: https://aws.amazon.com/blogs/storage/encrypting-objects-with-amazon-s3-batch-operations/",
+                "poster": "Parsons",
+                "upvote_count": "10"
+              }
+            ]
+          },
+          {
+            "comment_id": "936385",
+            "timestamp": "1703761440.0",
+            "upvote_count": "15",
+            "poster": "cookieMr",
+            "content": "Selected Answer: B\nBy enabling default encryption settings on the S3, all newly added objects will be automatically encrypted. To encrypt the existing objects, the S3 Inventory feature can be used to generate a list of unencrypted objects. Then, an S3 Batch Operations job can be executed to copy those objects while applying encryption.\n\nA. This solution involves creating a new S3 and manually downloading and uploading all existing objects. It requires significant effort and time to transfer millions of objects, making it a less efficient solution.\n\nC. While enabling SSE with AWS KMS is a valid approach to encrypt objects in an S3, it does not address the requirement of encrypting existing objects. It only applies encryption to new objects added to the bucket.\n\nD. Manually modifying each object in the S3 to apply default encryption settings is a labor-intensive and error-prone process. It would require individually selecting and modifying each unencrypted object, which is impractical for a large number of objects."
+          },
+          {
+            "upvote_count": "1",
+            "poster": "iamroyalty_k",
+            "content": "Selected Answer: B\nOption B uses AWS tools like S3 Default Encryption, Inventory, and Batch Operations to enable encryption for both existing and future objects with minimal effort and automation, making it the best solution.\n\nWhy not the other options?\nA. Create a new S3 bucket and migrate objects:\nThis involves downloading and re-uploading all objects, which is highly manual, time-consuming, and prone to errors. It also incurs additional data transfer costs.\n\nC. Use SSE-KMS and turn on versioning:\nWhile enabling SSE-KMS for future objects is valid, this does not encrypt the existing objects unless explicitly copied or rewritten, requiring additional manual effort.\n\nD. Browse and modify objects manually:\nManually selecting and encrypting each object is impractical for a bucket with millions of objects, as it is labor-intensive and time-consuming.",
+            "comment_id": "1347100",
+            "timestamp": "1737923100.0"
+          },
+          {
+            "comment_id": "1220310",
+            "timestamp": "1732809300.0",
+            "upvote_count": "4",
+            "poster": "lofzee",
+            "content": "Selected Answer: B\nto be fair all these options take a hell a lot of work to do but i think the least amount of effort is B.\nhttps://aws.amazon.com/blogs/storage/encrypting-objects-with-amazon-s3-batch-operations/"
+          },
+          {
+            "comment_id": "1106836",
+            "timestamp": "1719487200.0",
+            "poster": "pentium75",
+            "upvote_count": "3",
+            "content": "Selected Answer: B\nA - Extreme amount of effort\nB - Should work\nC - SSE-KMS is not \"least amount of effort\" compared to SSE-S3; Turning versioning is not required to achieve the result but on the contrary, it will cause the non-encrypted files to remain as old versions even if you encrypt them in the future.\nD - Even more effort as A",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "poster": "foha2012",
+                "content": "B doesnt look like least amount of effort",
+                "comment_id": "1128025",
+                "timestamp": "1721577120.0"
+              },
+              {
+                "comment_id": "1128024",
+                "timestamp": "1721576820.0",
+                "poster": "foha2012",
+                "upvote_count": "2",
+                "content": ".csv for millions of objects ?? C looks simpler."
+              }
+            ]
+          },
+          {
+            "content": "Selected Answer: B\nB...\n\nhttps://catalog.us-east-1.prod.workshops.aws/workshops/05f16f1a-0bbf-45a7-a304-4fcd7fca3d1f/en-US/s3-track/module-2\n\n\nYou're welcome",
+            "upvote_count": "4",
+            "poster": "CapJackSparrow",
+            "comment_id": "839054",
+            "timestamp": "1694703360.0"
+          },
+          {
+            "comment_id": "808673",
+            "timestamp": "1692030120.0",
+            "content": "Selected Answer: B\nAmazon S3 now configures default encryption on all existing unencrypted buckets to apply server-side encryption with S3 managed keys (SSE-S3) as the base level of encryption for new objects uploaded to these buckets. Objects that are already in an existing unencrypted bucket won't be automatically encrypted.\nhttps://docs.aws.amazon.com/AmazonS3/latest/userguide/default-encryption-faq.html",
+            "upvote_count": "4",
+            "poster": "bdp123"
+          },
+          {
+            "comment_id": "808149",
+            "timestamp": "1691987700.0",
+            "content": "Selected Answer: B\nhttps://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-copy-example-bucket-key.html",
+            "upvote_count": "2",
+            "poster": "Yelizaveta"
+          },
+          {
+            "content": "Selected Answer: B\nB is the correct answer",
+            "poster": "aakashkumar1999",
+            "upvote_count": "2",
+            "comment_id": "797700",
+            "timestamp": "1691127060.0"
+          },
+          {
+            "content": "Selected Answer: B\nB 100%\nhttps://spin.atomicobject.com/2020/09/15/aws-s3-encrypt-existing-objects/",
+            "poster": "Val182",
+            "upvote_count": "2",
+            "comment_id": "796928",
+            "timestamp": "1691047200.0"
+          },
+          {
+            "comments": [
+              {
+                "content": "Downloading and uploading \"millions of objects\" is surely not \"least amount of effort\", thus does not meet the requirements.",
+                "poster": "pentium75",
+                "upvote_count": "2",
+                "comment_id": "1106820",
+                "timestamp": "1719486780.0"
+              }
+            ],
+            "content": "Selected Answer: A\nWhy is no one discussing A ? I think A can also achieve the required results. B is the most appropriate answer though.",
+            "upvote_count": "1",
+            "poster": "LuckyAro",
+            "comment_id": "791200",
+            "timestamp": "1690579920.0"
+          },
+          {
+            "comment_id": "785642",
+            "timestamp": "1690124880.0",
+            "comments": [
+              {
+                "comment_id": "785644",
+                "timestamp": "1690124880.0",
+                "content": "Versioning:\n\nWhen you overwrite an S3 object, it results in a new object version in the bucket. However, this will not remove the old unencrypted versions of the object. If you do not delete the old version of your newly encrypted objects, you will be charged for the storage of both versions of the objects. \n\nS3 Lifecycle \n\nIf you want to remove these unencrypted versions, use S3 Lifecycle to expire previous versions of objects. When you add a Lifecycle configuration to a bucket, the configuration rules apply to both existing objects and objects added later. C is missing this step, which I believe is what makes B the better choice. B includes the functionality of encrypting the old unencrypted objects via Batch Operations, whereas, Versioning does not address the old unencrypted objects.",
+                "upvote_count": "2",
+                "poster": "Training4aBetterLife"
+              }
+            ],
+            "poster": "Training4aBetterLife",
+            "upvote_count": "4",
+            "content": "Selected Answer: B\nS3 provides a single control to automatically encrypt all new objects in a bucket with SSE-S3 or SSE-KMS. Unfortunately, these controls only affect new objects. If your bucket already contains millions of unencrypted objects, then turning on automatic encryption does not make your bucket secure as the unencrypted objects remain.\n\nFor S3 buckets with a large number of objects (millions to billions), use Amazon S3 Inventory to get a list of the unencrypted objects, and Amazon S3 Batch Operations to encrypt the large number of old, unencrypted files."
+          },
+          {
+            "comment_id": "785636",
+            "timestamp": "1690124760.0",
+            "comments": [
+              {
+                "content": "Versioning:\n\nWhen you overwrite an S3 object, it results in a new object version in the bucket. However, this will not remove the old unencrypted versions of the object. If you do not delete the old version of your newly encrypted objects, you will be charged for the storage of both versions of the objects. \n\nS3 Lifecycle \n\nIf you want to remove these unencrypted versions, use S3 Lifecycle to expire previous versions of objects. When you add a Lifecycle configuration to a bucket, the configuration rules apply to both existing objects and objects added later. C is missing this step, which I believe is what makes B the better choice. B includes the functionality of encrypting the old unencrypted objects via Batch Operations, whereas, Versioning does not address the old unencrypted objects.",
+                "poster": "Training4aBetterLife",
+                "upvote_count": "1",
+                "comments": [
+                  {
+                    "comment_id": "785646",
+                    "timestamp": "1690124940.0",
+                    "content": "Please remove duplicate response as I was meaning to submit a voting comment.",
+                    "poster": "Training4aBetterLife",
+                    "upvote_count": "1"
+                  }
+                ],
+                "comment_id": "785637",
+                "timestamp": "1690124760.0"
+              }
+            ],
+            "content": "S3 provides a single control to automatically encrypt all new objects in a bucket with SSE-S3 or SSE-KMS. Unfortunately, these controls only affect new objects. If your bucket already contains millions of unencrypted objects, then turning on automatic encryption does not make your bucket secure as the unencrypted objects remain. \n\nFor S3 buckets with a large number of objects (millions to billions), use Amazon S3 Inventory to get a list of the unencrypted objects, and Amazon S3 Batch Operations to encrypt the large number of old, unencrypted files.",
+            "poster": "Training4aBetterLife",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "783178",
+            "timestamp": "1689928680.0",
+            "upvote_count": "3",
+            "poster": "John_Zhuang",
+            "content": "Selected Answer: B\nC is wrong. Even though you turn on the SSE-KMS with a new key, the existing objects are still yet to be encrypted. They still need to be manually encrypted by AWS batch",
+            "comments": [
+              {
+                "comment_id": "1106827",
+                "timestamp": "1719486960.0",
+                "content": "And as in C you \"turn on versioning\", the old, unencrypted objects will be kept.",
+                "upvote_count": "2",
+                "poster": "pentium75"
+              }
+            ]
+          },
+          {
+            "poster": "LuckyAro",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nhttps://spin.atomicobject.com/2020/09/15/aws-s3-encrypt-existing-objects/",
+            "comment_id": "779777",
+            "timestamp": "1689663540.0"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "Aninina",
+            "content": "Selected Answer: C\nC is the answer",
+            "comments": [
+              {
+                "comment_id": "1106829",
+                "timestamp": "1719487020.0",
+                "upvote_count": "1",
+                "poster": "pentium75",
+                "content": "Why? This does not include a step to encrypt existing objects, and by turning on versioning you will keep the unencrypted versions forever."
+              }
+            ],
+            "comment_id": "777806",
+            "timestamp": "1689512100.0"
+          },
+          {
+            "comment_id": "777724",
+            "timestamp": "1689507960.0",
+            "content": "Selected Answer: B\nAgree with Parsons",
+            "upvote_count": "2",
+            "poster": "techhb"
+          },
+          {
+            "comments": [
+              {
+                "comment_id": "1106822",
+                "timestamp": "1719486840.0",
+                "poster": "pentium75",
+                "upvote_count": "1",
+                "content": "Huh? \"future encryption of objects = versioning\"??????"
+              }
+            ],
+            "content": "the answer is C\nalso, the questions require future encryption of the objects is the S3 bucket = VERSIONING",
+            "poster": "Lilibell",
+            "upvote_count": "1",
+            "comment_id": "777538",
+            "timestamp": "1689495360.0"
+          },
+          {
+            "comment_id": "776301",
+            "timestamp": "1689404460.0",
+            "comments": [],
+            "poster": "swolfgang",
+            "upvote_count": "1",
+            "content": "Selected Answer: C\ncould not open default encripton for exist bucket,so need to use KMS"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "mhmt4438",
+            "content": "Selected Answer: C\nThe correct answer is C",
+            "comment_id": "775769",
+            "timestamp": "1689347760.0"
+          },
+          {
+            "comment_id": "774528",
+            "timestamp": "1689247560.0",
+            "content": "Selected Answer: C\nhttps://www.examtopics.com/discussions/amazon/view/93042-exam-aws-certified-solutions-architect-associate-saa-c02/",
+            "poster": "Morinator",
+            "upvote_count": "1"
+          }
+        ],
+        "unix_timestamp": 1673616360,
+        "answer_description": "",
+        "answer_images": [],
+        "topic": "1",
+        "answer": "B",
+        "choices": {
+          "D": "Navigate to Amazon S3 in the AWS Management Console. Browse the S3 bucket’s objects. Sort by the encryption field. Select each unencrypted object. Use the Modify button to apply default encryption settings to every unencrypted object in the S3 bucket.",
+          "B": "Turn on the default encryption settings for the S3 bucket. Use the S3 Inventory feature to create a .csv file that lists the unencrypted objects. Run an S3 Batch Operations job that uses the copy command to encrypt those objects.",
+          "A": "Create a new S3 bucket. Turn on the default encryption settings for the new S3 bucket. Download all existing objects to temporary local storage. Upload the objects to the new S3 bucket.",
+          "C": "Create a new encryption key by using AWS Key Management Service (AWS KMS). Change the settings on the S3 bucket to use server-side encryption with AWS KMS managed encryption keys (SSE-KMS). Turn on versioning for the S3 bucket."
+        },
+        "answer_ET": "B",
+        "timestamp": "2023-01-13 14:26:00",
+        "exam_id": 32,
+        "question_text": "A company has a serverless website with millions of objects in an Amazon S3 bucket. The company uses the S3 bucket as the origin for an Amazon CloudFront distribution. The company did not set encryption on the S3 bucket before the objects were loaded. A solutions architect needs to enable encryption for all existing objects and for all objects that are added to the S3 bucket in the future.\n\nWhich solution will meet these requirements with the LEAST amount of effort?",
+        "question_id": 151,
+        "isMC": true,
+        "answers_community": [
+          "B (92%)",
+          "7%"
+        ],
+        "question_images": []
+      },
+      {
+        "id": "c0ekPtzYAH0dUi3YAKt1",
+        "discussion": [
+          {
+            "content": "Selected Answer: A\nA is correct.\n- \"The solution does not need to handle the load when the primary infrastructure is healthy.\" => Should use Route 53 Active-Passive ==> Exclude B, C\n- D is incorrect because \"Create an Aurora second primary instance in the second Region.\", we need to create an Aurora Replica enough.",
+            "upvote_count": "31",
+            "poster": "Parsons",
+            "comments": [
+              {
+                "poster": "Parsons",
+                "upvote_count": "6",
+                "content": "Ref link: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-types.html",
+                "comment_id": "775974",
+                "timestamp": "1673735040.0"
+              }
+            ],
+            "comment_id": "775973",
+            "timestamp": "1673735040.0"
+          },
+          {
+            "poster": "diabloexodia",
+            "upvote_count": "24",
+            "content": "Selected Answer: A\nAnything that is not instant recovery is active - passive.\nIn active -passive we have :\n1. Aws Backup(least op overhead) - RTO/RPO = hours\n2. Pilot Light ( Basic Infra is already deployed, but needs to be fully implemented) -RTO/RPO = 10's of minutes.\n3. Warm Standby- (Basic infra + runs small loads ( might need to add auto scaling) -RTO/RPO= minutes \n4. ( ACTIVE -ACTIVE ) : Multi AZ option : instant \n\nhere we can tolerate 30 mins \nhence B,D are incorrect. AWS backup is in hours, hence D is incorrect . \ntherefore A",
+            "comments": [
+              {
+                "comment_id": "1115661",
+                "timestamp": "1704618180.0",
+                "upvote_count": "2",
+                "poster": "pentium75",
+                "content": "A does not create the infrastructure in the DR region though."
+              }
+            ],
+            "comment_id": "956590",
+            "timestamp": "1689768240.0"
+          },
+          {
+            "comment_id": "1567382",
+            "timestamp": "1746697680.0",
+            "upvote_count": "1",
+            "poster": "bora4motion",
+            "content": "Selected Answer: A\nA seems logic to me. D seems legit as well but it does not guarantee everything will be live in 30 minutes."
+          },
+          {
+            "upvote_count": "2",
+            "poster": "FlyingHawk",
+            "content": "Selected Answer: A\nThe Aurora Global Database would be ideal for a production system requiring near-instantaneous failover, however, it was not in the options. Since the option D may not meet the 30-minute tolerance, I choose option A- Aurora Replica-based disaster recovery although replication is more designed for reading traffic, it can still be used for failover based on this doc https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html.",
+            "comment_id": "1317923",
+            "timestamp": "1732599840.0"
+          },
+          {
+            "content": "Selected Answer: D\nD is right",
+            "upvote_count": "1",
+            "poster": "ensbrvsnss",
+            "comment_id": "1271491",
+            "timestamp": "1724464500.0"
+          },
+          {
+            "comment_id": "1244677",
+            "timestamp": "1720499160.0",
+            "content": "Selected Answer: D\nconfused with A and D but D looks more promising when it says doesn't need to handle the load when primary infrastructure is healthy",
+            "poster": "jatric",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "lofzee",
+            "content": "Selected Answer: D\nI went for D as the wording of A is weird....\nD seems most plausible",
+            "comment_id": "1220315",
+            "timestamp": "1716905040.0"
+          },
+          {
+            "comment_id": "1215579",
+            "timestamp": "1716367200.0",
+            "content": "A\nFor those you are choosing D, I have a question for you. How do you guarantee the provisioning of resources will take less than 30 min through AWS Backup?",
+            "upvote_count": "3",
+            "poster": "Jazz888"
+          },
+          {
+            "comment_id": "1207011",
+            "timestamp": "1714933560.0",
+            "content": "By excluding other options you can choose A but this option is incomplete as it doesn't mention deploying/recovering the application in secondary region.",
+            "poster": "ManikRoy",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "1148095",
+            "timestamp": "1707740760.0",
+            "content": "A is perfect - Active-Passive Failover: Use this failover configuration when you want a primary group of resources to be available the majority of the time and you want a secondary group of resources to be on standby in case all of the primary resources become unavailable.",
+            "poster": "MrPCarrot",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "1148086",
+            "timestamp": "1707740400.0",
+            "content": "A is perfect",
+            "poster": "MrPCarrot",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Selected Answer: A\nHere's why the other options aren't as suitable:\n\nB. Active-active failover: Incur higher costs due to running both infrastructures simultaneously and introduces complexity in managing traffic distribution.\nC. Restoring from snapshot: Could take longer than 30 minutes to recover, exceeding the company's downtime tolerance.\nD. AWS Backup: Dependent on backup and restore times, potentially exceeding the 30-minute recovery window.",
+            "poster": "farnamjam",
+            "upvote_count": "2",
+            "comment_id": "1126507",
+            "timestamp": "1705648920.0"
+          },
+          {
+            "comment_id": "1220320",
+            "timestamp": "1716905220.0",
+            "content": "the question doesnt state Aurora MySQL but you can set up cross-region replicas for Aurora MySQL, but not PostgreSQL. the question only says Amazon Aurora, so its left a bit open as Aurora is either MySql or PostgreSQL. this is without using Global Database.\ntbh i think this question and answers are well off... it is a dump after all.",
+            "poster": "lofzee",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "1111277",
+            "timestamp": "1704120720.0",
+            "upvote_count": "4",
+            "poster": "awsgeek75",
+            "content": "Selected Answer: D\nI agreed with D as the requirements of 30 min downtime and potential data loss and no load consideration when primary instance is healthy. It makes D more feasible than A. Aurora-Replica is normally used for active-active failovers. Be frugal!"
+          },
+          {
+            "content": "If this is the quality of the questions in exam, then we are all screwed! I don't think any options are correct. A proabably the most correct, but a big flaw. \"Deploy the application with the required infrastructure elements in place.\" Deploy to where? Fair enough if you assume another region/AZ, but it's not stated and only Aurora replica is mentioned, not the Web/app servers etc.",
+            "poster": "Jeffab",
+            "upvote_count": "13",
+            "comments": [
+              {
+                "comment_id": "1124970",
+                "timestamp": "1705495680.0",
+                "upvote_count": "2",
+                "poster": "awsgeek75",
+                "content": "I really hope the language is better in the exams. Option A is like \"do what it takes it to make the solution work\".... well then by default it is right until the second part makes it wrong. smh!"
+              }
+            ],
+            "comment_id": "1055110",
+            "timestamp": "1698381720.0"
+          },
+          {
+            "content": "Selected Answer: A\n'Can tolerate up to 30 minutes of downtime and potential data loss' rules out any option with 'active-active'. Leaves D and A. D is convoluted. Leaving A.",
+            "upvote_count": "6",
+            "poster": "TariqKipkemei",
+            "comment_id": "1011962",
+            "timestamp": "1695189960.0"
+          },
+          {
+            "comment_id": "936393",
+            "timestamp": "1687943280.0",
+            "upvote_count": "3",
+            "poster": "cookieMr",
+            "content": "Selected Answer: A\nA. involves deploying the application and infrastructure elements in the primary Region. An Aurora Replica is created in a second Region to serve as the standby database. Route 53 is configured with active-passive failover, directing traffic to the primary Region by default. In the event of a disaster, Route 53 can automatically redirect traffic to the standby Region, minimizing downtime. Data loss may occur up to the point of the last replication to the standby Region, which can be within the defined tolerance of 30 minutes.\n\nOption B, is not necessary in this case as the solution does not need to handle the load when the primary infrastructure is healthy, and it may involve higher complexity and costs.\n\nOption C, may introduce additional complexity and potential data loss, as the standby database might not be up-to-date with the primary database.\n\nOption D, may be suitable for backup and recovery scenarios but may not provide the required failover and downtime tolerance specified in the requirements."
+          },
+          {
+            "content": "Selected Answer: D\nI vote D, because option A is not highly available. In option A, you can't configure active-passive failover because you haven't created a backup infrastructure.",
+            "upvote_count": "2",
+            "poster": "antropaws",
+            "comment_id": "915099",
+            "timestamp": "1685944620.0"
+          },
+          {
+            "comment_id": "856499",
+            "timestamp": "1680224460.0",
+            "content": "Selected Answer: A\nIt is a cross region DR strategy. You need a read replica and Application in another region to have a realistic DR option. The read replica will take few minutes to to promoted/Active and the application is available. Option D lacks clarity on application and Backups can take time to restore.",
+            "poster": "kraken21",
+            "upvote_count": "3"
+          },
+          {
+            "content": "Selected Answer: A\nDepending on the Regions involved and the amount of data to be copied, a cross-Region snapshot copy can take hours to complete and will be a factor to consider for the RPO requirements. You need to take this into account when you estimate the RPO of this DR strategy.\n\nIf you have strict RTO and RPO requirements, you should consider a different DR strategy, such as Amazon Aurora Global Database .\nhttps://aws.amazon.com/blogs/database/cost-effective-disaster-recovery-for-amazon-aurora-databases-using-aws-backup/",
+            "upvote_count": "2",
+            "poster": "Yelizaveta",
+            "comment_id": "808167",
+            "timestamp": "1676358720.0"
+          },
+          {
+            "comment_id": "801968",
+            "timestamp": "1675857300.0",
+            "comments": [
+              {
+                "comments": [
+                  {
+                    "comment_id": "827591",
+                    "timestamp": "1677808020.0",
+                    "content": "I will Vote B and i initially thought it Pilot Light however after 2nd read, it seem it more like warm standby. Option D looks more like back up and Restore strategy and it will take more than 30 minutes to get it done. C is wrong, snapshot takes longer time to restore",
+                    "upvote_count": "1",
+                    "poster": "Bofi",
+                    "comments": [
+                      {
+                        "comment_id": "828517",
+                        "timestamp": "1677897180.0",
+                        "upvote_count": "2",
+                        "poster": "ChrisG1454",
+                        "content": "The key sentence is \n\"a disaster recovery solution and can tolerate up to 30 minutes of downtime and potential data loss\"\nTake a look at the visualization in the URL provided. Pilot light = 30 minutes."
+                      }
+                    ]
+                  }
+                ],
+                "poster": "ChrisG1454",
+                "upvote_count": "2",
+                "content": "Consider Answer B.\nIt is suggesting a Pilot Light DR strategy.\nhttps://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+                "comment_id": "811661",
+                "timestamp": "1676624280.0"
+              }
+            ],
+            "poster": "JiyuKim",
+            "upvote_count": "4",
+            "content": "Selected Answer: D\nThe solution does not need to handle the load when the primary infrastructure is healthy. -> Amazon Route 53 active-passive failover -> A,D\nThe company can tolerate up to 30 minutes of downtime and potential data loss -> backup -> D\nyou don't have to use read replicas if you can tolerate downtime and data loss."
+          },
+          {
+            "comment_id": "797702",
+            "timestamp": "1675496100.0",
+            "upvote_count": "10",
+            "poster": "aakashkumar1999",
+            "content": "Selected Answer: D\nI am confused within A and D but I think D is the answer because this seems to be a cost related problem, a replica is kind of a standby and you can promote to be the main db anytime without any much downtime, but here it says it can withstand 30 mins of downtime so we can just keep a backup of the instance and then create a DB whenever required from the backup, hence less cost"
+          },
+          {
+            "content": "Selected Answer: A\nA is correct",
+            "poster": "Aninina",
+            "upvote_count": "1",
+            "comment_id": "777808",
+            "timestamp": "1673880960.0"
+          },
+          {
+            "comment_id": "776022",
+            "timestamp": "1673738940.0",
+            "upvote_count": "1",
+            "poster": "gunmin",
+            "content": "Selected Answer: A\naaaaaaaa"
+          },
+          {
+            "comment_id": "775779",
+            "timestamp": "1673717220.0",
+            "upvote_count": "1",
+            "poster": "mhmt4438",
+            "content": "Selected Answer: A\nanswer is d"
+          },
+          {
+            "poster": "alanp",
+            "upvote_count": "1",
+            "content": "Ans is A",
+            "comment_id": "774593",
+            "timestamp": "1673621340.0"
+          },
+          {
+            "comment_id": "774356",
+            "timestamp": "1673607660.0",
+            "upvote_count": "1",
+            "poster": "bamishr",
+            "content": "Selected Answer: A\nA is correct answer.\nhttps://www.examtopics.com/discussions/amazon/view/81439-exam-aws-certified-solutions-architect-associate-saa-c02/"
+          },
+          {
+            "content": "Selected Answer: D\nhttps://www.examtopics.com/discussions/amazon/view/81439-exam-aws-certified-solutions-architect-associate-saa-c02/",
+            "upvote_count": "1",
+            "poster": "bamishr",
+            "comment_id": "774353",
+            "timestamp": "1673607600.0"
+          }
+        ],
+        "url": "https://www.examtopics.com/discussions/amazon/view/95015-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer_description": "",
+        "unix_timestamp": 1673564400,
+        "topic": "1",
+        "answer": "A",
+        "choices": {
+          "A": "Deploy the application with the required infrastructure elements in place. Use Amazon Route 53 to configure active-passive failover. Create an Aurora Replica in a second AWS Region.",
+          "C": "Replicate the primary infrastructure in a second AWS Region. Use Amazon Route 53 to configure active-active failover. Create an Aurora database that is restored from the latest snapshot.",
+          "B": "Host a scaled-down deployment of the application in a second AWS Region. Use Amazon Route 53 to configure active-active failover. Create an Aurora Replica in the second Region.",
+          "D": "Back up data with AWS Backup. Use the backup to create the required infrastructure in a second AWS Region. Use Amazon Route 53 to configure active-passive failover. Create an Aurora second primary instance in the second Region."
+        },
+        "answer_images": [],
+        "answer_ET": "A",
+        "question_text": "A company runs a global web application on Amazon EC2 instances behind an Application Load Balancer. The application stores data in Amazon Aurora. The company needs to create a disaster recovery solution and can tolerate up to 30 minutes of downtime and potential data loss. The solution does not need to handle the load when the primary infrastructure is healthy.\n\nWhat should a solutions architect do to meet these requirements?",
+        "timestamp": "2023-01-13 00:00:00",
+        "exam_id": 32,
+        "question_id": 152,
+        "isMC": true,
+        "answers_community": [
+          "A (72%)",
+          "D (28%)"
+        ],
+        "question_images": []
+      },
+      {
+        "id": "rtG5ESuqLfrOY6GS8Eoj",
+        "question_id": 153,
+        "isMC": true,
+        "answers_community": [
+          "AE (74%)",
+          "13%",
+          "8%"
+        ],
+        "question_images": [],
+        "timestamp": "2023-01-13 15:50:00",
+        "exam_id": 32,
+        "question_text": "A company has a web server running on an Amazon EC2 instance in a public subnet with an Elastic IP address. The default security group is assigned to the EC2 instance. The default network ACL has been modified to block all traffic. A solutions architect needs to make the web server accessible from everywhere on port 443.\n\nWhich combination of steps will accomplish this task? (Choose two.)",
+        "answer_images": [],
+        "topic": "1",
+        "answer": "AE",
+        "choices": {
+          "B": "Create a security group with a rule to allow TCP port 443 to destination 0.0.0.0/0.",
+          "D": "Update the network ACL to allow inbound/outbound TCP port 443 from source 0.0.0.0/0 and to destination 0.0.0.0/0.",
+          "C": "Update the network ACL to allow TCP port 443 from source 0.0.0.0/0.",
+          "E": "Update the network ACL to allow inbound TCP port 443 from source 0.0.0.0/0 and outbound TCP port 32768-65535 to destination 0.0.0.0/0.",
+          "A": "Create a security group with a rule to allow TCP port 443 from source 0.0.0.0/0."
+        },
+        "answer_ET": "AE",
+        "url": "https://www.examtopics.com/discussions/amazon/view/95056-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "discussion": [
+          {
+            "comments": [
+              {
+                "content": "What is the main reason that you are using the TCP port 32768-65535> In the question, it doesn't ask you any requirement about it.",
+                "upvote_count": "5",
+                "poster": "oguzbeliren",
+                "comment_id": "971235",
+                "timestamp": "1691075580.0"
+              },
+              {
+                "comment_id": "1009291",
+                "timestamp": "1694895180.0",
+                "content": "i Think AD because acl is stateless we must open the port outbound and inbound , in option c we only open 443 on inbound",
+                "poster": "MohammadTofic8787",
+                "upvote_count": "3",
+                "comments": [
+                  {
+                    "upvote_count": "1",
+                    "poster": "bora4motion",
+                    "content": "with d you only alow replies using port 443 which is wrong.",
+                    "comment_id": "1567383",
+                    "timestamp": "1746698220.0"
+                  }
+                ]
+              },
+              {
+                "upvote_count": "3",
+                "poster": "MohammadTofic8787",
+                "content": "i Think AD because acl is stateless we must open the port outbound and inbound , in option E we only open 443 on inbound",
+                "comment_id": "1009293",
+                "timestamp": "1694895360.0"
+              }
+            ],
+            "content": "Selected Answer: AE\nA, E is perfect the combination. To be more precise, We should add outbound with \"outbound TCP port 32768-65535 to destination 0.0.0.0/0.\" as an ephemeral port due to the stateless of NACL.",
+            "upvote_count": "20",
+            "poster": "Parsons",
+            "comment_id": "775975",
+            "timestamp": "1673735280.0"
+          },
+          {
+            "comment_id": "1106849",
+            "timestamp": "1703684400.0",
+            "content": "Selected Answer: E\nFor me it's grammatically unclear whether \"port 443\" and \"port 32768-65535\" in answers D and E are referring to the source or destination ports of the outbound traffic. If source ports then it would be D. If destination ports (which seems more likely) then it's E.\n\n\"On Windows, the ephemeral port range is usually from 49152 to 65535.\nOn Linux, it is often from 32768 to 61000.\"\n\nThus 32768-65535 would cover both Windows and Linux.",
+            "poster": "pentium75",
+            "upvote_count": "10"
+          },
+          {
+            "comments": [
+              {
+                "upvote_count": "1",
+                "poster": "bora4motion",
+                "content": "D is wrong: when the ec2 replies back it will use a random port not the same port (443) for the incoming traffic. AE.",
+                "comment_id": "1567384",
+                "timestamp": "1746698340.0"
+              }
+            ],
+            "content": "Selected Answer: AD\nOption A: Creating a security group that allows inbound traffic on TCP port 443 from all sources (0.0.0.0/0) ensures that the web server can accept incoming HTTPS requests.\n\nOption D: Updating the network ACL to allow inbound traffic on TCP port 443 from all sources (0.0.0.0/0) allows the requests to reach the EC2 instance. Additionally, it is necessary to allow outbound traffic on TCP port 443 to enable responses to clients, which is crucial for HTTPS communication.",
+            "poster": "Omariox",
+            "upvote_count": "3",
+            "comment_id": "1293418",
+            "timestamp": "1728121740.0"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "srinibas.velumuri",
+            "content": "Higher priority NACL to allow inbound and outbound traffic on 443 with take the precedence over default blocked NACL",
+            "comment_id": "1285667",
+            "timestamp": "1726652940.0"
+          },
+          {
+            "poster": "ChinthaGurumurthi",
+            "upvote_count": "1",
+            "content": "Selected Answer: AD\nAD\nHow can E be the answer. How can we assure that the port range is definitely from the given port range in the option E?",
+            "comment_id": "1253796",
+            "timestamp": "1721754360.0"
+          },
+          {
+            "poster": "lofzee",
+            "upvote_count": "4",
+            "content": "Selected Answer: AE\nSecurity group only needs inbound rules.\nACL needs inbound and outbound.. Outbound traffic is going to be dynamic ports. Answer is A and E",
+            "comment_id": "1220322",
+            "timestamp": "1716905460.0"
+          },
+          {
+            "comment_id": "1168472",
+            "timestamp": "1709859960.0",
+            "upvote_count": "2",
+            "poster": "sidharthwader",
+            "content": "AE \n\nSecurity group is a stateful resource and can understand to allow traffic from source 0.0.0.0/0 with port 443 but ACL is stateless so traffic that is allowed inside the network we must configure the same to go outside the network as well."
+          },
+          {
+            "upvote_count": "6",
+            "poster": "awsgeek75",
+            "content": "Selected Answer: AE\nhttps://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html#nacl-basics\n\"NACLs are stateless, which means that information about previously sent or received traffic is not saved. If, for example, you create a NACL rule to allow specific inbound traffic to a subnet, responses to that traffic are not automatically allowed. This is in contrast to how security groups work. Security groups are stateful, which means that information about previously sent or received traffic is saved. If, for example, a security group allows inbound traffic to an EC2 instance, responses are automatically allowed regardless of outbound security group rules.\"\nA fulfils the security group requirement\nE is the only option that explicitly covers outbound traffic and ports. \nD covers outbound destination but given that all traffic is blocked (as per the question) this won't work",
+            "comment_id": "1111285",
+            "timestamp": "1704121260.0"
+          },
+          {
+            "comments": [
+              {
+                "upvote_count": "2",
+                "poster": "pentium75",
+                "content": "But NACLs are stateless.\"The default network ACL has been modified to block all traffic\"; if you don't allow any outbound traffic then the web server won't be able to reply to clients.",
+                "comment_id": "1106842",
+                "timestamp": "1703683920.0"
+              }
+            ],
+            "upvote_count": "1",
+            "poster": "[Removed]",
+            "content": "Selected Answer: AC\nFor typical web server scenarios, such as serving content over HTTPS (port 443), you generally do not need to explicitly open outbound ports in the network ACL (NACL) for the return traffic.",
+            "comment_id": "1074368",
+            "timestamp": "1700353140.0"
+          },
+          {
+            "upvote_count": "3",
+            "poster": "TariqKipkemei",
+            "content": "Selected Answer: AE\nACL is stateless. you have to define both inbound and outbound rules.",
+            "comment_id": "1011966",
+            "timestamp": "1695190200.0"
+          },
+          {
+            "comment_id": "1009294",
+            "timestamp": "1694895420.0",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "poster": "MohammadTofic8787",
+                "content": "please admin delete this , sorry",
+                "comment_id": "1009371",
+                "timestamp": "1694903340.0"
+              }
+            ],
+            "content": "i Think AD because acl is stateless we must open the port outbound and inbound , in option D we only open 443 on inbound",
+            "poster": "MohammadTofic8787",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "1004994",
+            "timestamp": "1694450460.0",
+            "content": "Selected Answer: AE\nA, E is perfect the combination. To be more precise, We should add outbound with \"outbound TCP port 32768-65535 to destination 0.0.0.0/0.\" as an ephemeral port due to the stateless of NACL.",
+            "poster": "Guru4Cloud",
+            "upvote_count": "4"
+          },
+          {
+            "comment_id": "991850",
+            "timestamp": "1693203660.0",
+            "comments": [],
+            "upvote_count": "2",
+            "poster": "beginnercloud",
+            "content": "Selected Answer: AE\nAE is the best answer here, but in reality, E is not good enough. Here, it says that the client chooses the ephemeral port, and it can start from 1024. Only Linux clients have the range starting at 32768 https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html#nacl-ephemeral-ports Unless the destination advertises the ephemeral ports, which I don't think is the case"
+          },
+          {
+            "comment_id": "959343",
+            "timestamp": "1690013160.0",
+            "poster": "Thornessen",
+            "upvote_count": "3",
+            "content": "Selected Answer: AE\nAE is the best answer here, but in reality, E is not good enough.\n\nHere, it says that the client chooses the ephemeral port, and it can start from 1024. Only Linux clients have the range starting at 32768 https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html#nacl-ephemeral-ports\n\nUnless the destination advertises the ephemeral ports, which I don't think is the case"
+          },
+          {
+            "comment_id": "911726",
+            "timestamp": "1685594760.0",
+            "content": "32768-65535 ports Allows outbound IPv4 responses to clients on the internet (for example, serving webpages to people visiting the web servers in the subnet).",
+            "poster": "Abrar2022",
+            "upvote_count": "2"
+          },
+          {
+            "poster": "WherecanIstart",
+            "upvote_count": "3",
+            "content": "Selected Answer: AE\nNACL blocks outgoing traffic since it is infact stateless..Option E allows outbound traffic from ephemeral ports going outside of the VPC back to the web.",
+            "comment_id": "837634",
+            "timestamp": "1678683000.0"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "Brak",
+            "content": "It can't be C, since the current NACL blocks all traffic, including outbound. Need to allow outbound traffic through the NACL.\nBut E is a bad answer, since ephemeral ports start at 1024, not 32768.",
+            "comment_id": "830737",
+            "timestamp": "1678100400.0"
+          },
+          {
+            "upvote_count": "5",
+            "poster": "neosis91",
+            "content": "Selected Answer: AC\nA and C not E\nOption E states to allow incoming TCP ports on 443 and outgoing on 32768-65535 to all IP addresses (0.0.0.0/0). This option only allows outgoing ports and does not guarantee that incoming connections on 443 will be allowed. It does not meet the requirement of making the web server accessible on port 443 from anywhere. Therefore, option C which states to allow incoming TCP ports on 443 from all IP addresses is the best answer to meet the requirements.",
+            "comments": [
+              {
+                "upvote_count": "2",
+                "poster": "slackbot",
+                "content": "seems like either you did not read what you wrote \"Option E states to allow incoming TCP ports on 443 and outgoing on 32768-65535 to all IP addresses (0.0.0.0/0).\" (because first part of the sentence allows incoming 443) or you do not understand how ACLs work - they are STATELESS, which means, you need to allow both IN and OUT, not just IN like SGs which are stateful. if they were the same - what would be the purpose of the ACLs?",
+                "comment_id": "989972",
+                "timestamp": "1692961080.0"
+              },
+              {
+                "comment_id": "818618",
+                "timestamp": "1677114720.0",
+                "content": "Answer : AE - Incoming traffic on port 443 but sever can use any port to reply back.",
+                "upvote_count": "3",
+                "poster": "Deepak_k"
+              },
+              {
+                "comment_id": "985765",
+                "timestamp": "1692534060.0",
+                "content": "It seems there are lots of questions that ask for minimum requirements, and often times adding 'things' to the solution are not correct. I am not sure about this question and I would pick C. E adds ambiguity. What if you only needed to open ports for Lambda? That would be a different set of ports. I think E adds some assumptions into the question. I think opening some ports for some assumptions and keeping ports closed for other assumptions is not correct. The best assumption is to assume they are asking how to open ports for 443",
+                "upvote_count": "1",
+                "poster": "JoeGuan",
+                "comments": [
+                  {
+                    "comment_id": "989973",
+                    "timestamp": "1692961140.0",
+                    "content": "E still guarantees something will work. C definitely means - nothing will work, because you are not allowing egress traffic at all",
+                    "poster": "slackbot",
+                    "upvote_count": "3"
+                  }
+                ]
+              }
+            ],
+            "comment_id": "802994",
+            "timestamp": "1675932180.0"
+          },
+          {
+            "comment_id": "777812",
+            "timestamp": "1673881020.0",
+            "content": "Selected Answer: AE\nAE correct",
+            "poster": "Aninina",
+            "upvote_count": "4"
+          },
+          {
+            "comment_id": "777732",
+            "timestamp": "1673877360.0",
+            "poster": "techhb",
+            "upvote_count": "3",
+            "content": "Selected Answer: AE\nA & E , E as NACL is stateless."
+          },
+          {
+            "comment_id": "775797",
+            "timestamp": "1673719080.0",
+            "content": "AE:\nhttps://www.examtopics.com/discussions/amazon/view/29767-exam-aws-certified-solutions-architect-associate-saa-c02/",
+            "upvote_count": "2",
+            "poster": "AHUI"
+          },
+          {
+            "poster": "mhmt4438",
+            "upvote_count": "2",
+            "content": "Selected Answer: AE\nhttps://www.examtopics.com/discussions/amazon/view/29767-exam-aws-certified-solutions-architect-associate-saa-c02/",
+            "comment_id": "775781",
+            "timestamp": "1673717520.0"
+          },
+          {
+            "comment_id": "775218",
+            "timestamp": "1673688360.0",
+            "content": "Selected Answer: AE\nA E is correct",
+            "upvote_count": "2",
+            "poster": "kbaruu"
+          },
+          {
+            "comment_id": "774594",
+            "timestamp": "1673621400.0",
+            "upvote_count": "2",
+            "poster": "alanp",
+            "content": "Ans AE"
+          }
+        ],
+        "unix_timestamp": 1673621400,
+        "answer_description": ""
+      },
+      {
+        "id": "kyH8bwrqRIiAUV6VF9nC",
+        "url": "https://www.examtopics.com/discussions/amazon/view/95162-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "discussion": [
+          {
+            "comment_id": "775983",
+            "timestamp": "1673735820.0",
+            "poster": "Parsons",
+            "upvote_count": "39",
+            "content": "Selected Answer: D\nD is the correct answer.\n\n \"in-memory tasks\" => need the \"R\" EC2 instance type to archive memory optimization. So we are concerned about C & D. \nBecause EC2 instances don't have built-in memory metrics to CW by default. As a result, we have to install the CW agent to archive the purpose."
+          },
+          {
+            "poster": "Babba",
+            "upvote_count": "14",
+            "content": "Selected Answer: D\nIt's D, EC2 do not provide by default memory metrics to CloudWatch and require the CloudWatch Agent to be installed on the monitored instances : https://aws.amazon.com/premiumsupport/knowledge-center/cloudwatch-memory-metrics-ec2/",
+            "comment_id": "775184",
+            "timestamp": "1673684460.0"
+          },
+          {
+            "comment_id": "1357268",
+            "timestamp": "1739715060.0",
+            "content": "Selected Answer: D\nAnswer is most likely \"D\" because of the following ...\n- T3 EC2 instances > low cost burstable general purpose instance type that provide a baseline level of CPU performance with the ability to burst CPU usage\n- M5 EC2 instance > M5 instances offer a balance of compute, memory, and networking resources for a broad range of workload.\n- R5 EC2 instances > Amazon EC2 R5 instances are the next generation of memory optimized instances for the Amazon Elastic Compute Cloud. R5 instances are well suited for memory intensive applications such as high-performance databases etc \n\nM5 EC2 instance is already in use & having performance issues so there is no point in provisioning a lower cost , general purpose instance type like T3 EC2.\nSo as per the given Answer option choice the best one is Answer D",
+            "poster": "surajkrishnamurthy",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "1244685",
+            "timestamp": "1720499760.0",
+            "upvote_count": "3",
+            "poster": "jatric",
+            "content": "Selected Answer: A\nhow future capacity planning and just do verticall scalling will improve the performance. Question doesn't specify if these EC2 are behind auto scalling so it means they are not. out of all A seems more close to the solution"
+          },
+          {
+            "content": "Selected Answer: B\nB will reduce operational overhead and better solution than keep changing the family. Also, I don't think the exam will require you to remember instance families like M5 and R5",
+            "poster": "a7md0",
+            "upvote_count": "2",
+            "comment_id": "1235354",
+            "timestamp": "1719055320.0"
+          },
+          {
+            "content": "Selected Answer: D\nD .....",
+            "upvote_count": "2",
+            "poster": "lofzee",
+            "comment_id": "1220324",
+            "timestamp": "1716905520.0"
+          },
+          {
+            "poster": "Guru4Cloud",
+            "upvote_count": "7",
+            "content": "Selected Answer: D\nR5 instances are better optimized for the in-memory workload than M5.\nAuto Scaling alone doesn't handle stateful applications well, manual capacity adjustments would still be needed.\nCustom latency metrics give better visibility than built-in metrics for capacity planning.",
+            "comment_id": "1004993",
+            "timestamp": "1694450340.0"
+          },
+          {
+            "comment_id": "936412",
+            "timestamp": "1687944000.0",
+            "content": "Selected Answer: D\nBy replacing the M5 instances with R5 instances, which are optimized for memory-intensive workloads, the application can benefit from increased memory capacity and performance.\n\nIn addition, deploying the CloudWatch agent on the EC2 instances allows for the generation of custom application latency metrics, which can provide valuable insights into the application's performance.\n\nThis solution addresses the performance issues efficiently by leveraging the appropriate instance types and collecting custom application metrics for better monitoring and future capacity planning.\n\nA. Replacing with T3 instances may not provide enough memory capacity for in-memory tasks.\n\nB. Manually increasing the capacity of the ASG does not directly address the performance issues.\n\nC. Relying solely on built-in EC2 memory metrics may not provide enough granularity for optimizing in-memory tasks.\n\nThe most efficient solution is to modify the CloudFormation templates, replace with R5 instances, and deploy the CloudWatch agent for custom metrics.",
+            "poster": "cookieMr",
+            "upvote_count": "6"
+          },
+          {
+            "comment_id": "907133",
+            "timestamp": "1685084040.0",
+            "content": "Selected Answer: D\nOption D is the correct answer.",
+            "upvote_count": "2",
+            "poster": "Bmarodi"
+          },
+          {
+            "content": "will go for C",
+            "poster": "BABU97",
+            "upvote_count": "1",
+            "comment_id": "856693",
+            "timestamp": "1680246600.0"
+          },
+          {
+            "poster": "Aninina",
+            "upvote_count": "2",
+            "content": "Selected Answer: D\nWould go with D",
+            "comment_id": "777813",
+            "timestamp": "1673881080.0"
+          },
+          {
+            "comment_id": "775786",
+            "timestamp": "1673718240.0",
+            "upvote_count": "2",
+            "poster": "mhmt4438",
+            "content": "Selected Answer: D\nı think D"
+          }
+        ],
+        "answer_description": "",
+        "unix_timestamp": 1673684460,
+        "topic": "1",
+        "answer": "D",
+        "choices": {
+          "A": "Replace the EC2 instances with T3 EC2 instances that run in an Auto Scaling group. Make the changes by using the AWS Management Console.",
+          "C": "Modify the CloudFormation templates. Replace the EC2 instances with R5 EC2 instances. Use Amazon CloudWatch built-in EC2 memory metrics to track the application performance for future capacity planning.",
+          "D": "Modify the CloudFormation templates. Replace the EC2 instances with R5 EC2 instances. Deploy the Amazon CloudWatch agent on the EC2 instances to generate custom application latency metrics for future capacity planning.",
+          "B": "Modify the CloudFormation templates to run the EC2 instances in an Auto Scaling group. Increase the desired capacity and the maximum capacity of the Auto Scaling group manually when an increase is necessary."
+        },
+        "answer_images": [],
+        "answer_ET": "D",
+        "question_text": "A company’s application is having performance issues. The application is stateful and needs to complete in-memory tasks on Amazon EC2 instances. The company used AWS CloudFormation to deploy infrastructure and used the M5 EC2 instance family. As traffic increased, the application performance degraded. Users are reporting delays when the users attempt to access the application.\n\nWhich solution will resolve these issues in the MOST operationally efficient way?",
+        "timestamp": "2023-01-14 09:21:00",
+        "exam_id": 32,
+        "question_id": 154,
+        "isMC": true,
+        "answers_community": [
+          "D (94%)",
+          "4%"
+        ],
+        "question_images": []
+      },
+      {
+        "id": "tPQw4L2HRw3PcTfRntNI",
+        "answer_images": [],
+        "topic": "1",
+        "choices": {
+          "A": "S3 Standard",
+          "C": "S3 Standard-Infrequent Access (S3 Standard-IA)",
+          "B": "S3 Intelligent-Tiering",
+          "D": "S3 One Zone-Infrequent Access (S3 One Zone-IA)"
+        },
+        "answer": "B",
+        "answer_ET": "B",
+        "discussion": [
+          {
+            "comment_id": "696276",
+            "timestamp": "1665929400.0",
+            "upvote_count": "51",
+            "poster": "123jhl0",
+            "content": "Selected Answer: B\n\"unpredictable pattern\" - always go for Intelligent Tiering of S3\nIt also meets the resiliency requirement: \"S3 Standard, S3 Intelligent-Tiering, S3 Standard-IA, S3 Glacier Instant Retrieval, S3 Glacier Flexible Retrieval, and S3 Glacier Deep Archive redundantly store objects on multiple devices across a minimum of three Availability Zones in an AWS Region\" https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html"
+          },
+          {
+            "comment_id": "759035",
+            "timestamp": "1672172760.0",
+            "comments": [
+              {
+                "comment_id": "759036",
+                "timestamp": "1672172760.0",
+                "poster": "Buruguduystunstugudunstuy",
+                "upvote_count": "8",
+                "content": "Option A, S3 Standard, is not a good choice because it does not offer the cost optimization of S3 Intelligent-Tiering.\n\nOption C, S3 Standard-Infrequent Access (S3 Standard-IA), is not a good choice because it is optimized for infrequently accessed objects and does not offer the cost optimization of S3 Intelligent-Tiering.\n\nOption D, S3 One Zone-Infrequent Access (S3 One Zone-IA), is not a good choice because it is not resilient to the loss of an Availability Zone. It stores objects in a single Availability Zone, making it less durable than other storage classes."
+              }
+            ],
+            "poster": "Buruguduystunstugudunstuy",
+            "upvote_count": "19",
+            "content": "Selected Answer: B\nThe storage option that meets these requirements is B: S3 Intelligent-Tiering.\n\nAmazon S3 Intelligent Tiering is a storage class that automatically moves data to the most cost-effective storage tier based on access patterns. It can store objects in two access tiers: the frequent access tier and the infrequent access tier. The frequent access tier is optimized for frequently accessed objects and is charged at the same rate as S3 Standard. The infrequent access tier is optimized for objects that are not accessed frequently and are charged at a lower rate than S3 Standard.\n\nS3 Intelligent Tiering is a good choice for storing media files that are accessed frequently and infrequently in an unpredictable pattern because it automatically moves data to the most cost-effective storage tier based on access patterns, minimizing storage and retrieval costs. It is also resilient to the loss of an Availability Zone because it stores objects in multiple Availability Zones within a region."
+          },
+          {
+            "comment_id": "1582469",
+            "timestamp": "1751463720.0",
+            "upvote_count": "1",
+            "poster": "Clouddon",
+            "content": "Selected Answer: B\nUse S3 Intelligent-Tiering to get multi-AZ resilience and automatic cost savings for media files with unpredictable access patterns."
+          },
+          {
+            "comment_id": "1569007",
+            "timestamp": "1747301820.0",
+            "content": "Selected Answer: B\nAmazon S3 Intelligent-Tiering:\n\nAutomatically moves data between different storage tiers based on access patterns.\n\nDesigned for unpredictable access—you don’t need to know in advance whether data will be frequently accessed.\n\nProvides multi-AZ durability, just like S3 Standard.",
+            "poster": "LEEOscar",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "1567419",
+            "timestamp": "1746710520.0",
+            "upvote_count": "1",
+            "poster": "San757",
+            "content": "Selected Answer: B\nThe storage option that meets these requirements is B: S3 Intelligent-Tiering."
+          },
+          {
+            "comment_id": "1325198",
+            "timestamp": "1733945220.0",
+            "upvote_count": "1",
+            "poster": "Gizmo2022",
+            "content": "Selected Answer: B\nI am going to choose B. \nS3 Intelligent-Tiering - Perfect use case when you don't know the frequency of access or irregular patterns of usage."
+          },
+          {
+            "poster": "Tjazz04",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nKey phrase: Some files are accessed frequently while other files are rarely accessed in an unpredictable pattern.\nAlways use S3 Intelligent-Tiering for unpredictable access patterns.",
+            "comment_id": "1325172",
+            "timestamp": "1733942460.0"
+          },
+          {
+            "content": "Selected Answer: B\nAns B - Intelligent Tiering: cost effective, optimised by access frequency",
+            "upvote_count": "2",
+            "poster": "PaulGa",
+            "comment_id": "1265331",
+            "timestamp": "1723578960.0"
+          },
+          {
+            "poster": "DavidNgTan",
+            "upvote_count": "3",
+            "content": "Selected Answer: B\nS3 intelligent tiering support 3 layer, frequent access, infrequent access and rarely access data.\nhttps://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html",
+            "comment_id": "1253064",
+            "timestamp": "1721650260.0"
+          },
+          {
+            "comment_id": "1216742",
+            "timestamp": "1716481860.0",
+            "poster": "lofzee",
+            "upvote_count": "3",
+            "content": "Unpredictable pattern equals intelligent tiering"
+          },
+          {
+            "comment_id": "1187776",
+            "timestamp": "1712020440.0",
+            "poster": "JohnZh",
+            "upvote_count": "3",
+            "content": "unpredictable pattern == S3 IA (Intellgent Tiering, not Infrequent access though)"
+          },
+          {
+            "content": "Selected Answer: B\nUnpredictable pattern = Intelligent tiering",
+            "poster": "awsgeek75",
+            "upvote_count": "3",
+            "comment_id": "1122028",
+            "timestamp": "1705177680.0"
+          },
+          {
+            "poster": "A_jaa",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nAnswer-B",
+            "comment_id": "1121631",
+            "timestamp": "1705149420.0"
+          },
+          {
+            "content": "Selected Answer: B\nThe right answer due to \"unpredictable pattern\"",
+            "upvote_count": "1",
+            "poster": "bujuman",
+            "comment_id": "1102599",
+            "timestamp": "1703168160.0"
+          },
+          {
+            "comment_id": "1091404",
+            "timestamp": "1702088700.0",
+            "poster": "ddement0r",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nB because intelligent tiering is what we choose when we don’t have a pattern"
+          },
+          {
+            "comment_id": "1054440",
+            "timestamp": "1698314400.0",
+            "content": "Amazon S3 Intelligent Tiering is a storage class that automatically moves data to the most cost-effective storage tier based on access patterns. It can store objects in two access tiers: the frequent access tier and the infrequent access tier. The frequent access tier is optimized for frequently accessed objects and is charged at the same rate as S3 Standard. The infrequent access tier is optimized for objects that are not accessed frequently and are charged at a lower rate than S3 Standard.",
+            "poster": "Ruffyit",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "1025498",
+            "timestamp": "1696497660.0",
+            "content": "(B) The question mentions that some files are accessed frequently while others are rarely accessed, and the pattern is unpredictable.\nThis makes S3 Intelligent-Tiering a good fit because it automatically moves data between different access tiers based on how frequently they are accessed, optimizing costs.\nIntelligent-Tiering is designed to optimize costs by automatically moving data to the most cost-effective access tier, without performance impact or operational overhead.\nB meets the requirements",
+            "upvote_count": "1",
+            "poster": "awsleffe"
+          },
+          {
+            "content": "Selected Answer: B\nAmazon S3 Intelligent Tiering is a storage class that automatically moves data to the most cost-effective storage tier based on access patterns.",
+            "poster": "reema908516",
+            "upvote_count": "1",
+            "comment_id": "1003666",
+            "timestamp": "1694318700.0"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "benacert",
+            "content": "Unpredictable pattern, intelligent tiering will handle that.\nB - is the answer..",
+            "comment_id": "997968",
+            "timestamp": "1693776300.0"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "TariqKipkemei",
+            "content": "Files are accessed in an unpredictable pattern, must minimize the costs of storing and retrieving the media files = S3 Intelligent-Tiering.",
+            "comment_id": "969640",
+            "timestamp": "1690949100.0"
+          },
+          {
+            "poster": "Guru4Cloud",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nS3 Intelligent-Tiering: This storage class is designed to optimize costs by automatically moving objects between two access tiers based on their usage patterns. It uses frequent access and infrequent access tiers. The frequently accessed objects stay in the frequent access tier, while the objects that are not accessed frequently are moved to the infrequent access tier. Intelligent-Tiering maintains high availability across AZs, just like S3 Standard, but it also helps reduce costs by moving data to the lower-cost tier when appropriate.",
+            "comment_id": "958559",
+            "timestamp": "1689946500.0"
+          },
+          {
+            "comment_id": "953560",
+            "timestamp": "1689532440.0",
+            "content": "Option B is the right answer for this.",
+            "poster": "miki111",
+            "upvote_count": "1"
+          },
+          {
+            "comments": [
+              {
+                "comment_id": "957986",
+                "timestamp": "1689902760.0",
+                "comments": [
+                  {
+                    "content": "[1] S3 Intelligent Tiering: How it Helps to Optimize Storage Costs? https://www.stormit.cloud/blog/s3-intelligent-tiering-storage-class/\n[2] Object Storage Classes – Amazon S3. https://aws.amazon.com/s3/storage-classes/\n[3] S3 Standard vs Intelligent Tiering – What’s the difference? https://www.beabetterdev.com/2021/10/16/s3-standard-vs-intelligent-tiering/",
+                    "upvote_count": "1",
+                    "poster": "james2033",
+                    "comment_id": "957987",
+                    "timestamp": "1689902760.0"
+                  }
+                ],
+                "content": "S3 Intelligent-Tiering is designed for data with changing or unknown access patterns, while S3 Standard-IA is designed for long-lived, infrequently accessed data [1]. S3 Intelligent-Tiering automatically reduces your storage costs on a granular object level by automatically moving data to the most cost-effective access tier based on access frequency, without performance impact, retrieval fees, or operational overhead [2]. However, it's important to note that by using S3 Intelligent-Tiering, you need to pay for a small object monitoring fee to keep track of access patterns to your data [3].",
+                "poster": "james2033",
+                "upvote_count": "1"
+              }
+            ],
+            "poster": "james2033",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\n\"S3 Standard, S3 Intelligent-Tiering, S3 Standard-IA, S3 Glacier Instant Retrieval, S3 Glacier Flexible Retrieval, and S3 Glacier Deep Archive are all designed to sustain data in the event of the loss of an entire Amazon S3 Availability Zone.\" source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html",
+            "comment_id": "952651",
+            "timestamp": "1689450480.0"
+          },
+          {
+            "comment_id": "926572",
+            "timestamp": "1687078920.0",
+            "content": "Selected Answer: B\nS3 Intelligent-Tiering is designed to optimize costs by automatically moving objects between two access tiers: frequent access and infrequent access. It uses machine learning algorithms to analyze access patterns and determine the most appropriate tier for each object.\n\nIn the given scenario, where some media files are accessed frequently while others are rarely accessed in an unpredictable pattern, S3 Intelligent-Tiering can be a suitable choice. It automatically adjusts the storage tier based on the access patterns, ensuring that frequently accessed files remain in the frequent access tier for fast retrieval, while rarely accessed files are moved to the infrequent access tier for cost savings.\n\nCompared to S3 Standard-IA, S3 Intelligent-Tiering provides more granular cost optimization and may be more suitable if the access patterns of the media files fluctuate over time. However, it's worth noting that S3 Intelligent-Tiering may have slightly higher storage costs compared to S3 Standard-IA due to the added flexibility and automation it offers.",
+            "upvote_count": "3",
+            "poster": "cookieMr"
+          },
+          {
+            "content": "B - for unpredictable patterns use intelligent tiering",
+            "poster": "Abrar2022",
+            "upvote_count": "1",
+            "comment_id": "897268",
+            "timestamp": "1684042380.0"
+          },
+          {
+            "comment_id": "886596",
+            "timestamp": "1682965920.0",
+            "content": "B - \"UNPREDICTABLE pattern\" is the key",
+            "poster": "Rahulbit34",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "863636",
+            "timestamp": "1680853980.0",
+            "content": "Selected Answer: B\nKeywords:\n- Must be resilient to the loss of an Availability Zone.\n- files are accessed FREQUENTLY while other files are RARELY accessed in an UNPREDICTABLE pattern.\n\nA - Incorrect: S3 Standard is not cost effective for rarely access files\nB - Correct: S3 Intelligent-Tiering is good for file which frequently or rarely accessed in an unpredictable pattern. Intelligent-Tiering will help us analyze the pattern and move rarely access files to storage which has lower cost.\nC - Incorrect: Standard-Infrequent Access is not cost effective for frequently access files\nD - Incorrect: One Zone-Infrequent Access is not resilient to the loss of an Availability Zone",
+            "poster": "PhucVuu",
+            "upvote_count": "4"
+          },
+          {
+            "comment_id": "858591",
+            "timestamp": "1680419820.0",
+            "content": "Selected Answer: B\nKey words: in an unpredictable pattern.",
+            "upvote_count": "1",
+            "poster": "channn"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "cheese929",
+            "content": "Selected Answer: B\nS3 Intelligent-Tiering is the ideal storage class for data with unknown, changing, or unpredictable access patterns, independent of object size or retention period",
+            "comment_id": "842717",
+            "timestamp": "1679139660.0"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "bilel500",
+            "content": "Selected Answer: B\nS3 Standard, S3 Intelligent-Tiering, S3 Standard-IA, S3 Glacier Instant Retrieval, S3 Glacier Flexible Retrieval, and S3 Glacier Deep Archive are all designed to sustain data in the event of the loss of an entire Amazon S3 Availability Zone.",
+            "comment_id": "826100",
+            "timestamp": "1677690420.0"
+          },
+          {
+            "comment_id": "789345",
+            "timestamp": "1674797760.0",
+            "content": "Selected Answer: B\nB is correct",
+            "upvote_count": "1",
+            "poster": "Rishi1"
+          },
+          {
+            "poster": "jannymacna",
+            "upvote_count": "1",
+            "content": "C. S3 Standard-Infrequent Access (S3 Standard-IA)\n\nS3 Standard-IA is designed for infrequently accessed data, which is a good fit for the media files that are rarely accessed in an unpredictable pattern. S3 Standard-IA is also cross-Region replicated, providing resilience to the loss of an Availability Zone. Additionally, S3 Standard-IA has a lower storage and retrieval cost compared to S3 Standard and S3 Intelligent-Tiering, which makes it a cost-effective option for storing infrequently accessed data.",
+            "comment_id": "774090",
+            "timestamp": "1673583240.0"
+          },
+          {
+            "comment_id": "769076",
+            "timestamp": "1673150760.0",
+            "poster": "vinhle",
+            "upvote_count": "1",
+            "content": "B is clearly"
+          },
+          {
+            "poster": "pazabal",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nunpredictable pattern = Intelligent Tiering",
+            "comment_id": "750315",
+            "timestamp": "1671492120.0"
+          },
+          {
+            "content": "Selected Answer: B\nS3 Standard, S3 Intelligent-Tiering, S3 Standard-IA, S3 Glacier Instant Retrieval, S3 Glacier Flexible Retrieval, and S3 Glacier Deep Archive are all designed to sustain data in the event of the loss of an entire Amazon S3 Availability Zone.",
+            "upvote_count": "1",
+            "poster": "333666999",
+            "comment_id": "739313",
+            "timestamp": "1670521440.0"
+          },
+          {
+            "comment_id": "736575",
+            "timestamp": "1670308860.0",
+            "content": "Selected Answer: B\nSince there are files which will be accessed frequently and others infrequently",
+            "poster": "AlaN652",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "735079",
+            "timestamp": "1670157540.0",
+            "poster": "9014",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\n\"unpredictable pattern\" - remember the keyword and always go for Intelligent Tiering of S3"
+          },
+          {
+            "comment_id": "723495",
+            "timestamp": "1669035180.0",
+            "upvote_count": "1",
+            "poster": "Wpcorgan",
+            "content": "B is correct"
+          },
+          {
+            "comment_id": "715384",
+            "timestamp": "1668097740.0",
+            "poster": "AbhiJo",
+            "upvote_count": "2",
+            "content": "B is correct, C is incorrect because of requirement for frequent access as well"
+          },
+          {
+            "comment_id": "713929",
+            "timestamp": "1667921940.0",
+            "content": "Since it said some data a access frequently and some are unpredictable, i will go for B.",
+            "poster": "xeun88",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Selected Answer: B\nans is correct B",
+            "upvote_count": "2",
+            "poster": "17Master",
+            "comment_id": "708066",
+            "timestamp": "1667168160.0"
+          },
+          {
+            "comment_id": "697672",
+            "timestamp": "1666037400.0",
+            "content": "Selected Answer: B\nB is the correct one.",
+            "upvote_count": "2",
+            "poster": "GameDad09"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "queen101",
+            "content": "BBBBBBBBBBB",
+            "comment_id": "696467",
+            "timestamp": "1665948660.0"
+          },
+          {
+            "content": "B. S3 Intelligent-Tiering for unpredictable or vague usecase",
+            "poster": "ninjawrz",
+            "upvote_count": "1",
+            "comment_id": "695066",
+            "timestamp": "1665793320.0"
+          },
+          {
+            "comment_id": "692631",
+            "timestamp": "1665549360.0",
+            "content": "Selected Answer: B\nsure for B",
+            "upvote_count": "1",
+            "poster": "BoboChow"
+          },
+          {
+            "poster": "galbimandu",
+            "upvote_count": "3",
+            "content": "Selected Answer: B\nB\nhttps://aws.amazon.com/getting-started/hands-on/getting-started-using-amazon-s3-intelligent-tiering/?nc1=h_ls",
+            "comment_id": "691670",
+            "timestamp": "1665457140.0"
+          },
+          {
+            "content": "B is correct.",
+            "poster": "tt79",
+            "upvote_count": "1",
+            "comment_id": "690627",
+            "timestamp": "1665364560.0"
+          }
+        ],
+        "url": "https://www.examtopics.com/discussions/amazon/view/84943-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "unix_timestamp": 1665364560,
+        "answer_description": "",
+        "question_id": 155,
+        "answers_community": [
+          "B (100%)"
+        ],
+        "isMC": true,
+        "question_images": [],
+        "timestamp": "2022-10-10 03:16:00",
+        "exam_id": 32,
+        "question_text": "A solutions architect is using Amazon S3 to design the storage architecture of a new digital media application. The media files must be resilient to the loss of an Availability Zone. Some files are accessed frequently while other files are rarely accessed in an unpredictable pattern. The solutions architect must minimize the costs of storing and retrieving the media files.\nWhich storage option meets these requirements?"
+      }
+    ],
+    "exam": {
+      "provider": "Amazon",
+      "isBeta": false,
+      "numberOfQuestions": 1019,
+      "name": "AWS Certified Solutions Architect - Associate SAA-C03",
+      "isMCOnly": true,
+      "lastUpdated": "06 Aug 2025",
+      "isImplemented": true,
+      "id": 32
+    },
+    "currentPage": 31
+  },
+  "__N_SSP": true
+}

@@ -1,0 +1,247 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "wa75DY2U4sjndLdIz1dB",
+        "question_text": "You are configuring a Cl pipeline. The build step for your Cl pipeline integration testing requires access to APIs inside your private VPC network. Your security team requires that you do not expose API traffic publicly. You need to implement a solution that minimizes management overhead. What should you do?",
+        "answer_description": "",
+        "topic": "1",
+        "answer_images": [],
+        "choices": {
+          "B": "Use Cloud Build to create a Compute Engine instance in the private VPC. Run the integration tests on the VM by using a startup script.",
+          "A": "Use Cloud Build private pools to connect to the private VPC.",
+          "C": "Use Cloud Build as a pipeline runner. Configure a cross-region internal Application Load Balancer for API access.",
+          "D": "Use Cloud Build as a pipeline runner. Configure a global external Application Load Balancer with a Google Cloud Armor policy for API access."
+        },
+        "isMC": true,
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/169797-exam-professional-cloud-devops-engineer-topic-1-question-185/",
+        "discussion": [
+          {
+            "timestamp": "1750701600.0",
+            "poster": "Tartaruga1234",
+            "upvote_count": "1",
+            "comment_id": "1579888",
+            "content": "Selected Answer: A\nPrivate pools"
+          },
+          {
+            "timestamp": "1742878260.0",
+            "poster": "kitaharazyl",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nA. Use Cloud Build private pools to connect to the private VPC.",
+            "comment_id": "1409888"
+          }
+        ],
+        "answer": "A",
+        "answer_ET": "A",
+        "exam_id": 7,
+        "answers_community": [
+          "A (100%)"
+        ],
+        "unix_timestamp": 1742878260,
+        "timestamp": "2025-03-25 05:51:00",
+        "question_id": 96
+      },
+      {
+        "id": "10IZbw4dwxz84fwnREZB",
+        "question_id": 97,
+        "timestamp": "2025-03-25 05:53:00",
+        "unix_timestamp": 1742878380,
+        "answers_community": [
+          "C (100%)"
+        ],
+        "discussion": [
+          {
+            "comment_id": "1409889",
+            "content": "Selected Answer: C\nC. Modify the Deployment to use the Pod template from the previous version of your application. Perform a rolling update to replace the Pods in the affected zone.",
+            "upvote_count": "3",
+            "timestamp": "1742878380.0",
+            "poster": "kitaharazyl"
+          }
+        ],
+        "answer": "C",
+        "answer_ET": "C",
+        "exam_id": 7,
+        "isMC": true,
+        "url": "https://www.examtopics.com/discussions/google/view/169798-exam-professional-cloud-devops-engineer-topic-1-question-186/",
+        "question_images": [],
+        "answer_images": [],
+        "choices": {
+          "D": "Use the kubectl rollout undo command to roll back the entire deployment. Redeploy the new version of the application, excluding the affected zone.",
+          "C": "Modify the Deployment to use the Pod template from the previous version of your application. Perform a rolling update to replace the Pods in the affected zone.",
+          "A": "Scale down the Pods in the affected zone. Redeploy the new version of the application.",
+          "B": "Drain the affected nodes. Redeploy the new version of the application to the remaining nodes."
+        },
+        "topic": "1",
+        "answer_description": "",
+        "question_text": "You are deploying a new version of your application to a multi-zone Google Kubernetes Engine (GKE) cluster. The deployment is progressing smoothly, but you notice that some Pods in a specific zone are experiencing higher error rates. You need to selectively roll back the update for the Pods experiencing errors with minimal impact to users. What should you do?"
+      },
+      {
+        "id": "nZh0Q8lcwAnr7sMtdA4K",
+        "question_text": "You work for a healthcare company and regulations require you to create all resources in a United States-based region. You attempted to create a secret in Secret Manager but received the following error message:\n\nConstraint constraints/gcp.resourceLocations violated for [orgpolicy:projects/000000] attempting to create a secret in [global]\n\nYou need to resolve the error while remaining compliant with regulations. What should you do?",
+        "answer_description": "",
+        "isMC": true,
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/169799-exam-professional-cloud-devops-engineer-topic-1-question-187/",
+        "topic": "1",
+        "answer_images": [],
+        "choices": {
+          "D": "Add the global region to the organization policy referenced in the error message.",
+          "C": "Create the secret with a user-managed replication policy.",
+          "A": "Remove the organization policy referenced in the error message.",
+          "B": "Create the secret with an automatic replication policy."
+        },
+        "answer": "C",
+        "discussion": [
+          {
+            "timestamp": "1742878620.0",
+            "poster": "kitaharazyl",
+            "upvote_count": "1",
+            "comment_id": "1409891",
+            "content": "Selected Answer: C\nC. Create the secret with a user-managed replication policy."
+          }
+        ],
+        "exam_id": 7,
+        "answer_ET": "C",
+        "answers_community": [
+          "C (100%)"
+        ],
+        "timestamp": "2025-03-25 05:57:00",
+        "question_id": 98,
+        "unix_timestamp": 1742878620
+      },
+      {
+        "id": "Qy8af0s6XMQlaPvq4GZb",
+        "topic": "1",
+        "choices": {
+          "B": "Create multiple Compute Engine VM instances without a public IP address. Configure an instance schedule to shut down the VMs.",
+          "A": "Create multiple Compute Engine VM instances with a public IP address and use a Public NAT gateway. Configure an instance schedule to shut down the VMs.",
+          "C": "Create a Cloud Workstations private cluster. Create a workstation configuration with an idieTimeour parameter.",
+          "D": "Create a Cloud Workstations private cluster. Create a workstation configuration with a runningTimeout parameter."
+        },
+        "answer_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/169800-exam-professional-cloud-devops-engineer-topic-1-question-188/",
+        "question_images": [],
+        "isMC": true,
+        "answer_description": "",
+        "question_text": "You are responsible for creating development environments for your company's development team. You want to create environments with identical IDEs for all developers while ensuring that these environments are not exposed to public networks. You need to choose the most cost-effective solution without impacting developer productivity. What should you do?",
+        "unix_timestamp": 1742878920,
+        "timestamp": "2025-03-25 06:02:00",
+        "question_id": 99,
+        "exam_id": 7,
+        "answer_ET": "C",
+        "discussion": [
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nrunningTimeout parameter automatically shuts down workstations after a specified total running time, regardless of activity. While it provides cost control, an idleTimeout (Option C) is generally preferred for development environments because it allows developers to keep their environments running as long as they are active, and only shuts them down when truly idle. A runningTimeout could interrupt active work, potentially impacting productivity.",
+            "comment_id": "1590412",
+            "timestamp": "1753486980.0",
+            "poster": "RushinthJohn"
+          },
+          {
+            "content": "Selected Answer: D\nBakhtii --> its D",
+            "comment_id": "1581366",
+            "upvote_count": "1",
+            "timestamp": "1751097120.0",
+            "poster": "Bakhti"
+          },
+          {
+            "timestamp": "1746598740.0",
+            "poster": "gishonia",
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nidleTimeout: Though this is optional in your configuration, This parameter indicates the number of seconds to wait before automatically stopping a workstation after it last received user traffic. A value of \"0s\" indicates that Cloud Workstations VMs created with this configuration should never time out due to idleness. Provide duration terminated by s for seconds—for example, \"7200s\" (2 hours). The default is \"1200s\" (20 minutes).\n\nrunningTimeout: This indicates the number of seconds that a workstation can run until it is automatically shut down. The idleTimeout and runningTimeout fields are independent of each other. Provide duration terminated by s for seconds—for example, \"54000s\" (15 hours). Defaults to \"43200s\" (12 hours). A value of \"0s\" indicates that workstations using this configuration should never time out. If encryptionKey is set, it must be greater than \"0s\" and less than \"86400s\" (24 hours).",
+            "comment_id": "1566996"
+          },
+          {
+            "content": "Selected Answer: D\nTherefore, while both idleTimeout and runningTimeout are useful for managing workstation lifecycles, using runningTimeout provides a more controlled and predictable method for cost management without potentially disrupting developer workflows due to inactivity-induced shutdowns.",
+            "comment_id": "1560090",
+            "upvote_count": "1",
+            "timestamp": "1744457940.0",
+            "poster": "enry99ita"
+          },
+          {
+            "timestamp": "1743191700.0",
+            "poster": "soady",
+            "content": "Selected Answer: C\nI choose C\nWhy not D? runningTimeout will shut down the workstation whether or not it's still in use, while idleTimeout will only shut down if the machine is not being used.",
+            "comment_id": "1411489",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "1409892",
+            "content": "Selected Answer: D\nD. Create a Cloud Workstations private cluster. Create a workstation configuration with a runningTimeout parameter.",
+            "upvote_count": "1",
+            "timestamp": "1742878920.0",
+            "poster": "kitaharazyl"
+          }
+        ],
+        "answer": "C",
+        "answers_community": [
+          "C (57%)",
+          "D (43%)"
+        ]
+      },
+      {
+        "id": "zt7wCSO46lJZGmK0HDaU",
+        "timestamp": "2025-03-25 06:08:00",
+        "question_id": 100,
+        "unix_timestamp": 1742879280,
+        "exam_id": 7,
+        "answer_ET": "D",
+        "discussion": [
+          {
+            "timestamp": "1751441100.0",
+            "poster": "maurer",
+            "upvote_count": "1",
+            "content": "D. Grant roles/clouddeploy.developer at the development delivery pipeline\n\n Recommended.\n roles/clouddeploy.developer is the correct predefined role for development teams.\n Granting it at the delivery pipeline level ensures access is limited to just that pipeline, following the principle of least privilege.\n This is the Google-recommended approach.",
+            "comment_id": "1582389"
+          },
+          {
+            "timestamp": "1742879280.0",
+            "poster": "kitaharazyl",
+            "comments": [
+              {
+                "timestamp": "1746323760.0",
+                "poster": "virtue2die",
+                "upvote_count": "1",
+                "comment_id": "1566117",
+                "content": "I noticed that there are questions where you are the only one that answered. Have you taken the certification exam and passed using these answers?"
+              }
+            ],
+            "comment_id": "1409896",
+            "content": "Selected Answer: D\nD. Grant the development team the roles/clouddeploy.developer role in a policy file. Apply this policy file to the development delivery pipeline.",
+            "upvote_count": "1"
+          }
+        ],
+        "answer": "D",
+        "answers_community": [
+          "D (100%)"
+        ],
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/169802-exam-professional-cloud-devops-engineer-topic-1-question-189/",
+        "isMC": true,
+        "topic": "1",
+        "choices": {
+          "C": "Grant the development team the roles/clouddeploy.operator role in a policy file. Apply the policy file to the development target.",
+          "D": "Grant the development team the roles/clouddeploy.developer role in a policy file. Apply this policy file to the development delivery pipeline.",
+          "B": "In the Google Cloud console, create a custom IAM role with all clouddeploy.automations.* permissions and an allow policy for only the development delivery pipeline. Grant this IAM role to the development team.",
+          "A": "In the Google Cloud console, grant the development team the roles/clouddeploy.operator role. Add deny conditions to all pipelines other than the development delivery pipeline."
+        },
+        "answer_images": [],
+        "answer_description": "",
+        "question_text": "Your company uses Cloud Deploy with multiple delivery pipelines for deploying applications to different environments. Your development team currently lacks access to any of these pipelines. You need to grant the team access to only the development delivery pipeline, while following Google-recommended practices. What should you do?"
+      }
+    ],
+    "exam": {
+      "isBeta": false,
+      "lastUpdated": "05 Aug 2025",
+      "id": 7,
+      "provider": "Google",
+      "name": "Professional Cloud DevOps Engineer",
+      "isImplemented": true,
+      "numberOfQuestions": 202,
+      "isMCOnly": true
+    },
+    "currentPage": 20
+  },
+  "__N_SSP": true
+}

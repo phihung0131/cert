@@ -1,0 +1,518 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "e9kcp1EaA73haUcof5K8",
+        "answer_ET": "C",
+        "question_text": "A company has an application that runs on a single Amazon EC2 instance. The application uses a MySQL database that runs on the same EC2 instance. The company needs a highly available and automatically scalable solution to handle increased traffic.\n\nWhich solution will meet these requirements?",
+        "isMC": true,
+        "url": "https://www.examtopics.com/discussions/amazon/view/136804-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_id": 826,
+        "question_images": [],
+        "timestamp": "2024-03-21 08:10:00",
+        "answer_description": "",
+        "answers_community": [
+          "C (100%)"
+        ],
+        "answer": "C",
+        "exam_id": 32,
+        "choices": {
+          "D": "Deploy the application to EC2 instances that are configured as a target group behind an Application Load Balancer. Create an Amazon ElastiCache for Redis cluster that uses the MySQL connector.",
+          "A": "Deploy the application to EC2 instances that run in an Auto Scaling group behind an Application Load Balancer. Create an Amazon Redshift cluster that has multiple MySQL-compatible nodes.",
+          "B": "Deploy the application to EC2 instances that are configured as a target group behind an Application Load Balancer. Create an Amazon RDS for MySQL cluster that has multiple instances.",
+          "C": "Deploy the application to EC2 instances that run in an Auto Scaling group behind an Application Load Balancer. Create an Amazon Aurora Serverless MySQL cluster for the database layer."
+        },
+        "discussion": [
+          {
+            "timestamp": "1711005000.0",
+            "poster": "haci",
+            "upvote_count": "8",
+            "comment_id": "1179027",
+            "content": "Selected Answer: C\nTarget groups are just a group of Ec2 instances. Target groups are closely associated with ELB and not ASG. We can just use ELB and Target groups to route requests to EC2 instances. With this setup, there is no autoscaling which means instances cannot be added or removed when your load increases/decreases."
+          },
+          {
+            "content": "Selected Answer: C\nscalable solution= Amazon Aurora Serverless",
+            "comment_id": "1220709",
+            "upvote_count": "5",
+            "poster": "sheilawu",
+            "timestamp": "1716959940.0"
+          },
+          {
+            "comment_id": "1332262",
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nI don't see how Redshift or ElastiCache relates to the question.",
+            "timestamp": "1735281840.0",
+            "poster": "LeonSauveterre"
+          },
+          {
+            "poster": "MatAlves",
+            "timestamp": "1726814220.0",
+            "content": "Selected Answer: C\nOption B: \nTarget Group: it doesn't inherently imply automatic scaling. You would need to manage scaling separately, either manually or through other mechanisms like scheduled actions.\n\nOption C: \nAuto Scaling Group: This ensures that the EC2 instances can automatically scale in or out based on traffic and demand. \n\n\"The company needs a highly available and automatically scalable solution\" => C",
+            "upvote_count": "2",
+            "comment_id": "1286687"
+          },
+          {
+            "timestamp": "1718026200.0",
+            "poster": "Scheldon",
+            "upvote_count": "3",
+            "comment_id": "1227889",
+            "content": "Selected Answer: C\nAnswerC\n\nhighly available and automatically scalable solution = Auto Scale for EC2 in front which we will have ALB and Aurora Server less will give us perfect decoupled solution in which we can increase amount of servers per need and in case of server failure AutoScale will run new EC2 instance"
+          },
+          {
+            "comment_id": "1184744",
+            "upvote_count": "2",
+            "content": "It's C!",
+            "timestamp": "1711627320.0",
+            "poster": "camps"
+          },
+          {
+            "poster": "TruthWS",
+            "timestamp": "1711433640.0",
+            "content": "Option C - keywords HA, automatically scalable",
+            "comment_id": "1183076",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "1180461",
+            "content": "Selected Answer: C\nC Is what I will go for",
+            "timestamp": "1711157040.0",
+            "poster": "alawada"
+          }
+        ],
+        "answer_images": [],
+        "topic": "1",
+        "unix_timestamp": 1711005000
+      },
+      {
+        "id": "muEJxW2E9E6fa9Q9RuLe",
+        "unix_timestamp": 1711005660,
+        "answer_images": [],
+        "topic": "1",
+        "choices": {
+          "C": "Create an AWS Key Management Service (AWS KMS) customer managed key. Set the S3 bucket's default encryption behavior to use the customer managed KMS key. Migrate the data to the S3 bucket. Manually rotate the KMS key every year.",
+          "A": "Migrate the data to the S3 bucket. Use server-side encryption with Amazon S3 managed keys (SSE-S3). Use the built-in key rotation behavior of SSE-S3 encryption keys.",
+          "B": "Create an AWS Key Management Service (AWS KMS) customer managed key. Enable automatic key rotation. Set the S3 bucket's default encryption behavior to use the customer managed KMS key. Migrate the data to the S3 bucket.",
+          "D": "Use customer key material to encrypt the data. Migrate the data to the S3 bucket. Create an AWS Key Management Service (AWS KMS) key without key material. Import the customer key material into the KMS key. Enable automatic key rotation."
+        },
+        "discussion": [
+          {
+            "poster": "EllenLiu",
+            "timestamp": "1734948660.0",
+            "content": "Selected Answer: B\nhttps://repost.aws/questions/QUES_1VN01TU-eRSO3LXergA/s3-managed-key-sse-s3-rotation-period",
+            "upvote_count": "2",
+            "comment_id": "1330769"
+          },
+          {
+            "timestamp": "1727353980.0",
+            "poster": "JoeTromundo",
+            "upvote_count": "4",
+            "comment_id": "1289435",
+            "content": "Selected Answer: B\nThe anwser can't be A. In addition to other justifications written here in the comments, if the data is copied before enabling encryption, this data will not be encrypted."
+          },
+          {
+            "timestamp": "1723787400.0",
+            "poster": "Johnoppong101",
+            "upvote_count": "1",
+            "comment_id": "1266844",
+            "content": "Selected Answer: B\nB is the Answer"
+          },
+          {
+            "timestamp": "1722255720.0",
+            "poster": "n999",
+            "comments": [
+              {
+                "timestamp": "1723787340.0",
+                "poster": "Johnoppong101",
+                "upvote_count": "2",
+                "comment_id": "1266842",
+                "content": "Me: Does SSE-S3 allow custom key rotation scheduling?\nGemini: No, SSE-S3 does not allow for custom key rotation scheduling. \nGemini: If you require more granular control over key rotation, you should consider using Server-Side Encryption with AWS KMS (SSE-KMS)"
+              }
+            ],
+            "upvote_count": "2",
+            "comment_id": "1257463",
+            "content": "Selected Answer: A\nIt's said should be encrypted within S3 not before so A its correct"
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "1227919",
+            "content": "Selected Answer: B\nAnswerB\n\nLooks like key rotation is only possible when KMS is in use. If we will use AWS managed keys Rotation is forced and if we will not provide any specifications regarding rotation time for key, KMS will rotate key every 365days.\n\n\nhttps://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html\nhttps://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html\nhttps://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-mgmt",
+            "timestamp": "1718029500.0",
+            "poster": "Scheldon"
+          },
+          {
+            "poster": "sheilawu",
+            "timestamp": "1716960000.0",
+            "content": "Selected Answer: B\nIf you see rotation, SEE-SE is out",
+            "comment_id": "1220710",
+            "upvote_count": "3"
+          },
+          {
+            "timestamp": "1716350580.0",
+            "poster": "f07ed8f",
+            "comment_id": "1215384",
+            "upvote_count": "3",
+            "content": "Selected Answer: B\nSSE-S3 does not rotate the key EVERY YEAR and it is not fit the requirement"
+          },
+          {
+            "content": "Selected Answer: A\nThis question is flawed. \nSSE-S3 is not SSE-KMS, so it will not automatic rotation every year, only KMS will. (check link below) \nBut the question says \"LEAST operational overhead\", I think it want us to choose SSE-S3, so I will pick option A.",
+            "upvote_count": "2",
+            "comment_id": "1214766",
+            "comments": [
+              {
+                "comments": [
+                  {
+                    "content": "You are correct. SSE-S3 is not related to AWS KMS or AWS managed keys.",
+                    "comment_id": "1345772",
+                    "upvote_count": "1",
+                    "poster": "FlyingHawk",
+                    "timestamp": "1737685260.0"
+                  },
+                  {
+                    "comment_id": "1256502",
+                    "upvote_count": "1",
+                    "content": "there are several pages (not the official aws page) said its 365 days. But, the official page does not mention about the rotation period is 365 days",
+                    "timestamp": "1722118260.0",
+                    "poster": "EdricHoang"
+                  }
+                ],
+                "poster": "Linuslin",
+                "timestamp": "1716274980.0",
+                "content": "SSE-S3 is the simplest method to use as encryption keys are handled and managed by AWS. But is not what we're saying about \"AWS managed key\", so it will not automatic rotation every year.\nhttps://catalog.us-east-1.prod.workshops.aws/workshops/aad9ff1e-b607-45bc-893f-121ea5224f24/en-US/s3/serverside/sses3\n\n\"AWS managed keys\" are \"KMS keys\" in your account. And will (required) automatic rotation every year.\nhttps://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-mgmt",
+                "upvote_count": "2",
+                "comment_id": "1214767"
+              }
+            ],
+            "poster": "Linuslin",
+            "timestamp": "1716274920.0"
+          },
+          {
+            "timestamp": "1716128340.0",
+            "poster": "TwinSpark",
+            "upvote_count": "2",
+            "comment_id": "1213833",
+            "content": "Selected Answer: B\nI will go for B.\nA it's somehow wrong for coupl of reason:\n1- Encription must be specified before to transfer the data (even if from 1/23 it's automatically for every bucket, so actualy make no sense to specify it)\n2- SSE-S3 keys are regurarly rotated but aws do not specify when (https://docs.aws.amazon.com/AmazonS3/latest/userguide/serv-side-encryption.html )\nIMO if need to be compliance with rotation period better use Costumer managed key as stated from aws support in 01/2024\nhttps://repost.aws/questions/QUES_1VN01TU-eRSO3LXergA/s3-managed-key-sse-s3-rotation-period"
+          },
+          {
+            "timestamp": "1715951280.0",
+            "poster": "bujuman",
+            "upvote_count": "1",
+            "comment_id": "1212900",
+            "content": "Selected Answer: A\nConsidering the statement \"the LEAST operational overhead\" we could go for option A due to the following AWS managed keys capabilities\nhttps://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#master_keys"
+          },
+          {
+            "poster": "f04dc74",
+            "timestamp": "1714356960.0",
+            "content": "Option A",
+            "comment_id": "1203764",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "sandordini",
+            "timestamp": "1714223280.0",
+            "content": "Selected Answer: A\nFrom May 2022 the scheduled rotation is 1 year (SSE-S3)",
+            "upvote_count": "2",
+            "comment_id": "1203126"
+          },
+          {
+            "content": "A is wrong because you need to set the encryp options before send the data to S3.",
+            "comment_id": "1196144",
+            "upvote_count": "1",
+            "poster": "3b196fc",
+            "timestamp": "1713201240.0"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1184745",
+            "content": "It's B.",
+            "timestamp": "1711627380.0",
+            "poster": "camps"
+          },
+          {
+            "poster": "TruthWS",
+            "timestamp": "1711378680.0",
+            "content": "A is correct because SSE-S3 help decrease the management",
+            "comment_id": "1182584",
+            "upvote_count": "2"
+          },
+          {
+            "poster": "Yushib",
+            "timestamp": "1711223220.0",
+            "content": "Selected Answer: B\nB is the right one",
+            "comment_id": "1181112",
+            "upvote_count": "2"
+          },
+          {
+            "content": "Same with Question #202, I'll go with B but not sure",
+            "upvote_count": "1",
+            "comment_id": "1179031",
+            "poster": "haci",
+            "timestamp": "1711005660.0"
+          }
+        ],
+        "exam_id": 32,
+        "answer": "B",
+        "answers_community": [
+          "B (74%)",
+          "A (26%)"
+        ],
+        "timestamp": "2024-03-21 08:21:00",
+        "answer_description": "",
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/136805-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_id": 827,
+        "isMC": true,
+        "answer_ET": "B",
+        "question_text": "A company is planning to migrate data to an Amazon S3 bucket. The data must be encrypted at rest within the S3 bucket. The encryption key must be rotated automatically every year.\n\nWhich solution will meet these requirements with the LEAST operational overhead?"
+      },
+      {
+        "id": "0GM2avL1gRPRqQfLYZ5f",
+        "answers_community": [
+          "B (100%)"
+        ],
+        "url": "https://www.examtopics.com/discussions/amazon/view/136806-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_id": 828,
+        "question_images": [],
+        "answer_description": "",
+        "timestamp": "2024-03-21 08:26:00",
+        "question_text": "A company is migrating applications from an on-premises Microsoft Active Directory that the company manages to AWS. The company deploys the applications in multiple AWS accounts. The company uses AWS Organizations to manage the accounts centrally.\n\nThe company's security team needs a single sign-on solution across all the company's AWS accounts. The company must continue to manage users and groups that are in the on-premises Active Directory.\n\nWhich solution will meet these requirements?",
+        "answer_ET": "B",
+        "isMC": true,
+        "unix_timestamp": 1711005960,
+        "choices": {
+          "C": "Use AWS Directory Service and create a two-way trust relationship with the company's self-managed Active Directory.",
+          "A": "Create an Enterprise Edition Active Directory in AWS Directory Service for Microsoft Active Directory. Configure the Active Directory to be the identity source for AWS IAM Identity Center.",
+          "B": "Enable AWS IAM Identity Center. Configure a two-way forest trust relationship to connect the company's self-managed Active Directory with IAM Identity Center by using AWS Directory Service for Microsoft Active Directory.",
+          "D": "Deploy an identity provider (IdP) on Amazon EC2. Link the IdP as an identity source within AWS IAM Identity Center."
+        },
+        "discussion": [
+          {
+            "content": "Selected Answer: B\nAWS IAM Identity Center (formerly AWS SSO): Provides SSO across multiple AWS accounts in an organization. By configuring a 2-way forest trust relationship between the on-premises AD and MAD, IAM Identity Center can integrate seamlessly with the existing AD to manage authentication and authorization, allowing the company to retain its existing on-premises AD as the primary identity source while extending to AWS.\n\nA - This creates a separate directory in AWS, requiring migration of users and groups, which fails to continue using the on-premises AD.\nC - IAM Identity Center is still needed for SSO (single sign-on) functionality.\nD - OK but so much overhead.",
+            "comment_id": "1332265",
+            "upvote_count": "2",
+            "poster": "LeonSauveterre",
+            "timestamp": "1735282560.0"
+          },
+          {
+            "comment_id": "1303991",
+            "upvote_count": "1",
+            "content": "why C is out?",
+            "timestamp": "1730123640.0",
+            "poster": "LuongTo"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "1236608",
+            "content": "Selected Answer: B\n\"continue to manage users and groups that are in the on-premises Active Directory\"\nI go for B",
+            "timestamp": "1719261420.0",
+            "poster": "EdricHoang"
+          },
+          {
+            "timestamp": "1718030220.0",
+            "poster": "Scheldon",
+            "upvote_count": "2",
+            "comment_id": "1227923",
+            "content": "Selected Answer: B\nAnswerB\n\nAWS Directory Service lets you run Microsoft Active Directory (AD) as a managed service. AWS Directory Service for Microsoft Active Directory, also referred to as AWS Managed Microsoft AD, is powered by Windows Server 2019.\nWith AWS Managed Microsoft AD, you can run directory-aware workloads in the AWS Cloud, including Microsoft SharePoint and custom .NET and SQL Server-based applications. You can also configure a trust relationship between AWS Managed Microsoft AD in the AWS Cloud and your existing on-premises Microsoft Active Directory, providing users and groups with access to resources in either domain, using AWS IAM Identity Center.\n\nhttps://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_microsoft_ad.html"
+          },
+          {
+            "poster": "Kaula",
+            "timestamp": "1711200540.0",
+            "content": "Selected Answer: B\nhttps://docs.aws.amazon.com/directoryservice/latest/admin-guide/ms_ad_setup_trust.html",
+            "upvote_count": "4",
+            "comment_id": "1180886"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "1179033",
+            "content": "Selected Answer: B\nSame with Q-28",
+            "timestamp": "1711005960.0",
+            "poster": "haci"
+          }
+        ],
+        "answer_images": [],
+        "topic": "1",
+        "exam_id": 32,
+        "answer": "B"
+      },
+      {
+        "id": "SgTNv0nE4fP6Nv12lCsp",
+        "exam_id": 32,
+        "answer": "D",
+        "answer_images": [],
+        "topic": "1",
+        "choices": {
+          "D": "Configure the cluster to use the Aurora I/O-Optimized storage configuration.",
+          "C": "Configure the cluster storage type as General Purpose.",
+          "B": "Configure the cluster storage type as Provisioned IOPS.",
+          "A": "Configure the cluster to use the Aurora Standard storage configuration."
+        },
+        "discussion": [
+          {
+            "content": "Selected Answer: D\nAnswerD\n\nFor Aurora we have 2 storage type/options: \nA - Standard \nB -- I/O-Optimized \nhence answers B and C options are incorrect.\nBecause customer inform us that there will be a big amount of traffic for their application I would go with I/O-Optimized. Maybe we are giving more $$ per GB-month but we are not paing for I/O operations/request.\n\nhttps://aws.amazon.com/rds/aurora/pricing/\n\nIn general question is not precise and it is hard to say which option will be more beneficial (cost effective)",
+            "comment_id": "1228059",
+            "upvote_count": "6",
+            "poster": "Scheldon",
+            "timestamp": "1718046060.0"
+          },
+          {
+            "timestamp": "1740155580.0",
+            "poster": "GOTJ",
+            "upvote_count": "1",
+            "comment_id": "1359827",
+            "content": "Selected Answer: A\nIn my opinion, when the company \"wants to optimize the storage performance of the cluster AS the load on the application increases\" they mean that they EXPECT that the load increases somewhere in the future. If so, what's the point of paying more for the I/O optimised storage configuration from the very beginning? You can switch to this more expensive configuration AS the load increased, saving money before this increment occurs"
+          },
+          {
+            "timestamp": "1729390980.0",
+            "poster": "mk168898",
+            "upvote_count": "2",
+            "comment_id": "1300255",
+            "content": "Selected Answer: D\nAurora only have:\n -> Standard \n -> I/O-Optimized (need optimise storage thats why i chose this)"
+          },
+          {
+            "timestamp": "1723788600.0",
+            "poster": "Johnoppong101",
+            "comment_id": "1266851",
+            "upvote_count": "2",
+            "content": "Selected Answer: D\nAnswer is D"
+          },
+          {
+            "upvote_count": "4",
+            "comment_id": "1189832",
+            "content": "Selected Answer: D\nAurora I/O-Optimized – Improved price performance and predictability for I/O-intensive applications. You pay only for the usage and storage of your DB clusters, with no additional charges for read and write I/O operations.",
+            "timestamp": "1712308860.0",
+            "poster": "joseantoniopolo"
+          },
+          {
+            "poster": "osmk",
+            "timestamp": "1711824540.0",
+            "content": "Selected Answer: D\nhttps://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html#aurora-storage-type",
+            "upvote_count": "2",
+            "comment_id": "1186288"
+          },
+          {
+            "content": "Selected Answer: D\nD is more suitable",
+            "upvote_count": "2",
+            "comment_id": "1186138",
+            "poster": "JCAWS",
+            "timestamp": "1711808460.0"
+          },
+          {
+            "timestamp": "1711627740.0",
+            "poster": "camps",
+            "comment_id": "1184749",
+            "upvote_count": "2",
+            "content": "I would choose D"
+          },
+          {
+            "timestamp": "1711372680.0",
+            "poster": "TruthWS",
+            "comment_id": "1182485",
+            "upvote_count": "2",
+            "content": "I think A is true answer"
+          },
+          {
+            "content": "Selected Answer: D\nhttps://aws.amazon.com/about-aws/whats-new/2023/05/amazon-aurora-i-o-optimized/\nAurora I/O-Optimized offers up to 40% cost savings for I/O-intensive applications where I/O charges exceed 25% of the total Aurora database spend.",
+            "upvote_count": "3",
+            "comment_id": "1181871",
+            "poster": "xBUGx",
+            "timestamp": "1711299600.0"
+          },
+          {
+            "poster": "Kaula",
+            "timestamp": "1711201080.0",
+            "content": "Selected Answer: C\nAgree with haci",
+            "upvote_count": "2",
+            "comment_id": "1180902"
+          },
+          {
+            "comment_id": "1179036",
+            "upvote_count": "2",
+            "content": "Selected Answer: C\nThe traffic load is not defined well enough to decide which storage type to use.\n\nGeneral Purpose (SSD) storage suits many workloads, including small to medium-sized databases and it is cost-effective.\n\nProvisioned IOPS (PIOPS) storage is the highest-performing option available for RDS instances. With Provisioned IOPS storage, you can provision a specific amount of IOPS (input/output operations per second) based on your application’s needs. But here we don't know the amount of requests.\n\nSo since the question is asking for cost-effective I'll go with C",
+            "timestamp": "1711006500.0",
+            "poster": "haci"
+          }
+        ],
+        "unix_timestamp": 1711006500,
+        "isMC": true,
+        "answer_ET": "D",
+        "question_text": "A company is planning to deploy its application on an Amazon Aurora PostgreSQL Serverless v2 cluster. The application will receive large amounts of traffic. The company wants to optimize the storage performance of the cluster as the load on the application increases.\n\nWhich solution will meet these requirements MOST cost-effectively?",
+        "timestamp": "2024-03-21 08:35:00",
+        "answer_description": "",
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/136807-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_id": 829,
+        "answers_community": [
+          "D (81%)",
+          "Other"
+        ]
+      },
+      {
+        "id": "uTA6dlF9RLSqjT4E457d",
+        "unix_timestamp": 1711201440,
+        "exam_id": 32,
+        "answer": "D",
+        "discussion": [
+          {
+            "comment_id": "1203128",
+            "upvote_count": "7",
+            "content": "Selected Answer: D\nSecurity Hub: assess your AWS environment against security industry standards and best practices.",
+            "timestamp": "1714223940.0",
+            "poster": "sandordini"
+          },
+          {
+            "poster": "mk168898",
+            "timestamp": "1729391100.0",
+            "content": "Selected Answer: D\nsecurity industry standards => security hub",
+            "upvote_count": "2",
+            "comment_id": "1300258"
+          },
+          {
+            "timestamp": "1723789020.0",
+            "poster": "Johnoppong101",
+            "comment_id": "1266854",
+            "upvote_count": "2",
+            "content": "Selected Answer: D\nNIST, PCI DSS Compliance + AWS accounts -> Security Hub"
+          },
+          {
+            "comment_id": "1180904",
+            "upvote_count": "4",
+            "content": "Selected Answer: D\nhttps://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html",
+            "timestamp": "1711201440.0",
+            "poster": "Kaula"
+          }
+        ],
+        "choices": {
+          "D": "Designate one account as the AWS Security Hub delegated administrator account from the Organizations management account. In the designated Security Hub administrator account, enable Security Hub for all member accounts. Enable Security Hub standards for NIST and PCI DSS.",
+          "A": "Designate one account as the Amazon Inspector delegated administrator account from the Organizations management account. Integrate Inspector with Organizations to discover and scan resources across all AWS accounts. Enable Inspector industry standards for NIST and PCI DSS.",
+          "B": "Designate one account as the Amazon GuardDuty delegated administrator account from the Organizations management account. In the designated GuardDuty administrator account, enable GuardDuty to protect all member accounts. Enable GuardDuty industry standards for NIST and PCI DSS.",
+          "C": "Configure an AWS CloudTrail organization trail in the Organizations management account. Designate one account as the compliance account. Enable CloudTrail security standards for NIST and PCI DSS in the compliance account."
+        },
+        "topic": "1",
+        "answer_images": [],
+        "answers_community": [
+          "D (100%)"
+        ],
+        "answer_ET": "D",
+        "question_text": "A financial services company that runs on AWS has designed its security controls to meet industry standards. The industry standards include the National Institute of Standards and Technology (NIST) and the Payment Card Industry Data Security Standard (PCI DSS).\n\nThe company's third-party auditors need proof that the designed controls have been implemented and are functioning correctly. The company has hundreds of AWS accounts in a single organization in AWS Organizations. The company needs to monitor the current state of the controls across accounts.\n\nWhich solution will meet these requirements?",
+        "isMC": true,
+        "question_id": 830,
+        "url": "https://www.examtopics.com/discussions/amazon/view/136994-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_images": [],
+        "timestamp": "2024-03-23 14:44:00",
+        "answer_description": ""
+      }
+    ],
+    "exam": {
+      "isImplemented": true,
+      "isMCOnly": true,
+      "provider": "Amazon",
+      "numberOfQuestions": 1019,
+      "name": "AWS Certified Solutions Architect - Associate SAA-C03",
+      "isBeta": false,
+      "lastUpdated": "06 Aug 2025",
+      "id": 32
+    },
+    "currentPage": 166
+  },
+  "__N_SSP": true
+}

@@ -1,0 +1,1657 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "y7gm20fFZWaZcIepFN79",
+        "answers_community": [
+          "D (49%)",
+          "B (48%)",
+          "2%"
+        ],
+        "isMC": true,
+        "answer_ET": "D",
+        "question_text": "A company hosts its web applications in the AWS Cloud. The company configures Elastic Load Balancers to use certificates that are imported into AWS Certificate Manager (ACM). The company's security team must be notified 30 days before the expiration of each certificate.\nWhat should a solutions architect recommend to meet this requirement?",
+        "url": "https://www.examtopics.com/discussions/amazon/view/85615-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_id": 821,
+        "question_images": [],
+        "answer_description": "",
+        "timestamp": "2022-10-16 22:41:00",
+        "unix_timestamp": 1665952860,
+        "exam_id": 32,
+        "answer": "D",
+        "choices": {
+          "D": "Create an Amazon EventBridge (Amazon CloudWatch Events) rule to detect any certificates that will expire within 30 days. Configure the rule to invoke an AWS Lambda function. Configure the Lambda function to send a custom alert by way of Amazon Simple Notification Service (Amazon SNS).",
+          "B": "Create an AWS Config rule that checks for certificates that will expire within 30 days. Configure Amazon EventBridge (Amazon CloudWatch Events) to invoke a custom alert by way of Amazon Simple Notification Service (Amazon SNS) when AWS Config reports a noncompliant resource.",
+          "A": "Add a rule in ACM to publish a custom message to an Amazon Simple Notification Service (Amazon SNS) topic every day, beginning 30 days before any certificate will expire.",
+          "C": "Use AWS Trusted Advisor to check for certificates that will expire within 30 days. Create an Amazon CloudWatch alarm that is based on Trusted Advisor metrics for check status changes. Configure the alarm to send a custom alert by way of Amazon Simple Notification Service (Amazon SNS)."
+        },
+        "discussion": [
+          {
+            "content": "B\nAWS Config has a managed rule\nnamed acm-certificate-expiration-check\nto check for expiring certificates\n(configurable number of days)",
+            "upvote_count": "94",
+            "comment_id": "697381",
+            "comments": [
+              {
+                "content": "B costs more than D\nTo get a notification that your certificate is about to expire, use one of the following methods:\n\nUse the ACM API in Amazon EventBridge to configure the ACM Certificate Approaching Expiration event.\nCreate a custom EventBridge rule to receive email notifications when certificates are nearing the expiration date.\nUse AWS Config to check for certificates that are nearing the expiration date.\nIf you use AWS Config for this resolution, then be aware of the following:\n\nBefore you set up the AWS Config rule, create the Amazon Simple Notification Service (Amazon SNS) topic and EventBridge rule. This makes sure that all non-compliant certificates invoke a notification before the expiration date.\nActivating AWS Config incurs an additional cost based on usage. For more information, see AWS Config pricing.\nhttps://repost.aws/knowledge-center/acm-certificate-expiration",
+                "upvote_count": "5",
+                "comment_id": "950252",
+                "comments": [
+                  {
+                    "comment_id": "1115232",
+                    "upvote_count": "13",
+                    "content": "Nobody asked for cost optimization.",
+                    "timestamp": "1704552000.0",
+                    "poster": "pentium75"
+                  }
+                ],
+                "poster": "Mia2009687",
+                "timestamp": "1689207480.0"
+              },
+              {
+                "poster": "824c449",
+                "timestamp": "1714559940.0",
+                "content": "It does not have a built-in rule for checking the expiration of ACM certificates directly.",
+                "upvote_count": "2",
+                "comment_id": "1205008"
+              },
+              {
+                "timestamp": "1666009320.0",
+                "poster": "LeGloupier",
+                "upvote_count": "15",
+                "comment_id": "697384",
+                "content": "https://aws.amazon.com/premiumsupport/knowledge-center/acm-certificate-expiration/"
+              },
+              {
+                "comments": [
+                  {
+                    "content": "But from the link shared. It doesnt state that you should invoke lambda function as stated in option D. Option B is explicitly stated in the article as also worded in option B. So i think B should be the answer. My thought though. i stand to be corrected.",
+                    "upvote_count": "8",
+                    "comment_id": "1204314",
+                    "poster": "Bayebrymo",
+                    "timestamp": "1714450560.0"
+                  },
+                  {
+                    "comments": [
+                      {
+                        "upvote_count": "3",
+                        "comment_id": "957303",
+                        "content": "My understanding is that the ACM sends a Cert Expiration event to EventBridge. Thus EB. does not need to detect anything.",
+                        "timestamp": "1689841500.0",
+                        "poster": "RupeC",
+                        "comments": [
+                          {
+                            "poster": "pentium75",
+                            "timestamp": "1703505960.0",
+                            "comments": [
+                              {
+                                "comment_id": "1194836",
+                                "upvote_count": "2",
+                                "content": "This can be configured to whatever you need in the Days to expiry box",
+                                "timestamp": "1713000720.0",
+                                "poster": "mrkmtei"
+                              }
+                            ],
+                            "content": "\"ACM sends a Cert Expiration event to EventBridge\" yes, but 45 (not 30) days before expiration.",
+                            "upvote_count": "2",
+                            "comment_id": "1105250"
+                          }
+                        ]
+                      },
+                      {
+                        "timestamp": "1693694940.0",
+                        "poster": "darekw",
+                        "comment_id": "997177",
+                        "upvote_count": "4",
+                        "content": "AWS Certificate Manager (ACM) now publishes certificate metrics and events through Amazon CloudWatch and Amazon EventBridge. \n\nhttps://aws.amazon.com/about-aws/whats-new/2021/03/aws-certificate-manager-provides-certificate-expiry-monitoring-through-amazon-cloudwatch/"
+                      }
+                    ],
+                    "timestamp": "1689172020.0",
+                    "poster": "TTaws",
+                    "upvote_count": "9",
+                    "comment_id": "949895",
+                    "content": "Its B, simply because in option D - event bridge cannot \"detect\" anything."
+                  }
+                ],
+                "timestamp": "1678695240.0",
+                "poster": "ChrisG1454",
+                "comment_id": "837756",
+                "upvote_count": "9",
+                "content": "Answer B and answer D are possible according to this article.\nSo, need to read B & D carefully to determine the most suitable answer.\n\nReference: https://aws.amazon.com/premiumsupport/knowledge-center/acm-certificate-expiration/"
+              }
+            ],
+            "poster": "LeGloupier",
+            "timestamp": "1666008780.0"
+          },
+          {
+            "timestamp": "1666884180.0",
+            "poster": "ManoAni",
+            "comment_id": "705687",
+            "upvote_count": "19",
+            "content": "Selected Answer: B\nhttps://aws.amazon.com/premiumsupport/knowledge-center/acm-certificate-expiration/"
+          },
+          {
+            "timestamp": "1750889040.0",
+            "poster": "caca783",
+            "upvote_count": "1",
+            "comment_id": "1580678",
+            "content": "Selected Answer: B\nAWS Config provides a managed rule called acm-certificate-expiration-check. This rule checks if ACM certificates in your account are marked for expiration within a specified number of days (default is 30 days)"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1576777",
+            "content": "Selected Answer: D\nI chose option D. Option B works, but is recommended for beyond 45 days.",
+            "timestamp": "1749713700.0",
+            "poster": "kaleido"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1576342",
+            "content": "Selected Answer: D\ni asked ChatGPT about the best between B & D \n\nIt said D because eventBridge is natively connected with ACM whereas AWS Config does not natively support certificates expiration",
+            "timestamp": "1749576840.0",
+            "poster": "Charlesvg"
+          },
+          {
+            "poster": "sagarvh",
+            "timestamp": "1747458600.0",
+            "content": "Selected Answer: D\nAnswer is D",
+            "comment_id": "1569560",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "network_enthusiast",
+            "timestamp": "1744623900.0",
+            "content": "Selected Answer: D\nAmazon Event Bridge can detect certificate expiry event for certificate managed by ACM.",
+            "upvote_count": "1",
+            "comment_id": "1560557"
+          },
+          {
+            "content": "Selected Answer: B\nB\nAWS Config has a managed rule\nnamed acm-certificate-expiration-check\nto check for expiring certificates\n(configurable number of days)",
+            "upvote_count": "1",
+            "comment_id": "1410481",
+            "poster": "dattateja8",
+            "timestamp": "1743007320.0"
+          },
+          {
+            "poster": "dattateja8",
+            "timestamp": "1743007080.0",
+            "content": "Selected Answer: D\nAWS Config does not have in-built feature to check certificate expiry and it has to use out of the box managed rule to check like AWS Lambda. In Answer B it is not mentioned to use AWS Lambda. So the best option here is D.",
+            "comment_id": "1410480",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1740940800.0",
+            "poster": "gigilla",
+            "comment_id": "1364084",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nB\nAWS Config has a managed rule\nnamed acm-certificate-expiration-check\nto check for expiring certificates\n(configurable number of days)"
+          },
+          {
+            "poster": "kg508",
+            "timestamp": "1740813840.0",
+            "content": "Selected Answer: D\nB와 헷갈렸는데, 알림에 대한 구체적인 방법이 D에 있어 이것으로 선택했습니다\neventbridge만으로는 보안팀에게 알림을 전달하기에 부족하다고 생각합니다",
+            "comment_id": "1363437",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1739338260.0",
+            "poster": "iamroyalty_k",
+            "upvote_count": "2",
+            "comment_id": "1355463",
+            "content": "Selected Answer: D\nWhy Option D is Correct?\n✅ EventBridge can trigger an alert when an ACM certificate is about to expire.\n✅ Lambda can process the event and send a notification through Amazon SNS to notify the security team.\n✅ SNS ensures the notifications are delivered via email, SMS, or other means based on the team's preference.\n✅ This is an automated, scalable, and AWS-native solution.\n\nWhy Not the Other Options?\nA - ❌ ACM does not support custom rules or direct SNS integration for expiring certificates.\nB - ❌ AWS Config does not have a built-in rule to check ACM certificate expiration. Creating a custom rule would add unnecessary complexity.\nC - ❌ Trusted Advisor does not check ACM certificates for expiration. It only monitors IAM certificate expiration."
+          },
+          {
+            "poster": "Dharmarajan",
+            "timestamp": "1738174680.0",
+            "content": "Selected Answer: B\nB or D both will work. Per the documentation:\n\nTo get a notification that your certificate is about to expire, use one of the following methods:\n\nUse the ACM API in Amazon EventBridge to configure the ACM Certificate Approaching Expiration event.\nCreate a custom EventBridge rule to receive email notifications when certificates are near the expiration date.\nUse AWS Config to check for certificates that are near the expiration date.\nCreate an Amazon CloudWatch alarm based on a static threshold when certificates are near the expiration date.",
+            "upvote_count": "1",
+            "comment_id": "1348695"
+          },
+          {
+            "comment_id": "1347790",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nUse EventBridge, Lambda, and SNS",
+            "timestamp": "1738052880.0",
+            "poster": "itsmeDiyan"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1347220",
+            "content": "Selected Answer: C\nBased on this article it is C if the notification is within 45 days, otherwise use B\nhttps://repost.aws/knowledge-center/acm-certificate-expiration",
+            "timestamp": "1737951000.0",
+            "poster": "zdi561"
+          },
+          {
+            "content": "Selected Answer: B\nCorrect answer is B.\n\nBased on https://repost.aws/knowledge-center/acm-certificate-expiration\n\nD is not valid because by default AWS Config will send ACM Certificate Approaching Expiration event at 45 days. Question asks for 30 days so then we will need to:\n\nAfter you create the rule, you can change the timing of the expiration notification. In the ACM API's PutAccountConfiguration action, enter a value between 1-45 for DaysBeforeExpiry. \n\nAs D answer doesn't say that is not valid.\n\nIn the other hand, answer B is completely valid.",
+            "upvote_count": "1",
+            "comment_id": "1345936",
+            "poster": "iagotb",
+            "timestamp": "1737704040.0"
+          },
+          {
+            "poster": "FlyingHawk",
+            "timestamp": "1737338880.0",
+            "content": "Selected Answer: D\nBased on this article, D is a better solution. reasons:\n- AWS Config has charges\n- AWS cofig can only be configured for the day, so D will be more real time.",
+            "comment_id": "1343295",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Selected Answer: D\nOption D:\nFully automated and customizable solution.\nReal-time monitoring and notifications.\nScalable and cost-efficient.",
+            "upvote_count": "1",
+            "comment_id": "1343040",
+            "poster": "d8",
+            "timestamp": "1737298020.0"
+          },
+          {
+            "content": "Selected Answer: B\nAnswer Should be : B\nCreate a custom EventBridge rule to receive email notifications when certificates are near the expiration date.\nUse AWS Config to check for certificates that are near the expiration date.\nCreate an Amazon CloudWatch alarm based on a static threshold when certificates are near the expiration date",
+            "comment_id": "1340667",
+            "upvote_count": "1",
+            "poster": "AshishDhole",
+            "timestamp": "1736914380.0"
+          },
+          {
+            "comments": [
+              {
+                "upvote_count": "2",
+                "comment_id": "1336763",
+                "content": "No, EventBridge can do that alone with configuring the \"ACM Certificate Approaching Expiration\" event in EventBridge. Ceck the below link:\nhttps://repost.aws/knowledge-center/acm-certificate-expiration",
+                "timestamp": "1736082360.0",
+                "poster": "rindatta"
+              }
+            ],
+            "timestamp": "1735866720.0",
+            "poster": "ricktechie66",
+            "upvote_count": "1",
+            "comment_id": "1335839",
+            "content": "Selected Answer: D\nD is incorrect because EventBridge alone cannot directly detect certificate expiration - it needs to work with another service (like AWS Config) to get this information"
+          },
+          {
+            "content": "Selected Answer: D\nOption D provides a straightforward, reliable, and customizable solution that directly addresses the requirement of notifying the security team 30 days before certificate expiration.",
+            "comment_id": "1334221",
+            "upvote_count": "1",
+            "poster": "hashepsut",
+            "timestamp": "1735573440.0"
+          },
+          {
+            "poster": "hilker1983",
+            "timestamp": "1735044060.0",
+            "content": "Selected Answer: D\nOption D provides a reliable, automated, and straightforward solution that directly integrates ACM events, EventBridge, Lambda, and SNS for timely notifications.",
+            "comment_id": "1331112",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1734297600.0",
+            "poster": "dipenich",
+            "upvote_count": "1",
+            "comment_id": "1327063",
+            "content": "Selected Answer: D\nEventBridge for Monitoring Expiration:\n\n EventBridge can detect certificate expiration events in ACM automatically, including those 30 days before expiration.\n\nCustom Notifications via Lambda and SNS:\n\n A Lambda function processes the detected event and formats a custom alert. This alert is sent through Amazon SNS to notify the security team."
+          },
+          {
+            "content": "Selected Answer: B\nBased on Copilot:\nHere's a summary of why Option B is the best choice for notifying the security team about expiring certificates:\n\nAWS Config: Continuously monitors and evaluates the compliance of AWS resources, including ACM certificates.\nEventBridge Integration: Automatically triggers alerts when AWS Config detects a noncompliant resource, such as an expiring certificate.\nAmazon SNS: Sends notifications to the security team, ensuring timely alerts 30 days before expiration.\nOption B is more integrated, reliable, and easier to manage compared to Options C and D, which involve more complexity and maintenance.",
+            "comment_id": "1325802",
+            "upvote_count": "3",
+            "poster": "Tjazz04",
+            "timestamp": "1734028740.0"
+          },
+          {
+            "poster": "Penjerla",
+            "timestamp": "1733867820.0",
+            "content": "Selected Answer: B\nAnother reason it is not D. EventBridge event can by itself publish to SNS without invoking a lambda function",
+            "comment_id": "1324761",
+            "upvote_count": "3"
+          },
+          {
+            "timestamp": "1733812260.0",
+            "poster": "EllenLiu",
+            "upvote_count": "1",
+            "comment_id": "1324407",
+            "content": "Selected Answer: B\nAWS config has a build-in rule 'acm-certificate-expiration-check' which can be used to Checks whether ACM Certificates in your account are marked for expiration within the specified number of days. Certificates provided by ACM are automatically renewed. ACM does not automatically renew certificates that you import."
+          },
+          {
+            "content": "Selected Answer: D\nD is the one",
+            "comment_id": "1312779",
+            "upvote_count": "1",
+            "poster": "Carlini2020",
+            "timestamp": "1731697140.0"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1300760",
+            "content": "D- because it notified 30 days BEFORE the expiration of each certificate",
+            "timestamp": "1729486800.0",
+            "poster": "gebre.2006.refael"
+          },
+          {
+            "upvote_count": "4",
+            "comment_id": "1297975",
+            "content": "Selected Answer: D\nThe first of the two options I describe is to use the ACM built-in Certificate Expiration event, which is raised through Amazon EventBridge, to invoke a Lambda function. In this option, the function is configured to publish the result as a finding in Security Hub, and also as an SNS topic used for email subscriptions. As a result, an administrator can be notified of a specific expiring certificate, or an IT service management (ITSM) system can automatically open a case or incident through email or SNS.",
+            "timestamp": "1728970500.0",
+            "poster": "ondan"
+          },
+          {
+            "content": "Answer is D.\nOperational Overhead: Using AWS Config for this purpose might add unnecessary operational overhead, as it involves additional configuration and management steps compared to a more direct EventBridge and Lambda setup.",
+            "upvote_count": "1",
+            "comment_id": "1294502",
+            "poster": "Tsige",
+            "timestamp": "1728343440.0"
+          },
+          {
+            "timestamp": "1728175980.0",
+            "poster": "aturret",
+            "comment_id": "1293669",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nD"
+          },
+          {
+            "content": "Selected Answer: B\nI think B is correct",
+            "upvote_count": "1",
+            "comment_id": "1287341",
+            "poster": "tonybuivannghia",
+            "timestamp": "1726926480.0"
+          },
+          {
+            "content": "Selected Answer: D\nAns D - I must admit it wasn't clear until I read... \"zhaoxiaobing101\" (1 week, 5 days ago): \n\"AWS Config is primarily designed for compliance monitoring rather than straightforward event detection like certificate expiration. It requires setting up compliance rules and monitoring them, which adds complexity.\n\nBy focusing directly on the task at hand, D minimizes operational overhead and simplifies the architecture, making it the better choice for the specific requirement of monitoring and alerting on certificate expiration.\"",
+            "upvote_count": "3",
+            "comment_id": "1284095",
+            "poster": "PaulGa",
+            "timestamp": "1726402560.0"
+          },
+          {
+            "poster": "zhaoxiaobing101",
+            "timestamp": "1725282540.0",
+            "content": "Selected Answer: D\nAWS Config is primarily designed for compliance monitoring rather than straightforward event detection like certificate expiration. It requires setting up compliance rules and monitoring them, which adds complexity.\n\nBy focusing directly on the task at hand, D minimizes operational overhead and simplifies the architecture, making it the better choice for the specific requirement of monitoring and alerting on certificate expiration.",
+            "comment_id": "1276715",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1724591940.0",
+            "poster": "rpmaws",
+            "comment_id": "1272148",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nAWS config dont have capacity to check expiration"
+          },
+          {
+            "comment_id": "1264758",
+            "upvote_count": "2",
+            "content": "Selected Answer: D\nD\nhttps://aws.amazon.com/blogs/security/how-to-monitor-expirations-of-imported-certificates-in-aws-certificate-manager-acm/",
+            "timestamp": "1723486920.0",
+            "poster": "xekiva3329"
+          },
+          {
+            "timestamp": "1719963480.0",
+            "poster": "jatric",
+            "upvote_count": "1",
+            "comment_id": "1241076",
+            "content": "Selected Answer: B\nAWS config rule to check the certificate expiry and with Event bridge to invoke an event to notify if certificate going to expiry"
+          },
+          {
+            "poster": "mknarula",
+            "timestamp": "1719044880.0",
+            "content": "Selected Answer: B\nYou would need event bridge to invoke lambda. That is missing in the option D",
+            "comment_id": "1235264",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1716507360.0",
+            "poster": "Manjeet_Kumar",
+            "upvote_count": "1",
+            "comment_id": "1217103",
+            "content": "D\nNot B because AWS Config is more suitable for monitoring configuration compliance rather than tracking the expiry of certificates. Setting up an AWS Config rule specifically for certificate expiration would be complex and less efficient compared to using EventBridge."
+          },
+          {
+            "poster": "yach94",
+            "timestamp": "1716467520.0",
+            "content": "Selected Answer: D\nThe answer is D because:\n\nIf you want to set up notifications for more than 45 days before an event's expiration, then use the alternative following methods.\n\nCreate a custom EventBridge rule\nUse a custom event pattern with an EventBridge rule to match the AWS Config managed rule acm-certificate-expiration-check. Then, route the response to an Amazon Simple Notification Service topic.\n\nSo if you want to be notified 30 days before expiration, you wont use aws config.\nLink: https://repost.aws/knowledge-center/acm-certificate-expiration",
+            "comment_id": "1216564",
+            "upvote_count": "2"
+          },
+          {
+            "content": "Selected Answer: B\nThe correct answer is B bc: (LeGloupier has a popular post on this)\nhttps://repost.aws/knowledge-center/acm-certificate-expiration#:~:text=To%20get%20a%20notification%20that%20your%20certificate%20is%20about%20to%20expire%2C%20use%20one%20of%20the%20following%20methods%3A\n\nD IS INCORRECT bc:\n-Lambda is not necessary; AWS services (such as Amazon EC2, Amazon S3 & Amazon CloudWatch) can publish messages to your SNS topics to trigger event-driven computing and workflows. Using Lambda here goes against building the Well-Architected Framework pillar of Performance Efficiency. The more efficient solution is to use the managed service of AWS Config. \n-For those that argue against (B) bc of cost: The Cost Optimization pillar is upheld by (B) vs (D). Understanding how efficient your current architecture is in relation to your goals can remove unneeded expense. The goal is for the security team to be notified B4 expiration. If the certificate expires, there will be a far greater expense to pay.",
+            "comment_id": "1211444",
+            "upvote_count": "3",
+            "poster": "NSA_Poker",
+            "timestamp": "1715693340.0"
+          },
+          {
+            "poster": "Omar_yousry10",
+            "timestamp": "1714590540.0",
+            "content": "Selected Answer: B\nAWS Config has a managed rule named acm-certificate-expiration-check to check for expiring certificates (configurable number of days)",
+            "comment_id": "1205202",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "1205007",
+            "content": "Selected Answer: C\nC: AWS Trusted Advisor, which provides a check for ACM certificates nearing expiration among its other best practice checks. When Trusted Advisor detects a certificate nearing its expiration (typically within 30 days), its status change can trigger an Amazon CloudWatch alarm if integrated. This alarm, when set up accordingly, can be configured to notify an SNS topic, which in turn can send a custom alert to notify the security team. This approach leverages AWS services without requiring custom scripting or manual checks.",
+            "timestamp": "1714559880.0",
+            "poster": "824c449"
+          },
+          {
+            "comment_id": "1202934",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nAmazon EventBridge (Amazon CloudWatch Events) can be used to detect any certificates that will expire within 30 days.\nAn EventBridge rule can be configured to trigger an AWS Lambda function.\nThe Lambda function can send a custom alert using Amazon SNS, notifying the security team about the impending certificate expiration.",
+            "timestamp": "1714186920.0",
+            "poster": "Solomon2001"
+          },
+          {
+            "content": "Selected Answer: D\nwe should use eventbridge guys common !! no use for config as it's only to detecte rules that have changed",
+            "comment_id": "1194451",
+            "upvote_count": "1",
+            "poster": "soufiyane",
+            "timestamp": "1712943060.0"
+          },
+          {
+            "content": "Selected Answer: D\nAnswer: D\nD is correct answer. which is less overhead and doesn't need continuous evaluation(like AWS Config) as its fully based on async events.\n\nOption B) - AWS Config has a managed rule named acm-certificate-expiration-check to check for expiring certificates. Note that, continuous monitoring and evaluation of resource configurations against predefined or custom rules, including checking for expiring ACM certificates.",
+            "upvote_count": "1",
+            "comment_id": "1191106",
+            "poster": "MehulKapadia",
+            "timestamp": "1712512140.0"
+          },
+          {
+            "timestamp": "1711378200.0",
+            "poster": "TruthWS",
+            "comment_id": "1182581",
+            "upvote_count": "1",
+            "content": "B is correct because A,C,D is true but not complete"
+          },
+          {
+            "content": "Selected Answer: D\nI think the answer is D as the question is to get a report only for the ACM notification not for the all non-compliant resource",
+            "upvote_count": "1",
+            "comment_id": "1181310",
+            "poster": "bhushansathe",
+            "timestamp": "1711250940.0"
+          },
+          {
+            "poster": "Uzbekistan",
+            "timestamp": "1711043040.0",
+            "content": "Selected Answer: D\nAmazon EventBridge Rule: Set up a rule in Amazon EventBridge (formerly CloudWatch Events) to monitor for certificates nearing expiration. You can configure this rule to trigger actions based on certain events.\n\nAWS Lambda Function: Upon detection of certificates that will expire within 30 days, configure the EventBridge rule to invoke an AWS Lambda function. Lambda functions are ideal for executing custom logic in response to events.\n\nLambda Function to Send Alert: In the Lambda function, implement the logic to send a custom alert via Amazon SNS. SNS is a messaging service that can send notifications to various endpoints, including email, SMS, or other AWS services. This ensures that the security team receives timely notifications regarding certificate expirations.",
+            "comment_id": "1179474",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1709370000.0",
+            "poster": "CloudLearner01",
+            "upvote_count": "2",
+            "comment_id": "1164005",
+            "content": "Answer: B\nRefer: https://repost.aws/knowledge-center/acm-certificate-expiration\nTo get a notification that your certificate is about to expire, use one of the following methods:\n\nUse the ACM API in Amazon EventBridge to configure the ACM Certificate Approaching Expiration event.\nCreate a custom EventBridge rule to receive email notifications when certificates are nearing the expiration date.\nUse AWS Config to check for certificates that are nearing the expiration date."
+          },
+          {
+            "poster": "sidharthwader",
+            "timestamp": "1709147520.0",
+            "content": "https://aws.amazon.com/certificate-manager/faqs/\n\nThis AWS document says:\nImported certificates – If you want to use a third-party certificate with Amazon CloudFront, Elastic Load Balancing, or Amazon API Gateway, you may import it into ACM using the AWS Management Console, AWS CLI, or ACM APIs. ACM can not renew imported certificates, but it can help you manage the renewal process. You are responsible for monitoring the expiration date of your imported certificates and for renewing them before they expire. You can use ACM CloudWatch metrics to monitor the expiration dates of an imported certificates and import a new third-party certificate to replace an expiring one.",
+            "comment_id": "1161928",
+            "upvote_count": "2"
+          },
+          {
+            "content": "Selected Answer: D\nRefer to the official documents, ACM can use Amazon EventBridge to manage credentials.\nhttps://docs.aws.amazon.com/acm/latest/userguide/cloudwatch-metrics.html",
+            "upvote_count": "1",
+            "comment_id": "1161299",
+            "poster": "Garen_Lee",
+            "timestamp": "1709101740.0"
+          },
+          {
+            "poster": "Risin42",
+            "timestamp": "1708855980.0",
+            "content": "Selected Answer: B\nD is incorrect because EventBridge can only detect certificates that have already expired, not those that will expire within 30 days. Also, using a Lambda function to send an alert via SNS is unnecessary and adds complexity to the solution.",
+            "comment_id": "1158526",
+            "upvote_count": "3"
+          },
+          {
+            "poster": "Ikki77",
+            "timestamp": "1708805820.0",
+            "content": "Selected Answer: B\nThis option involves using AWS Config to assess the compliance of resources (certificates) and triggering an alert through Amazon EventBridge and Amazon SNS when a noncompliant resource is detected. It provides a proactive and automated approach to monitor certificate expirations.",
+            "comment_id": "1158135",
+            "upvote_count": "3"
+          },
+          {
+            "content": "Selected Answer: B\nI think its B",
+            "comment_id": "1149662",
+            "upvote_count": "2",
+            "poster": "asdfcdsxdfc",
+            "timestamp": "1707867360.0"
+          },
+          {
+            "timestamp": "1706493900.0",
+            "poster": "Parul25",
+            "comment_id": "1134592",
+            "upvote_count": "1",
+            "content": "I choose B.\nhttps://docs.aws.amazon.com/config/latest/developerguide/acm-certificate-expiration-check.html"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1133416",
+            "content": "According to CoPilot (Chat GPT), the correct answer is:\n\nThe correct answer is B.\n\nYou can create an AWS Config rule that checks for certificates that will expire within 30 days. Then, you can configure Amazon EventBridge (Amazon CloudWatch Events) to invoke a custom alert by way of Amazon Simple Notification Service (Amazon SNS) when AWS Config reports a non-compliant resource. This approach allows you to be notified when a certificate is nearing its expiration date, giving you time to renew it before it expires.\n\nPlease note that AWS Certificate Manager (ACM) does not automatically renew certificates that you import. Therefore, it’s important to monitor the expiration of these certificates and renew them manually as needed.",
+            "comments": [
+              {
+                "upvote_count": "2",
+                "comment_id": "1133418",
+                "content": "Here is an example of how you can set up an AWS Config rule to check for certificates that are nearing the expiration date:\n\nJSON\n\n{\n \"ConfigRuleName\": \"acm-certificate-expiration-check\",\n \"Description\": \"Checks if AWS Certificate Manager Certificates in your account are marked for expiration within the specified number of days.\",\n \"Scope\": {\n \"ComplianceResourceTypes\": [\n \"AWS::ACM::Certificate\"\n ]\n },\n \"Source\": {\n \"Owner\": \"AWS\",\n \"SourceIdentifier\": \"ACM_CERTIFICATE_EXPIRATION_CHECK\"\n },\n \"InputParameters\": {\n \"daysToExpiration\": \"30\"\n }\n}",
+                "timestamp": "1706366880.0",
+                "poster": "psyll0n"
+              }
+            ],
+            "timestamp": "1706366820.0",
+            "poster": "psyll0n"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "1131338",
+            "content": "Selected Answer: D\nD is the correct answer as per the FAQs : https://aws.amazon.com/certificate-manager/faqs/",
+            "timestamp": "1706162100.0",
+            "poster": "thewalker",
+            "comments": [
+              {
+                "poster": "lofzee",
+                "timestamp": "1716810480.0",
+                "content": "dunno where on that link it says D is correct. correct answer is B bro",
+                "upvote_count": "1",
+                "comment_id": "1219511"
+              }
+            ]
+          },
+          {
+            "content": "Selected Answer: B\nAWS config has a rule specifically created for checking expiration of acm certificates",
+            "upvote_count": "2",
+            "comment_id": "1130590",
+            "poster": "xelopelo",
+            "timestamp": "1706099640.0"
+          },
+          {
+            "content": "Selected Answer: B\nB is the correct answer,\n\nTo get a notification that your certificate is about to expire, use one of the following methods:\n\nUse the ACM API in Amazon EventBridge to configure the ACM Certificate Approaching Expiration event.\nCreate a custom EventBridge rule to receive email notifications when certificates are nearing the expiration date.\nUse AWS Config to check for certificates that are nearing the expiration date.\n\nIf you use AWS Config for this resolution, then be aware of the following:\n\nBefore you set up the AWS Config rule, create the Amazon Simple Notification Service (Amazon SNS) topic and EventBridge rule. This makes sure that all non-compliant certificates invoke a notification before the expiration date.\n\nhttps://repost.aws/knowledge-center/acm-certificate-expiration",
+            "comment_id": "1127624",
+            "upvote_count": "2",
+            "poster": "Charumathi",
+            "timestamp": "1705810920.0"
+          },
+          {
+            "content": "B is the correct answer,\nTo get a notification that your certificate is about to expire, use one of the following methods:\n\nUse the ACM API in Amazon EventBridge to configure the ACM Certificate Approaching Expiration event.\nCreate a custom EventBridge rule to receive email notifications when certificates are nearing the expiration date.\nUse AWS Config to check for certificates that are nearing the expiration date.\nIf you use AWS Config for this resolution, then be aware of the following:\n\nBefore you set up the AWS Config rule, create the Amazon Simple Notification Service (Amazon SNS) topic and EventBridge rule. This makes sure that all non-compliant certificates invoke a notification before the expiration date.\n\nhttps://repost.aws/knowledge-center/acm-certificate-expiration",
+            "comment_id": "1127620",
+            "upvote_count": "1",
+            "poster": "Charumathi",
+            "timestamp": "1705810800.0"
+          },
+          {
+            "timestamp": "1705259760.0",
+            "poster": "awsgeek75",
+            "comment_id": "1122776",
+            "upvote_count": "3",
+            "content": "Selected Answer: B\nhttps://docs.aws.amazon.com/config/latest/developerguide/acm-certificate-expiration-check.html\n\nB is correct as AWS Config is exactly for this.\nA: cannot be done without using CloudWatch (basically D)\nC: Trusted Advisor is not for this, it's for performance improvements\nD: Why do you need a custom alert?"
+          },
+          {
+            "timestamp": "1704720180.0",
+            "poster": "bujuman",
+            "upvote_count": "1",
+            "comment_id": "1116635",
+            "content": "Selected Answer: D\nFor me key words are \"are imported into AWS Certificate Manager (ACM)\".\nEnventBridges rules are build on top AWS and partner events and as it can be seen bellow, could smoothly handle certificate expiration events with \"DaysToExpiry\": parameter,:\nEvent source :\nAWS events or EventBridge partner events\nOther\nAll events\nSample events:\nACM Certificate Appraaching Expiration"
+          },
+          {
+            "comment_id": "1115234",
+            "upvote_count": "4",
+            "content": "Selected Answer: B\nB does exactly match one of the recommended approaches. \n\"Create an AWS Config rule that checks for certificates that will expire within 30 days\":\nhttps://docs.aws.amazon.com/config/latest/developerguide/acm-certificate-expiration-check.html\n\n\"Configure Amazon EventBridge (Amazon CloudWatch Events) to invoke a custom alert by way of Amazon Simple Notification Service (Amazon SNS) when AWS Config reports a noncompliant resource\": https://repost.aws/knowledge-center/config-resource-non-compliant",
+            "comments": [
+              {
+                "comment_id": "1115240",
+                "upvote_count": "3",
+                "content": "D sounds plausible, but\n\na) the wording is wrong (\"EventBridge ... rule to detect\"). EventBridge can be invoked by ACM but it cannot \"detect\" anything\nb) There's no reason to invoke a Lambda function. EventBridge would send an alert via SNS; it doesn't make sense for EventBridge to invoke a Lambda function that sends an alert via SNS\n\nhttps://docs.aws.amazon.com/config/latest/developerguide/acm-certificate-expiration-check.html",
+                "timestamp": "1704552120.0",
+                "poster": "pentium75"
+              }
+            ],
+            "timestamp": "1704552060.0",
+            "poster": "pentium75"
+          },
+          {
+            "content": "Selected Answer: D\nThis link from AWS explain the process. It is option D\nhttps://aws.amazon.com/blogs/security/how-to-monitor-expirations-of-imported-certificates-in-aws-certificate-manager-acm/",
+            "comment_id": "1115139",
+            "upvote_count": "1",
+            "poster": "RicardoD",
+            "timestamp": "1704541020.0"
+          },
+          {
+            "poster": "awsgeek75",
+            "timestamp": "1703972100.0",
+            "content": "Selected Answer: D\nMy understanding is that ACM can publish an event for certificates that are about to expire. This makes \"D\" more reasonable option as compared to others. \nhttps://docs.aws.amazon.com/acm/latest/userguide/supported-events.html#expiration-approaching-event",
+            "upvote_count": "2",
+            "comment_id": "1110037"
+          },
+          {
+            "comment_id": "1109001",
+            "upvote_count": "1",
+            "content": "https://aws.amazon.com/blogs/security/how-to-monitor-expirations-of-imported-certificates-in-aws-certificate-manager-acm/\nThis blog described steps to answer this question:\n1. Use EventBridge\n2. Use Lambda from (1)\n3. Produce SNS\nso correct answer is D",
+            "timestamp": "1703875020.0",
+            "poster": "JTruong"
+          },
+          {
+            "content": "Selected Answer: B\nB - \"AWS Config (acm-certificate-expiration-check) --> Eventrbridge --> SNS\"\nNot D - No need of lambda in between Eventbridge & SNS",
+            "comment_id": "1103988",
+            "upvote_count": "2",
+            "poster": "1Alpha1",
+            "timestamp": "1703330760.0"
+          },
+          {
+            "content": "Selected Answer: D\nhttps://repost.aws/knowledge-center/acm-certificate-expiration",
+            "comment_id": "1100108",
+            "upvote_count": "1",
+            "poster": "viru",
+            "timestamp": "1702941660.0"
+          },
+          {
+            "poster": "RNess",
+            "timestamp": "1702903440.0",
+            "content": "Selected Answer: B\nacm-certificate-expiration-check",
+            "upvote_count": "1",
+            "comment_id": "1099700"
+          },
+          {
+            "timestamp": "1702753800.0",
+            "poster": "tohegajaf",
+            "upvote_count": "1",
+            "comment_id": "1098451",
+            "content": "https://docs.aws.amazon.com/acm/latest/userguide/supported-events.html"
+          },
+          {
+            "comment_id": "1080591",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nthe correct answer should be A \nACM - Aws Certificate Manager \n\"Maintain SSL/TLS certificates, including certificate renewals, with automated certificate management.\"\nsee : https://aws.amazon.com/certificate-manager/",
+            "timestamp": "1700997960.0",
+            "poster": "Shalen",
+            "comments": []
+          },
+          {
+            "poster": "MrPCarrot",
+            "timestamp": "1700313600.0",
+            "content": "The Answer is B......",
+            "upvote_count": "1",
+            "comment_id": "1074007"
+          },
+          {
+            "comment_id": "1073007",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nI don't see a reason for custom alert therefore going for B.",
+            "timestamp": "1700191020.0",
+            "poster": "slots"
+          },
+          {
+            "content": "Selected Answer: D\naws config will send event to eventbridge but won't allow for customizing this message, so \"custom alert\" is not possible\nD is correct, eventBridge can listen for acm-certificate-expiration-check event",
+            "upvote_count": "2",
+            "comment_id": "1061476",
+            "comments": [
+              {
+                "timestamp": "1703506020.0",
+                "poster": "pentium75",
+                "comment_id": "1105252",
+                "upvote_count": "1",
+                "content": "Doesn't say anything about \"custom alert\", just the team \"must be notified\". ACM cert expiration event is 45, not 30, days before expiration."
+              }
+            ],
+            "poster": "xdkonorek2",
+            "timestamp": "1699020540.0"
+          },
+          {
+            "content": "Selected Answer: D\nD is correct answer after I read this article. Most cost -efficient option is D.",
+            "upvote_count": "1",
+            "comment_id": "1057013",
+            "poster": "aptx4869",
+            "timestamp": "1698599640.0",
+            "comments": [
+              {
+                "comment_id": "1105255",
+                "upvote_count": "2",
+                "content": "Correct: No, you can make it 30 days. But why the Lambda function? Isn't that quite complex? Stem doesn't ask for cheapest solution.",
+                "timestamp": "1703506200.0",
+                "poster": "pentium75"
+              }
+            ]
+          },
+          {
+            "content": "B D is okay, but D is more effective",
+            "comment_id": "1055149",
+            "upvote_count": "1",
+            "comments": [
+              {
+                "comment_id": "1105254",
+                "upvote_count": "2",
+                "content": "Creating custom code and putting it into a Lambda function is more effective than using an existing cloud service?",
+                "timestamp": "1703506080.0",
+                "poster": "pentium75"
+              }
+            ],
+            "poster": "wearrexdzw3123",
+            "timestamp": "1698387900.0"
+          },
+          {
+            "timestamp": "1697166660.0",
+            "poster": "iwannabeawsgod",
+            "upvote_count": "1",
+            "comment_id": "1042218",
+            "content": "its B."
+          },
+          {
+            "timestamp": "1696676280.0",
+            "poster": "Andriy300",
+            "comment_id": "1027257",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nB\nBecause \nhttps://repost.aws/knowledge-center/acm-certificate-expiration"
+          },
+          {
+            "content": "Selected Answer: B\nhttps://docs.aws.amazon.com/config/latest/developerguide/acm-certificate-expiration-check.html\n\nConfig is used for expiration detection.",
+            "upvote_count": "1",
+            "comment_id": "1023833",
+            "poster": "Hibiki761",
+            "timestamp": "1696329360.0"
+          },
+          {
+            "poster": "Subhrangsu",
+            "timestamp": "1695469860.0",
+            "content": "Why not A?\nhttps://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html(1st paragraph)",
+            "comment_id": "1014864",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "blurtiger320918",
+            "timestamp": "1695145980.0",
+            "content": "Selected Answer: D\nTested in AWS account, answer is D",
+            "upvote_count": "1",
+            "comment_id": "1011596"
+          },
+          {
+            "comments": [
+              {
+                "upvote_count": "1",
+                "comment_id": "1009061",
+                "content": "As per the above link, AWS Config incur additional charges so D is better.",
+                "timestamp": "1694857260.0",
+                "poster": "RDM10"
+              }
+            ],
+            "poster": "BrijMohan08",
+            "timestamp": "1694823900.0",
+            "content": "Selected Answer: B\nhttps://repost.aws/knowledge-center/acm-certificate-expiration",
+            "upvote_count": "1",
+            "comment_id": "1008772"
+          },
+          {
+            "timestamp": "1693723560.0",
+            "poster": "Chiquitabandita",
+            "comment_id": "997387",
+            "upvote_count": "1",
+            "content": "I believe it is D based on this article mentioning EventBridge event of a certificate expiring\nhttps://docs.aws.amazon.com/acm/latest/userguide/supported-events.html"
+          },
+          {
+            "comment_id": "997176",
+            "upvote_count": "1",
+            "content": "https://aws.amazon.com/about-aws/whats-new/2021/03/aws-certificate-manager-provides-certificate-expiry-monitoring-through-amazon-cloudwatch/",
+            "timestamp": "1693694820.0",
+            "poster": "darekw"
+          },
+          {
+            "poster": "Hassaoo",
+            "timestamp": "1693391520.0",
+            "content": "Option D is a viable solution, but Option B provides a more direct approach by leveraging AWS Config's compliance checking capabilities and integrating with CloudWatch Events and Amazon SNS for streamlined and automated alerting.",
+            "upvote_count": "1",
+            "comment_id": "993963"
+          },
+          {
+            "poster": "TariqKipkemei",
+            "timestamp": "1692597660.0",
+            "content": "Selected Answer: B\nAWS Config Rule: acm-certificate-expiration-check, Checks if AWS Certificate Manager Certificates in your account are marked for expiration within the specified number of days.",
+            "comment_id": "986243",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Vizzini: But it's so simple. All I have to do is divine it from what I know of you. Are you the sort of man who would put the poison into his own goblet or his enemies? Now, a clever man would put the poison into his own goblet because he would know that only a great fool would reach for what he was given. I am not a great fool so I can clearly not choose the wine in front of you...But you must have known I was not a great fool; you would have counted on it, so I can clearly not choose the wine in front of me.\nMan in black: You've made your decision then?\nVizzini: [happily] Not remotely! Because Iocaine comes from Australia. As everyone knows, Australia is entirely peopled with criminals. And criminals are used to having people not trust them, as you are not trusted by me. So, I can clearly not choose the wine in front of you.\nMan in black: Truly, you have a dizzying intellect.",
+            "comment_id": "984906",
+            "upvote_count": "1",
+            "poster": "Stevey",
+            "timestamp": "1692413640.0"
+          },
+          {
+            "content": "Selected Answer: D\nAWS Config - Used to check for configuration updates. \nSo D",
+            "upvote_count": "1",
+            "comment_id": "980042",
+            "poster": "Sat897",
+            "timestamp": "1691932380.0"
+          },
+          {
+            "content": "Selected Answer: B\nB is correct, least op overhead",
+            "upvote_count": "2",
+            "comment_id": "979330",
+            "poster": "cookieMr",
+            "timestamp": "1691838720.0"
+          },
+          {
+            "comment_id": "970604",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nhttps://aws.amazon.com/premiumsupport/knowledge-center/acm-certificate-expiration/",
+            "timestamp": "1691019660.0",
+            "poster": "yhonatan2288"
+          },
+          {
+            "timestamp": "1690324440.0",
+            "poster": "slimjago",
+            "upvote_count": "1",
+            "comment_id": "963163",
+            "content": "Selected Answer: A\ncould be A\nhttps://aws.amazon.com/es/blogs/security/how-to-monitor-expirations-of-imported-certificates-in-aws-certificate-manager-acm/"
+          },
+          {
+            "content": "B is correct, same crosschecked with DOC",
+            "comment_id": "956500",
+            "upvote_count": "1",
+            "poster": "speedt115",
+            "timestamp": "1689761160.0"
+          },
+          {
+            "content": "Selected Answer: D\nCorrect answer is D.\n\nExact wordings from AWS docs:\n\nThe first of the two options I describe is to use the ACM built-in Certificate Expiration event, which is raised through Amazon EventBridge, to invoke a Lambda function. In this option, the function is configured to publish the result as a finding in Security Hub, and also as an SNS topic used for email subscriptions. As a result, an administrator can be notified of a specific expiring certificate, or an IT service management (ITSM) system can automatically open a case or incident through email or SNS.\n\nhttps://aws.amazon.com/blogs/security/how-to-monitor-expirations-of-imported-certificates-in-aws-certificate-manager-acm/",
+            "comment_id": "955114",
+            "upvote_count": "8",
+            "poster": "Kaab_B",
+            "timestamp": "1689665880.0"
+          },
+          {
+            "content": "To get a notification that your certificate is about to expire, use one of the following methods:\n\nUse the ACM API in Amazon EventBridge to configure the ACM Certificate Approaching Expiration event.\nCreate a custom EventBridge rule to receive email notifications when certificates are nearing the expiration date.\nUse AWS Config to check for certificates that are nearing the expiration date.\n\nhttps://repost.aws/knowledge-center/acm-certificate-expiration",
+            "upvote_count": "1",
+            "comment_id": "951390",
+            "poster": "diabloexodia",
+            "timestamp": "1689325380.0"
+          },
+          {
+            "poster": "bigboi23",
+            "timestamp": "1688753100.0",
+            "content": "Selected Answer: B\nAlthough option B of this says using a cron job that is triggered every Sunday. \nhttps://aws.amazon.com/blogs/security/how-to-monitor-expirations-of-imported-certificates-in-aws-certificate-manager-acm/\n\nUsing an AWS config rule is ideal to trigger the CloudWatch event. Hence B",
+            "upvote_count": "1",
+            "comment_id": "945912"
+          },
+          {
+            "timestamp": "1688468760.0",
+            "poster": "alfonso_ciampa",
+            "comments": [
+              {
+                "timestamp": "1690279140.0",
+                "poster": "DAISY_93",
+                "comment_id": "962572",
+                "upvote_count": "1",
+                "content": "Yeah correct."
+              }
+            ],
+            "comment_id": "942656",
+            "upvote_count": "2",
+            "content": "Selected Answer: D\nI vote D, that's why:\n\nI have searched directly on AWS Dashboard in the EventBridge service and I discovered that as \"target\" of the event you CAN'T select \"SNS\" but \"SNS topic\" only (wich is a group of end users to who you send the notification). \nSo I am sure about saying this, if you want to send a custom message with EventBridge, you should use a Lambda and create a custom SNS with it."
+          },
+          {
+            "content": "Selected Answer: D\nhttps://aws.amazon.com/blogs/security/how-to-monitor-expirations-of-imported-certificates-in-aws-certificate-manager-acm/",
+            "comment_id": "940067",
+            "upvote_count": "1",
+            "poster": "tamefi5512",
+            "timestamp": "1688222220.0"
+          },
+          {
+            "poster": "Yadav_Sanjay",
+            "timestamp": "1686970860.0",
+            "content": "Selected Answer: D\nB is incorrect because aws config as inbuilt rule 'acm-certificate-expiration-check' and option is create a new rule. If inbuilt rule is there then why to create a new one. This is why D is correct",
+            "comment_id": "925717",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1686737040.0",
+            "poster": "8mehmet11",
+            "upvote_count": "1",
+            "comment_id": "922956",
+            "content": "the ansver is a b."
+          },
+          {
+            "poster": "[Removed]",
+            "timestamp": "1685934060.0",
+            "content": "I MARK for D. D meets requirements.",
+            "upvote_count": "1",
+            "comment_id": "915032"
+          },
+          {
+            "poster": "elmogy",
+            "timestamp": "1685258640.0",
+            "content": "Selected Answer: B\nEventBridge alone cannot detect the certificate expiry. It should receives the event of the certification expiration either from ACM or AWS Config.\n - for ACM it can be configured to send daily expiration events starting 45 days prior to expiration and the number of days can be configured.\n- and for AWS Config has a managed rule named acm-certificate-expiration-check to check for expiring certificates (configurable number of days)\n\nhttps://repost.aws/knowledge-center/acm-certificate-expiration",
+            "comment_id": "908404",
+            "upvote_count": "2"
+          },
+          {
+            "content": "Selected Answer: D\nhttps://aws.amazon.com/blogs/security/how-to-monitor-expirations-of-imported-certificates-in-aws-certificate-manager-acm/",
+            "upvote_count": "1",
+            "comment_id": "903831",
+            "poster": "beginnercloud",
+            "timestamp": "1684741920.0"
+          },
+          {
+            "timestamp": "1684648320.0",
+            "poster": "Bmarodi",
+            "upvote_count": "1",
+            "comment_id": "902916",
+            "content": "Selected Answer: D\nI go for D. D meets reqirements."
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "897958",
+            "content": "Selected Answer: D\nThe answer is D",
+            "timestamp": "1684111200.0",
+            "poster": "ealpuche"
+          },
+          {
+            "poster": "EA100",
+            "timestamp": "1683791040.0",
+            "content": "ANSWER - D\nHere are the steps to set this up:\n\nRequest or import the SSL/TLS certificate into ACM and attach it to the Elastic Load Balancers.\n\nCreate a new CloudWatch Events rule with a schedule expression that matches the certificate expiration date. For example, if the certificate expires on May 31, 2023, the schedule expression should be: cron(0 0 31 4 ? 2023).\n\nChoose a target for the CloudWatch Events rule, such as an Amazon SNS topic or an AWS Lambda function.\n\nConfigure the notification message to include information about the expiring certificate, such as its domain name, ACM certificate ID, and expiration date.\n\nTest the CloudWatch Events rule by simulating an expired certificate.\n\nBy using ACM to manage the certificates and CloudWatch Events to trigger the notifications, the company can ensure that the security team is notified 30 days before the certificate expiration date, and can take appropriate actions to renew or replace the certificate in a timely manner.",
+            "upvote_count": "3",
+            "comment_id": "894757"
+          },
+          {
+            "poster": "eddie5049",
+            "timestamp": "1683538260.0",
+            "content": "Selected Answer: D\nhttps://aws.amazon.com/blogs/security/how-to-monitor-expirations-of-imported-certificates-in-aws-certificate-manager-acm/",
+            "upvote_count": "2",
+            "comment_id": "891969"
+          },
+          {
+            "poster": "rushi0611",
+            "timestamp": "1682954460.0",
+            "content": "Selected Answer: B\nAWS Config has rule to check the certificate expiration, configure number of days to 30 we can attain the solution..",
+            "comment_id": "886435",
+            "upvote_count": "1"
+          },
+          {
+            "content": "D- EventBridge alone can't check for certificate expiry. It should get info either from ACM (in case of ACM Issued certificate OR AWS Config (When imported on ACM from outside)) So B is correct",
+            "comment_id": "885868",
+            "upvote_count": "1",
+            "poster": "Yadav_Sanjay",
+            "timestamp": "1682916060.0"
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "882364",
+            "content": "Selected Answer: D\nOption D is the correct solution to meet the requirement. By creating an Amazon EventBridge rule, the solution can monitor the certificates hosted on the Elastic Load Balancer for any that are about to expire within 30 days. When a certificate meets this criteria, the rule triggers an AWS Lambda function that sends an email alert to the security team using Amazon SNS. This approach is the most efficient and targeted solution to meet the requirement as it only notifies the security team when a certificate is about to expire, reducing unnecessary notifications.",
+            "timestamp": "1682582160.0",
+            "poster": "MiteshB"
+          },
+          {
+            "content": "The correct answer is option D: Create an Amazon EventBridge (Amazon CloudWatch Events) rule to detect any certificates that will expire within 30 days. Configure the rule to invoke an AWS Lambda function. Configure the Lambda function to send a custom alert by way of Amazon Simple Notification Service (Amazon SNS).\n\nExplanation:\n\nTo meet the requirement of notifying the security team 30 days before the expiration of each certificate, a solutions architect can use Amazon EventBridge to schedule an event that will detect any certificates that will expire within 30 days. The event rule will then trigger an AWS Lambda function that sends a notification to the security team using Amazon SNS. This approach provides an automated and scalable solution to monitor and notify the team about certificate expiration.",
+            "comment_id": "870528",
+            "upvote_count": "1",
+            "poster": "in4ern0",
+            "timestamp": "1681515540.0"
+          },
+          {
+            "comments": [
+              {
+                "content": "B is the right ans",
+                "comment_id": "861776",
+                "upvote_count": "1",
+                "poster": "jcramos",
+                "timestamp": "1680706200.0",
+                "comments": [
+                  {
+                    "timestamp": "1683325980.0",
+                    "poster": "studynoplay",
+                    "comment_id": "890357",
+                    "upvote_count": "1",
+                    "content": "Please explain why B not D is the correct answer"
+                  }
+                ]
+              }
+            ],
+            "poster": "jcramos",
+            "timestamp": "1680673020.0",
+            "content": "D\nFrom Stephane Maarek training course:\n\nOption to generate the certificate\noutside of ACM and then import it\n• No automatic renewal, must import a\nnew certificate before expiry\n• ACM sends daily expiration events\nstarting 45 days prior to expiration\n• The # of days can be configured\n• Events are appearing in EventBridge\n• AWS Config has a managed rule\nnamed acm-certificate-expiration-check\nto check for expiring certificates\n(configurable number of days)",
+            "comment_id": "861775",
+            "upvote_count": "2"
+          },
+          {
+            "content": "Selected Answer: D\nOption D is the best solution because it recommends using Amazon EventBridge to detect any certificates that will expire within 30 days. Amazon EventBridge provides a simple and scalable way to capture and route events from AWS services and third-party SaaS applications. In this case, an Amazon CloudWatch Events rule can be created to capture certificate expiration events, which will then trigger an AWS Lambda function. The Lambda function can be configured to send a custom alert through Amazon SNS to the security team. This solution is efficient, scalable, and addresses the requirement of notifying the security team 30 days before the certificate expiration.",
+            "comment_id": "860390",
+            "upvote_count": "2",
+            "poster": "gx2222",
+            "timestamp": "1680559860.0"
+          },
+          {
+            "timestamp": "1680068880.0",
+            "poster": "alexiscloud",
+            "upvote_count": "1",
+            "comment_id": "854048",
+            "content": "Answer B:\nhttps://repost.aws/knowledge-center/acm-certificate-expiration"
+          },
+          {
+            "timestamp": "1679926140.0",
+            "poster": "PaoloRoma",
+            "upvote_count": "1",
+            "comment_id": "852183",
+            "content": "Selected Answer: B\nBoth B and D will do the job. I'll go for B as it support any threshold for expire days, while option D only support 45 days or less. If you go for D and you need a threshold greater than 45 you need to change your config with more effort connected to it"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "847216",
+            "content": "Selected Answer: D\nOption B is a plausible solution, as it suggests creating an AWS Config rule to check for expiring certificates and using Amazon EventBridge to invoke a custom alert through Amazon SNS. However, AWS Config may incur additional charges, and the solution is complex, requiring multiple components to be set up.\n\nOption D is the recommended solution. It suggests creating an Amazon EventBridge rule that periodically checks for expiring certificates and invokes an AWS Lambda function to send custom alerts through Amazon SNS. This solution is simple, cost-effective, and efficient.\n\nHence, the correct option is D.",
+            "timestamp": "1679499780.0",
+            "poster": "saransh_001"
+          },
+          {
+            "content": "Option B is a plausible solution, as it suggests creating an AWS Config rule to check for expiring certificates and using Amazon EventBridge to invoke a custom alert through Amazon SNS. However, AWS Config may incur additional charges, and the solution is complex, requiring multiple components to be set up.\n\nOption D is the recommended solution. It suggests creating an Amazon EventBridge rule that periodically checks for expiring certificates and invokes an AWS Lambda function to send custom alerts through Amazon SNS. This solution is simple, cost-effective, and efficient.\n\nHence, the correct option is D.",
+            "comment_id": "847215",
+            "upvote_count": "2",
+            "poster": "saransh_001",
+            "timestamp": "1679499660.0"
+          },
+          {
+            "poster": "PaddyAdallah",
+            "timestamp": "1678994400.0",
+            "content": "A solutions architect should recommend creating a CloudWatch Events Rule to monitor the expiration of each certificate in AWS Certificate Manager (ACM). The rule should be configured to trigger an Amazon SNS notification 30 days prior to the expiration date of each certificate. This will ensure that the security team is notified in a timely manner.",
+            "comment_id": "841295",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "839253",
+            "content": "FOR COST SAVING B IS IDEAL OTHERWISE D",
+            "timestamp": "1678825860.0",
+            "poster": "osmk"
+          },
+          {
+            "poster": "gmehra",
+            "timestamp": "1678462260.0",
+            "content": "Selected Answer: D\nConfig is good to have but you can have Event bridge directly use and it can send the notification for straight 35 days (lets say certificate to be expire in 35 days)",
+            "comment_id": "835161",
+            "upvote_count": "1"
+          },
+          {
+            "comments": [
+              {
+                "timestamp": "1681471140.0",
+                "poster": "rushlav",
+                "comment_id": "870140",
+                "upvote_count": "2",
+                "content": "May be these belong to the 15 questions which are not scored.."
+              }
+            ],
+            "poster": "fkie4",
+            "timestamp": "1677997020.0",
+            "content": "All i wanna say is that I really hate this kind of question. The author of the question should have the question reviewed by some AWS experts. if there are 2 answers that are so close, he should consider changing the option, or abandon the question. I bet if all AWS expert on earth try to answer this question, the result will be 50-50",
+            "comment_id": "829681",
+            "upvote_count": "5"
+          },
+          {
+            "timestamp": "1677734940.0",
+            "poster": "sachin",
+            "upvote_count": "1",
+            "comment_id": "826517",
+            "content": "Both options are correct and viable. B and D . In D you just have to use Event Bridge and SNS whereas in B you have to user aws config additionaly to what we care using in D.\nSo most efficient way is to go for D."
+          },
+          {
+            "content": "I think D might be the correct answer here. https://aws.amazon.com/blogs/security/how-to-monitor-expirations-of-imported-certificates-in-aws-certificate-manager-acm/",
+            "comment_id": "809887",
+            "upvote_count": "1",
+            "poster": "enc_0343",
+            "timestamp": "1676489700.0"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "796448",
+            "content": "hate question like this . How do we suppose to know if certificate was self-signed or 3d party.",
+            "timestamp": "1675372200.0",
+            "poster": "Stanislav4907"
+          },
+          {
+            "comment_id": "795021",
+            "upvote_count": "1",
+            "content": "correct answer is D https://docs.aws.amazon.com/acm/latest/userguide/supported-events.html",
+            "timestamp": "1675248660.0",
+            "poster": "cloudbusting"
+          },
+          {
+            "content": "Selected Answer: D\nD seems like a better option\nhttps://aws.amazon.com/blogs/security/how-to-monitor-expirations-of-imported-certificates-in-aws-certificate-manager-acm/",
+            "comment_id": "788629",
+            "upvote_count": "2",
+            "poster": "sassy2023",
+            "timestamp": "1674730200.0"
+          },
+          {
+            "poster": "amgice",
+            "timestamp": "1674728640.0",
+            "content": "Selected Answer: B\nAMC send event 45 days prior to expiration you can change de days in ACM so D is wrong.\nAWS has a managed rule named acm-certificate-expiration-check configurable with numbers of days",
+            "comment_id": "788610",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "john626",
+            "timestamp": "1674027900.0",
+            "content": "Selected Answer: D\nhttps://aws.amazon.com/blogs/security/how-to-monitor-expirations-of-imported-certificates-in-aws-certificate-manager-acm/",
+            "upvote_count": "2",
+            "comment_id": "779718"
+          },
+          {
+            "poster": "Joxtat",
+            "timestamp": "1673532660.0",
+            "content": "Selected Answer: D\nSolution overview\nThis solution provides a Lambda function that makes use of CloudWatch rules to report back those certificates that are due to expire within a pre-defined amount of time. The Lambda function is written to respond to CloudWatch events in two ways. When the event is time-based, the function looks for all certificates that have a DaysToExpiry metric. When the event is based on an event that is raised from a specific certificate, the function examines the single certificate. In both cases, the function logs the findings to Security Hub and sends out an SNS notification.\nhttps://aws.amazon.com/blogs/security/how-to-monitor-expirations-of-imported-certificates-in-aws-certificate-manager-acm/",
+            "upvote_count": "2",
+            "comment_id": "773542"
+          },
+          {
+            "comments": [
+              {
+                "poster": "techhb",
+                "timestamp": "1673364780.0",
+                "content": "please ignore B is correct no premium support required.",
+                "comment_id": "771566",
+                "upvote_count": "2"
+              }
+            ],
+            "timestamp": "1673364720.0",
+            "poster": "techhb",
+            "upvote_count": "1",
+            "comment_id": "771563",
+            "content": "Selected Answer: D\nD & B BOTH Can do it, but B requires premium support,no such requirment withD."
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "771332",
+            "content": "Selected Answer: B\nhttps://aws.amazon.com/premiumsupport/knowledge-center/acm-certificate-expiration/#:~:text=You%20can%20use%20AWS%20Config,are%20nearing%20the%20expiration%20date.",
+            "timestamp": "1673349840.0",
+            "poster": "lulzsec2019"
+          },
+          {
+            "timestamp": "1673349180.0",
+            "poster": "lulzsec2019",
+            "upvote_count": "1",
+            "comment_id": "771325",
+            "content": "Selected Answer: B\nhttps://aws.amazon.com/premiumsupport/knowledge-center/acm-certificate-expiration/"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "771324",
+            "content": "https://aws.amazon.com/premiumsupport/knowledge-center/acm-certificate-expiration/",
+            "timestamp": "1673349120.0",
+            "poster": "lulzsec2019"
+          },
+          {
+            "content": "Selected Answer: B\nB. I think D is incorrect, becuase the \"more\" correct operation shall be: ACM sends daily event to EventBridge, and EventBridge has rule to check expiry from these event. Not EventBridge actively scans for the cert expiry in ACM.",
+            "upvote_count": "1",
+            "comment_id": "770574",
+            "poster": "goodmail",
+            "timestamp": "1673278200.0"
+          },
+          {
+            "timestamp": "1672819260.0",
+            "poster": "DavidNamy",
+            "comment_id": "765360",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nThe correct answer is option D.\n\nA solution architect should recommend creating an Amazon EventBridge (Amazon CloudWatch Events) rule to detect any certificates that expire within the next 30 days. Then, you should configure the rule to invoke an AWS Lambda function and configure the Lambda function to send a custom alert through Amazon Simple Notification Service (Amazon SNS). This option allows you to set up a solution that monitors certificates and sends an alert when the expiration date is approaching, which fulfills the requirement to notify the security team 30 days prior to the expiration of each certificate."
+          },
+          {
+            "comments": [
+              {
+                "poster": "Buruguduystunstugudunstuy",
+                "timestamp": "1671593640.0",
+                "content": "***WRONG***\nOption A is not a viable solution because it would involve sending a daily message to the Amazon SNS topic, which would not be necessary or efficient.\n\nOption B is not the best choice because it involves using AWS Config, which is designed for monitoring and recording resource configurations. It is not well suited for monitoring the expiration of certificates.\n\nOption C is not a good fit because it involves using AWS Trusted Advisor, which is a tool that helps you optimize your AWS resources. It is not designed for monitoring the expiration of certificates.",
+                "comment_id": "751837",
+                "upvote_count": "3"
+              }
+            ],
+            "timestamp": "1671593640.0",
+            "poster": "Buruguduystunstugudunstuy",
+            "comment_id": "751836",
+            "upvote_count": "3",
+            "content": "Selected Answer: D\n***CORRECT***\nOption D is the best answer because it involves using Amazon EventBridge (formerly known as Amazon CloudWatch Events), which is a fully managed event bus that makes it easy to set up and run event-driven applications. You can use EventBridge to create rules that trigger based on the occurrence of an event, such as the expiration of a certificate. By creating a rule that detects any certificates that will expire within 30 days, you can ensure that the security team is notified in a timely manner.\n\nIn addition, Option D involves using an AWS Lambda function, which is a compute service that lets you run code without provisioning or managing servers. You can configure the Lambda function to send a custom alert by way of Amazon Simple Notification Service (Amazon SNS) when it is triggered by the EventBridge rule. This allows you to automate the process of sending notifications to the security team."
+          },
+          {
+            "poster": "FNJ1111",
+            "timestamp": "1671563700.0",
+            "content": "Selected Answer: D\nThis is from an AWS blog post in May 2021; AWS Config may have added the service, but assuming this question is from May 2021 time, the answer is D. \n\n\"The first of the two options I describe is to use the ACM built-in Certificate Expiration event, which is raised through Amazon EventBridge, to invoke a Lambda function. In this option, the function is configured to publish the result as a finding in Security Hub, and also as an SNS topic used for email subscriptions. As a result, an administrator can be notified of a specific expiring certificate, or an IT service management (ITSM) system can automatically open a case or incident through email or SNS.\"\n\nhttps://aws.amazon.com/blogs/security/how-to-monitor-expirations-of-imported-certificates-in-aws-certificate-manager-acm/",
+            "comment_id": "751380",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1671404700.0",
+            "poster": "career360guru",
+            "comments": [
+              {
+                "timestamp": "1672089780.0",
+                "poster": "career360guru",
+                "upvote_count": "1",
+                "comment_id": "757860",
+                "content": "Though B is right option among given choices there is new feature in AWS where ACM itself generates an event that can be used in Cloudwatch to trigger a check using Lambda.\nhttps://aws.amazon.com/blogs/security/how-to-monitor-expirations-of-imported-certificates-in-aws-certificate-manager-acm/"
+              }
+            ],
+            "comment_id": "749279",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nOption B"
+          },
+          {
+            "poster": "Uhrien",
+            "timestamp": "1670351820.0",
+            "content": "It's gotta be C.\nAWS Config detect if everything is compliant.\nIf not, Event bridge can be set to notify you via SNS",
+            "comment_id": "737126",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1670062740.0",
+            "poster": "PDR",
+            "upvote_count": "1",
+            "comment_id": "734332",
+            "content": "it does seem like both B and D meet the requirements here, but with B being the better solution as has elements to configure and uses functionality that is more 'built in' so I would choose B"
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "727048",
+            "content": "Selected Answer: B\nI think,\nFor SAA-C02: D\nBut for SAA-C03: B",
+            "timestamp": "1669404120.0",
+            "poster": "ashish_t"
+          },
+          {
+            "comment_id": "723734",
+            "upvote_count": "1",
+            "content": "B is correct",
+            "timestamp": "1669047660.0",
+            "poster": "Wpcorgan"
+          },
+          {
+            "content": "With B option we won't get a notification, in the question we have option, must be notified. \nSo the answer is B",
+            "upvote_count": "1",
+            "comment_id": "722071",
+            "poster": "kvsomu",
+            "timestamp": "1668870240.0"
+          },
+          {
+            "poster": "htangga",
+            "timestamp": "1668646140.0",
+            "content": "D is perfect : https://aws.amazon.com/blogs/security/how-to-monitor-expirations-of-imported-certificates-in-aws-certificate-manager-acm/",
+            "upvote_count": "2",
+            "comment_id": "720103"
+          },
+          {
+            "content": "weird but i could also configure this using eventbridge without needing config.config just makes it easier",
+            "comment_id": "710359",
+            "upvote_count": "1",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "comment_id": "726962",
+                "content": "Eventbridge is just an event bus, requires event sources. For expiring certificate, Config or now ACM can be the source.",
+                "timestamp": "1669395360.0",
+                "poster": "Vesperia"
+              }
+            ],
+            "poster": "Onimole",
+            "timestamp": "1667463900.0"
+          },
+          {
+            "timestamp": "1666884180.0",
+            "poster": "jveluman",
+            "upvote_count": "1",
+            "comment_id": "705688",
+            "content": "Selected Answer: B\nB is Perfect"
+          },
+          {
+            "timestamp": "1665952860.0",
+            "poster": "Moonus",
+            "upvote_count": "1",
+            "comment_id": "696551",
+            "content": "Selected Answer: B\nB is Perfect"
+          }
+        ],
+        "answer_images": [],
+        "topic": "1"
+      },
+      {
+        "id": "ER0WJTewbGFrdK3TQqqZ",
+        "discussion": [
+          {
+            "comment_id": "1178144",
+            "upvote_count": "19",
+            "content": "Give yourself a pat on the back when you reach this question, its been a long run",
+            "comments": [
+              {
+                "content": "I finally managed to get through the last question, then refreshed the page , and they have added more questions.",
+                "comment_id": "1179174",
+                "upvote_count": "7",
+                "poster": "Drew3000",
+                "timestamp": "1726912800.0",
+                "comments": [
+                  {
+                    "content": "I know right. Where did they get so many questions? It's been a long run but too long now...",
+                    "upvote_count": "1",
+                    "comment_id": "1332251",
+                    "poster": "LeonSauveterre",
+                    "timestamp": "1735279800.0"
+                  }
+                ]
+              }
+            ],
+            "timestamp": "1726819020.0",
+            "poster": "Kezuko"
+          },
+          {
+            "poster": "Linuslin",
+            "timestamp": "1732155180.0",
+            "content": "Selected Answer: C\nLambda has 15 mins limit, so A is out.\n\nB works, but you have to run highly-available virtual machines or containers waiting for the event to happen.\n\nC is the best answer in this question, with AWS Fargate allows you to pay for only what you use and free you from provisioning, configuring, and scaling clusters of Amazon EC2 instances.\n\nhttps://aws.amazon.com/blogs/containers/migrate-cron-jobs-to-event-driven-architectures-using-amazon-elastic-container-service-and-amazon-eventbridge/",
+            "upvote_count": "5",
+            "comment_id": "1214635"
+          },
+          {
+            "timestamp": "1737683820.0",
+            "poster": "FlyingHawk",
+            "comment_id": "1345761",
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nAs an example, one customer had hundreds of cron jobs configured on a single on-premise server. They chose to run these various cron jobs as separate scheduled tasks on Amazon Elastic Container Service (Amazon ECS) using AWS Fargate. They used Amazon EventBridge to schedule the tasks because it triggers an Amazon ECS task at scheduled times rather than having to run highly-available virtual machines or containers waiting for the event to happen. They chose Amazon ECS because of its simple container orchestration. And they chose AWS Fargate because it allows them to pay for only what they use and frees them from provisioning, configuring, and scaling clusters of Amazon EC2 instances."
+          },
+          {
+            "comment_id": "1170868",
+            "upvote_count": "1",
+            "content": "Ans : C\n\n\nhttps://aws.amazon.com/blogs/containers/migrate-cron-jobs-to-event-driven-architectures-using-amazon-elastic-container-service-and-amazon-eventbridge/",
+            "timestamp": "1726033080.0",
+            "poster": "cvoiceip"
+          },
+          {
+            "comment_id": "1168694",
+            "upvote_count": "2",
+            "content": "Selected Answer: C\nC because lambda has 15min time limit.",
+            "timestamp": "1725780120.0",
+            "poster": "seetpt"
+          },
+          {
+            "upvote_count": "4",
+            "comment_id": "1166797",
+            "content": "Selected Answer: C\nits either A or C. C looks correct because lambda works for 15 mins and the question says between 1-20",
+            "timestamp": "1725567720.0",
+            "poster": "asdfcdsxdfc"
+          }
+        ],
+        "choices": {
+          "D": "Create a container image for the cron jobs. Create a workflow in AWS Step Functions that uses a Wait state to run the cron jobs at a specified time. Use the RunTask action to run the cron job tasks on AWS Fargate.",
+          "B": "Create a container image for the cron jobs. Use AWS Batch on Amazon Elastic Container Service (Amazon ECS) with a scheduling policy to run the cron jobs.",
+          "A": "Create a container image for the cron jobs. Use Amazon EventBridge Scheduler to create a recurring schedule. Run the cron job tasks as AWS Lambda functions.",
+          "C": "Create a container image for the cron jobs. Use Amazon EventBridge Scheduler to create a recurring schedule. Run the cron job tasks on AWS Fargate."
+        },
+        "topic": "1",
+        "answer_images": [],
+        "answer": "C",
+        "exam_id": 32,
+        "unix_timestamp": 1709677320,
+        "question_id": 822,
+        "url": "https://www.examtopics.com/discussions/amazon/view/135271-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_images": [],
+        "timestamp": "2024-03-05 23:22:00",
+        "answer_description": "",
+        "answer_ET": "C",
+        "question_text": "A company is migrating a legacy application from an on-premises data center to AWS. The application relies on hundreds of cron jobs that run between 1 and 20 minutes on different recurring schedules throughout the day.\n\nThe company wants a solution to schedule and run the cron jobs on AWS with minimal refactoring. The solution must support running the cron jobs in response to an event in the future.\n\nWhich solution will meet these requirements?",
+        "isMC": true,
+        "answers_community": [
+          "C (100%)"
+        ]
+      },
+      {
+        "id": "15wV6MJmFoQNnV6yQKTA",
+        "question_text": "A company uses Salesforce. The company needs to load existing data and ongoing data changes from Salesforce to Amazon Redshift for analysis. The company does not want the data to travel over the public internet.\n\nWhich solution will meet these requirements with the LEAST development effort?",
+        "answer_ET": "C",
+        "isMC": true,
+        "url": "https://www.examtopics.com/discussions/amazon/view/136993-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_id": 823,
+        "question_images": [],
+        "answer_description": "",
+        "timestamp": "2024-03-23 14:07:00",
+        "answers_community": [
+          "C (100%)"
+        ],
+        "exam_id": 32,
+        "answer": "C",
+        "choices": {
+          "A": "Establish a VPN connection from the VPC to Salesforce. Use AWS Glue DataBrew to transfer data.",
+          "C": "Create an AWS PrivateLink connection in the VPC to Salesforce. Use Amazon AppFlow to transfer data.",
+          "B": "Establish an AWS Direct Connect connection from the VPC to Salesforce. Use AWS Glue DataBrew to transfer data.",
+          "D": "Create a VPC peering connection to Salesforce. Use Amazon AppFlow to transfer data."
+        },
+        "discussion": [
+          {
+            "poster": "LeonSauveterre",
+            "timestamp": "1735280220.0",
+            "comments": [
+              {
+                "poster": "LeonSauveterre",
+                "timestamp": "1735280460.0",
+                "content": "Also, maybe this will help you along the way (things after \"==>\" are their disadvantages):\n\n1. VPN Connection: For secure, encrypted traffic between on-premises and AWS over the public internet. ==> Relies on public internet (higher latency)\n\n2. Direct Connect: For dedicated private network connectivity between on-premises and AWS (like data centers with large workloads). ==> Higher cost, longer setup time.\n\n3. PrivateLink: For secure private connectivity to AWS services or third-party services (like Salesforce) within AWS. ==> Simple setup but limited to services configured with PrivateLink (not general connectivity).\n\n4. VPC Peering: For direct connectivity between two AWS VPCs (like multi-account or region scenarios). ==> Does not support transitive connections; not suitable for external services like Salesforce.",
+                "comment_id": "1332255",
+                "upvote_count": "2"
+              }
+            ],
+            "content": "Selected Answer: C\nA - VPN connection, public internet, no.\nB - Significant setup effort and cost. Also, DataBrew is not suitable for loading ongoing data changes.\nC - Amazon AppFlow is a fully managed integration service that natively supports Salesforce and Amazon Redshift.\nD - VPC peering is for connecting two AWS VPCs. Salesforce is external to AWS, so no.",
+            "upvote_count": "3",
+            "comment_id": "1332253"
+          },
+          {
+            "timestamp": "1729389900.0",
+            "poster": "mk168898",
+            "upvote_count": "2",
+            "comment_id": "1300245",
+            "content": "3rd party SaaS salesforce integration => Use AWS AppFlow \nSo left C and D\nNot D because VPC Peering need 2 VPC and 3rd party SaaS does not have a VPC"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "1286681",
+            "content": "Selected Answer: C\nAWS PrivateLink: This service enables private connectivity between VPCs and supported AWS services, effectively keeping data off the public internet. It allows secure communication without exposing your data to the internet.\n\nAmazon AppFlow: This is a fully managed integration service that simplifies data transfer between SaaS applications (like Salesforce) and AWS services (like Amazon Redshift).",
+            "timestamp": "1726813140.0",
+            "poster": "MatAlves"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "1266833",
+            "content": "Selected Answer: C\nC is the answer",
+            "timestamp": "1723785840.0",
+            "poster": "Johnoppong101"
+          },
+          {
+            "timestamp": "1718525160.0",
+            "poster": "KennethNg923",
+            "comment_id": "1231259",
+            "upvote_count": "2",
+            "content": "Selected Answer: C\nPrivate link for sure"
+          },
+          {
+            "poster": "Scheldon",
+            "timestamp": "1718012400.0",
+            "content": "Selected Answer: C\nAnswerC\nTo connect your own VPC with third-party VPC we need to use ProvateLink.\n\nAWS PrivateLink is a highly available, scalable technology that you can use to privately connect your VPC to services as if they were in your VPC. You do not need to use an internet gateway, NAT device, public IP address, AWS Direct Connect connection, or AWS Site-to-Site VPN connection to allow communication with the service from your private subnets. Therefore, you control the specific API endpoints, sites, and services that are reachable from your VPC.\n\nhttps://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html",
+            "comment_id": "1227772",
+            "upvote_count": "4"
+          },
+          {
+            "poster": "Kaula",
+            "timestamp": "1712497740.0",
+            "content": "Selected Answer: C\nShould be C",
+            "upvote_count": "2",
+            "comment_id": "1190985"
+          },
+          {
+            "content": "C\nhttps://docs.aws.amazon.com/connect/latest/adminguide/integrate-salesforce-tasks.html\nhttps://docs.aws.amazon.com/connect/latest/adminguide/vpc-interface-endpoints.html",
+            "upvote_count": "3",
+            "comment_id": "1180876",
+            "poster": "Kaula",
+            "timestamp": "1711199220.0"
+          }
+        ],
+        "answer_images": [],
+        "topic": "1",
+        "unix_timestamp": 1711199220
+      },
+      {
+        "id": "0iwjuZmrmFDWjabylE8d",
+        "url": "https://www.examtopics.com/discussions/amazon/view/137046-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_id": 824,
+        "question_images": [],
+        "timestamp": "2024-03-24 09:05:00",
+        "answer_description": "",
+        "question_text": "A company recently migrated its application to AWS. The application runs on Amazon EC2 Linux instances in an Auto Scaling group across multiple Availability Zones. The application stores data in an Amazon Elastic File System (Amazon EFS) file system that uses EFS Standard-Infrequent Access storage. The application indexes the company's files. The index is stored in an Amazon RDS database.\n\nThe company needs to optimize storage costs with some application and services changes.\n\nWhich solution will meet these requirements MOST cost-effectively?",
+        "answer_ET": "A",
+        "isMC": true,
+        "answers_community": [
+          "A (100%)"
+        ],
+        "choices": {
+          "C": "Deploy Amazon FSx for OpenZFS file system shares. Update the application to use the new mount point to store and retrieve files.",
+          "B": "Deploy Amazon FSx for Windows File Server file shares. Update the application to use CIFS protocol to store and retrieve files.",
+          "A": "Create an Amazon S3 bucket that uses an Intelligent-Tiering lifecycle policy. Copy all files to the S3 bucket. Update the application to use Amazon S3 API to store and retrieve files.",
+          "D": "Create an Amazon S3 bucket that uses S3 Glacier Flexible Retrieval. Copy all files to the S3 bucket. Update the application to use Amazon S3 API to store and retrieve files as standard retrievals."
+        },
+        "discussion": [
+          {
+            "poster": "xBUGx",
+            "timestamp": "1712173200.0",
+            "content": "Selected Answer: A\ni go with A since there is no other better options",
+            "upvote_count": "6",
+            "comment_id": "1188872"
+          },
+          {
+            "content": "Selected Answer: A\nB, C, D off.\nB - Windows\nC - OpenZFS Costs ~ NFS Costs *3 (optimized mainly for high-performance Data analysis)\nD - Glacier Standard retrieval: 12 Hrs",
+            "upvote_count": "5",
+            "comment_id": "1203121",
+            "comments": [
+              {
+                "timestamp": "1740001140.0",
+                "poster": "Dantecito",
+                "comment_id": "1358981",
+                "upvote_count": "1",
+                "content": "Expedited retrievals: Typically complete in 1–5 minutes\nStandard retrievals: Typically complete in 3–5 hours\nFree bulk retrievals: Typically complete in 5–12 hours"
+              },
+              {
+                "comment_id": "1248767",
+                "upvote_count": "2",
+                "content": "Glacier standard retrieval is 5 hrs and not 12. It is glacier deep archive standard that is 12 hours.",
+                "timestamp": "1721118720.0",
+                "poster": "TeamACT"
+              }
+            ],
+            "poster": "sandordini",
+            "timestamp": "1714222380.0"
+          },
+          {
+            "timestamp": "1729390020.0",
+            "poster": "mk168898",
+            "upvote_count": "2",
+            "comment_id": "1300248",
+            "content": "Selected Answer: A\nChose A because optimise storage costs => s3 bucket intelligent tiering"
+          },
+          {
+            "content": "Selected Answer: A\nSince the company is ok with \"some application and services changes\", then A is definitely the most cost-effective option.\n\nD can take up to few hours to complete retrievals.",
+            "upvote_count": "2",
+            "comment_id": "1286682",
+            "poster": "MatAlves",
+            "timestamp": "1726813500.0"
+          },
+          {
+            "timestamp": "1723786560.0",
+            "poster": "Johnoppong101",
+            "comment_id": "1266838",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nEFS Infrequent access -> milliseconds retrieval time, can`t replace with 12hrs for Glacier."
+          },
+          {
+            "poster": "KennethNg923",
+            "timestamp": "1718525280.0",
+            "content": "Selected Answer: A\noptimize storage costs with some application and services changes -> Intelligent Tiering",
+            "upvote_count": "2",
+            "comment_id": "1231260"
+          },
+          {
+            "poster": "Scheldon",
+            "timestamp": "1718015760.0",
+            "content": "Selected Answer: A\nAnswerA\nhttps://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html",
+            "upvote_count": "3",
+            "comment_id": "1227807"
+          },
+          {
+            "timestamp": "1711377840.0",
+            "poster": "TruthWS",
+            "upvote_count": "2",
+            "comment_id": "1182576",
+            "content": "A is correct"
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "1181366",
+            "content": "should be A?",
+            "timestamp": "1711267500.0",
+            "poster": "Kenneth99"
+          }
+        ],
+        "answer_images": [],
+        "topic": "1",
+        "exam_id": 32,
+        "answer": "A",
+        "unix_timestamp": 1711267500
+      },
+      {
+        "id": "KrEyn4COcE4PdUxDlLVl",
+        "unix_timestamp": 1711156860,
+        "exam_id": 32,
+        "answer": "C",
+        "topic": "1",
+        "answer_images": [],
+        "discussion": [
+          {
+            "poster": "TruthWS",
+            "timestamp": "1711433460.0",
+            "content": "Option C - parameter is not a thing NLB can process",
+            "comment_id": "1183074",
+            "upvote_count": "6"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1332261",
+            "content": "Selected Answer: C\nNeither Network Load Balancer nor Gateway Load Balancer supports query parameter-based routing.",
+            "timestamp": "1735281600.0",
+            "poster": "LeonSauveterre"
+          },
+          {
+            "content": "Selected Answer: C\nonly ALB can route traffic based on query parameter, NLB cannot.\nSo C",
+            "comment_id": "1300250",
+            "upvote_count": "2",
+            "poster": "mk168898",
+            "timestamp": "1729390140.0"
+          },
+          {
+            "comment_id": "1227835",
+            "upvote_count": "4",
+            "content": "Selected Answer: C\nAnswerC\n\nI was thinking that it will be network LB but after checks it occurs that only Application LB is able to redirect/forward traffic based on query string. and for encrypted traffic ACM is needed\n\nWe recommend that you create certificates for your load balancer using AWS Certificate Manager (ACM). ACM supports RSA certificates with 2048, 3072, and 4096-bit key lengths, and all ECDSA certificates. ACM integrates with Elastic Load Balancing so that you can deploy the certificate on your load balancer. For more information, see the AWS Certificate Manager User Guide.\n\nhttps://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-listeners.html#rule-condition-types\nhttps://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-https-listener.html",
+            "timestamp": "1718019480.0",
+            "poster": "Scheldon"
+          },
+          {
+            "comment_id": "1180460",
+            "upvote_count": "3",
+            "content": "Selected Answer: C\nProvision an Application Load Balancer (ALB) in the AWS Cloud. ALB is a Layer 7 load balancer that supports advanced routing features, including path-based routing.",
+            "timestamp": "1711156860.0",
+            "poster": "alawada"
+          }
+        ],
+        "choices": {
+          "B": "Use a Gateway Load Balancer. Import a generated certificate in AWS Identity and Access Management (IAM). Attach the certificate to the load balancer. Use HTTP path-based routing.",
+          "C": "Use an Application Load Balancer with a certificate attached from AWS Certificate Manager (ACM). Use query parameter-based routing.",
+          "A": "Use a Network Load Balancer with a certificate attached from AWS Certificate Manager (ACM). Use query parameter-based routing.",
+          "D": "Use a Network Load Balancer. Import a generated certificate in AWS Identity and Access Management (IAM). Attach the certificate to the load balancer. Use query parameter-based routing."
+        },
+        "answers_community": [
+          "C (100%)"
+        ],
+        "isMC": true,
+        "answer_ET": "C",
+        "question_text": "A robotics company is designing a solution for medical surgery. The robots will use advanced sensors, cameras, and AI algorithms to perceive their environment and to complete surgeries.\n\nThe company needs a public load balancer in the AWS Cloud that will ensure seamless communication with backend services. The load balancer must be capable of routing traffic based on the query strings to different target groups. The traffic must also be encrypted.\n\nWhich solution will meet these requirements?",
+        "question_images": [],
+        "answer_description": "",
+        "timestamp": "2024-03-23 02:21:00",
+        "question_id": 825,
+        "url": "https://www.examtopics.com/discussions/amazon/view/136955-exam-aws-certified-solutions-architect-associate-saa-c03/"
+      }
+    ],
+    "exam": {
+      "name": "AWS Certified Solutions Architect - Associate SAA-C03",
+      "isBeta": false,
+      "id": 32,
+      "lastUpdated": "06 Aug 2025",
+      "provider": "Amazon",
+      "isImplemented": true,
+      "isMCOnly": true,
+      "numberOfQuestions": 1019
+    },
+    "currentPage": 165
+  },
+  "__N_SSP": true
+}

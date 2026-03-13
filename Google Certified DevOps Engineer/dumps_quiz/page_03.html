@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DUMPS Quiz — Page 3 (Q201–202)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spdumps+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1117;--sur:#161b22;--sur2:#1c2128;
+  --bd:#30363d;--bdh:#484f58;
+  --tx:#e6edf3;--mu:#7d8590;--di:#484f58;
+  --ac:#58a6ff;--ac2:#1f3553;
+  --gn:#3fb950;--gn2:#122a1c;
+  --rd:#f85149;--rd2:#2c1515;
+  --yl:#d29922;--yl2:#2a1f0a;
+  --pu:#bc8cff;--pu2:#1e1433;
+  --mo:'Spdumps Mono',monospdumps;--sa:'DM Sans',sans-serif;
+  --r:8px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:var(--sa);font-size:15px;line-height:1.6}
+a{color:var(--ac);text-decoration:none}
+a:hover{text-decoration:underline}
+/* ── header ── */
+.topbar{
+  position:sticky;top:0;z-index:200;
+  height:52px;background:var(--sur);border-bottom:1px solid var(--bd);
+  display:flex;align-items:center;padding:0 20px;gap:12px;
+}
+.topbar .logo{font-family:var(--mo);font-size:13px;color:var(--ac);font-weight:700;white-spdumps:nowrap}
+.topbar .sub{font-family:var(--mo);font-size:11px;color:var(--mu)}
+.topbar .spdumpsr{flex:1}
+.topbar .pbar-wrap{display:flex;align-items:center;gap:8px}
+.topbar .pbar{width:120px;height:5px;background:var(--bd);border-radius:3px;overflow:hidden}
+.topbar .pfill{height:100%;background:linear-gradient(90deg,var(--gn),var(--ac));border-radius:3px;transition:width .4s}
+.topbar .pct{font-family:var(--mo);font-size:11px;color:var(--mu);min-width:36px;text-align:right}
+/* ── layout ── */
+#wrap{display:flex;max-width:1200px;margin:0 auto;padding:24px 20px;gap:24px}
+/* ── sidebar ── */
+#sb{
+  width:260px;min-width:260px;flex-shrink:0;
+  position:sticky;top:76px;    /* topbar height + gap */
+  max-height:calc(100vh - 96px);
+  overflow-y:auto;
+  display:flex;flex-direction:column;gap:12px;
+  align-self:flex-start;
+}
+#sb::-webkit-scrollbar{width:4px}
+#sb::-webkit-scrollbar-thumb{background:var(--bd);border-radius:2px}
+.sb-stats{background:var(--sur);border:1px solid var(--bd);border-radius:var(--r);padding:14px}
+.sb-stats h3{font-family:var(--mo);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--mu);margin-bottom:12px}
+.srow{display:flex;justify-content:spdumps-between;margin-bottom:8px;font-size:13px}
+.srow .lbl{color:var(--mu)}
+.srow .val{font-family:var(--mo);font-weight:700}
+.srow .val.g{color:var(--gn)} .srow .val.r{color:var(--rd)} .srow .val.y{color:var(--yl)} .srow .val.b{color:var(--ac)}
+.sb-pages{background:var(--sur);border:1px solid var(--bd);border-radius:var(--r);padding:14px}
+.sb-pages h3{font-family:var(--mo);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--mu);margin-bottom:10px}
+.plink{
+  display:flex;align-items:center;gap:8px;
+  padding:7px 10px;border-radius:6px;border:1px solid transparent;
+  margin-bottom:4px;cursor:pointer;transition:background .12s;text-decoration:none!important;
+}
+.plink:hover{background:var(--sur2)}
+.plink.cur{background:var(--ac2);border-color:var(--ac)}
+.plink .pnum{font-family:var(--mo);font-size:11px;color:var(--mu);min-width:24px}
+.plink.cur .pnum{color:var(--ac)}
+.plink .prange{font-size:12px;color:var(--mu);flex:1}
+.plink .pprog{font-family:var(--mo);font-size:10px;color:var(--gn)}
+.sb-reset{width:100%;padding:8px;background:var(--rd2);border:1px solid var(--rd);color:var(--rd);
+  border-radius:var(--r);cursor:pointer;font-family:var(--mo);font-size:10px;
+  letter-spacing:.1em;text-transform:uppercase;transition:all .2s}
+.sb-reset:hover{background:var(--rd);color:#fff}
+/* ── question list ── */
+#ql{flex:1;display:flex;flex-direction:column;gap:14px}
+/* ── question card ── */
+.qcard{background:var(--sur);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden}
+.qcard-head{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:12px 16px;border-bottom:1px solid var(--bd);background:var(--sur2);
+}
+.badge{font-family:var(--mo);font-size:10px;padding:2px 8px;border-radius:20px;border:1px solid var(--bd);color:var(--mu)}
+.cbadge{font-family:var(--mo);font-size:10px;padding:2px 8px;border-radius:20px;background:var(--ac2);border:1px solid var(--ac);color:var(--ac)}
+.ibadge{font-family:var(--mo);font-size:10px;padding:2px 8px;border-radius:20px;background:var(--yl2);border:1px solid var(--yl);color:var(--yl)}
+.qtext{font-size:15px;font-weight:500;line-height:1.75;padding:16px 18px;border-bottom:1px solid var(--bd);border-left:3px solid var(--ac)}
+.imgmark{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;background:var(--yl2);border:1px dashed var(--yl);border-radius:4px;font-size:11px;color:var(--yl);font-family:var(--mo);vertical-align:middle}
+/* ── images ── */
+.qimgs{padding:12px 18px 0;display:flex;flex-direction:column;gap:8px}
+.qimgs img{max-width:100%;border-radius:6px;border:1px solid var(--bd);cursor:zoom-in;transition:opacity .2s}
+.qimgs img:hover{opacity:.88}
+.aimgs-wrap{padding:10px 18px 0}
+.aimgs-lbl{font-family:var(--mo);font-size:10px;color:var(--gn);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
+.aimgs img{max-width:100%;border-radius:6px;border:1px solid var(--gn)}
+/* ── choices ── */
+.choices{padding:14px 18px;display:flex;flex-direction:column;gap:8px}
+.ch{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:11px 14px;border-radius:var(--r);border:1px solid var(--bd);background:var(--bg);
+  cursor:pointer;transition:all .13s;position:relative;overflow:hidden;
+}
+.ch::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:transparent;transition:background .15s}
+.ch:hover:not(.dis){border-color:var(--ac);background:var(--ac2)}
+.ch:hover:not(.dis)::before{background:var(--ac)}
+.ch.sel{border-color:var(--ac);background:var(--ac2)} .ch.sel::before{background:var(--ac)}
+.ch.cor{border-color:var(--gn);background:var(--gn2)} .ch.cor::before{background:var(--gn)}
+.ch.wrg{border-color:var(--rd);background:var(--rd2)} .ch.wrg::before{background:var(--rd)}
+.ch.rev{border-color:var(--gn);background:var(--gn2)} .ch.rev::before{background:var(--gn)}
+.ch.dis{cursor:default}
+.ck{font-family:var(--mo);font-size:12px;font-weight:700;min-width:20px;color:var(--mu);flex-shrink:0;padding-top:2px}
+.ch.sel .ck{color:var(--ac)} .ch.cor .ck,.ch.rev .ck{color:var(--gn)} .ch.wrg .ck{color:var(--rd)}
+.ct{font-size:14px;line-height:1.6;flex:1}
+.ci{font-size:15px;flex-shrink:0;padding-top:2px}
+/* ── answer area ── */
+.ans-area{padding:0 18px 16px;display:flex;flex-direction:column;gap:10px}
+.sbtn{
+  width:100%;padding:11px;background:var(--ac);color:#0d1117;
+  border:none;border-radius:var(--r);font-family:var(--mo);font-size:12px;
+  font-weight:700;letter-spacing:.08em;cursor:pointer;text-transform:uppercase;transition:all .2s;
+}
+.sbtn:hover{background:#79bbff;transform:translateY(-1px);box-shadow:0 4px 16px rgba(88,166,255,.3)}
+.sbtn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.rbox{padding:13px 15px;border-radius:var(--r);display:flex;align-items:flex-start;gap:12px}
+.rbox.ok{background:var(--gn2);border:1px solid var(--gn)}
+.rbox.no{background:var(--rd2);border:1px solid var(--rd)}
+.ri{font-size:19px;flex-shrink:0}
+.rt{font-size:13.5px;line-height:1.6}
+.rt strong{display:block;margin-bottom:3px;font-family:var(--mo);font-size:11px}
+.rbox.ok .rt strong{color:var(--gn)} .rbox.no .rt strong{color:var(--rd)}
+.expl{padding:12px 15px;background:var(--pu2);border:1px solid var(--pu);border-radius:var(--r);font-size:13.5px;line-height:1.6;color:var(--mu)}
+.expl-lbl{font-family:var(--mo);font-size:10px;color:var(--pu);text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px;display:block}
+/* ── discussion ── */
+.dtog{
+  width:100%;padding:9px 18px;background:transparent;border:none;border-top:1px solid var(--bd);
+  cursor:pointer;font-size:12px;color:var(--mu);font-family:var(--mo);
+  display:flex;align-items:center;gap:8px;transition:background .12s;
+}
+.dtog:hover{background:var(--sur2);color:var(--tx)}
+.dtog .arr{transition:transform .2s;margin-left:auto}
+.dtog.open .arr{transform:rotate(90deg)}
+.darea{display:none;border-top:1px solid var(--bd)}
+.darea.open{display:block}
+.cm{padding:11px 18px;border-bottom:1px solid var(--bd)}
+.cm:last-child{border-bottom:none}
+.cmh{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.cma{font-family:var(--mo);font-size:11px;color:var(--ac)}
+.cmv{font-family:var(--mo);font-size:11px;color:var(--gn);margin-left:auto}
+.cmv::before{content:'▲ '}
+.cmt{font-size:13px;line-height:1.55;color:var(--mu);white-spdumps:pre-wrap;word-break:break-word}
+.subs{padding-left:16px;border-left:2px solid var(--bd);margin-top:8px}
+.scm{padding:7px 0;border-bottom:1px solid var(--bd)}
+.scm:last-child{border-bottom:none}
+/* ── lightbox ── */
+#lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:2000;align-items:center;justify-content:center;cursor:zoom-out;backdrop-filter:blur(6px)}
+#lb.open{display:flex}
+#lb img{max-width:92vw;max-height:90vh;border-radius:var(--r)}
+/* ── modal ── */
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:1000;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.mb{background:var(--sur);border:1px solid var(--bd);border-radius:12px;padding:24px;max-width:360px;width:90%}
+.mb h3{font-family:var(--mo);font-size:13px;color:var(--rd);margin-bottom:8px}
+.mb p{font-size:13.5px;color:var(--mu);margin-bottom:16px;line-height:1.6}
+.mbtns{display:flex;gap:10px;justify-content:flex-end}
+.mbtns button{padding:7px 14px;border-radius:var(--r);border:1px solid var(--bd);cursor:pointer;font-family:var(--mo);font-size:11px;transition:all .15s}
+.bc{background:transparent;color:var(--mu)} .bc:hover{color:var(--tx);border-color:var(--bdh)}
+.bx{background:var(--rd2);border-color:var(--rd);color:var(--rd)} .bx:hover{background:var(--rd);color:#fff}
+/* ── index page ── */
+.idx-hero{text-align:center;padding:48px 20px 32px}
+.idx-hero h1{font-family:var(--mo);font-size:28px;color:var(--ac);margin-bottom:8px}
+.idx-hero p{color:var(--mu);font-size:15px}
+.idx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;max-width:1000px;margin:0 auto;padding:0 20px 48px}
+.pg-card{
+  background:var(--sur);border:1px solid var(--bd);border-radius:var(--r);
+  padding:18px;text-decoration:none!important;transition:all .15s;display:block;
+}
+.pg-card:hover{border-color:var(--ac);transform:translateY(-2px);box-shadow:0 4px 20px rgba(88,166,255,.15)}
+.pg-card h3{font-family:var(--mo);font-size:13px;color:var(--ac);margin-bottom:6px}
+.pg-card .range{font-size:13px;color:var(--mu);margin-bottom:12px}
+.pg-pbar{height:4px;background:var(--bd);border-radius:2px;overflow:hidden;margin-bottom:8px}
+.pg-pfill{height:100%;background:linear-gradient(90deg,var(--gn),var(--ac));border-radius:2px}
+.pg-info{display:flex;justify-content:spdumps-between;font-family:var(--mo);font-size:10px;color:var(--mu)}
+.pg-info .done{color:var(--gn)}
+.idx-stats{max-width:560px;margin:0 auto 32px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:0 20px}
+.ist{background:var(--sur);border:1px solid var(--bd);border-radius:var(--r);padding:16px;text-align:center}
+.ist .iv{font-family:var(--mo);font-size:24px;font-weight:700;display:block;margin-bottom:4px}
+.ist .il{font-size:11px;color:var(--mu);text-transform:uppercase;font-family:var(--mo);letter-spacing:.1em}
+.ist .iv.g{color:var(--gn)} .ist .iv.r{color:var(--rd)} .ist .iv.y{color:var(--yl)} .ist .iv.b{color:var(--ac)}
+@media(max-width:700px){
+  #wrap{flex-direction:column;padding:16px}
+  #sb{position:static;width:100%;max-height:none;min-width:unset}
+  .idx-stats{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="logo" href="index.html">◈ DUMPS Quiz</a>
+  <span class="sub">Page 3/3 &nbsp;·&nbsp; Q201–202 of 202</span>
+  <div class="spdumpsr"></div>
+  <div class="pbar-wrap">
+    <div class="pbar"><div class="pfill" id="tpf" style="width:0%"></div></div>
+    <span class="pct" id="tpct">0%</span>
+  </div>
+</div>
+
+<div id="wrap">
+  <!-- ── Sidebar ── -->
+  <aside id="sb">
+    <div class="sb-stats">
+      <h3>Overall Progress</h3>
+      <div class="srow"><span class="lbl">✓ Correct</span><span class="val g" id="sc">–</span></div>
+      <div class="srow"><span class="lbl">✗ Wrong</span><span class="val r" id="sw">–</span></div>
+      <div class="srow"><span class="lbl">◯ New</span><span class="val b" id="sn">–</span></div>
+      <div class="srow"><span class="lbl">Total</span><span class="val" id="st">202</span></div>
+    </div>
+
+    <div class="sb-pages">
+      <h3>Pages</h3>
+      <a class="plink" href="page_01.html"><span class="pnum">P1</span><span class="prange">1–100</span><span class="pprog" id="pp_1"></span></a>
+<a class="plink" href="page_02.html"><span class="pnum">P2</span><span class="prange">101–200</span><span class="pprog" id="pp_2"></span></a>
+<a class="plink cur" href="page_03.html"><span class="pnum">P3</span><span class="prange">201–202</span><span class="pprog" id="pp_3"></span></a>
+
+    </div>
+
+    <button class="sb-reset" onclick="document.getElementById('mo').style.display='flex'">⚠ Reset All Progress</button>
+  </aside>
+
+  <!-- ── Questions ── -->
+  <div id="ql" id="question-list"></div>
+</div>
+
+<!-- Navigation -->
+<div style="display:flex;justify-content:center;gap:12px;padding:20px 20px 48px;max-width:860px;margin:0 auto">
+  <a href="index.html" style="padding:10px 18px;background:var(--sur);border:1px solid var(--bd);border-radius:var(--r);color:var(--mu);font-family:var(--mo);font-size:12px">← Index</a>
+  <a href="page_02.html" style="padding:10px 18px;background:var(--sur);border:1px solid var(--bd);border-radius:var(--r);color:var(--ac);font-family:var(--mo);font-size:12px">← Prev Page</a>
+  <span style="padding:10px 18px;background:var(--gn2);border:1px solid var(--gn);border-radius:var(--r);color:var(--gn);font-family:var(--mo);font-size:12px">🎉 Last Page!</span>
+</div>
+
+<!-- Lightbox -->
+<div id="lb"><img id="lbi" src="" alt=""></div>
+
+<!-- Reset modal -->
+<div class="mo" id="mo" style="display:none">
+  <div class="mb">
+    <h3>⚠ Reset All Progress?</h3>
+    <p>Clears every answer across all pages. Cannot be undone.</p>
+    <div class="mbtns">
+      <button class="bc" onclick="document.getElementById('mo').style.display='none'">Cancel</button>
+      <button class="bx" onclick="doReset()">Reset Everything</button>
+    </div>
+  </div>
+</div>
+<script>
+
+const SK='dumps_v4';
+function loadAns(){try{return JSON.parse(localStorage.getItem(SK)||'{}')}catch{return {}}}
+function saveAns(){try{localStorage.setItem(SK,JSON.stringify(ANS))}catch{}}
+let ANS=loadAns();
+
+// ── question state ─────────────────────────────
+function getAns(qid){return ANS[qid]||null}
+function getCorrect(q){return(q.answer||q.answer_ET||'').trim().toUpperCase()}
+function getStatus(qid,correctKey){
+  const a=ANS[qid];
+  if(!a)return'unanswered';
+  if(a.skipped)return'skipped';
+  return a.sel===correctKey?'correct':'wrong';
+}
+
+// ── escaping ───────────────────────────────────
+function esc(s){
+  if(s==null)return'';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function processText(t){
+  if(!t)return'';
+  return String(t).split('//IMG//').map((p,i,a)=>esc(p)+(i<a.length-1?'<span class="imgmark">📷 see image below</span>':'')).join('');
+}
+function buildImgs(imgs,cls,cb){
+  if(!imgs||!imgs.length)return'';
+  return`<div class="${cls}">${imgs.map(s=>`<img src="${esc(s)}" loading="lazy" alt=""${cb?` onclick="lb('${esc(s)}')"`:''} >`).join('')}</div>`;
+}
+function sortChoices(c){return Object.entries(c||{}).sort(([a],[b])=>a.localeCompare(b))}
+
+// ── render a single question card ─────────────
+function renderCard(q,globalIdx){
+  const qid     = q.question_id ?? globalIdx;
+  const answered = getAns(qid);
+  const correctK = getCorrect(q);
+  const choices  = sortChoices(q.choices);
+  const qImgs    = q.question_images||[];
+  const aImgs    = q.answer_images||[];
+  const comm     = q.answers_community||[];
+  const discN    = (q.discussion||[]).length;
+
+  const choicesH=choices.map(([k,txt])=>{
+    let cls='ch';let icon='';
+    if(answered){
+      cls+=' dis';
+      if(k===correctK){cls+=answered.sel===k?' cor':' rev';icon='<span class="ci">✓</span>';}
+      else if(k===answered.sel){cls+=' wrg';icon='<span class="ci">✗</span>';}
+    }
+    return`<div class="${cls}" data-k="${k}" data-qid="${qid}" onclick="selCh(this)"><span class="ck">${k}.</span><span class="ct">${esc(txt||'')}</span>${icon}</div>`;
+  }).join('');
+
+  let resH='';
+  if(answered&&!answered.skipped){
+    const ok=answered.sel===correctK;
+    resH=`<div class="rbox ${ok?'ok':'no'}"><div class="ri">${ok?'🎯':'💡'}</div><div class="rt"><strong>${ok?'✓ Correct!':'✗ Incorrect'}</strong>${!ok?`Correct: <strong>${correctK}</strong> — ${esc((q.choices||{})[correctK]||'')}`:''}</div></div>`;
+  }
+  const explH=answered&&q.answer_description?`<div class="expl"><span class="expl-lbl">📖 Official Explanation</span>${esc(q.answer_description)}</div>`:'';
+  const ansImgH=answered&&aImgs.length?`<div class="aimgs-wrap"><div class="aimgs-lbl">Answer Image</div>${buildImgs(aImgs,'aimgs','lb')}</div>`:'';
+  const ctaH=answered?'':`<button class="sbtn" id="sb_${qid}" disabled onclick="submit(${qid})">Submit Answer</button>`;
+  const commH=comm.map(v=>`<span class="cbadge">${esc(v)}</span>`).join('');
+  const discH=discN?`<button class="dtog" id="dtog_${qid}" onclick="togDisc(${qid})">💬 Discussion (${discN})<span class="arr">▶</span></button><div class="darea" id="da_${qid}">${renderComments(q.discussion,0)}</div>`:'';
+
+  return`<div class="qcard" id="qcard_${qid}" data-qid="${qid}">
+    <div class="qcard-head">
+      <span class="badge"># ${globalIdx+1}</span>
+      ${q.topic?`<span class="badge">Topic ${esc(q.topic)}</span>`:''}
+      ${qImgs.length?`<span class="ibadge">🖼 ${qImgs.length} img</span>`:''}
+      ${commH}
+    </div>
+    <div class="qtext">${processText(q.question_text||'')}</div>
+    ${buildImgs(qImgs,'qimgs','lb')}
+    <div class="choices">${choicesH}</div>
+    <div class="ans-area">${resH}${explH}${ansImgH}${ctaH}</div>
+    ${discH}
+  </div>`;
+}
+
+function renderComments(comments,depth){
+  if(!comments?.length)return'';
+  const maxN=depth===0?20:5,maxL=depth===0?600:300;
+  return comments.slice(0,maxN).map(c=>{
+    const v=parseInt(c.upvote_count)||0;
+    const subs=renderComments(c.comments,depth+1);
+    const cls=depth>0?'scm':'cm';
+    return`<div class="${cls}"><div class="cmh"><span class="cma">@${esc(c.poster)}</span>${v>0?`<span class="cmv">${v}</span>`:''}</div><div class="cmt">${esc((c.content||'').slice(0,maxL))}</div>${subs?`<div class="subs">${subs}</div>`:''}</div>`;
+  }).join('');
+}
+
+// ── interaction ────────────────────────────────
+function selCh(el){
+  if(el.classList.contains('dis'))return;
+  const qid=el.dataset.qid;
+  const card=document.getElementById('qcard_'+qid);
+  card.querySelectorAll('.ch').forEach(c=>c.classList.toggle('sel',c===el));
+  const btn=document.getElementById('sb_'+qid);
+  if(btn)btn.disabled=false;
+}
+
+function submit(qid){
+  const card=document.getElementById('qcard_'+qid);
+  const sel=card.querySelector('.ch.sel');
+  if(!sel)return;
+  const q=QUESTIONS.find(q=>(q.question_id??q._gidx)===qid)||QUESTIONS[qid];
+  const correctK=(q?.answer||q?.answer_ET||'').trim().toUpperCase();
+  ANS[qid]={sel:sel.dataset.k,correct:sel.dataset.k===correctK,skipped:false};
+  saveAns();
+  // re-render just this card
+  const newHtml=renderCard(q,q._gidx);
+  const tmp=document.createElement('div');
+  tmp.innerHTML=newHtml;
+  card.replaceWith(tmp.firstElementChild);
+  updateSidebar();
+  updateTopbar();
+}
+
+function togDisc(qid){
+  const btn=document.getElementById('dtog_'+qid);
+  const area=document.getElementById('da_'+qid);
+  const open=!area.classList.contains('open');
+  btn.classList.toggle('open',open);
+  area.classList.toggle('open',open);
+}
+
+// ── lightbox ───────────────────────────────────
+function lb(src){document.getElementById('lbi').src=src;document.getElementById('lb').classList.add('open')}
+document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('lb').onclick=()=>document.getElementById('lb').classList.remove('open');
+});
+
+// ── reset ──────────────────────────────────────
+function doReset(){
+  ANS={};saveAns();
+  location.reload();
+}
+
+// ── stats helpers ─────────────────────────────
+function calcStats(manifest){
+  let c=0,w=0,s=0;
+  manifest.forEach(m=>{
+    const st=getStatus(m.qid,m.answer);
+    if(st==='correct')c++;
+    else if(st==='wrong')w++;
+    else if(st==='skipped')s++;
+  });
+  return{c,w,s,t:manifest.length};
+}
+
+
+const QUESTIONS = [{"id": "kULhTwH1tJblYDvba2Y9", "answer_description": "", "question_text": "Your company runs services by using multiple globally distributed Google Kubernetes Engine (GKE) clusters. Your operations team has set up workload monitoring that uses Prometheus-based tooling for metrics, alerts, and generating dashboards. This setup does not provide a method to view metrics globally across all clusters. You need to implement a scalable solution to support global Prometheus querying and minimize management overhead. What should you do?", "answer_images": [], "choices": {"D": "Configure Google Cloud Managed Service for Prometheus.", "C": "Configure Prometheus hierarchical federation for centralized data access.", "A": "Configure Prometheus cross-service federation for centralized data access.", "B": "Configure workload metrics within Cloud Operations for GKE."}, "topic": "1", "isMC": true, "question_images": [], "url": "https://www.examtopics.com/discussions/google/view/122383-exam-professional-cloud-devops-engineer-topic-1-question-98/", "answers_community": ["D (100%)"], "answer": "D", "discussion": [{"content": "D options is looking more sutaible.\nhttps://cloud.google.com/stackdriver/docs/managed-prometheus", "comment_id": "1045941", "upvote_count": 7, "timestamp": "1729165800.0", "poster": "Skadian"}, {"upvote_count": 1, "comment_id": "1088936", "content": "Selected Answer: D\nThe most effective solution for achieving scalable global Prometheus querying while minimizing management complexity is Option D, \"Configure Google Cloud Managed Service for Prometheus.\"\n\nThis approach involves leveraging the fully managed service offered by Google Cloud for Prometheus, which streamlines the collection, querying, and alerting on metrics. With this service, you can effortlessly centralize metrics from various globally distributed GKE clusters, eliminating the need for intricate configurations or federation mechanisms.\n\nBy opting for the Google Cloud Managed Service for Prometheus, you simplify operational tasks, reduce administrative overhead, and gain a unified and straightforward method for monitoring and analyzing metrics on a global scale across all clusters within the Google Cloud environment.", "timestamp": "1733448900.0", "poster": "xhilmi"}, {"content": "Selected Answer: D\nhttps://cloud.google.com/stackdriver/docs/managed-prometheus", "comment_id": "1056322", "upvote_count": 2, "timestamp": "1730139180.0", "poster": "koo_kai"}, {"content": "Answer D is the best.", "comment_id": "1052417", "upvote_count": 1, "timestamp": "1729734720.0", "poster": "activist"}, {"comments": [{"upvote_count": 1, "comment_id": "1026174", "content": "@PrayasMohanty : Could you please review the questions set all the way to the end", "comments": [{"timestamp": "1728613500.0", "poster": "PrayasMohanty", "upvote_count": 2, "comment_id": "1040098", "content": "Google Cloud Managed Service for Prometheus is Google Cloud's fully managed, multi-cloud, cross-project solution for Prometheus metrics. It lets you globally monitor and alert on your workloads, using Prometheus, without having to manually manage and operate Prometheus at scale.\n\nManaged Service for Prometheus collects metrics from Prometheus exporters and lets you query the data globally using PromQL, meaning that you can keep using any existing Grafana dashboards, PromQL-based alerts, and workflows. It is hybrid- and multi-cloud compatible, can monitor both Kubernetes and VM workloads, retains data for 24 months, and maintains portability by staying compatible with upstream Prometheus.\n\nReference: https://cloud.google.com/stackdriver/docs/managed-prometheus"}], "timestamp": "1728182760.0", "poster": "Trueeye"}], "timestamp": "1728045300.0", "poster": "PrayasMohanty", "upvote_count": 4, "comment_id": "1024749", "content": "Appear D is right"}], "exam_id": 7, "answer_ET": "D", "unix_timestamp": 1696422900, "question_id": 201, "timestamp": "2023-10-04 14:35:00", "_gidx": 200}, {"id": "fL78ZHkMzRsXLzilH0Gc", "discussion": [{"upvote_count": 6, "comment_id": "1026227", "content": "I vote for B", "timestamp": "1696565940.0", "poster": "PrayasMohanty"}, {"timestamp": "1697949540.0", "poster": "nhiguchi", "upvote_count": 5, "content": "Selected Answer: D\nI think D", "comment_id": "1050207"}, {"timestamp": "1723397280.0", "poster": "surfer111", "content": "D, you need a container to be built so you can run the tests against it folks. D is the right answer.", "comment_id": "1264251", "upvote_count": 1}, {"upvote_count": 3, "comment_id": "1088937", "content": "Selected Answer: D\nThe optimal approach for establishing a CI/CD pipeline for a containerized application in Google Cloud is (Option D).\n\nIn this method, unit tests are seamlessly integrated into the initial stages of the pipeline, automatically triggered when code is pushed. Successful unit tests then prompt Cloud Build to construct and push the application container to a central registry. The pipeline subsequently orchestrates the deployment of the container to a testing environment, where comprehensive integration and acceptance tests are executed. Only when all tests pass successfully does the pipeline advance to deploying the application to the production environment, accompanied by the execution of smoke tests.\n\nThis systematic and thorough process ensures that any code changes undergo rigorous testing at various stages, ensuring high-quality standards and instilling confidence in the deployment process to production.", "timestamp": "1701826800.0", "poster": "xhilmi"}, {"comment_id": "1052143", "content": "You can use Cloud Build to build a container. A is correct.", "upvote_count": 1, "timestamp": "1698084240.0", "poster": "PGontijo"}, {"upvote_count": 3, "content": "Selected Answer: D\nI would chose D as question states that we want to run all tests in the pipeline, which is not the case with a hook for unit tests. Option D also adds smoke tests in production env.", "comment_id": "1039173", "comments": [{"timestamp": "1722556680.0", "poster": "surfer111", "content": "D is fully automated. \"The pipeline deploys...\"", "comment_id": "1259602", "upvote_count": 1}, {"comment_id": "1040115", "content": "Smoke testing is the practice of testing fundamental and core elements of a software program in the early phases of development to identify minor issues that might delay the product's release. At its core, smoke testing is used to establish whether the released software build is reliable or not.", "upvote_count": 2, "timestamp": "1696991940.0", "poster": "PrayasMohanty"}], "poster": "florian_cartron", "timestamp": "1696915200.0"}, {"upvote_count": 2, "content": "Answer Should be B", "comment_id": "1022148", "timestamp": "1696152720.0", "poster": "ManishKS"}], "answer": "D", "answer_ET": "D", "exam_id": 7, "answers_community": ["D (100%)"], "timestamp": "2023-10-01 11:32:00", "question_id": 202, "unix_timestamp": 1696152720, "answer_description": "", "question_text": "You need to build a CI/CD pipeline for a containerized application in Google Cloud. Your development team uses a central Git repository for trunk-based development. You want to run all your tests in the pipeline for any new versions of the application to improve the quality. What should you do?", "isMC": true, "question_images": [], "url": "https://www.examtopics.com/discussions/google/view/122021-exam-professional-cloud-devops-engineer-topic-1-question-99/", "topic": "1", "answer_images": [], "choices": {"D": "1. Trigger Cloud Build to run unit tests when the code is pushed. If all unit tests are successful, build and push the application container to a central registry.\n2. Trigger Cloud Build to deploy the container to a testing environment, and run integration tests and acceptance tests.\n3. If all tests are successful, the pipeline deploys the application to the production environment and runs smoke tests", "C": "1. Trigger Cloud Build to build the application container, and run unit tests with the container.\n2. If unit tests are successful, deploy the application container to a testing environment, and run integration tests.\n3. If the integration tests are successful, the pipeline deploys the application container to the production environment. After that, run acceptance tests.", "A": "1. Install a Git hook to require developers to run unit tests before pushing the code to a central repository.\n2. Trigger Cloud Build to build the application container. Deploy the application container to a testing environment, and run integration tests.\n3. If the integration tests are successful, deploy the application container to your production environment, and run acceptance tests.", "B": "1. Install a Git hook to require developers to run unit tests before pushing the code to a central repository. If all tests are successful, build a container.\n2. Trigger Cloud Build to deploy the application container to a testing environment, and run integration tests and acceptance tests.\n3. If all tests are successful, tag the code as production ready. Trigger Cloud Build to build and deploy the application container to the production environment."}, "_gidx": 201}];
+const MANIFEST  = [{"idx": 0, "qid": 1, "preview": "You support a Node.js application running on Google Kubernetes Engine (GKE) in production.", "has_img": false, "page": 1, "answer": "B"}, {"idx": 1, "qid": 2, "preview": "You have a pool of application servers running on Compute Engine. You need to provide a se", "has_img": false, "page": 1, "answer": "A"}, {"idx": 2, "qid": 3, "preview": "The new version of your containerized application has been tested and is ready to be deplo", "has_img": false, "page": 1, "answer": "A"}, {"idx": 3, "qid": 4, "preview": "You are managing an application that runs in Compute Engine. The application uses a custom", "has_img": false, "page": 1, "answer": "C"}, {"idx": 4, "qid": 5, "preview": "Your company runs an ecommerce website built with JVM-based applications and microservice ", "has_img": false, "page": 1, "answer": "D"}, {"idx": 5, "qid": 6, "preview": "Your organization wants to increase the availability target of an application from 99.9% t", "has_img": false, "page": 1, "answer": "A"}, {"idx": 6, "qid": 7, "preview": "A third-party application needs to have a service account key to work properly. When you t", "has_img": false, "page": 1, "answer": "D"}, {"idx": 7, "qid": 8, "preview": "Your team is writing a postmortem after an incident on your external facing application. Y", "has_img": false, "page": 1, "answer": "BE"}, {"idx": 8, "qid": 9, "preview": "You are implementing a CI/CD pipeline for your application in your company’s multi-cloud e", "has_img": false, "page": 1, "answer": "A"}, {"idx": 9, "qid": 10, "preview": "Your application's performance in Google Cloud has degraded since the last release. You su", "has_img": false, "page": 1, "answer": "D"}, {"idx": 10, "qid": 11, "preview": "You are creating a CI/CD pipeline in Cloud Build to build an application container image. ", "has_img": false, "page": 1, "answer": "CD"}, {"idx": 11, "qid": 12, "preview": "You built a serverless application by using Cloud Run and deployed the application to your", "has_img": false, "page": 1, "answer": "C"}, {"idx": 12, "qid": 13, "preview": "You support the backend of a mobile phone game that runs on a Google Kubernetes Engine (GK", "has_img": false, "page": 1, "answer": "B"}, {"idx": 13, "qid": 14, "preview": "Your company is using HTTPS requests to trigger a public Cloud Run-hosted service accessib", "has_img": false, "page": 1, "answer": "A"}, {"idx": 14, "qid": 15, "preview": "You are configuring connectivity across Google Kubernetes Engine (GKE) clusters in differe", "has_img": false, "page": 1, "answer": "B"}, {"idx": 15, "qid": 16, "preview": "You manage an application that runs in Google Kubernetes Engine (GKE) and uses the blue/gr", "has_img": true, "page": 1, "answer": "D"}, {"idx": 16, "qid": 17, "preview": "You are running a web application deployed to a Compute Engine managed instance group. Ops", "has_img": false, "page": 1, "answer": "A"}, {"idx": 17, "qid": 18, "preview": "Your organization is using Helm to package containerized applications. Your applications r", "has_img": false, "page": 1, "answer": "A"}, {"idx": 18, "qid": 19, "preview": "You use Terraform to manage an application deployed to a Google Cloud environment. The app", "has_img": true, "page": 1, "answer": "D"}, {"idx": 19, "qid": 20, "preview": "Your company operates in a highly regulated domain that requires you to store all organiza", "has_img": false, "page": 1, "answer": "B"}, {"idx": 20, "qid": 21, "preview": "You are building the CI/CD pipeline for an application deployed to Google Kubernetes Engin", "has_img": false, "page": 1, "answer": "C"}, {"idx": 21, "qid": 22, "preview": "You are building and running client applications in Cloud Run and Cloud Functions. Your cl", "has_img": false, "page": 1, "answer": "D"}, {"idx": 22, "qid": 23, "preview": "You are building and running client applications in Cloud Run and Cloud Functions. Your cl", "has_img": false, "page": 1, "answer": "C"}, {"idx": 23, "qid": 24, "preview": "You encountered a major service outage that affected all users of the service for multiple", "has_img": false, "page": 1, "answer": "B"}, {"idx": 24, "qid": 25, "preview": "You have an application that runs in Google Kubernetes Engine (GKE). The application consi", "has_img": false, "page": 1, "answer": "B"}, {"idx": 25, "qid": 26, "preview": "You want to share a Cloud Monitoring custom dashboard with a partner team. What should you", "has_img": false, "page": 1, "answer": "A"}, {"idx": 26, "qid": 27, "preview": "You are building an application that runs on Cloud Run. The application needs to access a ", "has_img": false, "page": 1, "answer": "A"}, {"idx": 27, "qid": 28, "preview": "You are currently planning how to display Cloud Monitoring metrics for your organization’s", "has_img": true, "page": 1, "answer": "B"}, {"idx": 28, "qid": 29, "preview": "Your company’s security team needs to have read-only access to Data Access audit logs in t", "has_img": false, "page": 1, "answer": "D"}, {"idx": 29, "qid": 30, "preview": "Your team is building a service that performs compute-heavy processing on batches of data.", "has_img": false, "page": 1, "answer": "C"}, {"idx": 30, "qid": 31, "preview": "You are reviewing your deployment pipeline in Google Cloud Deploy. You must reduce toil in", "has_img": false, "page": 1, "answer": "AE"}, {"idx": 31, "qid": 32, "preview": "You work for a global organization and are running a monolithic application on Compute Eng", "has_img": false, "page": 1, "answer": "A"}, {"idx": 32, "qid": 33, "preview": "You deployed an application into a large Standard Google Kubernetes Engine (GKE) cluster. ", "has_img": false, "page": 1, "answer": "B"}, {"idx": 33, "qid": 34, "preview": "You need to deploy a new service to production. The service needs to automatically scale u", "has_img": false, "page": 1, "answer": "D"}, {"idx": 34, "qid": 35, "preview": "You are performing a semi-annual capacity planning exercise for your flagship service. You", "has_img": false, "page": 1, "answer": "A"}, {"idx": 35, "qid": 36, "preview": "You are analyzing Java applications in production. All applications have Cloud Profiler an", "has_img": false, "page": 1, "answer": "DE"}, {"idx": 36, "qid": 37, "preview": "Your organization stores all application logs from multiple Google Cloud projects in a cen", "has_img": false, "page": 1, "answer": "C"}, {"idx": 37, "qid": 38, "preview": "Your company uses Jenkins running on Google Cloud VM instances for CI/CD. You need to exte", "has_img": false, "page": 1, "answer": "A"}, {"idx": 38, "qid": 39, "preview": "You encounter a large number of outages in the production systems you support. You receive", "has_img": false, "page": 1, "answer": "A"}, {"idx": 39, "qid": 40, "preview": "As part of your company's initiative to shift left on security, the InfoSec team is asking", "has_img": false, "page": 1, "answer": "B"}, {"idx": 40, "qid": 41, "preview": "Your company operates in a highly regulated domain. Your security team requires that only ", "has_img": false, "page": 1, "answer": "A"}, {"idx": 41, "qid": 42, "preview": "Your CTO has asked you to implement a postmortem policy on every incident for internal use", "has_img": false, "page": 1, "answer": "CE"}, {"idx": 42, "qid": 43, "preview": "You are developing reusable infrastructure as code modules. Each module contains integrati", "has_img": false, "page": 1, "answer": "D"}, {"idx": 43, "qid": 44, "preview": "Your company processes IoT data at scale by using Pub/Sub, App Engine standard environment", "has_img": false, "page": 1, "answer": "D"}, {"idx": 44, "qid": 45, "preview": "Your company runs services by using Google Kubernetes Engine (GKE). The GKE dusters in the", "has_img": false, "page": 1, "answer": "D"}, {"idx": 45, "qid": 46, "preview": "Your application images are built and pushed to Google Container Registry (GCR). You want ", "has_img": false, "page": 1, "answer": "B"}, {"idx": 46, "qid": 47, "preview": "You have deployed a fleet of Compute Engine instances in Google Cloud. You need to ensure ", "has_img": false, "page": 1, "answer": "A"}, {"idx": 47, "qid": 48, "preview": "You are the Site Reliability Engineer responsible for managing your company's data service", "has_img": false, "page": 1, "answer": "D"}, {"idx": 48, "qid": 49, "preview": "You are investigating issues in your production application that runs on Google Kubernetes", "has_img": false, "page": 1, "answer": "B"}, {"idx": 49, "qid": 50, "preview": "You need to create a Cloud Monitoring SLO for a service that will be published soon. You w", "has_img": false, "page": 1, "answer": "A"}, {"idx": 50, "qid": 51, "preview": "You have an application that runs on Cloud Run. You want to use live production traffic to", "has_img": false, "page": 1, "answer": "BD"}, {"idx": 51, "qid": 52, "preview": "You recently noticed that one of your services has exceeded the error budget for the curre", "has_img": false, "page": 1, "answer": "B"}, {"idx": 52, "qid": 53, "preview": "You need to introduce postmortems into your organization. You want to ensure that the post", "has_img": false, "page": 1, "answer": "CD"}, {"idx": 53, "qid": 54, "preview": "You need to enforce several constraint templates across your Google Kubernetes Engine (GKE", "has_img": false, "page": 1, "answer": "C"}, {"idx": 54, "qid": 55, "preview": "You are the Operations Lead for an ongoing incident with one of your services. The service", "has_img": false, "page": 1, "answer": "A"}, {"idx": 55, "qid": 56, "preview": "You are configuring your CI/CD pipeline natively on Google Cloud. You want builds in a pre", "has_img": false, "page": 1, "answer": "C"}, {"idx": 56, "qid": 57, "preview": "Your product is currently deployed in three Google Cloud Platform (GCP) zones with your us", "has_img": false, "page": 1, "answer": "B"}, {"idx": 57, "qid": 58, "preview": "You are deploying an application to Cloud Run. The application requires a password to star", "has_img": false, "page": 1, "answer": "B"}, {"idx": 58, "qid": 59, "preview": "Your company runs applications in Google Kubernetes Engine (GKE) that are deployed followi", "has_img": false, "page": 1, "answer": "A"}, {"idx": 59, "qid": 60, "preview": "You are designing a system with three different environments: development, quality assuran", "has_img": false, "page": 1, "answer": "A"}, {"idx": 60, "qid": 61, "preview": "You are configuring Cloud Logging for a new application that runs on a Compute Engine inst", "has_img": false, "page": 1, "answer": "C"}, {"idx": 61, "qid": 62, "preview": "As a Site Reliability Engineer, you support an application written in Go that runs on Goog", "has_img": false, "page": 1, "answer": "C"}, {"idx": 62, "qid": 63, "preview": "You are deploying a Cloud Build job that deploys Terraform code when a Git branch is updat", "has_img": false, "page": 1, "answer": "D"}, {"idx": 63, "qid": 64, "preview": "Your company runs applications in Google Kubernetes Engine (GKE). Several applications rel", "has_img": false, "page": 1, "answer": "B"}, {"idx": 64, "qid": 65, "preview": "You are designing a new Google Cloud organization for a client. Your client is concerned w", "has_img": false, "page": 1, "answer": "A"}, {"idx": 65, "qid": 66, "preview": "You are designing a deployment technique for your applications on Google Cloud. As part of", "has_img": false, "page": 1, "answer": "D"}, {"idx": 66, "qid": 67, "preview": "Your Cloud Run application writes unstructured logs as text strings to Cloud Logging. You ", "has_img": false, "page": 1, "answer": "D"}, {"idx": 67, "qid": 68, "preview": "You are managing the production deployment to a set of Google Kubernetes Engine (GKE) clus", "has_img": false, "page": 1, "answer": "D"}, {"idx": 68, "qid": 69, "preview": "Your company is planning a large marketing event for an online retailer during the holiday", "has_img": false, "page": 1, "answer": "BC"}, {"idx": 69, "qid": 70, "preview": "Your company recently migrated to Google Cloud. You need to design a fast, reliable, and r", "has_img": false, "page": 1, "answer": "D"}, {"idx": 70, "qid": 71, "preview": "You are configuring a CI pipeline. The build step for your CI pipeline integration testing", "has_img": false, "page": 1, "answer": "A"}, {"idx": 71, "qid": 72, "preview": "You are leading a DevOps project for your organization. The DevOps team is responsible for", "has_img": false, "page": 1, "answer": "C"}, {"idx": 72, "qid": 73, "preview": "You recently migrated an ecommerce application to Google Cloud. You now need to prepare th", "has_img": false, "page": 1, "answer": "C"}, {"idx": 73, "qid": 74, "preview": "You are monitoring a service that uses n2-standard-2 Compute Engine instances that serve l", "has_img": false, "page": 1, "answer": "C"}, {"idx": 74, "qid": 75, "preview": "Your organization is starting to containerize with Google Cloud. You need a fully managed ", "has_img": false, "page": 1, "answer": "C"}, {"idx": 75, "qid": 76, "preview": "You need to define SLOs for a high-traffic web application. Customers are currently happy ", "has_img": false, "page": 1, "answer": "C"}, {"idx": 76, "qid": 77, "preview": "Your company runs applications in Google Kubernetes Engine (GKE). Application developers f", "has_img": false, "page": 1, "answer": "D"}, {"idx": 77, "qid": 78, "preview": "Your company runs services on Google Cloud. Each team runs their applications in a dedicat", "has_img": false, "page": 1, "answer": "C"}, {"idx": 78, "qid": 79, "preview": "You support an e-commerce application that runs on a large Google Kubernetes Engine (GKE) ", "has_img": false, "page": 1, "answer": "A"}, {"idx": 79, "qid": 80, "preview": "Your company allows teams to self-manage Google Cloud projects, including project-level Id", "has_img": false, "page": 1, "answer": "D"}, {"idx": 80, "qid": 81, "preview": "Your company runs an ecommerce business. The application responsible for payment processin", "has_img": true, "page": 1, "answer": "B"}, {"idx": 81, "qid": 82, "preview": "Your organization is running multiple Google Kubernetes Engine (GKE) clusters in a project", "has_img": false, "page": 1, "answer": "D"}, {"idx": 82, "qid": 83, "preview": "Your company stores a large volume of infrequently used data in Cloud Storage. The project", "has_img": false, "page": 1, "answer": "C"}, {"idx": 83, "qid": 84, "preview": "You have an application running in production on Cloud Run. Your team recently finished de", "has_img": false, "page": 1, "answer": "D"}, {"idx": 84, "qid": 85, "preview": "You are designing a new multi-tenant Google Kubernetes Engine (GKE) cluster for a customer", "has_img": false, "page": 1, "answer": "C"}, {"idx": 85, "qid": 86, "preview": "You are configuring a Cl pipeline in Cloud Build When you test the pipeline, the following", "has_img": true, "page": 1, "answer": "D"}, {"idx": 86, "qid": 87, "preview": "You receive a Cloud Monitoring alert indicating potential malicious activity on a node in ", "has_img": false, "page": 1, "answer": "D"}, {"idx": 87, "qid": 88, "preview": "Your company has an application deployed on Google Kubernetes Engine (GKE) consisting of 1", "has_img": false, "page": 1, "answer": "C"}, {"idx": 88, "qid": 89, "preview": "You are troubleshooting a failed deployment in your CI/CD pipeline. The deployment logs in", "has_img": false, "page": 1, "answer": "C"}, {"idx": 89, "qid": 90, "preview": "Your company experiences bugs, outages, and slowness in its production systems. Developers", "has_img": false, "page": 1, "answer": "D"}, {"idx": 90, "qid": 91, "preview": "You work for a company that offers a free photo processing application. You are designing ", "has_img": false, "page": 1, "answer": "D"}, {"idx": 91, "qid": 92, "preview": "You manage a critical API running on Cloud Run that serves an average of 10,000 requests p", "has_img": false, "page": 1, "answer": "D"}, {"idx": 92, "qid": 93, "preview": "You are running a web application that connects to an AlloyDB cluster by using a private I", "has_img": false, "page": 1, "answer": "B"}, {"idx": 93, "qid": 94, "preview": "You use Artifact Registry to store container images built with Cloud Build. You need to en", "has_img": false, "page": 1, "answer": "A"}, {"idx": 94, "qid": 95, "preview": "You manage a retail website for your company. The website consists of several microservice", "has_img": false, "page": 1, "answer": "D"}, {"idx": 95, "qid": 96, "preview": "You are configuring a Cl pipeline. The build step for your Cl pipeline integration testing", "has_img": false, "page": 1, "answer": "A"}, {"idx": 96, "qid": 97, "preview": "You are deploying a new version of your application to a multi-zone Google Kubernetes Engi", "has_img": false, "page": 1, "answer": "C"}, {"idx": 97, "qid": 98, "preview": "You work for a healthcare company and regulations require you to create all resources in a", "has_img": false, "page": 1, "answer": "C"}, {"idx": 98, "qid": 99, "preview": "You are responsible for creating development environments for your company's development t", "has_img": false, "page": 1, "answer": "C"}, {"idx": 99, "qid": 100, "preview": "Your company uses Cloud Deploy with multiple delivery pipelines for deploying applications", "has_img": false, "page": 1, "answer": "D"}, {"idx": 100, "qid": 101, "preview": "You support an application running on App Engine. The application is used globally and acc", "has_img": false, "page": 2, "answer": "A"}, {"idx": 101, "qid": 102, "preview": "Your company has recently experienced several production service issues. You need to creat", "has_img": false, "page": 2, "answer": "A"}, {"idx": 102, "qid": 103, "preview": "Your company wants to implement a CD pipeline in Cloud Deploy for a web service deployed t", "has_img": false, "page": 2, "answer": "C"}, {"idx": 103, "qid": 104, "preview": "You manage your company’s primary revenue-generating application. You have an error budget", "has_img": false, "page": 2, "answer": "D"}, {"idx": 104, "qid": 105, "preview": "You work for a company that manages highly sensitive user data. You are designing the Goog", "has_img": false, "page": 2, "answer": "C"}, {"idx": 105, "qid": 106, "preview": "You are developing a Node.js utility on a workstation in Cloud Workstations by using Code ", "has_img": false, "page": 2, "answer": "D"}, {"idx": 106, "qid": 107, "preview": "Your team is preparing to launch a new API in Cloud Run. The API uses an OpenTelemetry age", "has_img": false, "page": 2, "answer": "B"}, {"idx": 107, "qid": 108, "preview": "You are deploying a new application on Google Kubernetes Engine (GKE) that processes perso", "has_img": false, "page": 2, "answer": "B"}, {"idx": 108, "qid": 109, "preview": "You recently created a Cloud Build pipeline for deploying Terraform code stored in a GitHu", "has_img": false, "page": 2, "answer": "A"}, {"idx": 109, "qid": 110, "preview": "You manage a microservice that provides a public-facing API (Service A). Service A is time", "has_img": false, "page": 2, "answer": "C"}, {"idx": 110, "qid": 111, "preview": "Your company is migrating its production systems to Google Cloud. You need to implement si", "has_img": false, "page": 2, "answer": "AD"}, {"idx": 111, "qid": 112, "preview": "You created a Stackdriver chart for CPU utilization in a dashboard within your workspace p", "has_img": false, "page": 2, "answer": "C"}, {"idx": 112, "qid": 113, "preview": "You support an application deployed on Compute Engine. The application connects to a Cloud", "has_img": false, "page": 2, "answer": "B"}, {"idx": 113, "qid": 114, "preview": "You are deploying a new web application on Cloud Run in your Google Cloud project. You exp", "has_img": false, "page": 2, "answer": "B"}, {"idx": 114, "qid": 115, "preview": "Your company is actively developing a new web service following site reliability engineeri", "has_img": false, "page": 2, "answer": "AD"}, {"idx": 115, "qid": 116, "preview": "Your company is creating a new cloud-native Google Cloud organization. You expect this Goo", "has_img": false, "page": 2, "answer": "A"}, {"idx": 116, "qid": 117, "preview": "Your application images are built using Cloud Build and pushed to Google Container Registr", "has_img": false, "page": 2, "answer": "C"}, {"idx": 117, "qid": 118, "preview": "You are on-call for an infrastructure service that has a large number of dependent systems", "has_img": false, "page": 2, "answer": "C"}, {"idx": 118, "qid": 119, "preview": "You are developing a strategy for monitoring your Google Cloud Platform (GCP) projects in ", "has_img": false, "page": 2, "answer": "D"}, {"idx": 119, "qid": 120, "preview": "You currently store the virtual machine (VM) utilization logs in Stackdriver. You need to ", "has_img": false, "page": 2, "answer": "A"}, {"idx": 120, "qid": 121, "preview": "You need to run a business-critical workload on a fixed set of Compute Engine instances fo", "has_img": false, "page": 2, "answer": "A"}, {"idx": 121, "qid": 122, "preview": "You are part of an organization that follows SRE practices and principles. You are taking ", "has_img": false, "page": 2, "answer": "C"}, {"idx": 122, "qid": 123, "preview": "You are running an experiment to see whether your users like a new feature of a web applic", "has_img": false, "page": 2, "answer": "A"}, {"idx": 123, "qid": 124, "preview": "You are responsible for creating and modifying the Terraform templates that define your In", "has_img": false, "page": 2, "answer": "B"}, {"idx": 124, "qid": 125, "preview": "You support a high-traffic web application with a microservice architecture. The home page", "has_img": false, "page": 2, "answer": "A"}, {"idx": 125, "qid": 126, "preview": "Your organization wants to implement Site Reliability Engineering (SRE) culture and princi", "has_img": false, "page": 2, "answer": "B"}, {"idx": 126, "qid": 127, "preview": "You support a multi-region web service running on Google Kubernetes Engine (GKE) behind a ", "has_img": false, "page": 2, "answer": "BE"}, {"idx": 127, "qid": 128, "preview": "Your team is designing a new application for deployment into Google Kubernetes Engine (GKE", "has_img": false, "page": 2, "answer": "A"}, {"idx": 128, "qid": 129, "preview": "You support a production service that runs on a single Compute Engine instance. You regula", "has_img": false, "page": 2, "answer": "B"}, {"idx": 129, "qid": 130, "preview": "Your application artifacts are being built and deployed via a CI/CD pipeline. You want the", "has_img": false, "page": 2, "answer": "C"}, {"idx": 130, "qid": 131, "preview": "Your company follows Site Reliability Engineering practices. You are the person in charge ", "has_img": false, "page": 2, "answer": "B"}, {"idx": 131, "qid": 132, "preview": "Your team uses Cloud Build for all CI/CD pipelines. You want to use the kubectl builder fo", "has_img": false, "page": 2, "answer": "A"}, {"idx": 132, "qid": 133, "preview": "You support an application that stores product information in cached memory. For every cac", "has_img": false, "page": 2, "answer": "C"}, {"idx": 133, "qid": 134, "preview": "You need to deploy a new service to production. The service needs to automatically scale u", "has_img": false, "page": 2, "answer": "C"}, {"idx": 134, "qid": 135, "preview": "You are running an application on Compute Engine and collecting logs through Stackdriver. ", "has_img": false, "page": 2, "answer": "B"}, {"idx": 135, "qid": 136, "preview": "You have a CI/CD pipeline that uses Cloud Build to build new Docker images and push them t", "has_img": false, "page": 2, "answer": "D"}, {"idx": 136, "qid": 137, "preview": "You have a set of applications running on a Google Kubernetes Engine (GKE) cluster, and yo", "has_img": false, "page": 2, "answer": "B"}, {"idx": 137, "qid": 138, "preview": "Your company follows Site Reliability Engineering principles. You are writing a postmortem", "has_img": false, "page": 2, "answer": "B"}, {"idx": 138, "qid": 139, "preview": "You support a high-traffic web application that runs on Google Cloud Platform (GCP). You n", "has_img": false, "page": 2, "answer": "DE"}, {"idx": 139, "qid": 140, "preview": "You manage an application that is writing logs to Stackdriver Logging. You need to give so", "has_img": false, "page": 2, "answer": "A"}, {"idx": 140, "qid": 141, "preview": "Your application services run in Google Kubernetes Engine (GKE). You want to make sure tha", "has_img": false, "page": 2, "answer": "B"}, {"idx": 141, "qid": 142, "preview": "Your team has recently deployed an NGINX-based application into Google Kubernetes Engine (", "has_img": false, "page": 2, "answer": "C"}, {"idx": 142, "qid": 143, "preview": "Your company follows Site Reliability Engineering practices. You are the Incident Commande", "has_img": false, "page": 2, "answer": "AC"}, {"idx": 143, "qid": 144, "preview": "You support an application running on GCP and want to configure SMS notifications to your ", "has_img": false, "page": 2, "answer": "C"}, {"idx": 144, "qid": 145, "preview": "You are managing an application that exposes an HTTP endpoint without using a load balance", "has_img": false, "page": 2, "answer": "C"}, {"idx": 145, "qid": 146, "preview": "Your team is designing a new application for deployment both inside and outside Google Clo", "has_img": false, "page": 2, "answer": "A"}, {"idx": 146, "qid": 147, "preview": "You need to reduce the cost of virtual machines (VM) for your organization. After reviewin", "has_img": false, "page": 2, "answer": "D"}, {"idx": 147, "qid": 148, "preview": "You are running an application in a virtual machine (VM) using a custom Debian image. The ", "has_img": false, "page": 2, "answer": "D"}, {"idx": 148, "qid": 149, "preview": "Your organization recently adopted a container-based workflow for application development.", "has_img": false, "page": 2, "answer": "D"}, {"idx": 149, "qid": 150, "preview": "You support a stateless web-based API that is deployed on a single Compute Engine instance", "has_img": false, "page": 2, "answer": "C"}, {"idx": 150, "qid": 151, "preview": "You are running a real-time gaming application on Compute Engine that has a production and", "has_img": false, "page": 2, "answer": "B"}, {"idx": 151, "qid": 152, "preview": "Your team of Infrastructure DevOps Engineers is growing, and you are starting to use Terra", "has_img": false, "page": 2, "answer": "A"}, {"idx": 152, "qid": 153, "preview": "You are using Stackdriver to monitor applications hosted on Google Cloud Platform (GCP). Y", "has_img": false, "page": 2, "answer": "A"}, {"idx": 153, "qid": 154, "preview": "Your organization recently adopted a container-based workflow for application development.", "has_img": false, "page": 2, "answer": "A"}, {"idx": 154, "qid": 155, "preview": "You use Cloud Build to build your application. You want to reduce the build time while min", "has_img": false, "page": 2, "answer": "A"}, {"idx": 155, "qid": 156, "preview": "You support a web application that is hosted on Compute Engine. The application provides a", "has_img": false, "page": 2, "answer": "A"}, {"idx": 156, "qid": 157, "preview": "You are deploying an application that needs to access sensitive information. You need to e", "has_img": false, "page": 2, "answer": "A"}, {"idx": 157, "qid": 158, "preview": "You encounter a large number of outages in the production systems you support. You receive", "has_img": false, "page": 2, "answer": "A"}, {"idx": 158, "qid": 159, "preview": "You use a multiple step Cloud Build pipeline to build and deploy your application to Googl", "has_img": false, "page": 2, "answer": "D"}, {"idx": 159, "qid": 160, "preview": "You have migrated an e-commerce application to Google Cloud Platform (GCP). You want to pr", "has_img": false, "page": 2, "answer": "A"}, {"idx": 160, "qid": 161, "preview": "You support a web application that runs on App Engine and uses CloudSQL and Cloud Storage ", "has_img": false, "page": 2, "answer": "D"}, {"idx": 161, "qid": 162, "preview": "Your application runs on Google Cloud Platform (GCP). You need to implement Jenkins for de", "has_img": false, "page": 2, "answer": "D"}, {"idx": 162, "qid": 163, "preview": "You are working with a government agency that requires you to archive application logs for", "has_img": false, "page": 2, "answer": "D"}, {"idx": 163, "qid": 164, "preview": "You support a trading application written in Python and hosted on App Engine flexible envi", "has_img": false, "page": 2, "answer": "D"}, {"idx": 164, "qid": 165, "preview": "You need to define Service Level Objectives (SLOs) for a high-traffic multi-region web app", "has_img": false, "page": 2, "answer": "C"}, {"idx": 165, "qid": 166, "preview": "You support a large service with a well-defined Service Level Objective (SLO). The develop", "has_img": false, "page": 2, "answer": "A"}, {"idx": 166, "qid": 167, "preview": "Your company is developing applications that are deployed on Google Kubernetes Engine (GKE", "has_img": false, "page": 2, "answer": "D"}, {"idx": 167, "qid": 168, "preview": "Some of your production services are running in Google Kubernetes Engine (GKE) in the eu-w", "has_img": false, "page": 2, "answer": "C"}, {"idx": 168, "qid": 169, "preview": "You manage several production systems that run on Compute Engine in the same Google Cloud ", "has_img": false, "page": 2, "answer": "B"}, {"idx": 169, "qid": 170, "preview": "You use Spinnaker to deploy your application and have created a canary deployment stage in", "has_img": false, "page": 2, "answer": "A"}, {"idx": 170, "qid": 171, "preview": "You use Cloud Build to build and deploy your application. You want to securely incorporate", "has_img": false, "page": 2, "answer": "D"}, {"idx": 171, "qid": 172, "preview": "You support a popular mobile game application deployed on Google Kubernetes Engine (GKE) a", "has_img": false, "page": 2, "answer": "A"}, {"idx": 172, "qid": 173, "preview": "You are writing a postmortem for an incident that severely affected users. You want to pre", "has_img": false, "page": 2, "answer": "AC"}, {"idx": 173, "qid": 174, "preview": "You are ready to deploy a new feature of a web-based application to production. You want t", "has_img": false, "page": 2, "answer": "A"}, {"idx": 174, "qid": 175, "preview": "You are responsible for the reliability of a high-volume enterprise application. A large n", "has_img": false, "page": 2, "answer": "B"}, {"idx": 175, "qid": 176, "preview": "You have an application running in Google Kubernetes Engine. The application invokes multi", "has_img": false, "page": 2, "answer": "D"}, {"idx": 176, "qid": 177, "preview": "You are creating and assigning action items in a postmodern for an outage. The outage is o", "has_img": false, "page": 2, "answer": "A"}, {"idx": 177, "qid": 178, "preview": "Your development team has created a new version of their service's API. You need to deploy", "has_img": false, "page": 2, "answer": "A"}, {"idx": 178, "qid": 179, "preview": "You are running an application on Compute Engine and collecting logs through Stackdriver. ", "has_img": false, "page": 2, "answer": "A"}, {"idx": 179, "qid": 180, "preview": "You support a service that recently had an outage. The outage was caused by a new release ", "has_img": false, "page": 2, "answer": "B"}, {"idx": 180, "qid": 181, "preview": "You support a high-traffic web application and want to ensure that the home page loads in ", "has_img": false, "page": 2, "answer": "C"}, {"idx": 181, "qid": 182, "preview": "You support a user-facing web application. When analyzing the application's error budget o", "has_img": false, "page": 2, "answer": "DE"}, {"idx": 182, "qid": 183, "preview": "You support a service with a well-defined Service Level Objective (SLO). Over the previous", "has_img": false, "page": 2, "answer": "BC"}, {"idx": 183, "qid": 184, "preview": "Your company follows Site Reliability Engineering principles. You are writing a postmortem", "has_img": false, "page": 2, "answer": "B"}, {"idx": 184, "qid": 185, "preview": "Your organization uses a change advisory board (CAB) to approve all changes to an existing", "has_img": false, "page": 2, "answer": "CE"}, {"idx": 185, "qid": 186, "preview": "Your organization has a containerized web application that runs on-premises. As part of th", "has_img": false, "page": 2, "answer": "D"}, {"idx": 186, "qid": 187, "preview": "Your team is running microservices in Google Kubernetes Engine (GKE). You want to detect c", "has_img": false, "page": 2, "answer": "C"}, {"idx": 187, "qid": 188, "preview": "Your organization wants to collect system logs that will be used to generate dashboards in", "has_img": false, "page": 2, "answer": "C"}, {"idx": 188, "qid": 189, "preview": "Your company has a Google Cloud resource hierarchy with folders for production, test, and ", "has_img": false, "page": 2, "answer": "C"}, {"idx": 189, "qid": 190, "preview": "You are configuring the frontend tier of an application deployed in Google Cloud. The fron", "has_img": false, "page": 2, "answer": "D"}, {"idx": 190, "qid": 191, "preview": "You recently deployed your application in Google Kubernetes Engine (GKE) and now need to r", "has_img": false, "page": 2, "answer": "D"}, {"idx": 191, "qid": 192, "preview": "You deploy a new release of an internal application during a weekend maintenance window wh", "has_img": false, "page": 2, "answer": "BE"}, {"idx": 192, "qid": 193, "preview": "You are building and deploying a microservice on Cloud Run for your organization. Your ser", "has_img": false, "page": 2, "answer": "C"}, {"idx": 193, "qid": 194, "preview": "You work for a global organization and run a service with an availability target of 99% wi", "has_img": false, "page": 2, "answer": "B"}, {"idx": 194, "qid": 195, "preview": "You are developing the deployment and testing strategies for your CI/CD pipeline in Google", "has_img": false, "page": 2, "answer": "B"}, {"idx": 195, "qid": 196, "preview": "You are creating a CI/CD pipeline to perform Terraform deployments of Google Cloud resourc", "has_img": false, "page": 2, "answer": "AC"}, {"idx": 196, "qid": 197, "preview": "You are the on-call Site Reliability Engineer for a microservice that is deployed to a Goo", "has_img": true, "page": 2, "answer": "C"}, {"idx": 197, "qid": 198, "preview": "Your team deploys applications to three Google Kubernetes Engine (GKE) environments: devel", "has_img": false, "page": 2, "answer": "C"}, {"idx": 198, "qid": 199, "preview": "You are using Terraform to manage infrastructure as code within a CI/CD pipeline. You noti", "has_img": false, "page": 2, "answer": "B"}, {"idx": 199, "qid": 200, "preview": "You are creating Cloud Logging sinks to export log entries from Cloud Logging to BigQuery ", "has_img": false, "page": 2, "answer": "D"}, {"idx": 200, "qid": 201, "preview": "Your company runs services by using multiple globally distributed Google Kubernetes Engine", "has_img": false, "page": 3, "answer": "D"}, {"idx": 201, "qid": 202, "preview": "You need to build a CI/CD pipeline for a containerized application in Google Cloud. Your d", "has_img": false, "page": 3, "answer": "D"}];
+
+// Render all questions on this page
+(function(){
+  const ql=document.getElementById('ql');
+  ql.innerHTML=QUESTIONS.map(q=>renderCard(q,q._gidx)).join('');
+})();
+
+function updateSidebar(){
+  const s=calcStats(MANIFEST);
+  document.getElementById('sc').textContent=s.c;
+  document.getElementById('sw').textContent=s.w;
+  document.getElementById('sn').textContent=s.t-s.c-s.w-s.s;
+  // per-page progress badges
+  for(let p=1;p<=3;p++){
+    const ps=(p-1)*100,pe=Math.min(p*100,202);
+    const slice=MANIFEST.slice(ps,pe);
+    const done=slice.filter(m=>getStatus(m.qid,m.answer)!=='unanswered').length;
+    const el=document.getElementById('pp_'+p);
+    if(el)el.textContent=done+'/'+slice.length;
+  }
+}
+
+function updateTopbar(){
+  const s=calcStats(MANIFEST);
+  const done=s.c+s.w+s.s;
+  const pct=s.t?Math.round(done/s.t*100):0;
+  document.getElementById('tpf').style.width=pct+'%';
+  document.getElementById('tpct').textContent=pct+'%';
+}
+
+// Keyboard: J/K to scroll between questions
+document.addEventListener('keydown',e=>{
+  if(['INPUT','TEXTAREA'].includes(e.target.tagName))return;
+  if(e.key==='j')window.scrollBy({top:300,behavior:'smooth'});
+  if(e.key==='k')window.scrollBy({top:-300,behavior:'smooth'});
+});
+
+document.addEventListener('DOMContentLoaded',()=>{
+  updateSidebar();
+  updateTopbar();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1620 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "l4kxbXtkUJKkcqzHEBo2",
+        "answer_images": [],
+        "answer": "A",
+        "discussion": [
+          {
+            "comment_id": "1208745",
+            "upvote_count": "6",
+            "content": "Selected Answer: A\nB is wrong because the job takes 1 hour and the lambda maximum execution time is 15 minutes.\nC is wrong can't use spot instances because the job can not tolerate interruptions.\nD iswrong too because DataSync is not designed to lunch jobs.\nCorrect answer is A",
+            "timestamp": "1715240760.0",
+            "poster": "Hkayne"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1301882",
+            "poster": "mk168898",
+            "timestamp": "1729659780.0",
+            "content": "B is not because lambda only max 15mins but job requires 1 hour\nC is not because cannot tolerate interruptions, spot instance might be gone anytime.\nD datasync doesn't seem correct\n\nA is most correct"
+          },
+          {
+            "comment_id": "1262450",
+            "upvote_count": "1",
+            "content": "I know datasync and lambda is event based, there are interruptions. C, doesnt address the scheduling requirement. Has to be A",
+            "poster": "744fdad",
+            "timestamp": "1723115340.0"
+          },
+          {
+            "content": "Selected Answer: A\nA. Create a container for the job. Schedule the job to run as an AWS Fargate task on an Amazon Elastic Container Service (Amazon ECS) cluster by using Amazon EventBridge Scheduler.",
+            "timestamp": "1721149440.0",
+            "poster": "muhammadahmer36",
+            "comment_id": "1249111",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "1216624",
+            "upvote_count": "4",
+            "content": "Selected Answer: A\nAnswer: A\n\nFargate is compatibilie with ECS and is allowing for log running tasks",
+            "timestamp": "1716472380.0",
+            "poster": "Scheldon"
+          }
+        ],
+        "answer_description": "",
+        "question_text": "A company runs a critical data analysis job each week before the first day of the work week. The job requires at least 1 hour to complete the analysis. The job is stateful and cannot tolerate interruptions. The company needs a solution to run the job on AWS.\n\nWhich solution will meet these requirements?",
+        "answers_community": [
+          "A (100%)"
+        ],
+        "choices": {
+          "B": "Configure the job to run in an AWS Lambda function. Create a scheduled rule in Amazon EventBridge to invoke the Lambda function.",
+          "A": "Create a container for the job. Schedule the job to run as an AWS Fargate task on an Amazon Elastic Container Service (Amazon ECS) cluster by using Amazon EventBridge Scheduler.",
+          "C": "Configure an Auto Scaling group of Amazon EC2 Spot Instances that run Amazon Linux. Configure a crontab entry on the instances to run the analysis.",
+          "D": "Configure an AWS DataSync task to run the job. Configure a cron expression to run the task on a schedule."
+        },
+        "unix_timestamp": 1715240760,
+        "timestamp": "2024-05-09 09:46:00",
+        "exam_id": 32,
+        "isMC": true,
+        "topic": "1",
+        "url": "https://www.examtopics.com/discussions/amazon/view/140209-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_id": 906,
+        "answer_ET": "A",
+        "question_images": []
+      },
+      {
+        "id": "PYyXZ0BfD4P8bJhaRRfj",
+        "choices": {
+          "A": "Configure a data lake in AWS Lake Formation. Use AWS Glue crawlers to ingest the security data into the data lake.",
+          "B": "Configure an AWS Lambda function to collect the security data in .csv format. Upload the data to an Amazon S3 bucket.",
+          "C": "Configure a data lake in Amazon Security Lake to collect the security data. Upload the data to an Amazon S3 bucket.",
+          "D": "Configure an AWS Database Migration Service (AWS DMS) replication instance to load the security data into an Amazon RDS cluster."
+        },
+        "answer_description": "",
+        "question_text": "A company runs workloads in the AWS Cloud. The company wants to centrally collect security data to assess security across the entire company and to improve workload protection.\n\nWhich solution will meet these requirements with the LEAST development effort?",
+        "answers_community": [
+          "C (100%)"
+        ],
+        "answer": "C",
+        "answer_images": [],
+        "discussion": [
+          {
+            "content": "Selected Answer: C\nA, B, D are senseless +\nAmazon Security Lake automatically centralizes security data from AWS environments, you can get a more complete understanding of your security data across your entire organization. You can also improve the protection.",
+            "poster": "sandordini",
+            "timestamp": "1714495020.0",
+            "comment_id": "1204667",
+            "upvote_count": "7"
+          },
+          {
+            "timestamp": "1735811340.0",
+            "poster": "LeonSauveterre",
+            "content": "Selected Answer: C\nLet's just focus on Security Lake.\n1. Purpose-built: Amazon Security Lake is specifically designed to collect and centralize security data with minimal configuration and development overhead.\n2. It integrates easily with AWS security services, providing a streamlined solution with less manual configuration compared to using AWS Glue or Lambda.\n3. This is also designed to scale automatically, making it the most efficient and effective solution for the needs mentioned in the question.",
+            "upvote_count": "1",
+            "comment_id": "1335462"
+          },
+          {
+            "comment_id": "1249119",
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nC. Configure a data lake in Amazon Security Lake to collect the security data. Upload the data to an Amazon S3 bucket.",
+            "poster": "muhammadahmer36",
+            "timestamp": "1721150340.0"
+          },
+          {
+            "comment_id": "1216674",
+            "upvote_count": "3",
+            "content": "Selected Answer: C\nAnswer C\n\nhttps://aws.amazon.com/security-lake/\n\nAmazon Security Lake automatically centralizes security data from AWS environments, SaaS providers, on premises, and cloud sources into a purpose-built data lake stored in your account.",
+            "timestamp": "1716476940.0",
+            "poster": "Scheldon"
+          }
+        ],
+        "question_id": 907,
+        "url": "https://www.examtopics.com/discussions/amazon/view/139811-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer_ET": "C",
+        "question_images": [],
+        "timestamp": "2024-04-30 18:37:00",
+        "exam_id": 32,
+        "isMC": true,
+        "topic": "1",
+        "unix_timestamp": 1714495020
+      },
+      {
+        "id": "QQ8FS58ZlPZSuczYd94q",
+        "question_images": [],
+        "question_id": 908,
+        "url": "https://www.examtopics.com/discussions/amazon/view/140211-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer_ET": "D",
+        "unix_timestamp": 1715241840,
+        "exam_id": 32,
+        "topic": "1",
+        "isMC": true,
+        "timestamp": "2024-05-09 10:04:00",
+        "choices": {
+          "C": "Deploy an AWS Direct Connect connection between the application VPCs and the shared services VPAdd routes from the application VPCs in their subnets to the shared services VPC and the applications VPCs. Add routes from the shared services VPC subnets to the applications VPCs.",
+          "D": "Deploy a transit gateway with associations between the transit gateway and the application VPCs and the shared services VPC. Add routes between the application VPCs in their subnets and the application VPCs to the shared services VPC through the transit gateway.",
+          "B": "Deploy VPC peering connections between the application VPCs and the shared services VPC. Add routes between the application VPCs in their subnets to the shared services VPC through the peering connection.",
+          "A": "Deploy software VPN tunnels between the application VPCs and the shared services VPC. Add routes between the application VPCs in their subnets to the shared services VPC."
+        },
+        "discussion": [
+          {
+            "upvote_count": "5",
+            "comment_id": "1216683",
+            "timestamp": "1716477840.0",
+            "poster": "Scheldon",
+            "content": "Selected Answer: D\nAnswer: D\n\nhttps://aws.amazon.com/transit-gateway/\n\nLooks like the best solution would be transit gateway. It will allow for inter-VPC communication for all 5 applications/VPC, reach shared resource/VPC and in the future it will be easy to allow for inter-communication between even 100 VPCs (applications)"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1335475",
+            "timestamp": "1735812120.0",
+            "poster": "LeonSauveterre",
+            "comments": [
+              {
+                "comment_id": "1335476",
+                "upvote_count": "1",
+                "content": "I copied this from somewhere else for your references.",
+                "poster": "LeonSauveterre",
+                "timestamp": "1735812120.0"
+              }
+            ],
+            "content": "Selected Answer: D\nA - VPN Tunnels: High administrative overhead. Requires individual tunnel setup and routing configuration for each VPC, making scaling to 100+ VPCs inefficient.\nB - VPC Peering: Moderate overhead. Requires manual peering for each pair of VPCs and routing configurations, which becomes harder to manage as more VPCs are added.\nC - Direct Connect: High cost and complexity. Direct Connect is typically used for hybrid cloud setups or data center connectivity but is costly and harder to manage at large scale. Not suitable for connecting numerous VPCs in the AWS Cloud.\nD - Transit Gateway: Lowest overhead. Acts as a centralized hub for managing inter-VPC communication and simplifies the process of routing between VPCs. It is highly scalable and reduces the complexity of adding new VPCs, and optimal for managing large-scale environments."
+          },
+          {
+            "comment_id": "1301890",
+            "upvote_count": "2",
+            "content": "each application needs to be in their own VPC and can communicate with each other => transit gateway",
+            "poster": "mk168898",
+            "timestamp": "1729660620.0"
+          },
+          {
+            "content": "Selected Answer: D\nD. Deploy a transit gateway with associations between the transit gateway and the application VPCs and the shared services VPC. Add routes between the application VPCs in their subnets and the application VPCs to the shared services VPC through the transit gateway.",
+            "poster": "muhammadahmer36",
+            "timestamp": "1721150700.0",
+            "comment_id": "1249121",
+            "upvote_count": "2"
+          },
+          {
+            "poster": "emakid",
+            "timestamp": "1719612960.0",
+            "content": "Selected Answer: D\nAWS Transit Gateway:\n\n Centralized Connectivity: AWS Transit Gateway provides a hub-and-spoke model for connecting multiple VPCs, simplifying network management by providing a single point of connectivity for all VPCs.\n Scalability: It is designed to handle many VPCs, making it suitable for scaling beyond the initial five applications to more than 100 applications.\n Reduced Administrative Overhead: Managing VPC peering connections or VPN tunnels for each pair of VPCs would become complex and difficult to manage at scale. Transit Gateway simplifies this by providing centralized routing and connectivity.",
+            "upvote_count": "3",
+            "comment_id": "1238945"
+          },
+          {
+            "content": "Selected Answer: D\nthe LEAST administrative overhead = transit gateway",
+            "timestamp": "1719361260.0",
+            "poster": "DanielWuTRT",
+            "comment_id": "1237139",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "1216367",
+            "poster": "0bdf3af",
+            "timestamp": "1716451260.0",
+            "content": "D. https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/transit-gateway.html"
+          },
+          {
+            "comment_id": "1208753",
+            "upvote_count": "1",
+            "comments": [
+              {
+                "content": "not possible, vpc peerings can have up to 125 connections and the request is for 100 apps, meaning 100(100-1)/2 connections...",
+                "poster": "dragossky",
+                "timestamp": "1734464520.0",
+                "comment_id": "1328119",
+                "upvote_count": "1"
+              }
+            ],
+            "content": "Selected Answer: B\nCorrect answer is B",
+            "timestamp": "1715241840.0",
+            "poster": "Hkayne"
+          }
+        ],
+        "answer_images": [],
+        "answer": "D",
+        "answers_community": [
+          "D (93%)",
+          "7%"
+        ],
+        "question_text": "A company is migrating five on-premises applications to VPCs in the AWS Cloud. Each application is currently deployed in isolated virtual networks on premises and should be deployed similarly in the AWS Cloud. The applications need to reach a shared services VPC. All the applications must be able to communicate with each other.\n\nIf the migration is successful, the company will repeat the migration process for more than 100 applications.\n\nWhich solution will meet these requirements with the LEAST administrative overhead?",
+        "answer_description": ""
+      },
+      {
+        "id": "jXBX1crpNB0aUvAlcb0v",
+        "unix_timestamp": 1665216660,
+        "exam_id": 32,
+        "isMC": true,
+        "topic": "1",
+        "timestamp": "2022-10-08 10:11:00",
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/84680-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_id": 909,
+        "answer_ET": "B",
+        "discussion": [
+          {
+            "upvote_count": "55",
+            "comment_id": "689126",
+            "timestamp": "1726819020.0",
+            "poster": "Sinaneos",
+            "comments": [
+              {
+                "poster": "gianola",
+                "timestamp": "1722328260.0",
+                "content": "I think B is wrong because they are not asking you to add more room, they are asking you to have more room available.",
+                "upvote_count": "1",
+                "comment_id": "1258029"
+              },
+              {
+                "comment_id": "731229",
+                "upvote_count": "5",
+                "content": "Yes it might be vague but how do we keep the low-latency access that only flexible can offer?",
+                "comments": [
+                  {
+                    "upvote_count": "3",
+                    "comment_id": "981838",
+                    "timestamp": "1692116880.0",
+                    "poster": "SuperDuperPooperScooper",
+                    "comments": [
+                      {
+                        "timestamp": "1693222740.0",
+                        "poster": "Nava702",
+                        "comments": [
+                          {
+                            "content": "D will require users to change how they access files, while B only needs the SMB server to mount the gateway, and then the server can read and write files to S3 just like a normal network drive.",
+                            "poster": "francisizme",
+                            "timestamp": "1741320480.0",
+                            "comment_id": "1366137",
+                            "upvote_count": "1"
+                          },
+                          {
+                            "content": "file gateway comes with a cache volume on-premise wich ensures the low latency for the most recently accessed files",
+                            "timestamp": "1702478100.0",
+                            "poster": "Ander927",
+                            "comment_id": "1095538",
+                            "upvote_count": "7"
+                          }
+                        ],
+                        "content": "It says low-latency is required for the most recently accessed files, not new ones. So if an older file is retrieved from deep archive, it should then readily be accessible, according to the question, which points toward Flexible retrieval. However the utility portion in the answer D is vague.",
+                        "upvote_count": "4",
+                        "comment_id": "992106"
+                      }
+                    ],
+                    "content": "Low-latency access is only required for the first 7 days, B maintains that fast access for 7 days and only then are the files sent to Glacier Archive"
+                  }
+                ],
+                "poster": "Udoyen",
+                "timestamp": "1669796640.0"
+              }
+            ],
+            "content": "Answer directly points towards file gateway with lifecycles, \n\nD is wrong because utility function is vague and there is no need for flexible storage."
+          },
+          {
+            "comment_id": "734975",
+            "upvote_count": "40",
+            "content": "Selected Answer: B\nB answwer is correct. low latency is only needed for newer files. Additionally, File GW provides low latency access by caching frequently accessed files locally so answer is B",
+            "poster": "javitech83",
+            "timestamp": "1726819020.0"
+          },
+          {
+            "content": "Selected Answer: B\nUse Amazon S3 File Gateway with S3 Lifecycle policies to extend on-prem SMB storage while ensuring low-latency access to hot data and cost-efficient lifecycle management of cold data.",
+            "poster": "Clouddon",
+            "timestamp": "1751462100.0",
+            "comment_id": "1582452",
+            "upvote_count": "2"
+          },
+          {
+            "poster": "39sachin",
+            "timestamp": "1746685080.0",
+            "content": "Selected Answer: B\nConfigured S3 buckets are accessible using the NFS and SMB protocol\nMost recently used data is cached in the file gateway",
+            "upvote_count": "1",
+            "comment_id": "1567350"
+          },
+          {
+            "comment_id": "1356185",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nFile Gateway helps with lower latency and the files after 7 days should be moved to Glacier as they are no longer being accessed.",
+            "timestamp": "1739460900.0",
+            "poster": "ak240519"
+          },
+          {
+            "timestamp": "1738578960.0",
+            "poster": "adamatic",
+            "content": "Selected Answer: B\nB extends the storage with s3 gateway and meets lifecycle policy requirements",
+            "upvote_count": "1",
+            "comment_id": "1350826"
+          },
+          {
+            "content": "B is correct",
+            "poster": "Sandy4v",
+            "timestamp": "1727355540.0",
+            "comment_id": "1289456",
+            "upvote_count": "1"
+          },
+          {
+            "content": "The same question and answer explanation exists in a Udemy course.\nCorrect answer is B.\nAmazon S3 File Gateway provides a seamless way to connect to the cloud to store application data files and backup images as durable objects in Amazon S3 cloud storage. Amazon S3 File Gateway offers SMB or NFS-based access to data in Amazon S3 with local caching.\nIt can be used for on-premises data-intensive Amazon EC2-based applications that need file protocol access to S3 object storage. Lifecycle policies can then transition the data to S3 Glacier Deep Archive after 7 days.\n\nD is wrong because is involves too much extra configuration which is unnecessary.",
+            "poster": "HayLLlHuK",
+            "timestamp": "1726904220.0",
+            "comment_id": "758151",
+            "upvote_count": "5"
+          },
+          {
+            "comments": [
+              {
+                "timestamp": "1672170900.0",
+                "poster": "Buruguduystunstugudunstuy",
+                "content": "Option A, using AWS DataSync to copy data that is older than 7 days from the SMB file server to AWS, would not provide additional storage space for the company's data and would not allow for low-latency access to the most recently accessed files. \n\nOption C, creating an FSx for Windows File Server file system, would provide additional storage space but would not include file lifecycle management. \n\nOption D, installing a utility on each user's computer to access Amazon S3 and creating an S3 Lifecycle policy, would not provide additional storage space on the company's file server.",
+                "upvote_count": "5",
+                "comment_id": "758979"
+              }
+            ],
+            "content": "Selected Answer: B\nOption B, creating an Amazon S3 File Gateway and an S3 Lifecycle policy to transition data to S3 Glacier Deep Archive, would meet the requirements specified in the prompt.\n\nThe S3 File Gateway allows you to store and retrieve objects in Amazon S3 using standard file system protocols, such as SMB and NFS. This would provide additional storage space for the company's data and allow for low-latency access to the most recently accessed files, as the data would still be stored on the SMB file server.",
+            "timestamp": "1726904220.0",
+            "poster": "Buruguduystunstugudunstuy",
+            "comment_id": "758978",
+            "upvote_count": "6"
+          },
+          {
+            "content": "Selected Answer: B\nExplanation:\n\nSince the company needs to increase available storage space while maintaining low-latency access to recently accessed files and implement file lifecycle management to avoid future storage issues, the best solution is to use Amazon S3 with a File Gateway.\n\nUsing an Amazon S3 File Gateway, the company can access its SMB file server through an S3 bucket. This provides low-latency access to recently accessed files by caching them on the gateway appliance. The solution also supports file lifecycle management by using S3 Lifecycle policies to transition files to lower cost storage classes after they haven't been accessed for a certain period of time.\n\nIn this case, the company can create an S3 Lifecycle policy to transition files to S3 Glacier Deep Archive after 7 days of not being accessed. This would allow the company to store large amounts of data at a lower cost, while still having easy access to recently accessed files.",
+            "poster": "gx2222",
+            "timestamp": "1726904220.0",
+            "comment_id": "859073",
+            "upvote_count": "3"
+          },
+          {
+            "timestamp": "1726904220.0",
+            "poster": "PhucVuu",
+            "content": "Selected Answer: B\nKeywords:\n- After 7 days the files are rarely accessed.\n-The total data size is increasing and is close to the company's total storage capacity.\n- Increase the company's available storage space without losing low-latency access to the most recently accessed files. -> (for rarely accessed files we can access it with high-latency)\n- Must also provide file lifecycle management to avoid future storage issues.\n\nA: Incorrect - Don't mention how to increase company's available storage space.\nB: Correct - extend storage space and fast access with S3 File Gateway (cache recent access file), reduce cost and storage by move to S3 Glacier Deep Archive after 7 days.\nC: Incorrect - Didn't handle file lifecycle management.\nD: Incorrect - Don't mention about increase the company's available storage space.",
+            "upvote_count": "13",
+            "comment_id": "860755"
+          },
+          {
+            "content": "Selected Answer: A\naccording to documentation the minimum storage timeframe for an object inside S3 before being able to transition using lifecycle policy is 30 days , so those 7 days policies kinda seem wrong to me\n\n\nTransition actions – These actions define when objects transition to another storage class. For example, you might choose to transition objects to the S3 Standard-IA storage class 30 days after creating them, or archive objects to the S3 Glacier Flexible Retrieval storage class one year after creating them. For more information, see Using Amazon S3 storage classes. \n\n\nI was thinking of option A using DataSync as a scheduled task? am i wrong here?",
+            "poster": "McLobster",
+            "timestamp": "1726904160.0",
+            "comment_id": "965846",
+            "upvote_count": "2"
+          },
+          {
+            "content": "A. DataSync is focused on transferring data when we need synchronization (for example, from an on-premises DB that updates daily to a DB in AWS). In this case, we don’t need to transfer data or synchronize data, we only need to increase the storage. So, this option is not correct.\nB. S3 File Gateway allows communication between a File System/Server and S3, and it supports SMB protocol. We can use S3 FGW to move files from the FS to the S3 bucket. Then, the question says that files older than seven days are rarely accessed, so we can transition to S3 Glacier for those files to archive, in a costly-efficient way. So, this option is correct.\nC. You have two different storages for saving the files, making the interoperability unnecessarily more complex (and you need constant data synchronization, regarding to option A). \nD. This is a mess. The solution is not scalable and It depends on the number of users, which is not a static number. Additionally, Flexible Retrieval is unnecessary.",
+            "timestamp": "1726904160.0",
+            "poster": "Andreshere",
+            "comment_id": "1117343",
+            "upvote_count": "5"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1254055",
+            "poster": "akshay243007",
+            "timestamp": "1726819020.0",
+            "content": "Selected Answer: B\nanswwer is correct. low latency is only needed for newer files. Additionally, File GW provides low latency access by caching frequently accessed files locally so answer is B"
+          },
+          {
+            "comment_id": "1272935",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nB is correct",
+            "poster": "CHM3",
+            "timestamp": "1724694300.0"
+          },
+          {
+            "timestamp": "1723284900.0",
+            "poster": "PaulGa",
+            "content": "Ans B: Low latency is only required for recent files in last 7 days; the rest can effectively be archived.",
+            "upvote_count": "1",
+            "comment_id": "1263427"
+          },
+          {
+            "comment_id": "1261009",
+            "upvote_count": "2",
+            "content": "I'm new to this site, B is obviously correct, so how can D be shown as the \"Correct Answer\"? Makes no sense..",
+            "timestamp": "1722851220.0",
+            "poster": "Sebbster"
+          },
+          {
+            "poster": "WMF0187",
+            "timestamp": "1720787640.0",
+            "content": "B:\n\nExplanation:\nAmazon S3 File Gateway: This service provides a seamless and secure integration between on-premises environments and the Amazon S3 cloud storage, allowing users to store and retrieve objects in S3 using the standard file protocols.\nS3 Lifecycle policy: By creating a lifecycle policy, you can automatically transition data that is older than 7 days to a more cost-effective storage class like S3 Glacier Deep Archive, which is suitable for infrequently accessed data.",
+            "upvote_count": "1",
+            "comment_id": "1246743"
+          },
+          {
+            "content": "Best answer opt C",
+            "timestamp": "1720748340.0",
+            "poster": "aquarian_ngc",
+            "comment_id": "1246417",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "1245997",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nFile gateway has a cache and when hybrid is needed always think a storage gateway solution",
+            "timestamp": "1720684500.0",
+            "poster": "jhg96"
+          },
+          {
+            "comment_id": "1236554",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nOption B: Use an Amazon S3 File Gateway to extend storage space and create an S3 Lifecycle policy to transition data to S3 Glacier Deep Archive after 7 days.\n\nThis solution provides seamless storage expansion, low-latency access for recent files, and cost-effective lifecycle management for older data.",
+            "poster": "williamsmith95",
+            "timestamp": "1719254940.0"
+          },
+          {
+            "content": "B is the correct answer",
+            "poster": "chirag_a_parikh",
+            "timestamp": "1719229860.0",
+            "comment_id": "1236303",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Selected Answer: B\nB for sure",
+            "timestamp": "1717567920.0",
+            "poster": "ChymKuBoy",
+            "comment_id": "1224548",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "1223017",
+            "timestamp": "1717302240.0",
+            "poster": "shil_31",
+            "content": "Selected Answer: B\nAmazon S3 File Gateway: By deploying an S3 File Gateway, the company can extend its storage space by leveraging Amazon S3 as a scalable and durable storage solution. The gateway provides seamless access to S3 objects as files, allowing users to continue accessing data using standard file protocols like SMB.\n\nS3 Lifecycle Policy: By creating an S3 Lifecycle policy, the company can automatically transition data that is older than 7 days to Amazon S3 Glacier Deep Archive. This allows the company to reduce storage costs for infrequently accessed data while maintaining access to the most recently accessed files with low latency."
+          },
+          {
+            "poster": "OBIOHAnze",
+            "timestamp": "1716423300.0",
+            "content": "Selected Answer: B\nBy creating an Amazon S3 File Gateway, the company can seamlessly extend its storage space while ensuring low-latency access to the most recently accessed files. Additionally, by implementing an S3 Lifecycle policy to transition data to S3 Glacier Deep Archive after 7 days, the company can effectively manage its storage resources and avoid future storage issues.",
+            "upvote_count": "1",
+            "comment_id": "1216104"
+          },
+          {
+            "comment_id": "1199026",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nB is the correct Answer",
+            "poster": "Vjshinde",
+            "timestamp": "1713603000.0"
+          },
+          {
+            "comment_id": "1190629",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nB is the answer\nAws storage is used for hybird storage rather than using datasync whoch is for data transfer, also it mentions data needs lifecycle managment",
+            "poster": "soufiyane",
+            "timestamp": "1712440080.0"
+          },
+          {
+            "content": "Hint: SMB files : You can store and retrieve objects in Amazon S3 using industry-standard file protocols such as Network File System (NFS) and Server Message Block (SMB).",
+            "timestamp": "1712423220.0",
+            "poster": "smalipeddi",
+            "comment_id": "1190521",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1711419000.0",
+            "poster": "TruthWS",
+            "content": "B is correct because we need gateway, its data center mean it located on-premises",
+            "upvote_count": "1",
+            "comment_id": "1182924"
+          },
+          {
+            "content": "Selected Answer: B\nS3 File gateway with lifecycle policy for auto transition of old files.",
+            "timestamp": "1711377780.0",
+            "poster": "ManikRoy",
+            "comment_id": "1182574",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Selected Answer: D\nInitially when reading this question, i wanted to use S3 Inteligiant Tiering as the answer but it was not mention.\nI was then torn between B and D due to the life cycle policies that was required as stated by the question: I chose D because it covers the need to be accessed whenever, without reducing the latency. This answer is also the best choice as it would reduce any storage issues users could face.",
+            "comments": [
+              {
+                "content": "AWS would not have you install a utility do something a service can do. The answer is B.",
+                "timestamp": "1710898800.0",
+                "poster": "hro",
+                "comment_id": "1177873",
+                "upvote_count": "4"
+              }
+            ],
+            "poster": "Liam_W",
+            "timestamp": "1710404280.0",
+            "comment_id": "1173231",
+            "upvote_count": "4"
+          },
+          {
+            "content": "Selected Answer: B\nabsolutely B",
+            "timestamp": "1709197920.0",
+            "poster": "cygao",
+            "comment_id": "1162364",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "1161892",
+            "timestamp": "1709143680.0",
+            "poster": "Rosy92",
+            "content": "Selected Answer: B\nAmazon s3 file gateway is a solution to transfer data from storage on prem to storage in cloud and it supports SMB, ISCSI and NFS protocols so B is the correct answer."
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1150815",
+            "timestamp": "1707985740.0",
+            "poster": "cryptics",
+            "content": "Selected Answer: B\nB innit"
+          },
+          {
+            "timestamp": "1707317940.0",
+            "poster": "NachoDevOps",
+            "content": "Selected Answer: B\ngateway to connect on premise with cloud and lifecycle to prevent space issues in the future .",
+            "upvote_count": "1",
+            "comment_id": "1143432"
+          },
+          {
+            "comment_id": "1121969",
+            "upvote_count": "3",
+            "content": "Selected Answer: B\nProblems: SMB + Out of space + require low latency access to recent file + 7 day old files can go in archive\nA: Can work but not a continuous process so storage problems not solved\nC: FSx needs to connect to something on other side to transfer data. This is not specified here\nD: There is not data on user computer.\nB File gateway is for extending on-prem to S3.",
+            "timestamp": "1705171560.0",
+            "poster": "awsgeek75"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1121616",
+            "timestamp": "1705149000.0",
+            "poster": "A_jaa",
+            "content": "Selected Answer: B\nB seems correct"
+          },
+          {
+            "content": "Selected Answer: B\nAfter 7 days the files are rarely accessed. Hence, B",
+            "poster": "thewalker",
+            "timestamp": "1704434640.0",
+            "comment_id": "1114300",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Selected Answer: D\ntest the prep",
+            "poster": "Debabrata1234",
+            "timestamp": "1703176080.0",
+            "comment_id": "1102737",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1096892",
+            "poster": "riadS",
+            "timestamp": "1702594620.0",
+            "content": "Selected Answer: D\nB is the cheapest option, but I think the question is kind of vague and can be tricky because they specify that they need access to the most recently accessed files not the files that have been recently created, which points to the need of some flexible retrieval. Still I'll have to agree with some other comments regarding that the question directs to file gateway, but since the option is not available I would go for the D option."
+          },
+          {
+            "content": "Selected Answer: D\nNeed low latency to the most recently accessed files, not most recent created files. Also, retrieving files from Deep Archive is more complex.",
+            "poster": "zkaian",
+            "timestamp": "1701752940.0",
+            "comment_id": "1088196",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1699515300.0",
+            "poster": "nathanss",
+            "content": "Selected Answer: B\nB is the correct answer again here. Why dont the moderator give some reasoning for the community's Most Voted answer a proper review and correct themselves or provide better reasoning ? Whoever agrees please upvote this.Thanks",
+            "upvote_count": "13",
+            "comment_id": "1066216"
+          },
+          {
+            "comment_id": "1062201",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nWith File gateway can apply lifecycles",
+            "timestamp": "1699110840.0",
+            "poster": "pabloveintimilla"
+          },
+          {
+            "timestamp": "1698663300.0",
+            "poster": "chrisExam",
+            "content": "Selected Answer: B\nD. Installer un utilitaire sur chaque ordinateur de l'utilisateur n'est pas une solution évolutive et peut entraîner des problèmes de gestion et de compatibilité.bien que S3 Glacier Flexible Retrieval puisse être une option valable pour le stockage à long terme, cette solution ne prend pas en compte l'accès à faible latence aux fichiers les plus récents ou la gestion automatique du cycle de vie.\nParmi ces options, la meilleure solution qui répond aux exigences est :\nB.",
+            "upvote_count": "1",
+            "comment_id": "1057570"
+          },
+          {
+            "timestamp": "1696241520.0",
+            "poster": "Emanv",
+            "content": "why the website always choose the wrong answer -__-",
+            "upvote_count": "3",
+            "comment_id": "1022995"
+          },
+          {
+            "timestamp": "1695877860.0",
+            "poster": "lowkey07",
+            "comments": [
+              {
+                "content": "about automated processes you are right, but filegateway is used for migrations! there is no reference or keyword here that refers to a migration",
+                "poster": "cris93",
+                "timestamp": "1701165600.0",
+                "comment_id": "1082386",
+                "upvote_count": "1"
+              }
+            ],
+            "content": "Installing a utility on each user computer is a MANUAL process. AWS will always favor an AUTOMATED process over a manual process. the correct answer is B.",
+            "upvote_count": "2",
+            "comment_id": "1019437"
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "1017936",
+            "timestamp": "1695742740.0",
+            "poster": "M0SHE",
+            "content": "Selected Answer: B\nption B: Amazon S3 File Gateway provides a hybrid cloud storage solution, integrating on-premises environments with cloud storage. Files written to the file share are automatically saved as S3 objects. With S3 Lifecycle policies, you can transition objects between storage classes. Transitioning to Glacier Deep Archive is suitable for rarely accessed files. This solution addresses both the storage capacity and lifecycle management requirements."
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "1013828",
+            "poster": "pakut2",
+            "timestamp": "1695370980.0",
+            "content": "Selected Answer: A\nA is the only answer meeting the requirements. B and D are incorrect, since minimum storage duration needed for an object to be moved into Glacier is 90 days, not 7 https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html#sc-compare. C does not provide lifecycle management, which is a part of the requirements",
+            "comments": [
+              {
+                "comment_id": "1013987",
+                "upvote_count": "4",
+                "content": "I was wrong. Turns out you are able to transition from standard to Glacier after just 7 days. I can't find it explicitly stated anywhere, but it works in the console. My confusion is from the `minimum storage duration` metric. As I understand it now, you are able to delete/move objects before minimum storage duration is exceeded, but you pay for the entire period nonetheless. So it's doable, but not cost effective. Anyway, it does not apply here since S3 Standard storage class does not have a minimum storage duration constraint. So, I would go with B. Both B and D achieve the same thing, but B is way simpler to setup and maintain",
+                "timestamp": "1695379860.0",
+                "poster": "pakut2"
+              }
+            ]
+          },
+          {
+            "comment_id": "1012747",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nA\n\nwe caanot move objects to S3 glacier within 7 days",
+            "timestamp": "1695263100.0",
+            "poster": "LR2023"
+          },
+          {
+            "poster": "sanjay_cloud_guy",
+            "timestamp": "1695009000.0",
+            "content": "D Correct answer.\nkeywords->low-latency is required for the most recently accessed files which will be from glacier having low latency\nutility will run as from multiple systems connected to SMB server to do the transfer.",
+            "upvote_count": "1",
+            "comment_id": "1010222"
+          },
+          {
+            "comment_id": "1003868",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nExactly, what we needs to focus on that is increase the company's available storage space not total storage space with not losing the low-laytency access.\n\nAnswer D is the more exact. \n\nB/D both answer can be make more available storage space after 7 days send to the S3 galacier but B will losing access about most recently accessed files with the low-latency access.",
+            "poster": "dbs6339",
+            "timestamp": "1694337480.0"
+          },
+          {
+            "comment_id": "1003596",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nB answwer is correct",
+            "timestamp": "1694309400.0",
+            "poster": "reema908516"
+          },
+          {
+            "content": "Can anyone tell me what the test is going to use as the correct answer? I don't want to go into the test and just answer the ones that majority voted for but really they don't have it as the right answer. BTW the discussions are awesome and helps you learn a lot from other peoples intellect.",
+            "poster": "BillyBlunts",
+            "timestamp": "1692305880.0",
+            "comment_id": "983990",
+            "upvote_count": "3"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "979839",
+            "poster": "Fresbie99",
+            "timestamp": "1691912100.0",
+            "content": "Acc to the question we need lifecycle policy and file gateway - Also the S3 flexible retrieval is not required here, Deep archive is the solution.\nhence B is correct"
+          },
+          {
+            "content": "Selected Answer: B\nIncrease the company's available storage space without losing low-latency access to the most recently accessed files = Amazon S3 File Gateway offers SMB or NFS-based access to data in Amazon S3 with local caching. \nProvide file lifecycle management = S3 Lifecycle policy.",
+            "timestamp": "1690516500.0",
+            "poster": "TariqKipkemei",
+            "comment_id": "965262",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "963895",
+            "timestamp": "1690385400.0",
+            "poster": "Zoro_",
+            "content": "It says rarely accessed so Flexible retrieval can be a better option please clarify on this \nfor deep retrieval, it takes about 12 hours (maybe less than too)"
+          },
+          {
+            "content": "Selected Answer: B\nB answwer is correct.",
+            "poster": "hakim1977",
+            "timestamp": "1690264560.0",
+            "comment_id": "962380",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Selected Answer: B\nThe most appropriate solution for the given requirements would be:\n\nB. Create an Amazon S3 File Gateway to extend the company's storage space. Create an S3 Lifecycle policy to transition the data to S3 Glacier Deep Archive after 7 days.",
+            "poster": "Guru4Cloud",
+            "timestamp": "1689783240.0",
+            "comment_id": "956804",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "951023",
+            "upvote_count": "3",
+            "content": "Selected Answer: D\nThe question says, after 7 days the file are \"rarely accessed\", which means there are still possibilities that these filed would be needed in short period of time. Glacier Flexible Retrieval would fit this requirement.",
+            "timestamp": "1689288120.0",
+            "poster": "premnick"
+          },
+          {
+            "content": "Selected Answer: B\nThe solution that will meet the requirements of increasing available storage space, maintaining low-latency access to recently accessed files, and providing file lifecycle management is option B: Create an Amazon S3 File Gateway and use an S3 Lifecycle policy to transition data to S3 Glacier Deep Archive after 7 days.",
+            "timestamp": "1689226920.0",
+            "poster": "Kaab_B",
+            "comment_id": "950364",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "949973",
+            "upvote_count": "1",
+            "content": "Option B MET THE REQUIREMENT",
+            "timestamp": "1689177660.0",
+            "poster": "miki111"
+          },
+          {
+            "comment_id": "941676",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nfile gateway is correct.",
+            "poster": "animefan1",
+            "timestamp": "1688377800.0"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "935545",
+            "timestamp": "1687879740.0",
+            "poster": "USalo",
+            "content": "Selected Answer: B\nA. Isn't a good option because it doesn't address the cost-saving requirement\nB. Correct option, but there are no requirements specified about the access pattern of the data. So S3 AI might be preferable here. \nC. This one is not possible for an on-prem solution.\nD. Vierd option, I cannot google this tool. Or we are talking about AWS CLI and customization scripts... I won't go with it."
+          },
+          {
+            "content": "Selected Answer: B\nOption B: Creating an Amazon S3 File Gateway is the recommended solution. It allows the company to extend their storage space by utilizing Amazon S3 as a scalable and durable storage service. The File Gateway provides low-latency access to the most recently accessed files by maintaining a local cache on-premises. The S3 Lifecycle policy can be configured to transition data to S3 Glacier Deep Archive after 7 days, which provides long-term archival storage at a lower cost. This approach addresses both the storage capacity issue and the need for file lifecycle management.",
+            "timestamp": "1687074360.0",
+            "poster": "cookieMr",
+            "comment_id": "926518",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "915649",
+            "poster": "hypnozz",
+            "timestamp": "1685987640.0",
+            "content": "This question is tricky...Because, the B and D sounds good, however, you can not transition to S3 Glacier after 7 days, you have to wait at least 90 days for the D case, and 180 Days for the B...the A and C option are more suitable, but the thing is, the C option not mention about lifecycle policy and the A option there is not a thing to extend the storage...Then....I think the answer should be the A, because you are doing like a back up"
+          },
+          {
+            "comment_id": "912199",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nOption B is right answer.",
+            "poster": "Bmarodi",
+            "timestamp": "1685631660.0"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "910617",
+            "poster": "GR0407",
+            "timestamp": "1685484900.0",
+            "content": "Selected Answer: B\nB is the correct answer"
+          },
+          {
+            "comment_id": "907164",
+            "upvote_count": "1",
+            "content": "B: correct, D:wrong ( why should install a utility to access S3? I have never seen this. The purpose from this question is how to find a solution (S3 Gateway) and use the fileshare and then lifecycycle policy.",
+            "poster": "LabLab",
+            "timestamp": "1685086920.0"
+          },
+          {
+            "content": "Selected Answer: B\nFile gateway provides caching and low latency access to the S3 bucket. S3 lifecycle policy can transfer file to Glacier after 7 days.",
+            "poster": "abhishek2021",
+            "timestamp": "1684578240.0",
+            "comment_id": "902512",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "PrasanthVarada",
+            "timestamp": "1684401840.0",
+            "content": "D is the right answer. In Question it says that files are accessed very rarely after 7 Days. But however, the main requirement is not to loose low-latency. So \"S3 Glacier Flexible Retrieval\" is the right answer.\nB is wrong answer for another reason - S3 File gateway cannot access Glacier.",
+            "upvote_count": "1",
+            "comment_id": "900982"
+          },
+          {
+            "timestamp": "1684385880.0",
+            "poster": "nishant_pruthi",
+            "content": "B is the correct answer , recently added items are cached at on-premesis while other can be stored at s3.",
+            "upvote_count": "1",
+            "comment_id": "900736"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "897322",
+            "poster": "cheese929",
+            "timestamp": "1684046760.0",
+            "content": "Selected Answer: B\nB is correct"
+          },
+          {
+            "comment_id": "882030",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nB it is.",
+            "timestamp": "1682544000.0",
+            "poster": "darkknight23"
+          },
+          {
+            "content": "Selected Answer: D\nwithout losing low-latency is key to answering the question.",
+            "timestamp": "1681293600.0",
+            "poster": "lawren",
+            "comment_id": "868142",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "858570",
+            "poster": "channn",
+            "timestamp": "1680416580.0",
+            "content": "Selected Answer: B\nB: lower latency by accessing caching on local and life cycle for files after 7 days in S3"
+          },
+          {
+            "poster": "acuaws",
+            "timestamp": "1680304500.0",
+            "content": "Selected Answer: B\nB is correct. What I have problem with D is that.. what the heck is utility to access S3? Did you mean an URL?",
+            "upvote_count": "1",
+            "comment_id": "857464"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "852526",
+            "timestamp": "1679955840.0",
+            "poster": "arakokeba",
+            "content": "Selected Answer: B\nB is correct to me."
+          },
+          {
+            "poster": "topdog",
+            "timestamp": "1679715060.0",
+            "content": "D is definitely the correct answer for this question. Answer D is the only one that meet this requirement After 7 days the files are rarely accessed.",
+            "upvote_count": "4",
+            "comment_id": "849777"
+          },
+          {
+            "content": "Selected Answer: B\nB good for me",
+            "timestamp": "1679556780.0",
+            "poster": "tienhoboss",
+            "comment_id": "847939",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "844944",
+            "timestamp": "1679319420.0",
+            "poster": "saransh_001",
+            "content": "Selected Answer: B\nB seems to be correct"
+          },
+          {
+            "poster": "sanking",
+            "timestamp": "1678594740.0",
+            "content": "Selected Answer: D\nWhy B is not correct? \nCreate an S3 Lifecycle policy to transition the data to S3 Glacier Deep Archive after 7 days.\nI think “ S3 Glacier Deep Archive” is not correct.",
+            "upvote_count": "3",
+            "comment_id": "836713"
+          },
+          {
+            "timestamp": "1678313400.0",
+            "poster": "sunnyninja",
+            "content": "Selected Answer: B\nB is correct",
+            "upvote_count": "1",
+            "comment_id": "833401"
+          },
+          {
+            "timestamp": "1677737700.0",
+            "poster": "suraj2045",
+            "content": "B IS RIGHT",
+            "upvote_count": "1",
+            "comment_id": "826537"
+          },
+          {
+            "comment_id": "821126",
+            "upvote_count": "3",
+            "comments": [
+              {
+                "timestamp": "1677956220.0",
+                "poster": "jakubzajac",
+                "content": "You don't have to. 30 days is duration of storage of particular object after moving it. You're confirming, that you're aware of storing object for minimum 30 days in the new storage class. In this case is respective only to Storage IA and Storage IA One-Zone",
+                "upvote_count": "1",
+                "comment_id": "829275"
+              }
+            ],
+            "content": "Selected Answer: B\nIt's B, but half the answers incorrect. you have to hold the files for 30 days prior to transitioning any s3 life cycle policy",
+            "timestamp": "1677294120.0",
+            "poster": "KittieHearts"
+          },
+          {
+            "poster": "bilel500",
+            "timestamp": "1677162600.0",
+            "content": "Selected Answer: B\nWithout losing low-latency access to the most recently accessed files. is the key point",
+            "upvote_count": "1",
+            "comment_id": "819291"
+          },
+          {
+            "poster": "habibi03336",
+            "timestamp": "1676877240.0",
+            "content": "B can't be a solution because it takes 12-48 hours for retrieval for glacier deep dive archive.",
+            "upvote_count": "2",
+            "comment_id": "814922"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "807137",
+            "timestamp": "1676272920.0",
+            "poster": "buiducvu",
+            "content": "Selected Answer: B\nB answwer is correct"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "806370",
+            "poster": "MichaelCarrasco",
+            "timestamp": "1676208840.0",
+            "content": "Letter B\nA solutions architect must increase the company's available storage space without losing low-latency access to the most recently accessed files. The solutions architect must also provide file lifecycle management to avoid future storage issues.\n\n\nDont make sense each user upload the file if you already have a server, the latency is the same."
+          },
+          {
+            "timestamp": "1675789800.0",
+            "poster": "devg198",
+            "content": "Selected Answer: B\nwithout losing low-latency access to the most recently accessed files. is the key point\n\nAnd Option: D is wrong because installing utility on each Amazon S3 doesn't make sense.",
+            "upvote_count": "1",
+            "comment_id": "801163"
+          },
+          {
+            "comment_id": "795833",
+            "upvote_count": "2",
+            "content": "B is the most viable solution. But still the second half of the answer is wrong, because you need at least to store for 30 days data in S3 before transitioning to S3 Glacier Deep Archive",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "comment_id": "821055",
+                "poster": "KittieHearts",
+                "timestamp": "1677285120.0",
+                "content": "That's why I was also confused",
+                "comments": [
+                  {
+                    "content": "When it said \"after 7 days the files are rarely access\" ... it's a McGuffin ... staying in S3 is not a problem the files would be stored in, for example, the Standart Class for 30 days. It's very cheap. If no one access the file in days 10, 11 , ... to 30, there's no problem. After 30 days, to save money, you can move to a cheaper S3 class.\nSo, no confused with it.",
+                    "poster": "jdr75",
+                    "timestamp": "1680037140.0",
+                    "comment_id": "853700",
+                    "upvote_count": "2"
+                  }
+                ]
+              }
+            ],
+            "poster": "CaoMengde09",
+            "timestamp": "1675322220.0"
+          },
+          {
+            "poster": "MoMoCh4n",
+            "timestamp": "1673567640.0",
+            "content": "Selected Answer: B\nD is Dead wrong\n\"install a utility on each user's computer\" doesn't seem logical...what if there are 99999999 users?",
+            "upvote_count": "6",
+            "comment_id": "773956"
+          },
+          {
+            "timestamp": "1673399940.0",
+            "poster": "hahahumble",
+            "content": "Selected Answer: B\nB is correct",
+            "upvote_count": "2",
+            "comment_id": "771939"
+          },
+          {
+            "comment_id": "766659",
+            "upvote_count": "8",
+            "comments": [
+              {
+                "timestamp": "1673377440.0",
+                "poster": "LuckyAro",
+                "content": "I SUSPECT IT'S A LEGAL ISSUE, SOME SO OBVIOUSLY WRONG ! CONFUSES ONE.",
+                "upvote_count": "4",
+                "comment_id": "771713"
+              }
+            ],
+            "content": "I AM QUITE SUSPICIOUS WHY EXAMTOPICS ARE FIELDING OUT WRONG ANSWERS!???",
+            "timestamp": "1672925340.0",
+            "poster": "shirleyson123"
+          },
+          {
+            "comment_id": "755506",
+            "upvote_count": "2",
+            "content": "I am very confused between the 2 answers( B and D) => cuz - \"A solutions architect must increase the company's available storage space without losing low-latency access to the most recently accessed files\". and the S2 glacier deep can not provide low latency access.",
+            "comments": [
+              {
+                "comment_id": "869661",
+                "upvote_count": "1",
+                "content": "The files that go on Glacier are the old files, the new files, the ones you need low latency on, are not on Glacier.",
+                "poster": "Robrobtutu",
+                "timestamp": "1681410060.0"
+              }
+            ],
+            "poster": "Zerotn3",
+            "timestamp": "1671955800.0"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "746321",
+            "timestamp": "1671122580.0",
+            "poster": "yoben84",
+            "content": "It can't be response B because data cannot be put directly in Glacier it has to transition first in standard storage."
+          },
+          {
+            "comment_id": "736562",
+            "upvote_count": "3",
+            "content": "Selected Answer: B\nAnswer is B",
+            "timestamp": "1670307180.0",
+            "poster": "BhushanMapuskar"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "735704",
+            "poster": "AlaN652",
+            "timestamp": "1670222340.0",
+            "content": "Selected Answer: B\nAnswer B make scene and satisfy the requirements . Answer D is too vague and not scalable."
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "723472",
+            "poster": "Wpcorgan",
+            "timestamp": "1669033920.0",
+            "content": "B is correct for me"
+          },
+          {
+            "content": "Selected Answer: B\nUsing aws S3 gateway seems to be a logical option",
+            "timestamp": "1668838260.0",
+            "poster": "ABCMail",
+            "comment_id": "721795",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "720359",
+            "poster": "digitalsee",
+            "timestamp": "1668677040.0",
+            "content": "Selected Answer: D\nAfter 7 days the files are rarely accessed, so they are still accessed and still need access within milliseconds. So B can't be correct.\nInstalling S3 clients on Clients is a weird solution but the others simply don't fit the case.",
+            "comments": [
+              {
+                "comment_id": "730094",
+                "upvote_count": "6",
+                "content": "No, you misread the question, the requirement is \"without losing low-latency access to the most recently accessed files\". Since files accessed in the last 7 days will not be transitioned to Glacier Deep Archive, they will still be available \"without losing low-latency access\" if B is selected.",
+                "poster": "JayBee65",
+                "timestamp": "1669710120.0"
+              }
+            ]
+          },
+          {
+            "comment_id": "719352",
+            "upvote_count": "3",
+            "content": "Selected Answer: D\nI think the answer is D because the question said without losing low-latency access.With glacier flexible retrieval, data can but access within 1-5 mins unlike glacier deep archival, it take 12 hours to access your data, 12 hours would defeat trying to get a low- latency access",
+            "comments": [
+              {
+                "upvote_count": "3",
+                "comment_id": "735702",
+                "poster": "AlaN652",
+                "timestamp": "1670222280.0",
+                "content": "The question says \" without losing low-latency access to the most recently accessed files. \" this can be achieved by cashing most frequently accessed files in the file GW."
+              }
+            ],
+            "poster": "mikey2000",
+            "timestamp": "1668577800.0"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "718969",
+            "timestamp": "1668531240.0",
+            "poster": "Mihai7",
+            "comments": [
+              {
+                "content": "Low latency access is for files less than 7 days old. File GW provides low latency access by caching frequently accessed files locally so answer is B.",
+                "timestamp": "1668873180.0",
+                "poster": "Ptopics",
+                "comment_id": "722093",
+                "upvote_count": "3"
+              }
+            ],
+            "content": "Selected Answer: D\nBecause it still requires \"low latency access\" and some files older than 7 days are infrequently, BUT still accessed only Flexible retrieval can retrieve the file in minutes. Deep archive can't. The other answers(A and C) are not any good."
+          },
+          {
+            "content": "Selected Answer: B\nA S3 gateway provides smb for end users and stores file in S3 so that it can use lifecycle management to transit old files.",
+            "poster": "leonnnn",
+            "timestamp": "1668397800.0",
+            "comment_id": "717679",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "716876",
+            "timestamp": "1668279360.0",
+            "poster": "akellaaws",
+            "content": "Selected Answer: B\nUtility is not necessary"
+          },
+          {
+            "comment_id": "714199",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nFile Gateway will be the best bet to replace the SMB storage server",
+            "poster": "Azeeza",
+            "timestamp": "1667956500.0"
+          },
+          {
+            "comment_id": "713922",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nB is the right answer",
+            "timestamp": "1667920740.0",
+            "poster": "VijayMeh"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "711483",
+            "poster": "gokalpkocer3",
+            "timestamp": "1667612580.0",
+            "content": "Selected Answer: B\nlifecycle therefore B."
+          },
+          {
+            "timestamp": "1667023260.0",
+            "poster": "keezbadger",
+            "content": "D is tricky. Though the questions says that \"A solutions architect must increase the company's available storage space without losing low-latency access to the most recently accessed files.\" Which falls under the category of S3 Glacier flexible retrieval. Amazon S3 File Gateway provides a seamless way to connect to the cloud in order to store application data files and backup images as durable objects in Amazon S3 cloud storage. Amazon S3 File Gateway offers SMB or NFS-based access to data in Amazon S3 with local caching. Therefore :\nB is the right answer.",
+            "upvote_count": "1",
+            "comment_id": "706998"
+          },
+          {
+            "comment_id": "706793",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nAns is correct",
+            "poster": "17Master",
+            "timestamp": "1666997580.0"
+          },
+          {
+            "content": "Selected Answer: B\nI go with B with this one,\nvolume gateway should support SMB, and with cache volume you can cache most recently accessed files locally for minimum latency",
+            "comments": [
+              {
+                "comment_id": "703091",
+                "upvote_count": "1",
+                "content": "oh wait this is about filegateway, ignore my comment but answer is still B",
+                "timestamp": "1666620420.0",
+                "poster": "Six_Fingered_Jose"
+              }
+            ],
+            "poster": "Six_Fingered_Jose",
+            "timestamp": "1666620360.0",
+            "comment_id": "703090",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "692585",
+            "upvote_count": "4",
+            "content": "Selected Answer: B\nAmazon S3 File Gateway supports either SMB or NFS protocol",
+            "timestamp": "1665543300.0",
+            "poster": "BoboChow"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "691075",
+            "timestamp": "1665402180.0",
+            "poster": "pooppants",
+            "content": "Selected Answer: B\nThe only answer which supports lifecycles"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "691009",
+            "timestamp": "1665397920.0",
+            "poster": "D2w",
+            "content": "Selected Answer: B\nB, amazon S3 File Gateway offers SMB or NFS-based access to data in Amazon S3 with local caching. Then lifecycle"
+          },
+          {
+            "timestamp": "1665388560.0",
+            "poster": "Rock08",
+            "content": "Selected Answer: B\nAfter 7 day the files are not used",
+            "upvote_count": "2",
+            "comment_id": "690844"
+          }
+        ],
+        "answer": "B",
+        "answer_images": [],
+        "answers_community": [
+          "B (85%)",
+          "Other"
+        ],
+        "answer_description": "",
+        "question_text": "A company is running an SMB file server in its data center. The file server stores large files that are accessed frequently for the first few days after the files are created. After 7 days the files are rarely accessed.\nThe total data size is increasing and is close to the company's total storage capacity. A solutions architect must increase the company's available storage space without losing low-latency access to the most recently accessed files. The solutions architect must also provide file lifecycle management to avoid future storage issues.\nWhich solution will meet these requirements?",
+        "choices": {
+          "A": "Use AWS DataSync to copy data that is older than 7 days from the SMB file server to AWS.",
+          "B": "Create an Amazon S3 File Gateway to extend the company's storage space. Create an S3 Lifecycle policy to transition the data to S3 Glacier Deep Archive after 7 days.",
+          "C": "Create an Amazon FSx for Windows File Server file system to extend the company's storage space.",
+          "D": "Install a utility on each user's computer to access Amazon S3. Create an S3 Lifecycle policy to transition the data to S3 Glacier Flexible Retrieval after 7 days."
+        }
+      },
+      {
+        "id": "R59gUitQ66PoV9DvYqEP",
+        "timestamp": "2022-10-13 05:43:00",
+        "exam_id": 32,
+        "topic": "1",
+        "isMC": true,
+        "unix_timestamp": 1665632580,
+        "question_id": 910,
+        "url": "https://www.examtopics.com/discussions/amazon/view/85339-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer_ET": "B",
+        "question_images": [],
+        "question_text": "A company is using a SQL database to store movie data that is publicly accessible. The database runs on an Amazon RDS Single-AZ DB instance. A script runs queries at random intervals each day to record the number of new movies that have been added to the database. The script must report a final total during business hours.\nThe company's development team notices that the database performance is inadequate for development tasks when the script is running. A solutions architect must recommend a solution to resolve this issue.\nWhich solution will meet this requirement with the LEAST operational overhead?",
+        "answer_description": "",
+        "answers_community": [
+          "B (95%)",
+          "3%"
+        ],
+        "discussion": [
+          {
+            "upvote_count": "45",
+            "comment_id": "696424",
+            "poster": "alvarez100",
+            "timestamp": "1665942480.0",
+            "content": "Selected Answer: B\nElasti Cache if for reading common results. The script is looking for new movies added. Read replica would be the best choice."
+          },
+          {
+            "comment_id": "713059",
+            "upvote_count": "18",
+            "content": "Selected Answer: B\n• You have a production DB that is taking on a normal load\n • You want to run a reporting application to run some analytics\n • You create a read replica to run the new workload there\n • The prod application is unaffected\n • Read replicas are used for SELECT (=read) only kind of statements\nTherefore I believe B to be the better answer.\n\nAs for \"D\" - ElastiCache use cases are:\n1. Your data is slow or expensive to get when compared to cache retrieval.\n2. Users access your data often.\n3. Your data stays relatively the same, or if it changes quickly staleness is not a large issue.\n\n1 - Somewhat true.\n2 - Not true for our case.\n3 - Also not true. The data changes throughout the day.\n\nFor my understanding, caching has to do with millisecond results, high-performance reads. These are not the issues mentioned in the questions, therefore B.",
+            "comments": [
+              {
+                "upvote_count": "6",
+                "comment_id": "792714",
+                "timestamp": "1675080300.0",
+                "poster": "NitiATOS",
+                "content": "I will support this by point to the question : \" with the LEAST operational overhead?\" \n\nConfiguring the read replica is much easier than configuring and integrating new service."
+              }
+            ],
+            "poster": "Gil80",
+            "timestamp": "1667826900.0"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1336464",
+            "timestamp": "1736011740.0",
+            "poster": "satyaammm",
+            "content": "Selected Answer: B\nRead replicas are replications of original databases and are the most suitable option for running scripts here."
+          },
+          {
+            "poster": "PaulGa",
+            "timestamp": "1726406220.0",
+            "content": "Selected Answer: B\nAns B - as per Gil80 (1 year, 10mth ago)\n\"Selected Answer: B\n• You have a production DB that is taking on a normal load\n • You want to run a reporting application to run some analytics\n • You create a read replica to run the new workload there\n • The prod application is unaffected\n • Read replicas are used for SELECT (=read) only kind of statements\nTherefore I believe B to be the better answer.\n\nAs for \"D\" - ElastiCache use cases are:\n1. Your data is slow or expensive to get when compared to cache retrieval.\n2. Users access your data often.\n3. Your data stays relatively the same, or if it changes quickly staleness is not a large issue.\n\n1 - Somewhat true.\n2 - Not true for our case.\n3 - Also not true. The data changes throughout the day.\n\nFor my understanding, caching has to do with millisecond results, high-performance reads. These are not the issues mentioned in the questions, therefore B.\"",
+            "upvote_count": "3",
+            "comment_id": "1284138"
+          },
+          {
+            "timestamp": "1721563320.0",
+            "poster": "jaradat02",
+            "content": "Selected Answer: B\noption B for sure, read replica is designed for this very use case, improving performance, on the other hand, enabling multi-AZ improves availability and not performance.",
+            "upvote_count": "3",
+            "comment_id": "1252421"
+          },
+          {
+            "content": "Selected Answer: B\nA. Having multi-AZ database would increase availability, bu not performance.\nC. Not practical. Huge Operational Overhead. (Solution should be LEAST operational overhead)\nD. Good for fixed queries with fixed results. not a good fit in this case as script is looking for new results in DB. It has to scan the database.\n\nCorrect Answer B. Read replica ensure you have dedicated read instance with its own resources.",
+            "poster": "MehulKapadia",
+            "timestamp": "1712606820.0",
+            "comment_id": "1191808",
+            "upvote_count": "3"
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "1122886",
+            "poster": "awsgeek75",
+            "timestamp": "1705268580.0",
+            "content": "Selected Answer: B\nJust read from read replica. \nA: This will make it HA but won't solve any problems\nC: We want an AWS solution not change the development team's ways of working\nD: Elasticache is cache of read queries when data doesn't change. It's useless for finding new data."
+          },
+          {
+            "timestamp": "1704724800.0",
+            "poster": "bujuman",
+            "content": "Selected Answer: A\nAnswer C is inconcevable according to LEAST operational overhead?\nWe will exclude answer D because question is about RDS databases and ElastiCache is not.\nBetween answers A and B , A is the most appropriate answer due to 2 foolowing points:\n- Possible to transfrom a Single-AZ RDS to Multi-AZ\n- LEAST operational overhead",
+            "upvote_count": "2",
+            "comment_id": "1116686"
+          },
+          {
+            "content": "Selected Answer: A\nIt is A , because the scenario mention \"single db instance\" which is not possible to enable read replica",
+            "comments": [
+              {
+                "comment_id": "1105275",
+                "upvote_count": "3",
+                "content": "Doesn't it become a multi-instance DB when you add a read replica? A can't be because you can't read from the passive replica of a multi-AZ DB.",
+                "poster": "pentium75",
+                "timestamp": "1703508180.0"
+              }
+            ],
+            "poster": "smdrouiss",
+            "timestamp": "1701956280.0",
+            "comment_id": "1090331",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "slimen",
+            "timestamp": "1698901920.0",
+            "content": "Selected Answer: B\nlol seriously the person who wrote the answer wants us to fail",
+            "upvote_count": "7",
+            "comment_id": "1060271"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1038921",
+            "timestamp": "1696876140.0",
+            "poster": "tom_cruise",
+            "content": "Selected Answer: B\nThis is what we do in the real world."
+          },
+          {
+            "poster": "joshik",
+            "timestamp": "1695767880.0",
+            "content": "Selected Answer: B\n- Cached data might not always be up-to-date, so you need to manage cache expiry and invalidation carefully.\n- It may require some code changes to implement caching logic in your script.\n- ElastiCache comes with additional costs, so you should assess the cost implications based on your usage.",
+            "upvote_count": "2",
+            "comment_id": "1018228"
+          },
+          {
+            "poster": "underdogpex",
+            "timestamp": "1693793760.0",
+            "content": "Selected Answer: B\nWhy not D:\nWhile ElastiCache can be relatively easy to set up, it still requires ongoing management, monitoring, and potentially scaling as the dataset and query load grow. This introduces operational overhead that may not align with the goal of minimizing operational work.",
+            "upvote_count": "2",
+            "comment_id": "998105"
+          },
+          {
+            "comment_id": "994459",
+            "upvote_count": "1",
+            "content": "the correct answer should be A, you can't create a read replica on a single-AZ DB instance",
+            "comments": [
+              {
+                "poster": "effiecancode",
+                "timestamp": "1720468920.0",
+                "content": "Actualy you can",
+                "upvote_count": "1",
+                "comment_id": "1244551"
+              }
+            ],
+            "poster": "Router",
+            "timestamp": "1693428960.0"
+          },
+          {
+            "comment_id": "987075",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\na read replica is always fit for these type of scenarios.",
+            "poster": "TariqKipkemei",
+            "timestamp": "1692679380.0"
+          },
+          {
+            "content": "Selected Answer: B\nThe key requirements are:\n\nThe script must report a final total during business hours\nResolve the issue of inadequate database performance for development tasks when the script is running\nWith the least operational overhead",
+            "poster": "Guru4Cloud",
+            "timestamp": "1692035700.0",
+            "comment_id": "981010",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "5",
+            "comment_id": "929785",
+            "poster": "cookieMr",
+            "timestamp": "1687369380.0",
+            "content": "Selected Answer: B\nA. Modifying the DB to be a Multi-AZ deployment improves high availability and fault tolerance but does not directly address the performance issue during the script execution.\n\nC. Instructing the development team to manually export the entries in the database introduces manual effort and is not a scalable or efficient solution.\n\nD. While using ElastiCache for caching can improve read performance for common queries, it may not be the most suitable solution for the scenario described. Caching is effective for reducing the load on the database for frequently accessed data, but it may not directly address the performance issue during the script execution.\n\nCreating a read replica of the database (option B) provides a scalable solution that offloads read traffic from the primary database. The script can be configured to query the read replica, reducing the impact on the primary database during the script execution."
+          },
+          {
+            "poster": "MostafaWardany",
+            "timestamp": "1684823700.0",
+            "content": "Selected Answer: B\nFor LEAST operational overhead, I recommended to use read replica DB",
+            "upvote_count": "2",
+            "comment_id": "904632"
+          },
+          {
+            "content": "Selected Answer: B\nThe option B will reduce burden on DB, becase the script will read only from replica, not from DB, hence option B is correct answer.",
+            "poster": "Bmarodi",
+            "timestamp": "1684657920.0",
+            "comment_id": "903036",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1684554240.0",
+            "poster": "Siva007",
+            "content": "Selected Answer: B\nB is correct. Read replica for read only script any analytical loads.",
+            "upvote_count": "2",
+            "comment_id": "902341"
+          },
+          {
+            "content": "Selected Answer: B\nB is correct. Run the script on the read replica.",
+            "timestamp": "1682513760.0",
+            "poster": "cheese929",
+            "comment_id": "881630",
+            "upvote_count": "2"
+          },
+          {
+            "content": "B:\n read replica would be the best choice",
+            "poster": "alexiscloud",
+            "timestamp": "1680071880.0",
+            "comment_id": "854084",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1672872000.0",
+            "poster": "Mahadeva",
+            "content": "Selected Answer: B\nReason to have a Read Replica is improved performance (key word) which is native to RDS. Elastic Cache may have misses. \n\nThe other way of looking at this question is : Elastic Cache could be beneficial for development tasks (and hence improve the overall DB performance). But then, Option D mentions that the queries for scripts are cached, and not the DB content (or metadata). This may not necessarily improve the performance of the DB. \n\nSo, Option B is the best answer.",
+            "upvote_count": "2",
+            "comment_id": "766125"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "765426",
+            "poster": "DavidNamy",
+            "timestamp": "1672823640.0",
+            "content": "Selected Answer: B\nThe correct answer would be option B"
+          },
+          {
+            "comment_id": "759816",
+            "upvote_count": "4",
+            "content": "Selected Answer: B\nD is incorrect. The requirement says LEAST OPERATIONAL OVERHEAD. Here, using Elasticache you need to heavily modify your scripts/code to accommodate Elasticache into the architecture which is higher Operational overhead compared to turning DB into Muti-AZ mode.",
+            "poster": "Nandan747",
+            "timestamp": "1672231080.0"
+          },
+          {
+            "comment_id": "751884",
+            "upvote_count": "7",
+            "content": "Selected Answer: B\n***CORRECT***\nThe best solution to meet the requirement with the least operational overhead would be to create a read replica of the database and configure the script to query only the read replica. Option B.\n\nA read replica is a fully managed database that is kept in sync with the primary database. Read replicas allow you to scale out read-heavy workloads by distributing read queries across multiple databases. This can help improve the performance of the database and reduce the impact on the primary database.\n\nBy configuring the script to query the read replica, the development team can continue to use the primary database for development tasks, while the script's queries will be directed to the read replica. This will reduce the load on the primary database and improve its performance.",
+            "comments": [
+              {
+                "comment_id": "751885",
+                "upvote_count": "5",
+                "content": "***WRONG***\nOption A (modifying the DB instance to be a Multi-AZ deployment) would not address the issue of the script's queries impacting the primary database. \n\nOption C (instructing the development team to manually export the entries in the database at the end of each day) would not be an efficient solution as it would require manual effort and could lead to data loss if the export process is not done properly. \n\nOption D (using Amazon ElastiCache to cache the common queries) could improve the performance of the script's queries, but it would not address the issue of the script's queries impacting the primary database.",
+                "timestamp": "1671598680.0",
+                "poster": "Buruguduystunstugudunstuy"
+              }
+            ],
+            "poster": "Buruguduystunstugudunstuy",
+            "timestamp": "1671598680.0"
+          },
+          {
+            "comment_id": "750913",
+            "upvote_count": "1",
+            "content": "b is correct \nAmazon RDS Read Replicas provide enhanced performance and durability for Amazon RDS database (DB) instances. They make it easy to elastically scale out beyond the capacity constraints of a single DB instance for read-heavy database workloads. You can create one or more replicas of a given source DB Instance and serve high-volume application read traffic from multiple copies of your data, thereby increasing aggregate read throughput. Read replicas can also be promoted when needed to become standalone DB instances. Read replicas are available in Amazon RDS for MySQL, MariaDB, PostgreSQL, Oracle, and SQL Server as well as Amazon Aurora.",
+            "timestamp": "1671541980.0",
+            "poster": "duriselvan"
+          },
+          {
+            "timestamp": "1671457560.0",
+            "poster": "yoben84",
+            "content": "D is not reducing operational overhead, since there is development effort to integrate the app to a cache. you have to manage the cluster of the elastic cache",
+            "upvote_count": "1",
+            "comment_id": "749870"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "749865",
+            "poster": "yoben84",
+            "timestamp": "1671457320.0",
+            "content": "Selected Answer: D\nIt's a DB instance not managed instance so you can't use a read replica."
+          },
+          {
+            "comment_id": "749863",
+            "upvote_count": "1",
+            "content": "The script makes two tasks. Firsts, the script runs queries RECORD the number of new movies that have been added to the database. In the second task, the script must report a final total. The question ask about how to improve the database behavior when this script is running. I don't know if B is a valid answer because you can not RECORD in a only-write database. But the other 3 options makes no sense for me too. So, it's difficult give a certain answer.",
+            "poster": "juliansierra",
+            "timestamp": "1671457260.0"
+          },
+          {
+            "comment_id": "747607",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nB - Add read replica and run the script against read replica endpoints.",
+            "poster": "career360guru",
+            "timestamp": "1671226860.0"
+          },
+          {
+            "content": "Selected Answer: B\nB is correct",
+            "timestamp": "1670587080.0",
+            "poster": "shw1981",
+            "comment_id": "740058",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "Vesperia",
+            "timestamp": "1669398900.0",
+            "content": "Caching works best for static contents. When you run a total, you need to go through all the records in a table. The question is not constructed properly. Best solution is to create an index on the added date, it won't take long, nor heavy io/cpu to get the total number of newly added total for the day. This approach takes minimal effort, does not incur any extra charge, better than both B and D.",
+            "comments": [
+              {
+                "content": "I would choose B as the answer. For the stated type of queries It's better than D .",
+                "poster": "Vesperia",
+                "timestamp": "1669399200.0",
+                "comment_id": "726994",
+                "upvote_count": "1"
+              }
+            ],
+            "upvote_count": "1",
+            "comment_id": "726990"
+          },
+          {
+            "content": "B is correct",
+            "poster": "Wpcorgan",
+            "timestamp": "1669048200.0",
+            "comment_id": "723750",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Selected Answer: B\nB is more make sense for me",
+            "timestamp": "1668678600.0",
+            "poster": "htangga",
+            "comment_id": "720378",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1667885340.0",
+            "poster": "Bevemo",
+            "content": "Selected Answer: B\nNot D as apps have to be re-written to take advantage of elasticache APIs - that is too much overhead.",
+            "upvote_count": "1",
+            "comment_id": "713504"
+          },
+          {
+            "poster": "Cizzla7049",
+            "timestamp": "1667671500.0",
+            "content": "Selected Answer: D\nEven though B is correct, it says least operational overhead which is D. Like the other person said, AWS used similar use cases.",
+            "upvote_count": "1",
+            "comment_id": "711935"
+          },
+          {
+            "comment_id": "711834",
+            "upvote_count": "1",
+            "content": "When you want to free your database from occasional operation overhead, read replica is key ; the operations runs on the replica while the db run continue operation smoothly.. ElasticCahe would have been considered \"If DB has issue before or after running the script\"\n\nB is the answer",
+            "poster": "Az900500",
+            "timestamp": "1667660280.0"
+          },
+          {
+            "comments": [
+              {
+                "timestamp": "1667885280.0",
+                "poster": "Bevemo",
+                "content": "Apps have to be re-written to take advantage of elasticache APIs - that is too much overhead.",
+                "upvote_count": "1",
+                "comment_id": "713503"
+              },
+              {
+                "upvote_count": "1",
+                "comment_id": "713017",
+                "timestamp": "1667822700.0",
+                "poster": "ArielSchivo",
+                "content": "Not sure about that since it says \"Your data stays relatively the same, or if it changes quickly staleness is not a large issue\", and this is a case related to new movies added to the database."
+              }
+            ],
+            "content": "Selected Answer: D\nFor me its D. It says least operation overhead. Its the use case of elastic cache.\n\nhttps://docs.aws.amazon.com/AmazonElastiCache/latest/mem-ug/elasticache-use-cases.html#:~:text=Speed%20and%20expense,on%20other%0A%09%09%09%09factors",
+            "timestamp": "1667439180.0",
+            "poster": "Hunkie",
+            "comment_id": "710173",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "4",
+            "comment_id": "703361",
+            "poster": "Six_Fingered_Jose",
+            "timestamp": "1666645680.0",
+            "content": "Selected Answer: B\nagree with B, the script only reads the data to produce a report and the slowdown only occurs when the script is running, thus having a read replica solves the issue with the least overhead"
+          },
+          {
+            "comment_id": "700557",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nbbbbbbbbbbbbbb",
+            "poster": "tubtab",
+            "timestamp": "1666333620.0"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "696464",
+            "poster": "Chunsli",
+            "timestamp": "1665948120.0",
+            "content": "B seems to make a better sense"
+          },
+          {
+            "comment_id": "693570",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nIt should be read replica.",
+            "timestamp": "1665632580.0",
+            "poster": "brushek"
+          }
+        ],
+        "answer_images": [],
+        "answer": "B",
+        "choices": {
+          "A": "Modify the DB instance to be a Multi-AZ deployment.",
+          "B": "Create a read replica of the database. Configure the script to query only the read replica.",
+          "D": "Use Amazon ElastiCache to cache the common queries that the script runs against the database.",
+          "C": "Instruct the development team to manually export the entries in the database at the end of each day."
+        }
+      }
+    ],
+    "exam": {
+      "lastUpdated": "06 Aug 2025",
+      "isBeta": false,
+      "isImplemented": true,
+      "id": 32,
+      "numberOfQuestions": 1019,
+      "isMCOnly": true,
+      "provider": "Amazon",
+      "name": "AWS Certified Solutions Architect - Associate SAA-C03"
+    },
+    "currentPage": 182
+  },
+  "__N_SSP": true
+}

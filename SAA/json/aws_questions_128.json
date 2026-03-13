@@ -1,0 +1,595 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "n5CKWmSHOb1oykxproOp",
+        "choices": {
+          "A": "Move the specific AWS account to a new organizational unit (OU) in Organizations from the management account. Create a service control policy (SCP) that requires all existing resources to have the correct cost center tag before the resources are created. Apply the SCP to the new OU.",
+          "D": "Create an AWS Lambda function to tag the resources with a default value. Configure an Amazon EventBridge rule that reacts to AWS CloudTrail events to invoke the Lambda function when a resource is missing the cost center tag.",
+          "C": "Create an AWS CloudFormation stack to deploy an AWS Lambda function. Configure the Lambda function to look up the appropriate cost center from the RDS database and to tag resources. Create an Amazon EventBridge scheduled rule to invoke the CloudFormation stack.",
+          "B": "Create an AWS Lambda function to tag the resources after the Lambda function looks up the appropriate cost center from the RDS database. Configure an Amazon EventBridge rule that reacts to AWS CloudTrail events to invoke the Lambda function."
+        },
+        "answer_description": "",
+        "answer": "B",
+        "topic": "1",
+        "answer_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/126867-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "timestamp": "2023-11-22 10:45:00",
+        "answer_ET": "B",
+        "question_images": [],
+        "exam_id": 32,
+        "question_text": "A company maintains an Amazon RDS database that maps users to cost centers. The company has accounts in an organization in AWS Organizations. The company needs a solution that will tag all resources that are created in a specific AWS account in the organization. The solution must tag each resource with the cost center ID of the user who created the resource.\n\nWhich solution will meet these requirements?",
+        "question_id": 636,
+        "isMC": true,
+        "discussion": [
+          {
+            "timestamp": "1707389100.0",
+            "comments": [
+              {
+                "upvote_count": "3",
+                "content": "SCPs cannot directly apply tags to resources; they can only restrict actions based on policies. They do not automatically tag resources. SCPs are also used to enforce policies across accounts but cannot look up values from an RDS database or dynamically assign tags.",
+                "comment_id": "1298520",
+                "timestamp": "1729048140.0",
+                "poster": "JohnYu"
+              }
+            ],
+            "poster": "1Alpha1",
+            "content": "Selected Answer: A\nI'm not sure, but I think this question is from professional solution architect question pool.\nPlease have a look at this one as well.\nhttps://www.examtopics.com/discussions/amazon/view/112780-exam-aws-certified-solutions-architect-professional-sap-c02/",
+            "comment_id": "1144363",
+            "upvote_count": "10"
+          },
+          {
+            "timestamp": "1704262680.0",
+            "comments": [
+              {
+                "timestamp": "1704481080.0",
+                "poster": "Ernestokoro",
+                "comments": [
+                  {
+                    "content": "That SCP won't know the cost centre. \"RDS database that maps users to cost centers\"\nUnless the solution can read the RDS, it won't work and SCP cannot be programmed to read from RDS before applying the cost centre.",
+                    "upvote_count": "3",
+                    "comment_id": "1121705",
+                    "poster": "awsgeek75",
+                    "timestamp": "1705154760.0"
+                  }
+                ],
+                "comment_id": "1114739",
+                "upvote_count": "1",
+                "content": "Please how do you account for this part of the question with option B \"The solution must tag each resource with the cost center ID of the user who created the resource.\" ? For me this typically what SCP would handle."
+              }
+            ],
+            "poster": "pentium75",
+            "upvote_count": "8",
+            "content": "Selected Answer: B\nA policy cannot look up \"the cost center ID of the user who created the resource\", we need Lambda to do that. Thus A is out.\n\nC would work but runs on a schedule which doesn't make sense (and we would temporarily have untagged resources).\n\nD tags resources \"with a default value\" which is not what we want.",
+            "comment_id": "1112556"
+          },
+          {
+            "timestamp": "1753455060.0",
+            "poster": "ln2718",
+            "upvote_count": "1",
+            "comment_id": "1590335",
+            "content": "Selected Answer: A\nI like the responses to answer A. That looks correct"
+          },
+          {
+            "comment_id": "1345113",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nA is incorrect : SCPs are used to enforce permissions and restrictions across accounts in an organization. They cannot be used to dynamically tag resources based on user information stored in an RDS database. This option does not meet the requirement to tag resources with the cost center ID of the user who created them. C incorrect as it only deploy the CF stack with Lambda, but no mention how lambda function will be triggered. D default value is incorrect.",
+            "timestamp": "1737610020.0",
+            "poster": "FlyingHawk"
+          },
+          {
+            "poster": "bujuman",
+            "timestamp": "1730908740.0",
+            "comment_id": "1307982",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nSCP can not be used to Tag resources"
+          },
+          {
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nB is my choice",
+            "comment_id": "1302779",
+            "timestamp": "1729835400.0",
+            "poster": "tonybuivannghia"
+          },
+          {
+            "upvote_count": "5",
+            "comment_id": "1262017",
+            "content": "Selected Answer: B\nThe best solution that meets all the requirements is option B. Here's why:\n\nIt can tag all resources created in a specific AWS account within the organization.\nIt uses a Lambda function to look up the appropriate cost center from the RDS database, ensuring accurate tagging.\nThe EventBridge rule reacting to CloudTrail events ensures that resources are tagged as they are created.\nThis approach can dynamically tag each resource with the cost center ID of the user who created it.",
+            "poster": "1e22522",
+            "timestamp": "1723022880.0"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nI will vote for A",
+            "comment_id": "1224459",
+            "poster": "sheilawu",
+            "timestamp": "1717549800.0"
+          },
+          {
+            "comment_id": "1201248",
+            "content": "Selected Answer: B\nWe need a solution, to automatically tag, also the existing resources. A,C, are more or less working solutions for new resources, but neither can do the tagging of existing resources. D would add a default tag instead of the specific CC.",
+            "upvote_count": "2",
+            "poster": "sandordini",
+            "timestamp": "1713951480.0"
+          },
+          {
+            "timestamp": "1711320300.0",
+            "poster": "gsgdga",
+            "comment_id": "1182013",
+            "content": "Selected Answer: A\nA is right\nhttps://docs.aws.amazon.com/ko_kr/organizations/latest/userguide/orgs_tagging_abac.html",
+            "upvote_count": "4"
+          },
+          {
+            "comment_id": "1110769",
+            "upvote_count": "1",
+            "content": "Answer is A, SCP handles the assignment, no need for a Lambda function, that's unnecessary t seems like\nService Control Policies (SCPs)\n\nSCPs are a policy type that you can utilize to manage permissions across accounts in your AWS Organization.\nUsing SCPs lets you ensure that your accounts stay within your organization’s access control guidelines.\nSCPs can be used along-side tag policies to ensure that the tags are applied at the resource creation time and remain attached to the resource.",
+            "poster": "fea9bdf",
+            "comments": [
+              {
+                "upvote_count": "4",
+                "comment_id": "1112552",
+                "content": "How would an SCP look up the correct cost center in the database?",
+                "poster": "pentium75",
+                "timestamp": "1704262080.0"
+              }
+            ],
+            "timestamp": "1704046740.0"
+          },
+          {
+            "timestamp": "1703767500.0",
+            "poster": "ale_brd_111",
+            "comment_id": "1107767",
+            "content": "Selected Answer: B\nthe company still maintains the RDS, nowhere was asked to drop using it, therefore we shall use a solution that takes advantages of it.",
+            "upvote_count": "4"
+          },
+          {
+            "timestamp": "1703234760.0",
+            "poster": "ftaws",
+            "comments": [
+              {
+                "comment_id": "1121708",
+                "upvote_count": "2",
+                "content": "SCP cannot connect to RDS where the cost centre information is stored so A won't work.",
+                "comments": [
+                  {
+                    "timestamp": "1713541080.0",
+                    "poster": "Oluwatosin09",
+                    "content": "Awsgeek75 and Pentium must be the same person. \nThey always have the same answers with contributions always on point.\nGreat Job!",
+                    "upvote_count": "2",
+                    "comment_id": "1198734"
+                  }
+                ],
+                "poster": "awsgeek75",
+                "timestamp": "1705154880.0"
+              }
+            ],
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nI also choose A.",
+            "comment_id": "1103255"
+          },
+          {
+            "timestamp": "1703083920.0",
+            "comments": [
+              {
+                "content": "How would an SCP look up the correct cost center in the database?",
+                "comment_id": "1112553",
+                "upvote_count": "2",
+                "timestamp": "1704262140.0",
+                "poster": "pentium75"
+              }
+            ],
+            "poster": "Cyberkayu",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nCompany have Organization. A specific AWS account need to ensure all resources were tagged.\n\nMove this specific AWS account under the company OU, use SCP to enforce top down policies that every member account to adhere.\n\nAnswer A.",
+            "comment_id": "1101650"
+          },
+          {
+            "timestamp": "1702736520.0",
+            "poster": "evelynsun",
+            "comment_id": "1098229",
+            "content": "Selected Answer: B\nsorry, i would choose B.\nbecause it allows you to tag resources as they are created, without requiring you to move existing resources.",
+            "upvote_count": "2"
+          },
+          {
+            "content": "Selected Answer: A\nThis solution is the best way to meet the requirements of the company. It ensures that all resources in the specific AWS account are tagged with the cost center ID of the user who created the resource. It also allows the company to easily manage and enforce compliance with its tagging policies.",
+            "comment_id": "1098225",
+            "upvote_count": "1",
+            "comments": [
+              {
+                "upvote_count": "2",
+                "content": "How would an SCP look up the correct cost center in the database?",
+                "comment_id": "1112555",
+                "timestamp": "1704262380.0",
+                "poster": "pentium75"
+              }
+            ],
+            "poster": "evelynsun",
+            "timestamp": "1702736340.0"
+          },
+          {
+            "poster": "TariqKipkemei",
+            "timestamp": "1701949440.0",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nCreate an AWS Lambda function to tag the resources after the Lambda function looks up the appropriate cost center from the RDS database. Configure an Amazon EventBridge rule that reacts to AWS CloudTrail events to invoke the Lambda function.",
+            "comment_id": "1090234"
+          },
+          {
+            "upvote_count": "5",
+            "comment_id": "1077190",
+            "content": "Selected Answer: B\nThis solution utilizes AWS Lambda and Amazon EventBridge to automate the tagging process based on information from the RDS database and CloudTrail events.\n\nAWS Lambda Function: Create a Lambda function that can look up the cost center information from the RDS database and tag resources accordingly.\n\nAmazon EventBridge Rule: Set up an EventBridge rule to react to AWS CloudTrail events. The rule triggers the Lambda function whenever a resource is created, allowing dynamic tagging based on the cost center associated with the user in the RDS database.\n\nThis solution provides automation, ensuring that resources are tagged appropriately with the cost center ID of the user who created the resource. It also allows for flexibility in updating cost center information without modifying the infrastructure.",
+            "timestamp": "1700646300.0",
+            "poster": "t0nx"
+          }
+        ],
+        "unix_timestamp": 1700646300,
+        "answers_community": [
+          "B (63%)",
+          "A (37%)"
+        ]
+      },
+      {
+        "id": "tkNWkITZsI7QUphTpNdH",
+        "answer": "D",
+        "topic": "1",
+        "answer_images": [],
+        "choices": {
+          "A": "Use AWS Elastic Beanstalk to host the static content and the PHP application. Configure Elastic Beanstalk to deploy its EC2 instance into a public subnet. Assign a public IP address.",
+          "D": "Configure an Amazon CloudFront distribution with an Amazon S3 endpoint to an S3 bucket that is configured to host the static content. Configure an Application Load Balancer that targets an Amazon Elastic Container Service (Amazon ECS) service that runs AWS Fargate tasks for the PHP application. Configure the PHP application to use an Amazon ElastiCache for Redis cluster that runs in multiple Availability Zones.",
+          "C": "Keep the backend code on the EC2 instance. Create an Amazon ElastiCache for Redis cluster that has Multi-AZ enabled. Configure the ElastiCache for Redis cluster in cluster mode. Copy the frontend resources to Amazon S3. Configure the backend code to reference the EC2 instance.",
+          "B": "Use AWS Lambda to host the static content and the PHP application. Use an Amazon API Gateway REST API to proxy requests to the Lambda function. Set the API Gateway CORS configuration to respond to the domain name. Configure Amazon ElastiCache for Redis to handle session information."
+        },
+        "answer_description": "",
+        "timestamp": "2023-12-07 12:46:00",
+        "answer_ET": "D",
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/128008-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "isMC": true,
+        "question_id": 637,
+        "exam_id": 32,
+        "question_text": "A company recently migrated its web application to the AWS Cloud. The company uses an Amazon EC2 instance to run multiple processes to host the application. The processes include an Apache web server that serves static content. The Apache web server makes requests to a PHP application that uses a local Redis server for user sessions.\n\nThe company wants to redesign the architecture to be highly available and to use AWS managed solutions.\n\nWhich solution will meet these requirements?",
+        "answers_community": [
+          "D (100%)"
+        ],
+        "unix_timestamp": 1701949560,
+        "discussion": [
+          {
+            "content": "Selected Answer: D\nKey requirements: HA and Managed Services\nKey components: PHP, Static content, Redis Elasticache\nAB are instantly useless for static content scaling\nC could work but is less managed and \"configure the backend code to reference EC2 instance\" makes no sense\nD ECS+Linux+PHP is good managed combination when used with Fargate. S3 for static is well-architected. Multi-AZ ECache for Redis is HA also. Good managed solution for all purposes.",
+            "comment_id": "1121733",
+            "upvote_count": "5",
+            "poster": "awsgeek75",
+            "timestamp": "1720873800.0"
+          },
+          {
+            "poster": "ferdzcruz",
+            "timestamp": "1721551800.0",
+            "comment_id": "1127762",
+            "upvote_count": "4",
+            "content": "D. ECS + Fargate\nCompany wants to redesign the architecture = from Server to serverless, and managed by AWS ."
+          },
+          {
+            "comment_id": "1098235",
+            "content": "Selected Answer: D\nThis solution meets the requirements because it uses AWS managed solutions for hosting the static content and the PHP application. It also uses Amazon ECS to run the PHP application in a highly available and scalable manner. The solution also uses Amazon ElastiCache for Redis to handle session information, which is highly available and scalable. The solution also uses Amazon CloudFront to provide a secure and reliable way to deliver the static content to users.",
+            "upvote_count": "4",
+            "timestamp": "1718540820.0",
+            "poster": "evelynsun"
+          },
+          {
+            "timestamp": "1717753560.0",
+            "poster": "TariqKipkemei",
+            "content": "Selected Answer: D\nConfigure an Amazon CloudFront distribution with an Amazon S3 endpoint to an S3 bucket that is configured to host the static content. Configure an Application Load Balancer that targets an Amazon Elastic Container Service (Amazon ECS) service that runs AWS Fargate tasks for the PHP application. Configure the PHP application to use an Amazon ElastiCache for Redis cluster that runs in multiple Availability Zones.",
+            "upvote_count": "3",
+            "comment_id": "1090236"
+          }
+        ]
+      },
+      {
+        "id": "6Wk5vXg3BqBxV1cDkd0G",
+        "question_text": "A company runs a web application on Amazon EC2 instances in an Auto Scaling group that has a target group. The company designed the application to work with session affinity (sticky sessions) for a better user experience.\n\nThe application must be available publicly over the internet as an endpoint. A WAF must be applied to the endpoint for additional security. Session affinity (sticky sessions) must be configured on the endpoint.\n\nWhich combination of steps will meet these requirements? (Choose two.)",
+        "exam_id": 32,
+        "question_id": 638,
+        "isMC": true,
+        "discussion": [
+          {
+            "poster": "ferdzcruz",
+            "timestamp": "1705834380.0",
+            "upvote_count": "4",
+            "comment_id": "1127763",
+            "content": "CE.\nC. application = ALB\nE. WAF to endpoint"
+          },
+          {
+            "content": "Selected Answer: CE\nNLB and GLB cannot handle sticky sessions. It's an application level concept (Cookies) so ALB works.\nElastic IP will negate sticky sessions and this combination won't work.\nE give proper permissions to WAF",
+            "comment_id": "1121751",
+            "upvote_count": "4",
+            "poster": "awsgeek75",
+            "comments": [
+              {
+                "timestamp": "1729836600.0",
+                "comments": [
+                  {
+                    "poster": "LeonSauveterre",
+                    "timestamp": "1734096600.0",
+                    "content": "After a little digging, turns out NLBs only offer IP-based stickiness, which is not ideal for web applications where many users might share the same public IP address (due to NAT oh well). Cookie-based stickiness offered by ALBs is more appropriate.\n\nPS. Sticky sessions are not supported if you are using TLS termination on NLB. If you need TLS termination and sticky sessions, you should use ALB as well.",
+                    "comment_id": "1326135",
+                    "upvote_count": "1"
+                  }
+                ],
+                "poster": "tonybuivannghia",
+                "comment_id": "1302783",
+                "upvote_count": "1",
+                "content": "I agree with you CE is correct but your explanation is wrong. NLB, ALB and CLB can handle sticky sessions. But the WAF is just only working with ALB, so ALB is correct."
+              }
+            ],
+            "timestamp": "1705156860.0"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "1101037",
+            "content": "Selected Answer: CE\n- Make it accessible from the web + sticky session == Public ALB\n- Additional security == web ACL in WAF (and integrate the web ACL to the ALB)",
+            "timestamp": "1703024400.0",
+            "poster": "Mikado211"
+          },
+          {
+            "poster": "ZZZ_Sleep",
+            "timestamp": "1702962600.0",
+            "comment_id": "1100322",
+            "upvote_count": "2",
+            "content": "Selected Answer: CE\nsession affinity (sticky sessions) = Application Load Balancer\n\nWAF must be applied to the endpoint for additional security = web ACL in WAF"
+          },
+          {
+            "upvote_count": "3",
+            "content": "Selected Answer: CE\nSession Affinity = Application Load Balancer\nCreate a public Application Load Balancer. Specify the application target group then create a web ACL in AWS WAF. Associate the web ACL with the ALB endpoint.",
+            "comment_id": "1090243",
+            "timestamp": "1701949860.0",
+            "poster": "TariqKipkemei"
+          }
+        ],
+        "unix_timestamp": 1701949860,
+        "answers_community": [
+          "CE (100%)"
+        ],
+        "answer_description": "",
+        "choices": {
+          "C": "Create a public Application Load Balancer. Specify the application target group.",
+          "D": "Create a second target group. Add Elastic IP addresses to the EC2 instances.",
+          "B": "Create a Gateway Load Balancer. Specify the application target group.",
+          "A": "Create a public Network Load Balancer. Specify the application target group.",
+          "E": "Create a web ACL in AWS WAF. Associate the web ACL with the endpoint"
+        },
+        "answer_images": [],
+        "topic": "1",
+        "answer": "CE",
+        "url": "https://www.examtopics.com/discussions/amazon/view/128009-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_images": [],
+        "answer_ET": "CE",
+        "timestamp": "2023-12-07 12:51:00"
+      },
+      {
+        "id": "5X5ejfJZXJTbTYR3EwWd",
+        "answer_images": [],
+        "topic": "1",
+        "answer": "D",
+        "answer_description": "",
+        "choices": {
+          "A": "Store images in Amazon Elastic Block Store (Amazon EBS). Use a web server that runs on Amazon EC2.",
+          "D": "Store images in Amazon S3 Standard-Infrequent Access (S3 Standard-IA). Use S3 Standard-IA to directly deliver images by using a static website.",
+          "B": "Store images in Amazon Elastic File System (Amazon EFS). Use a web server that runs on Amazon EC2.",
+          "C": "Store images in Amazon S3 Standard. Use S3 Standard to directly deliver images by using a static website."
+        },
+        "question_images": [],
+        "answer_ET": "D",
+        "timestamp": "2023-11-25 05:54:00",
+        "url": "https://www.examtopics.com/discussions/amazon/view/127135-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "isMC": true,
+        "question_text": "A company runs a website that stores images of historical events. Website users need the ability to search and view images based on the year that the event in the image occurred. On average, users request each image only once or twice a year. The company wants a highly available solution to store and deliver the images to users.\n\nWhich solution will meet these requirements MOST cost-effectively?",
+        "exam_id": 32,
+        "question_id": 639,
+        "answers_community": [
+          "D (93%)",
+          "7%"
+        ],
+        "discussion": [
+          {
+            "timestamp": "1700888040.0",
+            "poster": "chikuwan",
+            "upvote_count": "10",
+            "comment_id": "1079734",
+            "content": "Selected Answer: D\nusers request each image only once or twice a year　\nSo the answer is D"
+          },
+          {
+            "timestamp": "1722855420.0",
+            "poster": "Abbas_Abi_AWS",
+            "content": "Selected Answer: D\nD is correct",
+            "comment_id": "1261036",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "1231629",
+            "content": "Selected Answer: D\nusers request each image only once or twice a year, so infrequent is enough and cheaper",
+            "timestamp": "1718589540.0",
+            "poster": "KennethNg923"
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "1121758",
+            "content": "Selected Answer: D\n\"On average, users request each image only once or twice a year.\"\nS3 Infrequent Access is more than enough for this.",
+            "poster": "awsgeek75",
+            "timestamp": "1705157280.0"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "1112565",
+            "content": "Selected Answer: D\nSay, you have 1 TB of files that you access twice a year. Yearly cost:\nC, S3 Standard: 276 USD for storage, free retrieval = 276 USD\nD, S3 Standard-IA: 138 USD for storage, 20 € for retrieval = 158 USD",
+            "poster": "pentium75",
+            "timestamp": "1704264300.0"
+          },
+          {
+            "poster": "Kumar05162",
+            "timestamp": "1703476740.0",
+            "upvote_count": "2",
+            "comment_id": "1105001",
+            "content": "Option D: Store images in Amazon S3 Standard-Infrequent Access (S3 Standard-IA). Use S3 Standard-IA to directly deliver images by using a static website.\n\nS3 Standard-IA is designed specifically for infrequently accessed data, offering lower storage costs compared to S3 Standard while still providing the necessary durability and availability."
+          },
+          {
+            "content": "Selected Answer: D\nHigh Availability = excluded A (EBS)\ncost-effective = excluded B (EFS)\nonly once or twice a year = S3 Standard-IA, excluded C (S3 Standard, frequent access)\n\nLeft D, answer",
+            "upvote_count": "4",
+            "comment_id": "1100330",
+            "timestamp": "1702963140.0",
+            "poster": "ZZZ_Sleep"
+          },
+          {
+            "content": "Selected Answer: C\nSuppose there are thousands or millions of users, each image should be recovered once or twice a year X total users... makes it more expensive than the standard class since the recovery price of Standard-IA is $0.01 per GB + price of the requests which is also more expensive too.",
+            "comment_id": "1090542",
+            "upvote_count": "2",
+            "timestamp": "1701976560.0",
+            "comments": [
+              {
+                "timestamp": "1704264120.0",
+                "poster": "pentium75",
+                "comment_id": "1112563",
+                "content": "Not sure if you understood what IA class does. \"Recovery price is 0.001 per GB\", what's the issue with that if images are requested \"only once or twice a year\"? \n\nSay, you have 1 TB of files that you access twice a year.\nS3 Standard: 276 USD for storage, free retrieval = 276 USD\nS3 Standard-IA: 138 USD for storage, 20 € for retrieval = 158 USD",
+                "upvote_count": "2"
+              }
+            ],
+            "poster": "LuADS"
+          },
+          {
+            "content": "Selected Answer: D\nMOST cost-effectively, request each image only once or twice a year= S3 Standard-Infrequent Access",
+            "upvote_count": "2",
+            "comment_id": "1090250",
+            "poster": "TariqKipkemei",
+            "timestamp": "1701950040.0"
+          },
+          {
+            "timestamp": "1701726660.0",
+            "poster": "SHAAHIBHUSHANAWS",
+            "content": "D\nhttps://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html\nLook at table",
+            "upvote_count": "2",
+            "comment_id": "1088005"
+          },
+          {
+            "content": "Selected Answer: D\nif the images are accessed once or twice a year, then it is cheaper to use infrequent access tier",
+            "upvote_count": "4",
+            "comment_id": "1084175",
+            "poster": "achechen",
+            "timestamp": "1701337080.0"
+          },
+          {
+            "comment_id": "1080664",
+            "upvote_count": "2",
+            "content": "I believe the correct answer is option D, but ChatGPT mentioned option C. I didn't understand. I'm curious about the actual correct answer.",
+            "poster": "aragornfsm",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "content": "Might be the fact the a user is requesting to view a image once or twice a year but how many users are there ? :) that's why it points to C i think. I still think that the correct answer is D due to lack of information in the description",
+                "comment_id": "1088745",
+                "comments": [
+                  {
+                    "poster": "pentium75",
+                    "timestamp": "1704264180.0",
+                    "comment_id": "1112564",
+                    "upvote_count": "2",
+                    "content": "\"Users request each image only once or twice per year\", this refers to all users together, it does not say \"EACH user\". In other words, every image is accessed once or twice a year."
+                  }
+                ],
+                "poster": "AndreiWebNet",
+                "timestamp": "1701802740.0"
+              }
+            ],
+            "timestamp": "1701004800.0"
+          }
+        ],
+        "unix_timestamp": 1700888040
+      },
+      {
+        "id": "S0aKXWBrOnqrrfgSUAoQ",
+        "topic": "1",
+        "answer": "B",
+        "answer_images": [],
+        "choices": {
+          "B": "Create a VPC customer managed prefix list that contains the list of CIDRs. Use AWS Resource Access Manager (AWS RAM) to share the prefix list across the organization. Use the prefix list in the security groups across the organization.",
+          "D": "Create security groups in a central administrative AWS account. Create an AWS Firewall Manager common security group policy for the whole organization. Select the previously created security groups as primary groups in the policy.",
+          "C": "Create an AWS managed prefix list. Use an AWS Security Hub policy to enforce the security group update across the organization. Use an AWS Lambda function to update the prefix list automatically when the CIDR ranges change.",
+          "A": "Create VPC security groups in the organization's management account. Update the security groups when a CIDR range update is necessary."
+        },
+        "answer_description": "",
+        "timestamp": "2023-11-30 10:41:00",
+        "answer_ET": "B",
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/127524-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "isMC": true,
+        "question_id": 640,
+        "exam_id": 32,
+        "question_text": "A company has multiple AWS accounts in an organization in AWS Organizations that different business units use. The company has multiple offices around the world. The company needs to update security group rules to allow new office CIDR ranges or to remove old CIDR ranges across the organization. The company wants to centralize the management of security group rules to minimize the administrative overhead that updating CIDR ranges requires.\n\nWhich solution will meet these requirements MOST cost-effectively?",
+        "answers_community": [
+          "B (100%)"
+        ],
+        "unix_timestamp": 1701337260,
+        "discussion": [
+          {
+            "timestamp": "1701950400.0",
+            "poster": "TariqKipkemei",
+            "upvote_count": "8",
+            "content": "Selected Answer: B\nA managed prefix list is a set of one or more CIDR blocks. You can use prefix lists to make it easier to configure and maintain your security groups and route tables. You can create a prefix list from the IP addresses that you frequently use, and reference them as a set in security group rules and routes instead of referencing them individually. If you scale your network and need to allow traffic from another CIDR block, you can update the relevant prefix list and all security groups that use the prefix list are updated. You can also use managed prefix lists with other AWS accounts using Resource Access Manager (RAM).\n\nhttps://docs.aws.amazon.com/vpc/latest/userguide/managed-prefix-lists.html#:~:text=A-,managed%20prefix,-list%20is%20a",
+            "comment_id": "1090258"
+          },
+          {
+            "poster": "awsgeek75",
+            "timestamp": "1705755720.0",
+            "content": "Such a badly worded question:\n\"The company has multiple offices around the world. The company needs to update security group rules to allow new office CIDR ranges or to remove old CIDR ranges across the organization.\"\n\nAre the CIDR groups associated to offices? That will be illogical. I think it should be VPC and not offices.",
+            "upvote_count": "5",
+            "comment_id": "1127282"
+          },
+          {
+            "poster": "Gape4",
+            "timestamp": "1720054620.0",
+            "content": "Selected Answer: B\nI will go for B",
+            "upvote_count": "2",
+            "comment_id": "1241727"
+          },
+          {
+            "content": "Selected Answer: B\nprefix list for CIDR blocks",
+            "comment_id": "1231630",
+            "upvote_count": "2",
+            "poster": "KennethNg923",
+            "timestamp": "1718589660.0"
+          },
+          {
+            "poster": "avdxeqtr",
+            "timestamp": "1705897080.0",
+            "content": "Selected Answer: B\nhttps://docs.aws.amazon.com/vpc/latest/userguide/managed-prefix-lists.html",
+            "comment_id": "1128320",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "1107701",
+            "content": "Selected Answer: B\nAnswer is B",
+            "timestamp": "1703762760.0",
+            "poster": "ale_brd_111"
+          },
+          {
+            "timestamp": "1701337260.0",
+            "poster": "achechen",
+            "upvote_count": "3",
+            "comment_id": "1084180",
+            "content": "Selected Answer: B\nlooks like B is the answer. Reference: https://docs.aws.amazon.com/vpc/latest/userguide/managed-prefix-lists.html"
+          }
+        ]
+      }
+    ],
+    "exam": {
+      "name": "AWS Certified Solutions Architect - Associate SAA-C03",
+      "isBeta": false,
+      "lastUpdated": "06 Aug 2025",
+      "isImplemented": true,
+      "isMCOnly": true,
+      "provider": "Amazon",
+      "numberOfQuestions": 1019,
+      "id": 32
+    },
+    "currentPage": 128
+  },
+  "__N_SSP": true
+}

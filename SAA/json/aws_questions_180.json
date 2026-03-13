@@ -1,0 +1,625 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "bOcmzhuKwv6rAyueU5b0",
+        "unix_timestamp": 1714490580,
+        "exam_id": 32,
+        "topic": "1",
+        "isMC": true,
+        "timestamp": "2024-04-30 17:23:00",
+        "question_images": [],
+        "question_id": 896,
+        "url": "https://www.examtopics.com/discussions/amazon/view/139803-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer_ET": "A",
+        "discussion": [
+          {
+            "comment_id": "1566439",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nrealtime - data streams, near real time - firehose. a is the correct answer.",
+            "timestamp": "1746446700.0",
+            "poster": "bora4motion"
+          },
+          {
+            "content": "Selected Answer: A\nA - Kinesis Data Streams in on-demand mode automatically scales based on traffic, making it an ideal choice for fluctuating traffic patterns.\nB - Kinesis Data Firehose is used for NEAR real-time data delivery. Also, AWS Glue is better suited for ETL and batch processing rather than real-time analysis.\nC - Kinesis Video Streams is designed for video or audio streaming data, not clickstream data.\nD - You can process data, but can't capture raw data first.\n\nAlso, AWS Lambda provides real-time data processing without the need for managing infrastructure.",
+            "timestamp": "1735803840.0",
+            "poster": "LeonSauveterre",
+            "comment_id": "1335393",
+            "upvote_count": "1"
+          },
+          {
+            "content": "click stream => kinesis data streams",
+            "poster": "mk168898",
+            "timestamp": "1729657620.0",
+            "comment_id": "1301870",
+            "upvote_count": "2"
+          },
+          {
+            "poster": "MatAlves",
+            "timestamp": "1726905000.0",
+            "content": "B - C are out = Glue doesn't support real-time data processing.\nD - Why would you use Kinesis data ANALYTICS to ingest clickstream data instead of Amazon Kinesis DATA STREAM?",
+            "comments": [
+              {
+                "comment_id": "1336881",
+                "upvote_count": "1",
+                "comments": [
+                  {
+                    "upvote_count": "1",
+                    "comment_id": "1368541",
+                    "timestamp": "1741509600.0",
+                    "poster": "tch",
+                    "content": "this is AWS Glue Streaming... not AWS Glue"
+                  }
+                ],
+                "content": "https://docs.aws.amazon.com/glue/latest/dg/streaming-chapter.html",
+                "timestamp": "1736110920.0",
+                "poster": "Salilgen"
+              }
+            ],
+            "upvote_count": "2",
+            "comment_id": "1287206"
+          },
+          {
+            "content": "Selected Answer: A\nThis one is very tricky, need to read the context carefully:\n\"The company needs a scalable solution that can adapt to varying levels of traffic\" -> Both Firehouse and Stream are scalable. But, Firehose is automatic where Stream is not. However, the question does NOT say it should be automatic and Glue is not support real-time analysis.\nThats why go for A.\nB is very close to.",
+            "timestamp": "1718515860.0",
+            "poster": "EdricHoang",
+            "comment_id": "1231212",
+            "upvote_count": "3"
+          },
+          {
+            "content": "Selected Answer: A\nAnswerA\n\nApache Flink (previously known as Amazon Kinesis Data Analytics) seems to not allowing sent data directly to Lambda...\nGlue is allowing to integrate data from couple of sources in to one.\nHence I think A is correct answer\nhttps://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html\nhttps://aws.amazon.com/kinesis/data-streams/features/?nc=sn&loc=2",
+            "poster": "Scheldon",
+            "timestamp": "1716973320.0",
+            "comment_id": "1220774",
+            "upvote_count": "2"
+          },
+          {
+            "content": "Selected Answer: A\nSeem AWS Glue does not support process data in real time. I vote for A",
+            "timestamp": "1716715320.0",
+            "poster": "f07ed8f",
+            "comment_id": "1218873",
+            "upvote_count": "2"
+          },
+          {
+            "content": "Selected Answer: B\nBoth Kinesis Data Streams and Firehose are scalable but Firehose offers automated scaling. I vote fore B",
+            "poster": "f07ed8f",
+            "timestamp": "1716541680.0",
+            "comment_id": "1217330",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "1204640",
+            "upvote_count": "4",
+            "content": "Selected Answer: A\nI think Apache Flink (previously known as Amazon Kinesis Data Analytics) would also be fine, but as here it wants to combine it with Lambda, I would rather opt for Kinesis Data Streams + Lambda, so A, because of the figure on this page:\nhttps://aws.amazon.com/kinesis/",
+            "poster": "sandordini",
+            "timestamp": "1714490580.0"
+          }
+        ],
+        "answer_images": [],
+        "answer": "A",
+        "answers_community": [
+          "A (93%)",
+          "7%"
+        ],
+        "question_text": "An ecommerce company wants to collect user clickstream data from the company's website for real-time analysis. The website experiences fluctuating traffic patterns throughout the day. The company needs a scalable solution that can adapt to varying levels of traffic.\n\nWhich solution will meet these requirements?",
+        "answer_description": "",
+        "choices": {
+          "C": "Use Amazon Kinesis Video Streams to capture the clickstream data. Use AWS Glue to process the data in real time.",
+          "D": "Use Amazon Managed Service for Apache Flink (previously known as Amazon Kinesis Data Analytics) to capture the clickstream data. Use AWS Lambda to process the data in real time.",
+          "B": "Use Amazon Kinesis Data Firehose to capture the clickstream data. Use AWS Glue to process the data in real time.",
+          "A": "Use a data stream in Amazon Kinesis Data Streams in on-demand mode to capture the clickstream data. Use AWS Lambda to process the data in real time."
+        }
+      },
+      {
+        "id": "KVic0WYXjjtAiXYcOBJb",
+        "discussion": [
+          {
+            "comment_id": "1301871",
+            "upvote_count": "1",
+            "content": "sotrage lens used to identify non versioning",
+            "poster": "mk168898",
+            "timestamp": "1729657620.0"
+          },
+          {
+            "content": "Selected Answer: B\nAnswerB\nS3 Sorage Lens \"can also identify buckets that aren't following data-protection best practices, such as using S3 Replication or S3 Versioning. \"\n\nhttps://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens_basics_metrics_recommendations.html",
+            "timestamp": "1716974700.0",
+            "poster": "Scheldon",
+            "comment_id": "1220780",
+            "upvote_count": "3"
+          },
+          {
+            "poster": "sandordini",
+            "timestamp": "1714491060.0",
+            "content": "Selected Answer: B\nYou can use the Versioning-enabled bucket count metric to see which buckets use S3 Versioning. Then, you can take action in the S3 console to enable S3 Versioning for other buckets.",
+            "upvote_count": "2",
+            "comment_id": "1204641"
+          }
+        ],
+        "answer_images": [],
+        "answer": "B",
+        "question_text": "A global company runs its workloads on AWS. The company's application uses Amazon S3 buckets across AWS Regions for sensitive data storage and analysis. The company stores millions of objects in multiple S3 buckets daily. The company wants to identify all S3 buckets that are not versioning-enabled.\n\nWhich solution will meet these requirements?",
+        "answer_description": "",
+        "answers_community": [
+          "B (100%)"
+        ],
+        "choices": {
+          "A": "Set up an AWS CloudTrail event that has a rule to identify all S3 buckets that are not versioning-enabled across Regions.",
+          "B": "Use Amazon S3 Storage Lens to identify all S3 buckets that are not versioning-enabled across Regions.",
+          "D": "Create an S3 Multi-Region Access Point to identify all S3 buckets that are not versioning-enabled across Regions.",
+          "C": "Enable IAM Access Analyzer for S3 to identify all S3 buckets that are not versioning-enabled across Regions."
+        },
+        "unix_timestamp": 1714491060,
+        "timestamp": "2024-04-30 17:31:00",
+        "topic": "1",
+        "isMC": true,
+        "exam_id": 32,
+        "answer_ET": "B",
+        "question_id": 897,
+        "url": "https://www.examtopics.com/discussions/amazon/view/139804-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_images": []
+      },
+      {
+        "id": "NVEEgc9jW8BlTQh8V9hY",
+        "timestamp": "2022-10-18 15:12:00",
+        "exam_id": 32,
+        "topic": "1",
+        "isMC": true,
+        "unix_timestamp": 1666098720,
+        "question_id": 898,
+        "url": "https://www.examtopics.com/discussions/amazon/view/85808-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer_ET": "A",
+        "question_images": [],
+        "answer_description": "",
+        "question_text": "A company uses Amazon S3 to store its confidential audit documents. The S3 bucket uses bucket policies to restrict access to audit team IAM user credentials according to the principle of least privilege. Company managers are worried about accidental deletion of documents in the S3 bucket and want a more secure solution.\nWhat should a solutions architect do to secure the audit documents?",
+        "answers_community": [
+          "A (100%)"
+        ],
+        "answer": "A",
+        "answer_images": [],
+        "discussion": [
+          {
+            "poster": "123jhl0",
+            "timestamp": "1666098720.0",
+            "content": "Selected Answer: A\nSame as Question #44",
+            "upvote_count": "16",
+            "comment_id": "698259"
+          },
+          {
+            "comment_id": "1336460",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nUsing MFA Delete is the most suitable option here as it avoids deletion of files.",
+            "poster": "satyaammm",
+            "timestamp": "1736011380.0"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1252417",
+            "timestamp": "1721563020.0",
+            "poster": "jaradat02",
+            "content": "Selected Answer: A\nA is the correct answer."
+          },
+          {
+            "comment_id": "1110089",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nAccidental deletion is the key. Deletion is allowed but MFA deletion ensures that deletion requires an additional step. https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiFactorAuthenticationDelete.html",
+            "poster": "awsgeek75",
+            "timestamp": "1703974380.0"
+          },
+          {
+            "content": "Selected Answer: A\nEnable the versioning to ensure restoration in case of accidental deletion and MFA Delete for double verification before deletion.",
+            "poster": "TariqKipkemei",
+            "timestamp": "1692679200.0",
+            "comment_id": "987071",
+            "upvote_count": "3"
+          },
+          {
+            "poster": "Guru4Cloud",
+            "timestamp": "1691759160.0",
+            "content": "Selected Answer: A\nVersioning will keep multiple variants of an object in case one is accidentally or intentionally deleted - the previous versions can still be restored.\n\nMFA Delete requires additional authentication to permanently delete an object version. This prevents accidental deletion",
+            "upvote_count": "3",
+            "comment_id": "978638"
+          },
+          {
+            "timestamp": "1687369080.0",
+            "poster": "cookieMr",
+            "content": "B. Enabling MFA on the IAM user credentials adds an extra layer of security to the user authentication process. However, it does not specifically address the concern of accidental deletion of documents in the S3 bucket.\n\nC. Adding an S3 Lifecycle policy to deny the delete action during audit dates would prevent intentional deletions during specific time periods. However, it does not address accidental deletions that can occur at any time.\n\nD. Using KMS for encryption and restricting access to the KMS key provides additional security for the data stored in the S3 . However, it does not directly prevent accidental deletion of documents in the S3.\n\nEnabling versioning and MFA Delete on the S3 (option A) is the most appropriate solution for securing the audit documents. Versioning ensures that multiple versions of the documents are stored, allowing for easy recovery in case of accidental deletions. Enabling MFA Delete requires the use of multi-factor authentication to authorize deletion actions, adding an extra layer of protection against unintended deletions.",
+            "upvote_count": "3",
+            "comment_id": "929782"
+          },
+          {
+            "content": "Selected Answer: A\nA is answer.",
+            "poster": "beginnercloud",
+            "timestamp": "1684757460.0",
+            "comment_id": "904016",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "903020",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nA is answer.",
+            "timestamp": "1684656540.0",
+            "poster": "Bmarodi"
+          },
+          {
+            "timestamp": "1681589580.0",
+            "poster": "Robrobtutu",
+            "content": "Selected Answer: A\nA is correct.",
+            "upvote_count": "1",
+            "comment_id": "871261"
+          },
+          {
+            "comment_id": "778114",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nonly accidental deletion should be avoided. IAM policy will completely remove their access.hence, MFA is the right choice.",
+            "timestamp": "1673894580.0",
+            "poster": "remand"
+          },
+          {
+            "timestamp": "1673298540.0",
+            "poster": "karbob",
+            "comments": [],
+            "content": "what about : IAM policies are used to specify permissions for AWS resources, and they can be used to allow or deny specific actions on those resources.\n{\n \"Version\": \"2012-10-17\",\n \"Statement\": [\n {\n \"Sid\": \"DenyDeleteObject\",\n \"Effect\": \"Deny\",\n \"Action\": \"s3:DeleteObject\",\n \"Resource\": [\n \"arn:aws:s3:::my-bucket/my-object\",\n \"arn:aws:s3:::my-bucket\"\n ]\n }\n ]\n}",
+            "upvote_count": "2",
+            "comment_id": "770873"
+          },
+          {
+            "comments": [
+              {
+                "comment_id": "759132",
+                "upvote_count": "3",
+                "content": "Option B: Enable multi-factor authentication (MFA) on the IAM user credentials for each audit team IAM user account, would not provide protection against accidental deletion. \n\nOption C: Adding an S3 Lifecycle policy to the audit team's IAM user accounts to deny the s3:DeleteObject action during audit dates, which would not provide protection against accidental deletion outside of the specified audit dates. \n\nOption D: Use AWS Key Management Service (AWS KMS) to encrypt the S3 bucket and restrict audit team IAM user accounts from accessing the KMS key, would not provide protection against accidental deletion.",
+                "poster": "Buruguduystunstugudunstuy",
+                "timestamp": "1672181160.0"
+              }
+            ],
+            "content": "Selected Answer: A\nThe solution architect should do Option A: Enable the versioning and MFA Delete features on the S3 bucket.\n\nThis will secure the audit documents by providing an additional layer of protection against accidental deletion. With versioning enabled, any deleted or overwritten objects in the S3 bucket will be preserved as previous versions, allowing the company to recover them if needed. With MFA Delete enabled, any delete request made to the S3 bucket will require the use of an MFA code, which provides an additional layer of security.",
+            "timestamp": "1672181160.0",
+            "poster": "Buruguduystunstugudunstuy",
+            "comment_id": "759131",
+            "upvote_count": "4"
+          },
+          {
+            "poster": "career360guru",
+            "timestamp": "1671226680.0",
+            "content": "Selected Answer: A\nA is the right answer",
+            "upvote_count": "1",
+            "comment_id": "747605"
+          },
+          {
+            "content": "A is correct",
+            "poster": "Wpcorgan",
+            "timestamp": "1669048140.0",
+            "comment_id": "723749",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "717506",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nEnable the versioning and MFA Delete features on the S3 bucket.",
+            "timestamp": "1668370920.0",
+            "poster": "Jtic"
+          }
+        ],
+        "choices": {
+          "C": "Add an S3 Lifecycle policy to the audit team's IAM user accounts to deny the s3:DeleteObject action during audit dates.",
+          "D": "Use AWS Key Management Service (AWS KMS) to encrypt the S3 bucket and restrict audit team IAM user accounts from accessing the KMS key.",
+          "A": "Enable the versioning and MFA Delete features on the S3 bucket.",
+          "B": "Enable multi-factor authentication (MFA) on the IAM user credentials for each audit team IAM user account."
+        }
+      },
+      {
+        "id": "oX0nVzuHwh6ILt8x4AD7",
+        "choices": {
+          "C": "Create an S3 Lifecycle policy to move the files to S3 Standard-Infrequent Access (S3 Standard-IA) 30 days after object creation. Delete the files 4 years after object creation.",
+          "D": "Create an S3 Lifecycle policy to move the files to S3 Standard-Infrequent Access (S3 Standard-IA) 30 days after object creation. Move the files to S3 Glacier Flexible Retrieval 4 years after object creation.",
+          "A": "Create an S3 Lifecycle policy to move the files to S3 Glacier Instant Retrieval 30 days after object creation. Delete the files 4 years after object creation.",
+          "B": "Create an S3 Lifecycle policy to move the files to S3 One Zone-Infrequent Access (S3 One Zone-IA) 30 days after object creation. Delete the files 4 years after object creation."
+        },
+        "answer_description": "",
+        "question_text": "A company needs to optimize its Amazon S3 storage costs for an application that generates many files that cannot be recreated. Each file is approximately 5 MB and is stored in Amazon S3 Standard storage.\n\nThe company must store the files for 4 years before the files can be deleted. The files must be immediately accessible. The files are frequently accessed in the first 30 days of object creation, but they are rarely accessed after the first 30 days.\n\nWhich solution will meet these requirements MOST cost-effectively?",
+        "answers_community": [
+          "A (63%)",
+          "C (34%)",
+          "2%"
+        ],
+        "discussion": [
+          {
+            "content": "Selected Answer: A\nAlthough it's not stated what is meant by 'rarely accessed', this scenario would primarily be a candidate for the Glacier Instant Retrieval tier as the storage price would be more than 3 times lower compared to Standard IA. In the specific case of files being more frequently retrieved than quarterly, it can qualify for consideration of Standard IA. \nActually, we don't have the required info, so we have to guess what they are thinking.. which is pretty lame, to be honest..",
+            "comments": [
+              {
+                "timestamp": "1718283180.0",
+                "poster": "sheilawu",
+                "comments": [
+                  {
+                    "content": "The 90-day minimum storage duration means that if you delete, overwrite, or transition an object before 90 days, AWS will charge you for the remaining unused storage days.\nIt's a bit confusing but it's not like you can only have the files for 90 days, all glaciers are intended to retain data for archival purposes and 4 years as the question says is archival.",
+                    "timestamp": "1740151680.0",
+                    "poster": "Dantecito",
+                    "comment_id": "1359807",
+                    "upvote_count": "2"
+                  },
+                  {
+                    "comment_id": "1240836",
+                    "upvote_count": "3",
+                    "content": "No, it isn't. It is just the opposite. \n\nObjects archived to S3 Glacier Flexible Retrieval have a minimum of 90 days of storage. If an object is deleted, overwritten, or transitioned before 90 days, a pro-rated charge equal to the storage charge for the remaining days will be incurred.\n\nhttps://aws.amazon.com/s3/faqs/?nc=sn&loc=7",
+                    "timestamp": "1719929700.0",
+                    "poster": "Edwars"
+                  },
+                  {
+                    "poster": "MatAlves",
+                    "timestamp": "1726905420.0",
+                    "content": "Hell no.\n\nS3 Glacier Instant Retrieval is designed for long-lived, rarely accessed data that is retained for months or years. Objects that are archived to S3 Glacier Instant Retrieval have a minimum of 90 days of storage",
+                    "upvote_count": "2",
+                    "comment_id": "1287215"
+                  }
+                ],
+                "content": "S3 Glacier Instant Retrieval only retain the file for maximun 90 days, that is why A is not correct answer.\nSo C is right answer.",
+                "upvote_count": "2",
+                "comment_id": "1229807"
+              }
+            ],
+            "poster": "sandordini",
+            "timestamp": "1714492080.0",
+            "comment_id": "1204647",
+            "upvote_count": "14"
+          },
+          {
+            "content": "Selected Answer: A\nB is out!\nstore the files for 4 years before the files can be deleted - for long term we should use S3 Glacier Instant Retrieval.\n\nfiles are frequently accessed in the first 30 days of object creation, it actually store in Amazon S3 Standard storage",
+            "comments": [
+              {
+                "content": "Each file is approximately 5 MB and is stored in Amazon S3 Standard storage, meaning when file created .. files already store in Amazon S3 Standard storage.. move to move the files to S3 Glacier Instant Retrieval 30 days after object creation is fine...",
+                "poster": "tch",
+                "timestamp": "1741397880.0",
+                "comment_id": "1366454",
+                "upvote_count": "1"
+              }
+            ],
+            "poster": "tch",
+            "timestamp": "1741397700.0",
+            "comment_id": "1366453",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Selected Answer: C\nOption C is correct instead of A because S3 Standard-IA provides lower long-term storage costs with immediate access, whereas S3 Glacier Instant Retrieval has higher retrieval costs, making it less cost-effective for files that may still need to be accessed occasionally.",
+            "poster": "a8a1e0e",
+            "timestamp": "1739646420.0",
+            "comment_id": "1356995",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1737461700.0",
+            "poster": "dfgdsfgfdgreg",
+            "content": "Selected Answer: A\nGlacier is much cheaper for storage than standard. The catch is you have to pay for 90 days of storage no matter what, even if the object is deleted. Here we will store data for 4 years so glacier is the cheapest solution.",
+            "upvote_count": "1",
+            "comment_id": "1344133"
+          },
+          {
+            "comment_id": "1335402",
+            "upvote_count": "1",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "comment_id": "1335404",
+                "poster": "LeonSauveterre",
+                "timestamp": "1735806540.0",
+                "content": "Just a thought, if not constrained to these option, I would simply use Intelligent-Tiering to automatically move the files between access tiers (frequent access, infrequent access, etc) based on actual usage. Eventually, I'd delete these files after 4 years as well. I think this approach is better."
+              }
+            ],
+            "content": "Selected Answer: C\nA - S3 Glacier Instant Retrieval is designed for archival storage where objects are infrequently accessed but still require millisecond retrieval, so yes actually A will work. It's just that Glacier storage costs more than S3 Standard-IA (given that after 30 days, the files are only RARELY accessed), so this is not the most cost-effective option.\nB - For files that \"cannot be recreated,\" durability is crucial, so single Availability Zone is not OK.\nC - S3 Standard-IA is optimized for objects accessed less frequently but still requires rapid retrieval and high durability.\nD - After 4 years, let's just delete those files.",
+            "timestamp": "1735806360.0",
+            "poster": "LeonSauveterre"
+          },
+          {
+            "comment_id": "1287217",
+            "upvote_count": "3",
+            "content": "Selected Answer: A\nInstant Retrieval = immediately accessible.\n\nCoose the S3 Glacier Instant Retrieval storage class when you need milliseconds access to low cost archive data.\n\nhttps://aws.amazon.com/s3/faqs/?nc=sn&loc=7",
+            "poster": "MatAlves",
+            "timestamp": "1726905540.0"
+          },
+          {
+            "content": "Selected Answer: A\nGlacier Instant Retrieval is much cheaper, and it is intended for archival storage with very low access patterns",
+            "timestamp": "1725974460.0",
+            "poster": "scaredSquirrel",
+            "comment_id": "1281565",
+            "upvote_count": "3"
+          },
+          {
+            "content": "Selected Answer: C\nWhile S3 Glacier Instant Retrieval offers immediate access, it has a minimum storage duration policy, Objects stored in S3 Glacier Instant Retrieval have a minimum storage duration of 90 days.",
+            "poster": "Ucy",
+            "timestamp": "1722289620.0",
+            "comment_id": "1257713",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "4",
+            "comment_id": "1245219",
+            "poster": "FrozenCarrot",
+            "timestamp": "1720574160.0",
+            "content": "Selected Answer: A\nS3 Glacier Instant Retrieval delivers the fastest access to archive storage, with the same throughput and milliseconds access as the S3 Standard and S3 Standard-IA storage classes.\n --- https://aws.amazon.com/s3/storage-classes/glacier/instant-retrieval/"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1243726",
+            "timestamp": "1720334460.0",
+            "poster": "EdricHoang",
+            "comments": [
+              {
+                "upvote_count": "2",
+                "comment_id": "1266969",
+                "timestamp": "1723804140.0",
+                "poster": "Johnoppong101",
+                "content": "files can not be recreated -> OneZone IA not accepted"
+              }
+            ],
+            "content": "Selected Answer: B\ncost effective -> OneZone IA\n\"The files must be immediately accessible\" -> cannot be Glacier"
+          },
+          {
+            "timestamp": "1720295040.0",
+            "poster": "Mayank0502",
+            "content": "Selected Answer: C\nthis option has most durability",
+            "upvote_count": "1",
+            "comment_id": "1243525"
+          },
+          {
+            "comment_id": "1241437",
+            "upvote_count": "1",
+            "content": "Selected Answer: C\n\"are rarely accessed after the first 30 days\" - not often \nI will go with \"C\".",
+            "poster": "Lin878",
+            "timestamp": "1720013940.0"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "1235864",
+            "poster": "345645a",
+            "timestamp": "1719155460.0",
+            "content": "https://aws.amazon.com/es/s3/storage-classes/glacier/instant-retrieval/"
+          },
+          {
+            "poster": "sheilawu",
+            "timestamp": "1717740480.0",
+            "content": "Selected Answer: C\nmmediately accessible =>C",
+            "upvote_count": "1",
+            "comment_id": "1225926"
+          },
+          {
+            "upvote_count": "4",
+            "comment_id": "1220788",
+            "timestamp": "1716975840.0",
+            "poster": "Scheldon",
+            "content": "Selected Answer: C\nAnswerC\nWe cannot choose B because if that one zone will fail, company will not be able to recreate them.\nWe cannot choose D because we do not have to store files after 4y hence we can delete them (cost savings)\nWe cannot choose A - Glacier is less expensive (0,004 per GB) then S3-Standard - IA but is not allowing for instant access which is one of requirements (there is no information that data access shouldn't be accessible immedietly) we have only information that after 30d access to data is less frequently. Hence I think we need to choose S3 Standard - IA (answer C)"
+          },
+          {
+            "timestamp": "1716794820.0",
+            "poster": "bujuman",
+            "content": "Selected Answer: C\nRequirements:\n- frequently accessed for 30 days \n- lower cost\n\nFeatures for S3 Standard-IA:\n- Infrequently accessed objects\n- Milliseconds to acces\n\nAccording to me, best option for this use case is C\nNB: Glacier better suits for lower cost, infrequent access.",
+            "upvote_count": "2",
+            "comment_id": "1219375"
+          },
+          {
+            "content": "Selected Answer: C\nwhy do we need one zone, glacier instant for 30 days ? or why do we need to move to glacier after 4 years ?\nI think C is correct",
+            "poster": "th1002",
+            "timestamp": "1715877900.0",
+            "comment_id": "1212509",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "Karls",
+            "timestamp": "1714549860.0",
+            "content": "B. Create an S3 Lifecycle policy to move the files to S3 One Zone-Infrequent Access (S3 One Zone-IA) 30 days after object creation. Delete the files 4 years after object creation.\n\nThis option leverages S3 One Zone-IA, which offers a lower cost compared to S3 Standard-IA, while ensuring that files are immediately accessible during the first 30 days of their creation. Then, after this period, the files are moved to S3 One Zone-IA for less frequent access storage, further reducing costs. Finally, the files are deleted after 4 years, meeting the requirement for long-term retention.",
+            "upvote_count": "2",
+            "comment_id": "1204935"
+          }
+        ],
+        "answer_images": [],
+        "answer": "A",
+        "answer_ET": "A",
+        "question_id": 899,
+        "url": "https://www.examtopics.com/discussions/amazon/view/139805-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_images": [],
+        "timestamp": "2024-04-30 17:48:00",
+        "topic": "1",
+        "isMC": true,
+        "exam_id": 32,
+        "unix_timestamp": 1714492080
+      },
+      {
+        "id": "cEOCI164uGin06cTfkGT",
+        "choices": {
+          "D": "Set up Amazon S3 to use Multi-Region Access Points in an active-active configuration with a single global endpoint. Configure S3 Cross-Region Replication.",
+          "C": "Send user data to the regional S3 endpoints closest to the user. Configure an S3 cross-account replication rule to keep the S3 buckets synchronized.",
+          "B": "Use an active-passive configuration with S3 Multi-Region Access Points. Create a global endpoint for each of the Regions.",
+          "A": "Implement an active-active design between the two Regions. Configure the application to use the regional S3 endpoints closest to the user."
+        },
+        "question_text": "A company runs its critical storage application in the AWS Cloud. The application uses Amazon S3 in two AWS Regions. The company wants the application to send remote user data to the nearest S3 bucket with no public network congestion. The company also wants the application to fail over with the least amount of management of Amazon S3.\n\nWhich solution will meet these requirements?",
+        "answer_description": "",
+        "answers_community": [
+          "D (100%)"
+        ],
+        "discussion": [
+          {
+            "poster": "sandordini",
+            "timestamp": "1714492740.0",
+            "content": "Selected Answer: D\nUsing a Multi-region Accesspoint in an Active-Active setup will send data to the closest Region, without accessing the internet: \"send remote user data to the nearest S3 bucket with no public network congestion\"\nNot very easy to read and understand but it's all there: https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPoints.html",
+            "upvote_count": "16",
+            "comment_id": "1204651"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1335408",
+            "timestamp": "1735807140.0",
+            "poster": "LeonSauveterre",
+            "comments": [
+              {
+                "poster": "LeonSauveterre",
+                "timestamp": "1735807320.0",
+                "content": "And yes, the single global endpoint in option D will automatically route traffic to the nearest bucket, which ensures low-latency, which is a plus.",
+                "upvote_count": "1",
+                "comment_id": "1335411"
+              }
+            ],
+            "content": "Selected Answer: D\nA - The \"implementation\" is so much more complicated than you think.\nB - Active-passive? Then you gotta promote the passive region to active manually in case of failure.\nC - This option does nothing to achieve low-latency or failover requirements.\nD - It simplifies configuration and management with a single global endpoint, and provides seamless failover and high availability through Multi-Region Access Points and Cross-Region Replication."
+          },
+          {
+            "timestamp": "1721147640.0",
+            "poster": "muhammadahmer36",
+            "content": "Selected Answer: D\nD. Set up Amazon S3 to use Multi-Region Access Points in an active-active configuration with a single global endpoint. Configure S3 Cross-Region Replication.",
+            "upvote_count": "2",
+            "comment_id": "1249089"
+          },
+          {
+            "poster": "ike001",
+            "timestamp": "1718703540.0",
+            "content": "D is correct",
+            "upvote_count": "3",
+            "comment_id": "1232354"
+          },
+          {
+            "content": "Selected Answer: D\nAnswer D\n\nhttps://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPoints.html\n\nWhen you create a Multi-Region Access Point, you specify a set of AWS Regions where you want to store data to be served through that Multi-Region Access Point. You can use S3 Cross-Region Replication (CRR) to synchronize data among buckets in those Regions. You can then request or write data through the Multi-Region Access Point global endpoint. Amazon S3 automatically serves requests to the replicated dataset from the closest available Region. Multi-Region Access Points are also compatible with applications that are running in Amazon virtual private clouds (VPCs), including those that are using AWS PrivateLink for Amazon S3.\n\nhttps://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html",
+            "timestamp": "1716547680.0",
+            "poster": "Scheldon",
+            "comment_id": "1217384",
+            "upvote_count": "3"
+          },
+          {
+            "content": "To me it looks like C, the requirement is to send the request to the closest region",
+            "comments": [
+              {
+                "upvote_count": "2",
+                "comment_id": "1294299",
+                "timestamp": "1728308280.0",
+                "poster": "trongod05",
+                "content": "It's D. In an active-active configuration, requests made to an S3 Multi-Region Access Point’s global endpoint automatically route over the AWS global network to the nearest S3 bucket. This allows applications to automatically avoid congested network segments on the public internet, improving application performance and reliability."
+              }
+            ],
+            "poster": "1223d0e",
+            "timestamp": "1714412220.0",
+            "comment_id": "1204152",
+            "upvote_count": "1"
+          }
+        ],
+        "answer_images": [],
+        "answer": "D",
+        "answer_ET": "D",
+        "question_id": 900,
+        "url": "https://www.examtopics.com/discussions/amazon/view/139744-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_images": [],
+        "timestamp": "2024-04-29 19:37:00",
+        "topic": "1",
+        "isMC": true,
+        "exam_id": 32,
+        "unix_timestamp": 1714412220
+      }
+    ],
+    "exam": {
+      "lastUpdated": "06 Aug 2025",
+      "isBeta": false,
+      "provider": "Amazon",
+      "numberOfQuestions": 1019,
+      "isMCOnly": true,
+      "name": "AWS Certified Solutions Architect - Associate SAA-C03",
+      "isImplemented": true,
+      "id": 32
+    },
+    "currentPage": 180
+  },
+  "__N_SSP": true
+}

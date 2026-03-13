@@ -1,0 +1,907 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "KXNIl3GRi3HLdDBhGkTV",
+        "answer_description": "",
+        "topic": "1",
+        "question_images": [],
+        "answers_community": [
+          "B (92%)",
+          "8%"
+        ],
+        "answer_images": [],
+        "discussion": [
+          {
+            "poster": "Marunio",
+            "comment_id": "1149223",
+            "timestamp": "1707834900.0",
+            "content": "Selected Answer: B\nMounting S3 in Fargate is not supported commonly. You'd have to make it manually. EFS is very well supported with Fargate.\nhttps://stackoverflow.com/questions/66391791/how-to-mount-s3-bucket-to-ecs-fargate-container\n\nhttps://docs.aws.amazon.com/AmazonECS/latest/bestpracticesguide/storage.html",
+            "upvote_count": "8"
+          },
+          {
+            "upvote_count": "6",
+            "content": "B looks correct",
+            "timestamp": "1707148140.0",
+            "comment_id": "1141242",
+            "poster": "Andy_09"
+          },
+          {
+            "poster": "waldirlsantos",
+            "comment_id": "1195078",
+            "timestamp": "1713031080.0",
+            "content": "Selected Answer: B\nEFS is listed like a best practice for this cases\n\"ou can use Amazon ECS to run stateful containerized applications at scale by using AWS storage services, such as Amazon EFS, Amazon EBS, or FSx for Windows File Server, that provide data persistence to inherently ephemeral containers. The term data persistence means that the data itself outlasts the process that created it. \"",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "1176385",
+            "poster": "MattBJ",
+            "content": "Selected Answer: B\nB is correct",
+            "timestamp": "1710758820.0"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nThe company does not want to manage any servers or storage infrastructure.\nI would go with C",
+            "timestamp": "1708501680.0",
+            "comments": [
+              {
+                "content": "Both B and C work with AWS launch type. So you have to decide between EFS vs S3.\n\nHow are you going to MOUNT s3 buckets in the containers?!",
+                "timestamp": "1726607820.0",
+                "comment_id": "1285461",
+                "poster": "MatAlves",
+                "comments": [
+                  {
+                    "upvote_count": "2",
+                    "poster": "MatAlves",
+                    "comment_id": "1285464",
+                    "timestamp": "1726608000.0",
+                    "content": "It's simply not good practice, unless you're confusing S3 with S3 storage gateway."
+                  }
+                ],
+                "upvote_count": "2"
+              }
+            ],
+            "poster": "ogerber",
+            "comment_id": "1155346"
+          }
+        ],
+        "timestamp": "2024-02-05 16:49:00",
+        "exam_id": 32,
+        "isMC": true,
+        "answer": "B",
+        "choices": {
+          "B": "Use Amazon Elastic Container Service (Amazon ECS) with an AWS Fargate launch type. Create an Amazon Elastic File System (Amazon EFS) volume. Add the EFS volume as a persistent storage volume mounted in the containers.",
+          "A": "Use Amazon Elastic Kubernetes Service (Amazon EKS) with self-managed nodes. Create an Amazon Elastic Block Store (Amazon EBS) volume attached to an Amazon EC2 instance. Use the EBS volume as a persistent volume mounted in the containers.",
+          "D": "Use Amazon Elastic Container Service (Amazon ECS) with an Amazon EC2 launch type. Create an Amazon Elastic File System (Amazon EFS) volume. Add the EFS volume as a persistent storage volume mounted in the containers.",
+          "C": "Use Amazon Elastic Container Service (Amazon ECS) with an AWS Fargate launch type. Create an Amazon S3 bucket. Map the S3 bucket as a persistent storage volume mounted in the containers."
+        },
+        "url": "https://www.examtopics.com/discussions/amazon/view/132862-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "unix_timestamp": 1707148140,
+        "question_id": 686,
+        "answer_ET": "B",
+        "question_text": "A company has an application that uses Docker containers in its local data center. The application runs on a container host that stores persistent data in a volume on the host. The container instances use the stored persistent data.\n\nThe company wants to move the application to a fully managed service because the company does not want to manage any servers or storage infrastructure.\n\nWhich solution will meet these requirements?"
+      },
+      {
+        "id": "A0wB1ZwuCM6lBXTgorBB",
+        "answer_ET": "D",
+        "question_id": 687,
+        "unix_timestamp": 1665233040,
+        "question_text": "A company has an application that ingests incoming messages. Dozens of other applications and microservices then quickly consume these messages. The number of messages varies drastically and sometimes increases suddenly to 100,000 each second. The company wants to decouple the solution and increase scalability.\nWhich solution meets these requirements?",
+        "choices": {
+          "C": "Write the messages to Amazon Kinesis Data Streams with a single shard. Use an AWS Lambda function to preprocess messages and store them in Amazon DynamoDB. Configure the consumer applications to read from DynamoDB to process the messages.",
+          "D": "Publish the messages to an Amazon Simple Notification Service (Amazon SNS) topic with multiple Amazon Simple Queue Service (Amazon SOS) subscriptions. Configure the consumer applications to process the messages from the queues.",
+          "B": "Deploy the ingestion application on Amazon EC2 instances in an Auto Scaling group to scale the number of EC2 instances based on CPU metrics.",
+          "A": "Persist the messages to Amazon Kinesis Data Analytics. Configure the consumer applications to read and process the messages."
+        },
+        "timestamp": "2022-10-08 14:44:00",
+        "answer": "D",
+        "isMC": true,
+        "exam_id": 32,
+        "url": "https://www.examtopics.com/discussions/amazon/view/84721-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "discussion": [
+          {
+            "upvote_count": "56",
+            "comment_id": "689305",
+            "comments": [
+              {
+                "upvote_count": "20",
+                "content": "D. Publish the messages to an Amazon Simple Notification Service (Amazon SNS) topic with multiple Amazon Simple Queue Service (Amazon SQS) subscriptions. Configure the consumer applications to process the messages from the queues.\n\nThis solution uses Amazon SNS and SQS to publish and subscribe to messages respectively, which decouples the system and enables scalability by allowing multiple consumer applications to process the messages in parallel. Additionally, using Amazon SQS with multiple subscriptions can provide increased resiliency by allowing multiple copies of the same message to be processed in parallel.",
+                "timestamp": "1675215960.0",
+                "comment_id": "794802",
+                "poster": "daizy"
+              },
+              {
+                "upvote_count": "20",
+                "comment_id": "767830",
+                "poster": "SilentMilli",
+                "content": "By default, an SQS queue can handle a maximum of 3,000 messages per second. However, you can request higher throughput by contacting AWS Support. AWS can increase the message throughput for your queue beyond the default limits in increments of 300 messages per second, up to a maximum of 10,000 messages per second.\n\nIt's important to note that the maximum number of messages per second that a queue can handle is not the same as the maximum number of requests per second that the SQS API can handle. The SQS API is designed to handle a high volume of requests per second, so it can be used to send messages to your queue at a rate that exceeds the maximum message throughput of the queue.",
+                "timestamp": "1673018460.0"
+              },
+              {
+                "upvote_count": "3",
+                "content": "of course, the answer is D",
+                "timestamp": "1669903500.0",
+                "comment_id": "732687",
+                "poster": "9014"
+              }
+            ],
+            "poster": "rein_chau",
+            "content": "Selected Answer: D\nD makes more sense to me.",
+            "timestamp": "1665233040.0"
+          },
+          {
+            "comments": [
+              {
+                "upvote_count": "3",
+                "content": "oh... I confused between Kinesis Data Analytics and Kinesis Data Stream as you mentioned... I solved several this type of questions, but SNS is always about 'notification', so i choose A. but i think Kinesis Data Analytics is just wrong, so D is most correct answer.",
+                "timestamp": "1681001100.0",
+                "comment_id": "865212",
+                "poster": "shinejh0528"
+              }
+            ],
+            "poster": "PhucVuu",
+            "comment_id": "860732",
+            "timestamp": "1726903920.0",
+            "content": "Selected Answer: D\nKeywords:\n- The number of messages varies drastically \n- Sometimes increases suddenly to 100,000 each second\n\nA: Incorrect - Don't confuse between Kinesis Data Analytics and Kinesis Data Stream =)) Kinesis Data Analytics will get the data from Kinesis Data Stream or Kinesis Data FireHose or MSK (Managed Stream for apache Kafka) for analytic purpose. It can not consume message and send to applications.\nB: Incorrect - Base on the keywords -> Auto Scaling group not scale well because it need time to check the CPU metric and need time to start up the EC2 and the messages varies drastically. Example: we have to scale from 10 to 100 EC2. Our servers may be down a while when it was scaling.\nC: Incorrect - Kinesis Data Streams can handle this case but we should increase the more shards but not single shard.\nD: Correct: We can handle high workload well with fan-out pattern SNS + multiple SQS -> This is good for use case:\n- The number of messages varies drastically \n- Sometimes increases suddenly to 100,000 each second",
+            "upvote_count": "25"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nD makes sense",
+            "timestamp": "1754234280.0",
+            "comment_id": "1594051",
+            "poster": "PaulKek"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nAmazon SNS (Simple Notification Service) can deliver messages to SQS (Simple Queue Service) by subscribing an SQS queue to an SNS topic. This is a common pattern for decoupling systems and ensuring reliable message delivery. Amazon SNS can handle very high throughput 100K.",
+            "timestamp": "1753238640.0",
+            "comment_id": "1589477",
+            "poster": "607d657"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nUse SNS + multiple SQS queues to achieve a highly scalable, decoupled, and reliable architecture for sudden and massive message ingestion and processing.",
+            "timestamp": "1751461860.0",
+            "comment_id": "1582449",
+            "poster": "Clouddon"
+          },
+          {
+            "timestamp": "1747869900.0",
+            "content": "Selected Answer: D\nLetra D!",
+            "poster": "clfigueiredo12",
+            "comment_id": "1571147",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Selected Answer: D\nD the best choose",
+            "timestamp": "1746446280.0",
+            "comment_id": "1566437",
+            "poster": "vovanbi94",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "Juju66",
+            "comment_id": "1561915",
+            "timestamp": "1745060520.0",
+            "content": "Selected Answer: D\nThe other options are not correct. \nLike Option A: Kinesis Data Analytics is designed for real-time data processing and analytics. Not for message queuing and decoupling.",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "Aychi",
+            "comment_id": "1402096",
+            "timestamp": "1742693340.0",
+            "content": "Selected Answer: D\nD is correct answer"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1400756",
+            "poster": "melvis8",
+            "content": "Selected Answer: D\nusing an SQS queues to decouple this soluton will be the best approach since an SQS queue is very scalable and the number of messages to scale can be incremented by the user manually or by the use of security groups",
+            "timestamp": "1742420760.0"
+          },
+          {
+            "content": "Selected Answer: D\nI choose D because the question say \"decouple/scalable\" and the best services for that are SNS/SQS.",
+            "timestamp": "1740486000.0",
+            "comment_id": "1361426",
+            "poster": "chente_diaz",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "Mrigraj12",
+            "comment_id": "1345903",
+            "timestamp": "1737697500.0",
+            "content": "Selected Answer: D\nD should be the answer as it is achieving a good decoupling: \n1. Use SNS to create topics so messages for different applications will go on different topics \n2. Create multiple SQS queues and subscribe to different SNS topics and let the different applications poll from their related SQS qeueus.",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "MGKYAING",
+            "comment_id": "1331614",
+            "timestamp": "1735139880.0",
+            "content": "Selected Answer: D\nAmazon SNS + SQS provides a scalable and decoupled architecture:\nSNS is a publish-subscribe messaging service that allows the ingestion application to broadcast messages to multiple subscribers.\nSQS acts as the subscriber to the SNS topic, creating separate message queues for each consumer application. This ensures:\nScalability: Messages are distributed across queues, decoupling the producer and consumers.\nReliability: SQS queues store messages until consumer applications can process them, accommodating sudden spikes in message volume.",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "hopefully2022",
+            "comment_id": "1320406",
+            "timestamp": "1733014620.0",
+            "content": "Selected Answer: D\nD is correct, and the easiest way to choose this answer choice is by the keyword \"decouple.\" In order to decouple services, you can choose to use SQS/SNS (I believe there is a typo that says SOS)"
+          },
+          {
+            "upvote_count": "1",
+            "content": "The Correct Answer is D because it is required loosely couple and distributed queing system apporach.",
+            "timestamp": "1731307800.0",
+            "comment_id": "1309866",
+            "poster": "MGKYAING"
+          },
+          {
+            "upvote_count": "4",
+            "comment_id": "751139",
+            "poster": "Buruguduystunstugudunstuy",
+            "comments": [
+              {
+                "upvote_count": "4",
+                "comments": [
+                  {
+                    "upvote_count": "2",
+                    "content": "***WRONG AS EXPLAINED***\nOption A involves persisting the messages to Amazon Kinesis Data Analytics and configuring the consumer applications to read and process the messages. This option would not be the most efficient solution, as it would require the consumer applications to continuously poll Kinesis Data Analytics for new messages, which could impact their performance.\n\nOption B involves deploying the ingestion application on Amazon EC2 instances in an Auto Scaling group to scale the number of EC2 instances based on CPU metrics. This option would not decouple the solution and increase scalability, as the consumer applications would still be directly connected to the ingestion application.",
+                    "timestamp": "1671550980.0",
+                    "comment_id": "751142",
+                    "comments": [
+                      {
+                        "upvote_count": "5",
+                        "content": "Option C involves writing the messages to Amazon Kinesis Data Streams with a single shard and using an AWS Lambda function to preprocess the messages and store them in DynamoDB. This option would not be the most efficient solution, as it would require the consumer applications to continuously poll DynamoDB for new messages, which could impact their performance.\n\nOverall, Option D is the most effective solution for decoupling the solution and increasing scalability.",
+                        "timestamp": "1671550980.0",
+                        "comment_id": "751143",
+                        "poster": "Buruguduystunstugudunstuy"
+                      }
+                    ],
+                    "poster": "Buruguduystunstugudunstuy"
+                  }
+                ],
+                "comment_id": "751140",
+                "poster": "Buruguduystunstugudunstuy",
+                "content": "To implement this solution, you would first publish the incoming messages to an SNS topic. You could then create multiple SQS subscriptions to the SNS topic, and configure the consumer applications to process the messages from the queues. This approach allows you to decouple the ingestion application from the consumer applications, and it allows you to scale the number of consumer applications independently of the ingestion application.",
+                "timestamp": "1671550920.0"
+              }
+            ],
+            "timestamp": "1726903860.0",
+            "content": "***CORRECT ANSWER***\nThe correct solution that meets these requirements is Option D: Publish the messages to an Amazon Simple Notification Service (Amazon SNS) topic with multiple Amazon Simple Queue Service (Amazon SQS) subscriptions. Configure the consumer applications to process the messages from the queues.\n\nOption D involves using Amazon Simple Notification Service (SNS) and Amazon Simple Queue Service (SQS) to decouple the solution and increase scalability. SNS is a fully managed, publish-subscribe messaging service that allows you to send messages to multiple recipients simultaneously. SQS is a fully managed, distributed message queue service that enables you to store, process, and transmit messages between microservices, distributed systems, and serverless applications."
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nSNS and SQS still have an standard limit of tails under 3000 messages per sec, because SNS and SQS still have an standard limit of tails under 3000 messages per sec. It does not accomplishes with the requirement.\n\nPerharps it's a possible solution: Amazon Kinesis Data Analytics. Configure the consumer applications to read and process the messages, but it requires that change the arch of this app, but this point is no matter on ther requirement.",
+            "timestamp": "1726903800.0",
+            "comment_id": "925297",
+            "poster": "karloscetina007",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "comment_id": "979829",
+                "poster": "Fresbie99",
+                "comments": [
+                  {
+                    "upvote_count": "2",
+                    "content": "for standard queue there is nearly no limit to messages",
+                    "timestamp": "1691910600.0",
+                    "comment_id": "979833",
+                    "poster": "Fresbie99"
+                  }
+                ],
+                "timestamp": "1691910420.0",
+                "content": "thats for FIFO queue."
+              }
+            ]
+          }
+        ],
+        "answer_images": [],
+        "topic": "1",
+        "answer_description": "",
+        "answers_community": [
+          "D (85%)",
+          "Other"
+        ],
+        "question_images": []
+      },
+      {
+        "id": "dz4omMRrsdUB68FM7Xr0",
+        "question_text": "A company's HTTP application is behind a Network Load Balancer (NLB). The NLB's target group is configured to use an Amazon EC2 Auto Scaling group with multiple EC2 instances that run the web service.\nThe company notices that the NLB is not detecting HTTP errors for the application. These errors require a manual restart of the EC2 instances that run the web service. The company needs to improve the application's availability without writing custom scripts or code.\nWhat should a solutions architect do to meet these requirements?",
+        "answer_ET": "C",
+        "question_id": 688,
+        "unix_timestamp": 1666018560,
+        "url": "https://www.examtopics.com/discussions/amazon/view/85734-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "choices": {
+          "A": "Enable HTTP health checks on the NLB, supplying the URL of the company's application.",
+          "B": "Add a cron job to the EC2 instances to check the local application's logs once each minute. If HTTP errors are detected. the application will restart.",
+          "C": "Replace the NLB with an Application Load Balancer. Enable HTTP health checks by supplying the URL of the company's application. Configure an Auto Scaling action to replace unhealthy instances.",
+          "D": "Create an Amazon Cloud Watch alarm that monitors the UnhealthyHostCount metric for the NLB. Configure an Auto Scaling action to replace unhealthy instances when the alarm is in the ALARM state."
+        },
+        "timestamp": "2022-10-17 16:56:00",
+        "exam_id": 32,
+        "isMC": true,
+        "answer": "C",
+        "discussion": [
+          {
+            "timestamp": "1666018560.0",
+            "content": "Selected Answer: C\nI would choose A, as NLB supports HTTP and HTTPS Health Checks, BUT you can't put any URL (as proposed), only the node IP addresses. \nSo, the solution is C.",
+            "poster": "123jhl0",
+            "comments": [
+              {
+                "timestamp": "1742547060.0",
+                "content": "I think even http health check is feasible, option A does not provide any suggestion when health check fails",
+                "poster": "jerryl",
+                "comment_id": "1401482",
+                "upvote_count": "1"
+              },
+              {
+                "upvote_count": "3",
+                "content": "can you elaborate more pls",
+                "timestamp": "1668602520.0",
+                "comments": [
+                  {
+                    "upvote_count": "11",
+                    "comments": [
+                      {
+                        "poster": "km142646",
+                        "comment_id": "880829",
+                        "comments": [
+                          {
+                            "content": "A URL includes the hostname. The health check path is only the path portion. For example,\nURL = https://i-0123456789abcdef.us-west-2.compute.internal/index.html\nhealth check path= /index.html",
+                            "timestamp": "1686237240.0",
+                            "comment_id": "918394",
+                            "poster": "majubmo",
+                            "upvote_count": "15"
+                          }
+                        ],
+                        "timestamp": "1682453880.0",
+                        "content": "What's the difference between endpoint URL and health check path?",
+                        "upvote_count": "2"
+                      }
+                    ],
+                    "poster": "BlueVolcano1",
+                    "comment_id": "781067",
+                    "content": "NLBs support HTTP, HTTPS and TCP health checks:\nhttps://docs.aws.amazon.com/elasticloadbalancing/latest/network/target-group-health-checks.html (check HealthCheckProtocol)\n\nBut NLBs only accept either selecting EC2 instances or IP addresses directly as targets. You can't provide a URL to your endpoints, only a health check path (if you're using HTTP or HTTPS health checks).",
+                    "timestamp": "1674128640.0"
+                  }
+                ],
+                "poster": "Ack3rman",
+                "comment_id": "719626"
+              }
+            ],
+            "comment_id": "697490",
+            "upvote_count": "32"
+          },
+          {
+            "upvote_count": "20",
+            "content": "Selected Answer: C\nOption C. NLB works at Layer 4 so it does not support HTTP/HTTPS. The replacement for the ALB is the best choice.",
+            "timestamp": "1666094160.0",
+            "comments": [
+              {
+                "upvote_count": "7",
+                "poster": "BlueVolcano1",
+                "comments": [
+                  {
+                    "upvote_count": "1",
+                    "poster": "Agatsume",
+                    "comment_id": "1571715",
+                    "timestamp": "1748035200.0",
+                    "content": "NLB doesnt support HTTP health checks..only TCP"
+                  }
+                ],
+                "comment_id": "781069",
+                "timestamp": "1674128700.0",
+                "content": "That's incorrect. NLB does support HTTP and HTTPS (and TCP) health checks.\nhttps://docs.aws.amazon.com/elasticloadbalancing/latest/network/target-group-health-checks.html\n\nThere just isn't an answer option that reflects that. My guess is that the question and/or answer options are outdated."
+              }
+            ],
+            "poster": "ArielSchivo",
+            "comment_id": "698197"
+          },
+          {
+            "comment_id": "1583980",
+            "poster": "Clouddon",
+            "content": "Selected Answer: C\nSwitching to an ALB with HTTP health checks enables application-level monitoring and automated recovery, making it the best solution with minimal operational overhead.",
+            "timestamp": "1751876340.0",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1738268700.0",
+            "content": "Selected Answer: C\nNLB only supports TCP-level health checks, it cannot detect HTTP errors",
+            "poster": "AwsAbhiKumar",
+            "comment_id": "1349220"
+          },
+          {
+            "content": "Selected Answer: C\nALB is more suitable for HTTP requests.",
+            "timestamp": "1735844640.0",
+            "comment_id": "1335723",
+            "poster": "satyaammm",
+            "upvote_count": "2"
+          },
+          {
+            "poster": "PaulGa",
+            "comment_id": "1282144",
+            "timestamp": "1726061400.0",
+            "content": "Selected Answer: C\nAns C - Yup, somethings happening at the Application level so replace NLB with ALB",
+            "upvote_count": "4"
+          },
+          {
+            "timestamp": "1705253340.0",
+            "content": "Selected Answer: C\nNLB is for network errors and low level traffic stuff\nALB is for application so C is the only realistic option here",
+            "poster": "awsgeek75",
+            "comment_id": "1122715",
+            "upvote_count": "8"
+          },
+          {
+            "content": "Selected Answer: A\nNLB does support HTTP/HTTPS Health Checks.\n\nI saw other people comments, it seems like the question were rephrased. The comments were highlighting \"application URL\", but I don't see words on the question.",
+            "timestamp": "1703811360.0",
+            "comment_id": "1108222",
+            "poster": "kel2023",
+            "upvote_count": "3"
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "1107762",
+            "poster": "ignajtpolandstrong",
+            "content": "Selected Answer: C\nYou can use HTTP/HTTPS ONLY when Target is ALB.\nBy default it is TCP.\nhttps://docs.aws.amazon.com/elasticloadbalancing/latest/network/target-group-health-checks.html#health-check-settings\nHealthCheckProtocol\nThe protocol the load balancer uses when performing health checks on targets. The possible protocols are HTTP, HTTPS, and TCP. The default is the TCP protocol. If the target type is ALB, the supported health check protocols are HTTP and HTTPS.",
+            "timestamp": "1703767080.0"
+          },
+          {
+            "upvote_count": "4",
+            "timestamp": "1696862460.0",
+            "content": "Selected Answer: C\nALB allows you to specify the path which helps to check the error. NLB cannot do that.",
+            "poster": "tom_cruise",
+            "comment_id": "1038758"
+          },
+          {
+            "content": "Selected Answer: C\nThe key points are:\n\nUse an Application Load Balancer (ALB) instead of a Network Load Balancer (NLB) since ALBs support HTTP health checks.\nConfigure HTTP health checks on the ALB to monitor the application health.\nUse an Auto Scaling action triggered by the ALB health checks to automatically replace unhealthy instances.",
+            "timestamp": "1691689620.0",
+            "comment_id": "977968",
+            "poster": "Guru4Cloud",
+            "upvote_count": "4"
+          },
+          {
+            "poster": "miki111",
+            "comment_id": "956854",
+            "timestamp": "1689786960.0",
+            "content": "Option C is the right answer.",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "cookieMr",
+            "comments": [
+              {
+                "comment_id": "1316465",
+                "poster": "Gizmo2022",
+                "content": "Thank you for explaining this, I'm currently studying for the exam and your explanation was helpful.",
+                "timestamp": "1732303620.0",
+                "upvote_count": "1"
+              }
+            ],
+            "comment_id": "929603",
+            "content": "Selected Answer: C\nA. NLB, but NLB's health checks are designed for TCP/UDP protocols and lack the advanced features specific to HTTP applications provided by ALB.\n\nB. This approach involves custom scripting and manual intervention, which contradicts the requirement of not writing custom scripts or code.\n\nD. Since the NLB does not detect HTTP errors, relying solely on the UnhealthyHostCount metric may not accurately capture the health of the application instances.\n\nTherefore, C is the recommended choice for improving the application's availability without custom scripting or code. By replacing the NLB with an ALB, enabling HTTP health checks, and configuring Auto Scaling to replace unhealthy instances, the company can ensure that only healthy instances are serving traffic, enhancing the application's availability automatically.",
+            "timestamp": "1687356660.0",
+            "upvote_count": "10"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Replace the NLB (layer 4 udp and tcp) with an Application Load Balancer - ALB (layer 7) supports http and https requests.",
+            "timestamp": "1684465920.0",
+            "comment_id": "901614",
+            "poster": "Abrar2022"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "datz",
+            "comment_id": "844637",
+            "comments": [
+              {
+                "content": "Also A doesn't offer what bellow in C offers...\n\nConfigure an Auto Scaling action to replace unhealthy instances",
+                "timestamp": "1679299620.0",
+                "comment_id": "844638",
+                "poster": "datz",
+                "upvote_count": "1"
+              }
+            ],
+            "content": "Selected Answer: C\nmust be C\n\nApplication availability: NLB cannot assure the availability of the application. This is because it bases its decisions solely on network and TCP-layer variables and has no awareness of the application at all. Generally, NLB determines availability based on the ability of a server to respond to ICMP ping or to correctly complete the three-way TCP handshake. ALB goes much deeper and is capable of determining availability based on not only a successful HTTP GET of a particular page but also the verification that the content is as was expected based on the input parameters.",
+            "timestamp": "1679299440.0"
+          },
+          {
+            "content": "Answer is C\n\nA solution architect can use Amazon EC2 Auto Scaling health checks to automatically detect and replace unhealthy instances in the EC2 Auto Scaling group. The health checks can be configured to check the HTTP errors returned by the application and terminate the unhealthy instances. This will ensure that the application's availability is improved, without requiring custom scripts or code.",
+            "timestamp": "1675337820.0",
+            "comment_id": "795996",
+            "poster": "Tony1980",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1675092120.0",
+            "content": "I will go with A as Network load balancer supports HTTP and HTTPS health checks, maybe the answer is outdated.",
+            "poster": "aakashkumar1999",
+            "comments": [
+              {
+                "comment_id": "1105195",
+                "poster": "pentium75",
+                "content": "But you'd need to check the health of the individual nodes, NOT \"the URL of the company's application\" which points to the Load Balancer.",
+                "timestamp": "1703502060.0",
+                "upvote_count": "2"
+              }
+            ],
+            "comment_id": "792971",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1672659420.0",
+            "content": "Selected Answer: C\nhttps://medium.com/awesome-cloud/aws-difference-between-application-load-balancer-and-network-load-balancer-cb8b6cd296a4\nAs NLB does not support HTTP health checks, you can only use ALB to do so.",
+            "comment_id": "763681",
+            "comments": [
+              {
+                "upvote_count": "4",
+                "comments": [],
+                "poster": "BlueVolcano1",
+                "comment_id": "781070",
+                "content": "That's incorrect. NLB does support HTTP and HTTPS (and TCP) health checks.\nhttps://docs.aws.amazon.com/elasticloadbalancing/latest/network/target-group-health-checks.html\n\nJust a general tip: Medium is not a reliable resource. Anyone can create content there. Rely only on official AWS documentation.",
+                "timestamp": "1674128760.0"
+              }
+            ],
+            "poster": "John_Zhuang",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "benjl",
+            "comment_id": "760169",
+            "timestamp": "1672249500.0",
+            "content": "Answer is C, and A is wrong because\nIn NLB, for HTTP or HTTPS health check requests, the host header contains the IP address of the load balancer node and the listener port, not the IP address of the target and the health check port.\nhttps://docs.aws.amazon.com/elasticloadbalancing/latest/network/target-group-health-checks.html",
+            "upvote_count": "3"
+          },
+          {
+            "poster": "Silvestr",
+            "comment_id": "755651",
+            "timestamp": "1671973440.0",
+            "content": "Selected Answer: C\nCorrect answer - C\nNetwork load balancers (Layer 4) allow to:\n• Forward TCP & UDP traffic to your instances\n• Handle millions of request per seconds\n• Less latency ~100 ms (vs 400 ms for ALB)\nBest choice for HTTP traffic - replace to Application load balancer",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "751610",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "timestamp": "1680376800.0",
+                "content": "This won't increase availability when instances become unavailable.",
+                "poster": "Schladde",
+                "comment_id": "858228"
+              },
+              {
+                "upvote_count": "1",
+                "timestamp": "1686990720.0",
+                "content": "Option C right. A is is not necessarily wrong, but it may not be the most effective solution to meet the requirements in this scenario. Here's why:\n\nOption A suggests enabling HTTP health checks on the Network Load Balancer (NLB) by supplying the URL of the company's application. While this can help the NLB detect if the application is accessible or not, it does not directly address the specific requirement of automatically restarting the EC2 instances when HTTP errors occur.",
+                "poster": "vipyodha",
+                "comment_id": "925869"
+              },
+              {
+                "upvote_count": "3",
+                "content": "Option B - Add a cron job to the EC2 instances to check the local application's logs once each minute. If HTTP errors are detected, the application will restart.\nThis option involves writing custom scripts or code, which is not allowed by the requirements. Additionally, this solution may not be reliable or efficient, as it relies on checking the logs locally on each instance and may not catch all errors.\n\nOption C - Replace the NLB with an Application Load Balancer. Enable HTTP health checks by supplying the URL of the company's application. Configure an Auto Scaling action to replace unhealthy instances.\nWhile this option may improve the availability of the application, it is not necessary to replace the NLB with an Application Load Balancer in order to enable HTTP health checks. The NLB can support HTTP health checks as well, and replacing it may involve additional effort and cost.",
+                "timestamp": "1671577320.0",
+                "comments": [
+                  {
+                    "upvote_count": "1",
+                    "comment_id": "751614",
+                    "poster": "Buruguduystunstugudunstuy",
+                    "content": "Option D - Create an Amazon CloudWatch alarm that monitors the UnhealthyHostCount metric for the NLB. Configure an Auto Scaling action to replace unhealthy instances when the alarm is in the ALARM state.\nThis option involves monitoring the UnhealthyHostCount metric, which only reflects the number of unhealthy targets that the NLB is currently routing traffic away from. It does not directly monitor the health of the application or detects HTTP errors. Additionally, this solution may not be sufficient to detect and respond to HTTP errors in a timely manner.",
+                    "timestamp": "1671577380.0"
+                  }
+                ],
+                "poster": "Buruguduystunstugudunstuy",
+                "comment_id": "751613"
+              },
+              {
+                "upvote_count": "1",
+                "content": "But A suggests to monitor health of \"the URL of the company's application\", which would point to the Load Balancer and return the health of a random node, not the one that is checked.\n\nSo you're checking Node 3 using the application URL, the Load Balancer directs your request to Node 2 which is unhealthy, thus the health check for Node 3 fails and Node 3 gets evicted.",
+                "timestamp": "1703502180.0",
+                "comment_id": "1105199",
+                "poster": "pentium75"
+              }
+            ],
+            "poster": "Buruguduystunstugudunstuy",
+            "content": "Selected Answer: A\nThe best option to meet the requirements is to enable HTTP health checks on the NLB by supplying the URL of the company's application. This will allow the NLB to automatically detect HTTP errors and take action, such as marking the target instance as unhealthy and routing traffic away from it.\n\nOption A - Enable HTTP health checks on the NLB, supplying the URL of the company's application.\nThis is the correct solution as it allows the NLB to automatically detect HTTP errors and take action.",
+            "timestamp": "1671577200.0",
+            "upvote_count": "5"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "career360guru",
+            "comments": [],
+            "comment_id": "749298",
+            "timestamp": "1671406560.0",
+            "content": "Selected Answer: A\nOption A is very much a valid option as Autoscaling group can be configured to remove EC2 instances that fails http health check of NLB. AWS NLB supports http based health check."
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nA is the best option.\nNLB support http healthcheck, so why do we need to move to ALB ?\nmoreover the sentence \"Configure an Auto Scaling action to replace unhealthy instances\" in C seems to be wrong, as auto scaling remove any unhealthy instance by default, you do not need to configure it.",
+            "timestamp": "1669379880.0",
+            "comments": [
+              {
+                "upvote_count": "2",
+                "content": "I would say A will not give you what you want. \"If you add a TLS listener to your Network Load Balancer, we perform a listener connectivity test.\" (https://docs.aws.amazon.com/elasticloadbalancing/latest/network/target-group-health-checks.html) So a check will be made to see that something is listening on port 443. What it will not check is the status of the application e.g. HTTP 200 OK. Now the Application Load Balancer HTTP health check using the URL of the company's application, will do this, so C is the correct answer.",
+                "timestamp": "1670335020.0",
+                "comment_id": "736876",
+                "poster": "JayBee65"
+              }
+            ],
+            "comment_id": "726753",
+            "poster": "LeGloupier"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "Wpcorgan",
+            "comment_id": "723619",
+            "timestamp": "1669041240.0",
+            "content": "C is correct"
+          },
+          {
+            "upvote_count": "4",
+            "comment_id": "713057",
+            "poster": "mabotega",
+            "content": "Selected Answer: C\nC is the correct!\nNLB does not handle HTTP (layer 7) listerns errors only TCP (layer 4) listeners.\nhttps://docs.aws.amazon.com/elasticbeanstalk/latest/dg/environments-cfg-nlb.html",
+            "timestamp": "1667826720.0"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Answer is A\nNLB is ideal for TPC and UDP Traffic and checks operating in layer 4. \nALB- Supports HTTP and HTTPs traffics. Hence the ELB needs to be changed from NLB to ALB.",
+            "timestamp": "1667542140.0",
+            "comment_id": "710929",
+            "poster": "Solarch"
+          },
+          {
+            "content": "Selected Answer: A\nNLB supports HTTP health checks, they are part of the target group and the setting is the same for ALB and NLB HTTP/HTTPS health checks.",
+            "timestamp": "1666278960.0",
+            "comments": [
+              {
+                "content": "\"The company needs to improve the application's availability\"\nAnswer A does not address this. The auto scaling group in answer C does.",
+                "timestamp": "1666797660.0",
+                "comments": [
+                  {
+                    "comments": [
+                      {
+                        "upvote_count": "1",
+                        "timestamp": "1670701980.0",
+                        "content": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/environments-cfg-nlb.html\n\nNote\nUnlike a Classic Load Balancer or an Application Load Balancer, a Network Load Balancer can't have application layer (layer 7) HTTP or HTTPS listeners. It only supports transport layer (layer 4) TCP listeners. HTTP and HTTPS traffic can be routed to your environment over TCP.",
+                        "poster": "wh1t4k3r",
+                        "comment_id": "741212"
+                      }
+                    ],
+                    "poster": "Maharaja",
+                    "comment_id": "709910",
+                    "timestamp": "1667404380.0",
+                    "content": "NLB is already configured with a target group supported by EC2 ASG \"NLB's target group is configured to use an Amazon EC2 Auto Scaling group\". NLB need to be configured to use http health check. Hence A",
+                    "upvote_count": "2"
+                  }
+                ],
+                "poster": "oxfordcommaa",
+                "comment_id": "704805",
+                "upvote_count": "1"
+              },
+              {
+                "content": "A is incorrect. NLB cannot detect http errors. Adding health check only detects the healthiness of the instances, not http errors.",
+                "timestamp": "1669391460.0",
+                "comment_id": "726910",
+                "poster": "Vesperia",
+                "upvote_count": "2"
+              }
+            ],
+            "poster": "Aman54",
+            "comment_id": "700070",
+            "upvote_count": "1"
+          }
+        ],
+        "answer_images": [],
+        "answers_community": [
+          "C (90%)",
+          "10%"
+        ],
+        "question_images": [],
+        "topic": "1",
+        "answer_description": ""
+      },
+      {
+        "id": "u0Js8MJpXuyylLSwE7z9",
+        "topic": "1",
+        "answer_description": "",
+        "question_images": [],
+        "answers_community": [
+          "AC (84%)",
+          "CD (16%)"
+        ],
+        "discussion": [
+          {
+            "content": "Correct answer should be AC",
+            "timestamp": "1722865920.0",
+            "comments": [
+              {
+                "poster": "mestule",
+                "comment_id": "1142808",
+                "timestamp": "1722976800.0",
+                "content": "Agreed. \n\nWhen you add an internal Load Balancer or an Amazon EC2 instance endpoint in AWS Global Accelerator, you enable internet traffic to flow directly to and from the endpoint in Virtual Private Clouds (VPCs) by targeting it in a private subnet. The VPC that contains the load balancer or EC2 instance must have an internet gateway attached to it, to indicate that the VPC accepts internet traffic. However, you don't need public IP addresses on the load balancer or EC2 instance. You also don't need an associated internet gateway route for the subnet.",
+                "upvote_count": "8"
+              }
+            ],
+            "comment_id": "1141248",
+            "poster": "Andy_09",
+            "upvote_count": "10"
+          },
+          {
+            "timestamp": "1723733760.0",
+            "content": "Selected Answer: AC\nGaming + TCP / UDP => always think NLB and global accelerator",
+            "poster": "ogerber",
+            "comment_id": "1151131",
+            "upvote_count": "5"
+          },
+          {
+            "comment_id": "1365835",
+            "comments": [
+              {
+                "content": "client - dns - AWS Global Accelerator - NLB -EC2",
+                "timestamp": "1741256100.0",
+                "comment_id": "1365839",
+                "poster": "yangbo",
+                "upvote_count": "1"
+              }
+            ],
+            "poster": "yangbo",
+            "timestamp": "1741255800.0",
+            "content": "Selected Answer: CD\nA is wrong . AWS Global Accelerator cannot directly connect to Internal Network Load Balancers (NLBs). It can only connect to Internet-facing NLBs or Application Load Balancers (ALBs), and cannot connect to Internal NLBs because Internal NLBs are designed to serve traffic within the VPC and are not exposed to the internet.",
+            "upvote_count": "3"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1729862520.0",
+            "content": "Selected Answer: AC\nGaming, TCP&UDP, HA, Low latency >> NLB + AWS Global Accelerator",
+            "poster": "sandordini",
+            "comment_id": "1202012"
+          },
+          {
+            "upvote_count": "2",
+            "content": "Selected Answer: AC\nGlobal Accelerator is a good fit for non-HTTP use cases, such as gaming (UDP), IoT (MQTT), or Voice over IP. NLB + GA for UDP, TCP",
+            "timestamp": "1728841560.0",
+            "comment_id": "1195072",
+            "poster": "waldirlsantos"
+          },
+          {
+            "poster": "Kezuko",
+            "comment_id": "1177198",
+            "timestamp": "1726732620.0",
+            "content": "Selected Answer: AC\nUDP -> NLB and Global Accelerator",
+            "upvote_count": "4"
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "1147817",
+            "poster": "1Alpha1",
+            "content": "Selected Answer: AC\n*AC* - the app is using TCP & UDP",
+            "timestamp": "1723429320.0"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1723304520.0",
+            "content": "For global user where TCP and UDP protocols are used and HA with minimum latency is needed.... Global Accelerator with NLB is the solution combination .",
+            "poster": "jaswantn",
+            "comment_id": "1146549"
+          }
+        ],
+        "answer_images": [],
+        "choices": {
+          "D": "Configure Amazon Route 53 to use a geolocation routing policy to distribute the traffic.",
+          "E": "Configure Amazon CloudFront to handle the traffic and route requests to the application in each Region",
+          "A": "Create internal Network Load Balancers in front of the application in each Region.",
+          "C": "Create an AWS Global Accelerator accelerator to route traffic to the load balancers in each Region.",
+          "B": "Create external Application Load Balancers in front of the application in each Region."
+        },
+        "isMC": true,
+        "answer": "AC",
+        "exam_id": 32,
+        "timestamp": "2024-02-05 16:52:00",
+        "url": "https://www.examtopics.com/discussions/amazon/view/132863-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer_ET": "AC",
+        "question_id": 689,
+        "unix_timestamp": 1707148320,
+        "question_text": "A gaming company wants to launch a new internet-facing application in multiple AWS Regions. The application will use the TCP and UDP protocols for communication. The company needs to provide high availability and minimum latency for global users.\n\nWhich combination of actions should a solutions architect take to meet these requirements? (Choose two.)"
+      },
+      {
+        "id": "qgeX7ojQdd9kN8CTUoNM",
+        "discussion": [
+          {
+            "upvote_count": "7",
+            "comment_id": "1141254",
+            "poster": "Andy_09",
+            "content": "C is the correct answer",
+            "timestamp": "1707148860.0"
+          },
+          {
+            "timestamp": "1719825780.0",
+            "content": "Selected Answer: C\nAnswerC",
+            "poster": "Scheldon",
+            "comment_id": "1240073",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "NSA_Poker",
+            "comment_id": "1228648",
+            "timestamp": "1718137920.0",
+            "content": "Selected Answer: C\n(A & D) are incorrect.\nAWS WAF Web ACL - contain WAF rules that define how to inspect web requests and what to do when a web request matches the inspection criteria.\nWe don't have the inspection criteria necessary to use WAF Web ACL effectively bc DDoS attacks are originating from random IP addresses. \nThe AWS DDoS Response Team can respond to the randomness. \n\n(B) is incorrect. \nAmazon Inspector - a service that analyzes your EC2 instances to identify potential security and configuration issues. \nInspector is not good at dealing with an actual DDOS attack like AWS Shield Advanced."
+          },
+          {
+            "upvote_count": "2",
+            "content": "Selected Answer: C\nDDoS = AWS Shield",
+            "timestamp": "1714053840.0",
+            "comment_id": "1202042",
+            "poster": "sandordini"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nC is the correct answer, AWS Shield Advanced.",
+            "timestamp": "1711974120.0",
+            "comment_id": "1187408",
+            "poster": "Mikado211"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1165138",
+            "poster": "asdfcdsxdfc",
+            "content": "Selected Answer: C\nC looks correct",
+            "timestamp": "1709505120.0"
+          },
+          {
+            "content": "C is the correct answer.\nAmazon Inspector is an automated vulnerability management service whereas AWS Shield Advanced is a managed service that helps you protect your application against external threats, like DDoS attacks, volumetric bots, and vulnerability exploitation attempts. For higher levels of protection against attacks.",
+            "timestamp": "1708527900.0",
+            "comment_id": "1155620",
+            "poster": "Naveena_Devanga",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1707738300.0",
+            "content": "Selected Answer: C\nC is the correct answer",
+            "poster": "Darshan07",
+            "comment_id": "1148052",
+            "upvote_count": "1"
+          }
+        ],
+        "answer_images": [],
+        "question_images": [],
+        "answers_community": [
+          "C (100%)"
+        ],
+        "answer_description": "",
+        "topic": "1",
+        "question_text": "A city has deployed a web application running on Amazon EC2 instances behind an Application Load Balancer (ALB). The application's users have reported sporadic performance, which appears to be related to DDoS attacks originating from random IP addresses. The city needs a solution that requires minimal configuration changes and provides an audit trail for the DDoS sources.\n\nWhich solution meets these requirements?",
+        "answer_ET": "C",
+        "unix_timestamp": 1707148860,
+        "question_id": 690,
+        "url": "https://www.examtopics.com/discussions/amazon/view/132865-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "choices": {
+          "D": "Create an Amazon CloudFront distribution for the application, and set the ALB as the origin. Enable an AWS WAF web ACL on the distribution, and configure rules to block traffic from unknown sources",
+          "C": "Subscribe to AWS Shield Advanced. Engage the AWS DDoS Response Team (DRT) to integrate mitigating controls into the service.",
+          "B": "Subscribe to Amazon Inspector. Engage the AWS DDoS Response Team (DRT) to integrate mitigating controls into the service.",
+          "A": "Enable an AWS WAF web ACL on the ALB, and configure rules to block traffic from unknown sources."
+        },
+        "timestamp": "2024-02-05 17:01:00",
+        "answer": "C",
+        "isMC": true,
+        "exam_id": 32
+      }
+    ],
+    "exam": {
+      "name": "AWS Certified Solutions Architect - Associate SAA-C03",
+      "numberOfQuestions": 1019,
+      "isBeta": false,
+      "isMCOnly": true,
+      "lastUpdated": "06 Aug 2025",
+      "isImplemented": true,
+      "id": 32,
+      "provider": "Amazon"
+    },
+    "currentPage": 138
+  },
+  "__N_SSP": true
+}

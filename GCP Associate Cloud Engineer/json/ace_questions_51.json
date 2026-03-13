@@ -1,0 +1,1630 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "2Vlkkr5UymjanlHMOjMc",
+        "exam_id": 1,
+        "answer_ET": "C",
+        "timestamp": "2020-04-17 18:43:00",
+        "answer": "C",
+        "choices": {
+          "B": "1. Create an IAM entry for each data scientist's user account. 2. Assign the BigQuery dataViewer user role to the group.",
+          "A": "1. Create an IAM entry for each data scientist's user account. 2. Assign the BigQuery jobUser role to the group.",
+          "C": "1. Create a dedicated Google group in Cloud Identity. 2. Add each data scientist's user account to the group. 3. Assign the BigQuery jobUser role to the group.",
+          "D": "1. Create a dedicated Google group in Cloud Identity. 2. Add each data scientist's user account to the group. 3. Assign the BigQuery dataViewer user role to the group."
+        },
+        "discussion": [
+          {
+            "comment_id": "82959",
+            "upvote_count": "102",
+            "timestamp": "1588498440.0",
+            "poster": "Gini",
+            "content": "C is correct because dataViewer does not allow user to perform queries. jobUser can.",
+            "comments": [
+              {
+                "content": "The dataViewer role gives permissions to run read-only queries, and that’s all data scientists will need so D is correct\nC will work but update and delete permissions are not required here.",
+                "timestamp": "1710769320.0",
+                "upvote_count": "2",
+                "comment_id": "1176538",
+                "poster": "mandeeplamba"
+              },
+              {
+                "comments": [
+                  {
+                    "content": "incorrect",
+                    "timestamp": "1608373380.0",
+                    "comment_id": "247889",
+                    "upvote_count": "2",
+                    "poster": "nightflyer"
+                  },
+                  {
+                    "content": "no it does not. \nBigQuery Job User Provides permissions to run jobs, including queries, within the project.",
+                    "timestamp": "1608564780.0",
+                    "upvote_count": "2",
+                    "comment_id": "249447",
+                    "poster": "Dips_"
+                  },
+                  {
+                    "content": "it can not. go through the below documentation:\nhttps://cloud.google.com/iam/docs/understanding-roles#predefined_roles",
+                    "comments": [
+                      {
+                        "content": "I checked this. This is what it says about BigQuery Data Viewer:\nWhen applied to a dataset, this role provides permissions to list all of the resources in the dataset (such as tables, views, snapshots, models, and routines) and to read their data and metadata with applicable APIs \"and in queries\". \nIt explicitly says \"permission to read data in queries\"\nAlso notice that jobUser will give unnecessary permissions (at project level) to a group of data scientists that frequently change.",
+                        "timestamp": "1715930160.0",
+                        "upvote_count": "2",
+                        "comment_id": "1212736",
+                        "poster": "Nikki2424"
+                      }
+                    ],
+                    "comment_id": "523847",
+                    "upvote_count": "5",
+                    "timestamp": "1642205160.0",
+                    "poster": "Rajesh_Arya"
+                  }
+                ],
+                "content": "dataviewer can perform queries as well. D is correct",
+                "poster": "rbrto",
+                "timestamp": "1588633080.0",
+                "upvote_count": "6",
+                "comment_id": "83846"
+              }
+            ]
+          },
+          {
+            "timestamp": "1588796100.0",
+            "upvote_count": "46",
+            "comment_id": "84714",
+            "poster": "zukko78",
+            "content": "C is correct, doc's said: When applied to a dataset, dataViewer provides permissions to:\n\nRead the dataset's metadata and to list tables in the dataset.\nRead data and metadata from the dataset's tables.\nWhen applied at the project or organization level, this role can also enumerate all datasets in the project. Additional roles, however, are necessary to allow the running of jobs.",
+            "comments": [
+              {
+                "content": "listen to this guy, he's right",
+                "poster": "spudleymcdudley",
+                "timestamp": "1593679860.0",
+                "upvote_count": "3",
+                "comment_id": "124826"
+              },
+              {
+                "content": "according to the principle of least priviledge that Google instills on it's IAM offerings, answer c would be correct!",
+                "upvote_count": "1",
+                "comment_id": "627874",
+                "timestamp": "1657108260.0",
+                "poster": "dartharlington"
+              },
+              {
+                "poster": "spudleymcdudley",
+                "timestamp": "1593679800.0",
+                "comment_id": "124824",
+                "upvote_count": "7",
+                "content": "Ref 'D' data viewer = When applied at the project or organization level, this role can also enumerate all datasets in the project. Additional roles, however, are necessary to allow the running of jobs."
+              }
+            ]
+          },
+          {
+            "timestamp": "1737001260.0",
+            "upvote_count": "1",
+            "comment_id": "1341368",
+            "poster": "Hanu17",
+            "content": "Selected Answer: C\nThe dataViewer role is primarily for users who need read-only access to datasets but does not grant permission to run queries"
+          },
+          {
+            "content": "C is correct!\n\nReference: https://cloud.google.com/bigquery/docs/access-control",
+            "poster": "psyll0n",
+            "timestamp": "1731405240.0",
+            "upvote_count": "1",
+            "comment_id": "1310509"
+          },
+          {
+            "content": "Viewer has these access :- \nbigquery.tables.export\nbigquery.tables.get\nbigquery.tables.getData , which are sufficient to read the data , \n\nhttps://cloud.google.com/bigquery/docs/access-control#:~:text=BigQuery%20Data%20Viewer&text=models%20or%20routines.-,When%20applied%20to%20a%20dataset%2C%20this%20role%20provides%20permissions%20to,applicable%20APIs%20and%20in%20queries.",
+            "poster": "imazy",
+            "comment_id": "1308095",
+            "upvote_count": "1",
+            "timestamp": "1730920860.0"
+          },
+          {
+            "content": "Selected Answer: C\nThe Google-recommended practice for managing permissions in Google Cloud Platform (GCP) is to use IAM (Identity and Access Management) roles and groups for better organization and control.\n\nOption C aligns with this best practice:\n\nC. 1. Create a dedicated Google group in Cloud Identity. 2. Add each data scientist's user account to the group. 3. Assign the BigQuery jobUser role to the group.\n\nThis approach allows for central management of permissions by adding and removing users from the Google group as needed, rather than individually managing permissions for each user. The jobUser role provides the necessary permissions for running queries in BigQuery, allowing the data science team to perform their tasks without granting unnecessary permissions.",
+            "upvote_count": "1",
+            "comment_id": "1194252",
+            "timestamp": "1712908740.0",
+            "poster": "DWT33004"
+          },
+          {
+            "content": "Selected Answer: A\nThis is correct",
+            "upvote_count": "1",
+            "comment_id": "1189323",
+            "timestamp": "1712234640.0",
+            "poster": "LSB56757"
+          },
+          {
+            "timestamp": "1710769020.0",
+            "upvote_count": "2",
+            "comment_id": "1176536",
+            "poster": "mandeeplamba",
+            "content": "Selected Answer: D\nD is correct as dataViewer role in BigQuery provides read-only access to datasets and allows users to run select queries."
+          },
+          {
+            "content": "Selected Answer: C\nThe correct answer is C.\n\nAssign the BigQuery jobUser role to individual user accounts, which can be complicated to manage as teams change frequently.\nThe BigQuery dataViewer role only allows viewing data in BigQuery data sets and tables, but does not grant permission to run queries or create jobs.",
+            "upvote_count": "1",
+            "comment_id": "1174825",
+            "timestamp": "1710574740.0",
+            "poster": "XNap"
+          },
+          {
+            "content": "Per documentation:\njobUser: \"Provides permissions to run jobs, including queries, within the project.\"\n\ndataViewer can only \"view\" data, but can't run queries:\nhttps://cloud.google.com/bigquery/docs/access-control#bigquery.dataViewer",
+            "comment_id": "1153375",
+            "upvote_count": "2",
+            "timestamp": "1708269600.0",
+            "poster": "shmoeee"
+          },
+          {
+            "content": "Answer is D. \ndataViewer Role: The dataViewer role in BigQuery provides read-only access to datasets. It allows users to run queries on the datasets but does not grant permissions to modify or delete data. This is generally appropriate for data scientists who need to analyze data but not make structural changes to datasets.\n\nThis approach follows the principle of least privilege by granting the minimum necessary permissions for the data science team to perform their tasks without exposing unnecessary capabilities.\n\nOption C could also work, but using the dataViewer role is generally more appropriate for users who only need to query data without making structural changes to datasets.",
+            "poster": "PrivateHulk",
+            "upvote_count": "4",
+            "comment_id": "1144776",
+            "timestamp": "1707414420.0"
+          },
+          {
+            "poster": "thewalker",
+            "timestamp": "1700702640.0",
+            "upvote_count": "3",
+            "comment_id": "1077962",
+            "content": "Selected Answer: C\nC\nAs per the documentation, jobuser is required for querying: \nhttps://cloud.google.com/bigquery/docs/access-control#bigquery.dataViewer\nhttps://cloud.google.com/bigquery/docs/access-control#bigquery.jobUser"
+          },
+          {
+            "poster": "gsmasad",
+            "timestamp": "1698834360.0",
+            "upvote_count": "1",
+            "comment_id": "1059577",
+            "content": "Selected Answer: C\nC is correct because dataViewer does not allow user to perform queries. jobUser can"
+          },
+          {
+            "timestamp": "1693627560.0",
+            "upvote_count": "2",
+            "comment_id": "996541",
+            "poster": "Captain1212",
+            "content": "Selected Answer: C\nC is the corrcect answer as per the , google recommended practise add them into the group then assign the role"
+          },
+          {
+            "content": "C is correct.",
+            "timestamp": "1693540740.0",
+            "upvote_count": "1",
+            "comment_id": "995639",
+            "poster": "Ram65453"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "990453",
+            "timestamp": "1693011300.0",
+            "poster": "Neha_Pallavi",
+            "content": "UPDATES and INSERTS are queries and can not be performed with dataviewer. So C is correct Answer"
+          },
+          {
+            "timestamp": "1691130120.0",
+            "comment_id": "971721",
+            "upvote_count": "1",
+            "poster": "Nxt_007",
+            "content": "Selected Answer: C\nC is correct\nD is incorrect as the dataViewer role provides more access than needed for just performing queries. This role allows users to view data in datasets and tables, which might not be necessary or appropriate for your data science team."
+          }
+        ],
+        "question_text": "Your company has a Google Cloud Platform project that uses BigQuery for data warehousing. Your data science team changes frequently and has few members.\nYou need to allow members of this team to perform queries. You want to follow Google-recommended practices. What should you do?",
+        "url": "https://www.examtopics.com/discussions/google/view/18612-exam-associate-cloud-engineer-topic-1-question-52-discussion/",
+        "topic": "1",
+        "answers_community": [
+          "C (76%)",
+          "D (23%)",
+          "1%"
+        ],
+        "unix_timestamp": 1587141780,
+        "answer_images": [],
+        "answer_description": "",
+        "question_images": [],
+        "question_id": 251,
+        "isMC": true
+      },
+      {
+        "id": "kHNVjDARP7j72NF9vyLq",
+        "unix_timestamp": 1615519140,
+        "answers_community": [
+          "B (100%)"
+        ],
+        "topic": "1",
+        "url": "https://www.examtopics.com/discussions/google/view/46621-exam-associate-cloud-engineer-topic-1-question-53-discussion/",
+        "question_text": "Your company has a 3-tier solution running on Compute Engine. The configuration of the current infrastructure is shown below.\n//IMG//\n\nEach tier has a service account that is associated with all instances within it. You need to enable communication on TCP port 8080 between tiers as follows:\n* Instances in tier #1 must communicate with tier #2.\n* Instances in tier #2 must communicate with tier #3.\nWhat should you do?",
+        "discussion": [
+          {
+            "comment_id": "568818",
+            "upvote_count": "99",
+            "timestamp": "1663303680.0",
+            "poster": "obeythefist",
+            "content": "This question is designed to waste your time during the exam by making you read all those long answers. Remember that part of exam technique is not about knowing the product at all, but understanding multiple choice questions. \n\nFor example when two answers are very similar to each other, this can increase the likelihood that the correct answer is one of those two.\n\nIn this case it's an easy process of elimination as all answers are similar, we just need to filter out the wrong ones (and whacking the wrong answer in an exam is sometimes the best way to find the right one). \n\nTwo answers mention port 8080, and two mention all ports. Obviously we just need port 8080, so we can immediately eliminate those two questions that want all ports open. That gives us a 50/50 chance of getting this question right. \n\nOf the remaining answers, one says \"ingress\" and the other \"egress\". We know that by default egress is permitted and ingress is not, so that makes \"b\" the only surviving choice.",
+            "comments": [
+              {
+                "content": "obeythefist broke it down EXACTLY how I did it before viewing discussion. This exam is starting to seem easier and easier :)",
+                "timestamp": "1723987440.0",
+                "upvote_count": "3",
+                "comment_id": "1153377",
+                "poster": "shmoeee"
+              },
+              {
+                "content": "obeythefist would 100% survive an apocalypse",
+                "timestamp": "1714925880.0",
+                "upvote_count": "4",
+                "comment_id": "1063170",
+                "poster": "nmnm22"
+              },
+              {
+                "timestamp": "1695133680.0",
+                "comment_id": "843944",
+                "upvote_count": "4",
+                "poster": "kenrichy",
+                "content": "Hi Obey, many thanks for the exam tricks"
+              }
+            ]
+          },
+          {
+            "timestamp": "1634001660.0",
+            "comment_id": "333627",
+            "upvote_count": "27",
+            "poster": "kopper2019",
+            "content": "if you see closely, port 8080 and service account is required so B is the answer without reading all answers",
+            "comments": [
+              {
+                "content": "Love they way you think, drill down to the important details.",
+                "timestamp": "1658850780.0",
+                "comment_id": "533123",
+                "upvote_count": "4",
+                "poster": "GCPjunkie"
+              }
+            ]
+          },
+          {
+            "content": "Selected Answer: B\nb is the correct answer",
+            "timestamp": "1709359680.0",
+            "upvote_count": "1",
+            "comment_id": "996543",
+            "poster": "Captain1212"
+          },
+          {
+            "content": "Selected Answer: B\nANSWER B is the correct answer because it creates ingress firewall rules that allow communication between the instances in the different tiers on TCP port 8080, based on their associated service accounts. The first rule allows traffic from instances in Tier#1 with the Tier#1 service account to instances in Tier#2 with the Tier#2 service account. The second rule allows traffic from instances in Tier#2 with the Tier#2 service account to instances in Tier#3 with the Tier#3 service account. This ensures that only the appropriate instances can communicate with each other.",
+            "comments": [
+              {
+                "poster": "Buruguduystunstugudunstuy",
+                "upvote_count": "4",
+                "comment_id": "814842",
+                "timestamp": "1692501240.0",
+                "content": "ANSWER A is incorrect because it creates ingress firewall rules to allow communication between instances based on the IP ranges of their respective subnets. However, this doesn't guarantee that only instances in the desired tiers will be able to communicate with each other. Other instances outside the desired tiers that happen to be in the same subnet ranges will also be able to communicate.\n\nANSWER C is incorrect because it also allows all protocols for communication between instances in the desired tiers. This may not be desirable from a security standpoint, as it can potentially allow for unauthorized access or communication between instances.\n\nANSWER D is incorrect because it creates egress firewall rules instead of ingress rules. Egress rules control outbound traffic from instances, whereas ingress rules control inbound traffic. In this case, we need to control inbound traffic to allow communication between tiers on TCP port 8080."
+              }
+            ],
+            "timestamp": "1692501240.0",
+            "upvote_count": "1",
+            "comment_id": "814840",
+            "poster": "Buruguduystunstugudunstuy"
+          },
+          {
+            "comment_id": "736820",
+            "upvote_count": "1",
+            "timestamp": "1686049080.0",
+            "poster": "cslince",
+            "content": "Selected Answer: B\nB is the correct answer"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "703114",
+            "timestamp": "1682346480.0",
+            "poster": "leogor",
+            "content": "Selected Answer: B\nB is correct obviously"
+          },
+          {
+            "comment_id": "640817",
+            "upvote_count": "1",
+            "timestamp": "1675285740.0",
+            "poster": "abirroy",
+            "content": "Selected Answer: B\nB is the correct answer"
+          },
+          {
+            "content": "B is right, We need to open firewall rules to allow port 8080 and It shouldn't be wide open... like /24 network.",
+            "poster": "AzureDP900",
+            "comment_id": "621055",
+            "upvote_count": "2",
+            "timestamp": "1671814680.0"
+          },
+          {
+            "poster": "haroldbenites",
+            "timestamp": "1669967760.0",
+            "upvote_count": "1",
+            "comment_id": "610459",
+            "content": "go for B"
+          },
+          {
+            "content": "Selected Answer: B\nB is correct",
+            "poster": "Jerickson",
+            "timestamp": "1659268080.0",
+            "comment_id": "537118",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "482233",
+            "upvote_count": "1",
+            "timestamp": "1653008520.0",
+            "poster": "vishnukumartr",
+            "content": "B. 1. Create an ingress firewall rule with the following settings: ג€¢ Targets: all instances with tier #2 service account ג€¢ Source filter: all instances with tier #1 service account ג€¢ Protocols: allow TCP:8080 2. Create an ingress firewall rule with the following settings: ג€¢ Targets: all instances with tier #3 service account ג€¢ Source filter: all instances with tier #2 service account ג€¢ Protocols: allow TCP: 8080"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "481223",
+            "timestamp": "1652910660.0",
+            "poster": "Jaira1256",
+            "content": "Ans - B"
+          },
+          {
+            "timestamp": "1639960320.0",
+            "comment_id": "385820",
+            "upvote_count": "10",
+            "poster": "sunilw",
+            "content": "B is correct"
+          },
+          {
+            "poster": "vmart",
+            "comment_id": "378905",
+            "upvote_count": "2",
+            "timestamp": "1639135140.0",
+            "content": "B is correct"
+          },
+          {
+            "timestamp": "1637934540.0",
+            "upvote_count": "4",
+            "comment_id": "367098",
+            "poster": "shankyomre01",
+            "content": "B is correct"
+          },
+          {
+            "content": "B is correct",
+            "comment_id": "355295",
+            "upvote_count": "3",
+            "timestamp": "1636702980.0",
+            "poster": "mcaromit"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "318742",
+            "timestamp": "1632448500.0",
+            "poster": "yuvi69",
+            "content": "Correct answer is B"
+          },
+          {
+            "poster": "sumanshu",
+            "upvote_count": "1",
+            "comment_id": "311990",
+            "timestamp": "1631758200.0",
+            "comments": [
+              {
+                "content": "Option D is egress - So eliminated",
+                "upvote_count": "1",
+                "comment_id": "311992",
+                "timestamp": "1631758200.0",
+                "poster": "sumanshu"
+              }
+            ],
+            "content": "Vote for 'B'"
+          },
+          {
+            "content": "B is correct.",
+            "timestamp": "1631409540.0",
+            "upvote_count": "4",
+            "comment_id": "308536",
+            "poster": "The_Bro"
+          }
+        ],
+        "choices": {
+          "C": "1. Create an ingress firewall rule with the following settings: ג€¢ Targets: all instances with tier #2 service account ג€¢ Source filter: all instances with tier #1 service account ג€¢ Protocols: allow all 2. Create an ingress firewall rule with the following settings: ג€¢ Targets: all instances with tier #3 service account ג€¢ Source filter: all instances with tier #2 service account ג€¢ Protocols: allow all",
+          "D": "1. Create an egress firewall rule with the following settings: ג€¢ Targets: all instances ג€¢ Source filter: IP ranges (with the range set to 10.0.2.0/24) ג€¢ Protocols: allow TCP: 8080 2. Create an egress firewall rule with the following settings: ג€¢ Targets: all instances ג€¢ Source filter: IP ranges (with the range set to 10.0.1.0/24) ג€¢ Protocols: allow TCP: 8080",
+          "B": "1. Create an ingress firewall rule with the following settings: ג€¢ Targets: all instances with tier #2 service account ג€¢ Source filter: all instances with tier #1 service account ג€¢ Protocols: allow TCP:8080 2. Create an ingress firewall rule with the following settings: ג€¢ Targets: all instances with tier #3 service account ג€¢ Source filter: all instances with tier #2 service account ג€¢ Protocols: allow TCP: 8080",
+          "A": "1. Create an ingress firewall rule with the following settings: ג€¢ Targets: all instances ג€¢ Source filter: IP ranges (with the range set to 10.0.2.0/24) ג€¢ Protocols: allow all 2. Create an ingress firewall rule with the following settings: ג€¢ Targets: all instances ג€¢ Source filter: IP ranges (with the range set to 10.0.1.0/24) ג€¢ Protocols: allow all"
+        },
+        "exam_id": 1,
+        "answer_ET": "B",
+        "timestamp": "2021-03-12 04:19:00",
+        "answer": "B",
+        "isMC": true,
+        "question_id": 252,
+        "question_images": [
+          "https://www.examtopics.com/assets/media/exam-media/04338/0002700001.png"
+        ],
+        "answer_description": "",
+        "answer_images": []
+      },
+      {
+        "id": "pw3mMR0eYDDBfQxJE7wU",
+        "answer_images": [],
+        "question_images": [],
+        "answer_description": "",
+        "question_id": 253,
+        "isMC": true,
+        "choices": {
+          "C": "1. Create a subnetwork in the same VPC, in europe-west1. 2. Use Cloud VPN to connect the two subnetworks. 3. Create the new instance in the new subnetwork and use the first instance's private address as the endpoint.",
+          "D": "1. Create a VPC and a subnetwork in europe-west1. 2. Peer the 2 VPCs. 3. Create the new instance in the new subnetwork and use the first instance's private address as the endpoint.",
+          "B": "1. Create a VPC and a subnetwork in europe-west1. 2. Expose the application with an internal load balancer. 3. Create the new instance in the new subnetwork and use the load balancer's address as the endpoint.",
+          "A": "1. Create a subnetwork in the same VPC, in europe-west1. 2. Create the new instance in the new subnetwork and use the first instance's private address as the endpoint."
+        },
+        "discussion": [
+          {
+            "content": "Selected Answer: A\nJUST PASS THE EXAM THIS MORING , THIS ONE IS THERE AND I CHOOSE A",
+            "poster": "LaxmanTiwari",
+            "upvote_count": "49",
+            "comment_id": "611261",
+            "timestamp": "1670113320.0"
+          },
+          {
+            "poster": "Agents89",
+            "timestamp": "1602953220.0",
+            "comment_id": "75810",
+            "upvote_count": "41",
+            "content": "A is correct"
+          },
+          {
+            "content": "I read that we cannot span VPC in more than one region so how can we use same VPC subnet in different region?\nSo how can answer be A?",
+            "comments": [
+              {
+                "content": "Networks (VPCs) with Google are multi-regional by default, so you can have resources anywhere in the world under one VPC and multiple subnets. (probably not the best explanation, but it's true in the end)",
+                "upvote_count": "3",
+                "comment_id": "1145398",
+                "timestamp": "1723194540.0",
+                "poster": "bubidubi"
+              }
+            ],
+            "comment_id": "1129449",
+            "upvote_count": "1",
+            "timestamp": "1721725620.0",
+            "poster": "Raghav2001"
+          },
+          {
+            "comment_id": "916067",
+            "upvote_count": "1",
+            "timestamp": "1701859920.0",
+            "poster": "Backlander",
+            "content": "A-team FTW!"
+          },
+          {
+            "poster": "miroslav_radulovic",
+            "comment_id": "855639",
+            "upvote_count": "3",
+            "timestamp": "1696071120.0",
+            "comments": [
+              {
+                "content": "VPCs are multi-regional by default, so you can create another subnetwork (which is regional) in another region and that's it. B would require use of an LB which is not required for this simple thing.",
+                "poster": "bubidubi",
+                "comment_id": "1145399",
+                "upvote_count": "1",
+                "timestamp": "1723194660.0"
+              },
+              {
+                "poster": "romulo_rosa",
+                "timestamp": "1697788020.0",
+                "upvote_count": "1",
+                "comment_id": "875376",
+                "comments": [
+                  {
+                    "content": "If you trust ChatGPT damn sure you are gonna fail the exam.",
+                    "upvote_count": "8",
+                    "comment_id": "902378",
+                    "timestamp": "1700467320.0",
+                    "poster": "arnika98"
+                  }
+                ],
+                "content": "GPT also told me B is correct. If asked \"in gcp, can instances in the same vpc but in different subnets communicate using internal ip in different regions?\" chatGPT answers \"Yes, instances in the same VPC but in different subnets can communicate using internal IP even if they are in different regions. As long as the VPC network is set up properly, the instances can communicate with each other using their internal IP addresses, regardless of the region. However, it's important to note that traffic between regions will incur additional network egress charges, so it's important to consider the cost implications when designing your network architecture.\"\nSo I think the correct answer would still be A."
+              }
+            ],
+            "content": "B. 1. Create a VPC and a subnetwork in europe-west1. 2. Expose the application with an internal load balancer. 3. Create the new instance in the new subnetwork and use the load balancer's address as the endpoint.\n\nThis option follows Google-recommended practices by creating a new VPC and subnetwork in the region where the new instance will be deployed. The application is exposed using an internal load balancer, which allows the new instance to access the application using the load balancer's private IP address as the endpoint. This approach provides a secure and scalable way to connect instances across regions. Option A is incorrect because it creates a new subnetwork in the same VPC, which may cause issues with network latency and scalability. Option C is incorrect because it uses Cloud VPN, which is typically used for connecting on-premises networks to GCP, and may not be the most efficient option for connecting instances within GCP. Option D is incorrect because it peers two VPCs, which may not be the most efficient option for connecting instances within the same project.\n\nthis is what GPT said, does it make sense?"
+          },
+          {
+            "comment_id": "814846",
+            "upvote_count": "11",
+            "timestamp": "1692502080.0",
+            "poster": "Buruguduystunstugudunstuy",
+            "content": "Selected Answer: A\nANSWER A is the correct answer because it follows Google's recommended practices of using a single VPC per project and creating a new subnetwork in the same VPC in the europe-west1 region. This allows the new instance to communicate with the existing instance using its private IP address as the endpoint.",
+            "comments": [
+              {
+                "poster": "Buruguduystunstugudunstuy",
+                "timestamp": "1692502080.0",
+                "comment_id": "814847",
+                "upvote_count": "6",
+                "content": "ANSWER B is incorrect because creating a new VPC and subnetwork in the europe-west1 region is not necessary and goes against Google's recommended practices of using a single VPC per project. Additionally, using an internal load balancer to expose the application is not necessary since the new instance will be in the same project and can communicate directly with the existing instance.\n\nANSWER C is also incorrect because Cloud VPN is used to establish a secure connection between a VPC and an external network, such as an on-premises data center or another cloud provider. It is not designed to enable communication between subnetworks in the same VPC, especially not across different regions.\n\nANSWER D is incorrect because VPC peering only works between VPCs in the same region, so it would not be possible to peer the existing VPC in us-central1 with a new VPC in europe-west1."
+              }
+            ]
+          },
+          {
+            "content": "Answer A is correct.",
+            "poster": "Ary_Almeida_Junior",
+            "timestamp": "1688126160.0",
+            "comment_id": "762672",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "cslince",
+            "timestamp": "1686059880.0",
+            "comment_id": "736963",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nA is correct"
+          },
+          {
+            "content": "Selected Answer: A\nA is correct",
+            "poster": "leogor",
+            "comment_id": "703119",
+            "upvote_count": "1",
+            "timestamp": "1682346780.0"
+          },
+          {
+            "comments": [
+              {
+                "timestamp": "1680577260.0",
+                "comment_id": "685889",
+                "upvote_count": "2",
+                "poster": "Leutenant_Ololo",
+                "content": "A is correct. VPC allows you to spawn multiple subnets in different zones. Routing is handled automatically (because Routers are created automatically).\n\n\"use the first instance's private address as the endpoint\" means that this new instance will be accessing the app via first intance's private IP (so there should be some routing rules created). Question says: \"This new instance needs access to the application.\" .."
+              }
+            ],
+            "content": "if A is correct can someone explain what \"use the first instance's private address as the endpoint\" means? Does it mean to use IP from previous subnet? or does it mean use first IP from new subnet?",
+            "poster": "gcpBeginner",
+            "timestamp": "1679880120.0",
+            "comment_id": "680291",
+            "upvote_count": "2"
+          },
+          {
+            "poster": "Cornholio_LMC",
+            "upvote_count": "1",
+            "comment_id": "677980",
+            "timestamp": "1679682060.0",
+            "content": "had this question today"
+          },
+          {
+            "content": "Go for A",
+            "poster": "haroldbenites",
+            "comment_id": "610463",
+            "upvote_count": "2",
+            "timestamp": "1669968720.0"
+          },
+          {
+            "poster": "Bableves",
+            "timestamp": "1665300240.0",
+            "comment_id": "583183",
+            "upvote_count": "1",
+            "comments": [
+              {
+                "timestamp": "1680577440.0",
+                "comment_id": "685892",
+                "upvote_count": "3",
+                "poster": "Leutenant_Ololo",
+                "content": "I mean guys you are not good at networking <-- but we are glad you are profficient with it :-D \n\nRouting between subnets in GCP is not the same as in \"regular\" networking. \nhttps://cloud.google.com/vpc/docs/routes#subnet-routes : \"When you add a subnet, Google Cloud creates a corresponding subnet route for the subnet's primary IP address range.\" RTFM.."
+              },
+              {
+                "content": "In GCP, VPC's are global - and subnets across different regions can be accessed using private IP's (no VPN setup required).",
+                "comments": [
+                  {
+                    "content": "There is no need of setting VPN as you mentioned. AWS is different ..",
+                    "upvote_count": "4",
+                    "comment_id": "621071",
+                    "timestamp": "1671817020.0",
+                    "poster": "AzureDP900"
+                  }
+                ],
+                "comment_id": "590242",
+                "upvote_count": "20",
+                "timestamp": "1666472160.0",
+                "poster": "JelloMan"
+              }
+            ],
+            "content": "A cannot be good, I mean guys you are not good at networking, if you have two different subnets, you cannot use an IP from the other subnet, just randomly, you have to \"give acess\" which means you have to connect to the two subnets somehow, it would be better with rouing, but VPN does the job...\nhttps://cloud.google.com/network-connectivity/docs/vpn/concepts/overview\nCloud VPN securely connects your peer network to your Virtual Private Cloud (VPC) network through an IPsec VPN connection. Traffic traveling between the two networks is encrypted by one VPN gateway and then decrypted by the other VPN gateway. This action protects your data as it travels over the internet. You can also connect two instances of Cloud VPN to each other."
+          },
+          {
+            "poster": "Vidyaji",
+            "timestamp": "1654514280.0",
+            "comment_id": "495148",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nA is perfect"
+          },
+          {
+            "content": "A. 1. Create a subnetwork in the same VPC, in europe-west1. 2. Create the new instance in the new subnetwork and use the first instance's private address as the endpoint.",
+            "upvote_count": "2",
+            "comment_id": "482234",
+            "timestamp": "1653008760.0",
+            "poster": "vishnukumartr"
+          },
+          {
+            "content": "Ans - A",
+            "poster": "Jaira1256",
+            "upvote_count": "2",
+            "comment_id": "481224",
+            "timestamp": "1652910780.0"
+          },
+          {
+            "comments": [
+              {
+                "poster": "piyu1515",
+                "timestamp": "1669195500.0",
+                "comment_id": "605891",
+                "upvote_count": "4",
+                "content": "VPC ARE GLOBA,SUBNETS ARE REGIONAL"
+              },
+              {
+                "content": "subnets are regional!",
+                "upvote_count": "1",
+                "comment_id": "604901",
+                "timestamp": "1669043280.0",
+                "poster": "akshaychavan7"
+              }
+            ],
+            "content": "Subnets are global. A is correct",
+            "poster": "Deeska",
+            "upvote_count": "3",
+            "comment_id": "465262",
+            "timestamp": "1650471060.0"
+          },
+          {
+            "content": "A is the correct option",
+            "poster": "vmart",
+            "timestamp": "1639135380.0",
+            "comment_id": "378909",
+            "upvote_count": "3"
+          },
+          {
+            "comments": [
+              {
+                "poster": "Finger41",
+                "comment_id": "372291",
+                "upvote_count": "8",
+                "timestamp": "1638416580.0",
+                "content": "Cloud VPN is used when connecting on-premise infrastrucutre to the cloud. In this case creating a new subnet in a new region, and using the internal IP to communicate is sufficient enough to fulfillthe requirements."
+              },
+              {
+                "timestamp": "1638353400.0",
+                "upvote_count": "5",
+                "comment_id": "371686",
+                "poster": "sanhoo",
+                "content": "cloud VPN is not to connect two subnets in same VPN. It is usually to connect on-premises computer to cloud. we just need a separate subnet because of a separate region . The subnet can stay in same VPC that we they can talk to each other with private IP. Hence A is correct."
+              }
+            ],
+            "content": "Could someone please explain if C can be an option as well.",
+            "poster": "AD_0525",
+            "timestamp": "1637947020.0",
+            "comment_id": "367251",
+            "upvote_count": "2"
+          },
+          {
+            "content": "A is correct",
+            "poster": "arsh1916",
+            "timestamp": "1637421180.0",
+            "comment_id": "362183",
+            "upvote_count": "1"
+          },
+          {
+            "content": "A is the correct option",
+            "poster": "mcaromit",
+            "timestamp": "1636703280.0",
+            "upvote_count": "1",
+            "comment_id": "355297"
+          },
+          {
+            "content": "A is correct",
+            "poster": "EABDAJA",
+            "upvote_count": "1",
+            "comment_id": "306998",
+            "timestamp": "1631252820.0"
+          },
+          {
+            "content": "why not option D? Someone explain please",
+            "comments": [
+              {
+                "comment_id": "333633",
+                "upvote_count": "1",
+                "timestamp": "1634001960.0",
+                "poster": "kopper2019",
+                "content": "no need to create another VPC, just another subnet in another region in the same VPC they will communicate transparently"
+              },
+              {
+                "timestamp": "1631758440.0",
+                "comment_id": "311994",
+                "upvote_count": "3",
+                "poster": "sumanshu",
+                "content": "Why you want to create a separate NETWORK (VPC) , when we can do connection by creating a separate subnet inside the same VPC..And when in same VPC, resources can access each other using internal IP adress"
+              }
+            ],
+            "timestamp": "1630790640.0",
+            "upvote_count": "2",
+            "comment_id": "303686",
+            "poster": "padma29"
+          },
+          {
+            "poster": "nliaustemac",
+            "upvote_count": "1",
+            "comment_id": "298940",
+            "timestamp": "1629881400.0",
+            "content": "A. is the correct answer:\n1. Create a subnetwork in the same VPC, in europe-west1. 2. Create the new instance in the new subnetwork and use the first instance's private address as the endpoint."
+          },
+          {
+            "poster": "GCP_Student1",
+            "timestamp": "1629562020.0",
+            "comment_id": "295983",
+            "upvote_count": "1",
+            "content": "A. 1. Create a subnetwork in the same VPC, in europe-west1. 2. Create the new instance in the new subnetwork and use the first instance's private address as the endpoint."
+          },
+          {
+            "content": "Ans: A\nAdding an internal load balancer will increase total cost which isn't even necessary at all.",
+            "poster": "Gohs",
+            "timestamp": "1627919280.0",
+            "comment_id": "282081",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "DucSiu",
+            "timestamp": "1627535880.0",
+            "upvote_count": "2",
+            "comment_id": "279133",
+            "content": "A. 1. Create a subnetwork in the same VPC, in europe-west1. 2. Create the new instance in the new subnetwork and use the first instance's private address as the endpoint."
+          },
+          {
+            "poster": "victory108",
+            "timestamp": "1627025100.0",
+            "upvote_count": "1",
+            "comment_id": "274453",
+            "content": "A - 1. Create a subnetwork in the same VPC, in europe-west1. 2. Create the new instance in the new subnetwork and use the first instance's private address as the endpoint."
+          },
+          {
+            "poster": "Bhagirathi",
+            "comment_id": "247722",
+            "upvote_count": "1",
+            "timestamp": "1624073820.0",
+            "comments": [
+              {
+                "content": "@Bhagirathi\nB is incorrect because:\n- VPC is a global resource and thus, their is no need to create a new VPC. Her subnetworks are regional too.\n- Exposing the application to an internal load balancer will cost more and it is not needed at all.",
+                "timestamp": "1624183560.0",
+                "upvote_count": "3",
+                "comment_id": "248597",
+                "poster": "Wachy"
+              },
+              {
+                "content": "@Bhagirathi\nC is incorrect because:\n- Cloud VPN requires that addresses be reserved for connection thus, you will pay for reserved IP and also the resource been used. VPN is best when performing data transfer between cloud and on prem with 3GBps max. Nothing is happening with on Prem and this, it is not needed.",
+                "poster": "Wachy",
+                "upvote_count": "1",
+                "comment_id": "248600",
+                "timestamp": "1624183740.0"
+              }
+            ],
+            "content": "can you pls explain - why you choose B & C ?"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "236439",
+            "timestamp": "1622977200.0",
+            "poster": "Bhagirathi",
+            "content": "A ? why not B/C .."
+          },
+          {
+            "comment_id": "235735",
+            "upvote_count": "1",
+            "timestamp": "1622892360.0",
+            "poster": "Dineshvon",
+            "content": "A is correct"
+          },
+          {
+            "content": "A. 1. Create a subnetwork in the same VPC, in europe-west1. 2. Create the new instance in the new subnetwork and use the first instance's private address as the endpoint.",
+            "poster": "swatititame",
+            "timestamp": "1621669080.0",
+            "comment_id": "224857",
+            "upvote_count": "1"
+          },
+          {
+            "content": "A. 1. Create a subnetwork in the same VPC, in europe-west1. 2. Create the new instance in the new subnetwork and use the first instance's private address as the endpoint.",
+            "poster": "glam",
+            "upvote_count": "4",
+            "comment_id": "196042",
+            "timestamp": "1617883680.0"
+          },
+          {
+            "upvote_count": "4",
+            "comment_id": "172802",
+            "timestamp": "1614797700.0",
+            "poster": "Ale1973",
+            "content": "Use KIS framework and choose option A.\nKIS (Keep It Simple).",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "comment_id": "215946",
+                "timestamp": "1620558960.0",
+                "poster": "Eshkrkrkr",
+                "content": ", Silly - KISS"
+              }
+            ]
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "166121",
+            "timestamp": "1614277320.0",
+            "poster": "jzh",
+            "content": "The reason that B is not correct because of it uses Cloud VPN, which adds more steps and costs. A can achieve the same result as B and is simpler. So Answer is A."
+          },
+          {
+            "content": "Although the said problem can be solved by OptionA, seems like Option B is more recommended approach",
+            "poster": "yas_cloud",
+            "upvote_count": "2",
+            "comment_id": "163288",
+            "timestamp": "1613966820.0"
+          },
+          {
+            "poster": "SSPC",
+            "timestamp": "1613843880.0",
+            "comment_id": "162337",
+            "upvote_count": "3",
+            "content": "A is correct for me. https://cloud.google.com/compute/docs/instances/create-start-instance"
+          },
+          {
+            "comment_id": "152584",
+            "upvote_count": "1",
+            "timestamp": "1612714140.0",
+            "poster": "Ankits19",
+            "content": "Why not B, as if instance 1 dies due to some reason IP will change and connectivity will be lost. but if we use internal load balancer it will not break the connectivity"
+          }
+        ],
+        "question_text": "You are given a project with a single Virtual Private Cloud (VPC) and a single subnetwork in the us-central1 region. There is a Compute Engine instance hosting an application in this subnetwork. You need to deploy a new instance in the same project in the europe-west1 region. This new instance needs access to the application. You want to follow Google-recommended practices. What should you do?",
+        "exam_id": 1,
+        "answer_ET": "A",
+        "timestamp": "2020-04-17 18:47:00",
+        "answer": "A",
+        "unix_timestamp": 1587142020,
+        "url": "https://www.examtopics.com/discussions/google/view/18614-exam-associate-cloud-engineer-topic-1-question-54-discussion/",
+        "answers_community": [
+          "A (100%)"
+        ],
+        "topic": "1"
+      },
+      {
+        "id": "CDokbBlR1BSZP1SnMDSj",
+        "unix_timestamp": 1588351260,
+        "url": "https://www.examtopics.com/discussions/google/view/19419-exam-associate-cloud-engineer-topic-1-question-55-discussion/",
+        "answers_community": [
+          "A (95%)",
+          "5%"
+        ],
+        "topic": "1",
+        "choices": {
+          "B": "1. Go to the Logs ingestion window in Stackdriver Logging, and disable the log source for the GKE Cluster Operations resource.",
+          "A": "1. Go to the Logs ingestion window in Stackdriver Logging, and disable the log source for the GKE container resource.",
+          "C": "1. Go to the GKE console, and delete existing clusters. 2. Recreate a new cluster. 3. Clear the option to enable legacy Stackdriver Logging.",
+          "D": "1. Go to the GKE console, and delete existing clusters. 2. Recreate a new cluster. 3. Clear the option to enable legacy Stackdriver Monitoring."
+        },
+        "discussion": [
+          {
+            "content": "The question mentioned that \"GKE container emitted a huge number of logs\", in my opinion A is correct.",
+            "poster": "Gini",
+            "timestamp": "1588581660.0",
+            "comment_id": "83507",
+            "upvote_count": "53"
+          },
+          {
+            "content": "I think A is right. \nhttps://cloud.google.com/logging/docs/api/v2/resource-list\n\nGKE Containers have more log than GKE Cluster Operations:\n\n.-GKE Containe:\ncluster_name: An immutable name for the cluster the container is running in.\nnamespace_id: Immutable ID of the cluster namespace the container is running in.\ninstance_id: Immutable ID of the GCE instance the container is running in.\npod_id: Immutable ID of the pod the container is running in.\ncontainer_name: Immutable name of the container.\nzone: The GCE zone in which the instance is running.\n\nVS\n\n.-GKE Cluster Operations\nproject_id: The identifier of the GCP project associated with this resource, such as \"my-project\".\ncluster_name: The name of the GKE Cluster.\nlocation: The location in which the GKE Cluster is running.",
+            "upvote_count": "18",
+            "comment_id": "280748",
+            "timestamp": "1612119180.0",
+            "poster": "JackGlemins"
+          },
+          {
+            "content": "Selected Answer: A\nYour projects incurred more costs than you expected last month. Your research reveals that a development GKE container emitted a huge number of logs, which resulted in higher costs. You want to disable the logs quickly using the minimum number of steps. What should you do?\nA. 1. Go to the Logs ingestion window in Stackdriver Logging, and disable the log source for the GKE container resource.\nB. 1. Go to the Logs ingestion window in Stackdriver Logging, and disable the log source for the GKE Cluster Operations resource.\nC. 1. Go to the GKE console, and delete existing clusters. 2. Recreate a new cluster. 3. Clear the option to enable legacy Stackdriver Logging.\nD. 1. Go to the GKE console, and delete existing clusters. 2. Recreate a new cluster. 3. Clear the option to enable legacy Stackdriver Monitoring.",
+            "poster": "Samii150406",
+            "comment_id": "1279966",
+            "upvote_count": "1",
+            "timestamp": "1725704460.0"
+          },
+          {
+            "poster": "Captain1212",
+            "upvote_count": "3",
+            "comment_id": "996549",
+            "timestamp": "1693628040.0",
+            "content": "Selected Answer: A\nA seems more correct as it also uses the fewes steps also"
+          },
+          {
+            "timestamp": "1680622440.0",
+            "comment_id": "861241",
+            "upvote_count": "9",
+            "poster": "_Sande",
+            "content": "Just as a side note. Stackdriver is now Google Cloud Operations Suite."
+          },
+          {
+            "timestamp": "1676871060.0",
+            "comment_id": "814850",
+            "upvote_count": "8",
+            "poster": "Buruguduystunstugudunstuy",
+            "content": "Selected Answer: A\nThe correct answer is A.\n\nTo disable the logs quickly using the minimum number of steps, you should go to the Logs ingestion window in Stackdriver Logging and disable the log source for the GKE container resource. This will prevent the GKE container from emitting logs, which will in turn reduce the amount of log data generated and lower the costs incurred.\n\nAnswer B is incorrect because disabling the log source for the GKE Cluster Operations resource would not stop the logs emitted by the GKE container, and would not reduce the amount of log data generated.\n\nAnswers C and D are incorrect because deleting and recreating the GKE cluster is not a recommended approach for disabling logs. Additionally, clearing the option to enable legacy Stackdriver Logging or Monitoring would not disable the logs emitted by the GKE container."
+          },
+          {
+            "timestamp": "1670342580.0",
+            "comment_id": "736967",
+            "upvote_count": "1",
+            "poster": "cslince",
+            "content": "Selected Answer: A\nA is correct"
+          },
+          {
+            "poster": "leogor",
+            "upvote_count": "1",
+            "comment_id": "703121",
+            "timestamp": "1666622040.0",
+            "content": "Selected Answer: A\nA can do it with fewest steps"
+          },
+          {
+            "timestamp": "1666354920.0",
+            "upvote_count": "1",
+            "comment_id": "700848",
+            "poster": "Untamables",
+            "content": "Selected Answer: B\nCurrently B is correct. (Stackdriver Logging has been named Cloud Logging.)\nhttps://cloud.google.com/stackdriver/docs/solutions/gke/installing#migrating"
+          },
+          {
+            "timestamp": "1659795240.0",
+            "upvote_count": "1",
+            "comment_id": "643424",
+            "poster": "abirroy",
+            "content": "Selected Answer: A\nGo for A"
+          },
+          {
+            "poster": "AzureDP900",
+            "comment_id": "621085",
+            "upvote_count": "1",
+            "timestamp": "1655999280.0",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "comment_id": "621086",
+                "timestamp": "1655999280.0",
+                "poster": "AzureDP900",
+                "content": "A right"
+              }
+            ],
+            "content": "C,D are straight forward you can eliminate and decide between A & B .. A makes more sense .. logical thinking required to solve it quickly."
+          },
+          {
+            "comments": [
+              {
+                "content": "Beginning with GKE version 1.15.7, you can configure Cloud Operations for GKE to only capture system logs and not collect application logs.\nhttps://cloud.google.com/stackdriver/docs/solutions/gke/managing-logs",
+                "upvote_count": "2",
+                "comment_id": "610472",
+                "timestamp": "1654152840.0",
+                "poster": "haroldbenites"
+              }
+            ],
+            "content": "Go for A",
+            "poster": "haroldbenites",
+            "comment_id": "610465",
+            "upvote_count": "2",
+            "timestamp": "1654150500.0"
+          },
+          {
+            "content": "Selected Answer: A\nA is correct. Target GKE containers since that is what is emitting the most logs",
+            "comment_id": "598324",
+            "upvote_count": "1",
+            "timestamp": "1651956300.0",
+            "poster": "JelloMan"
+          },
+          {
+            "content": "Selected Answer: A\nGo to the Logs ingestion window in Stackdriver Logging, and disable the log source for the GKE container resource.",
+            "poster": "POOJA3808",
+            "timestamp": "1647924900.0",
+            "upvote_count": "2",
+            "comment_id": "572687"
+          },
+          {
+            "timestamp": "1643477340.0",
+            "upvote_count": "1",
+            "comment_id": "535619",
+            "poster": "Durgesh1997",
+            "content": "Selected Answer: A\nA is right answer"
+          },
+          {
+            "content": "Selected Answer: A\nA is ans",
+            "timestamp": "1643004480.0",
+            "comment_id": "531080",
+            "upvote_count": "1",
+            "poster": "ankit2021"
+          },
+          {
+            "comment_id": "482237",
+            "upvote_count": "2",
+            "timestamp": "1637377800.0",
+            "poster": "vishnukumartr",
+            "content": "A. 1. Go to the Logs ingestion window in Stackdriver Logging, and disable the log source for the GKE container resource."
+          },
+          {
+            "content": "A is correct",
+            "timestamp": "1637279640.0",
+            "comment_id": "481225",
+            "upvote_count": "2",
+            "poster": "Jaira1256"
+          },
+          {
+            "content": "A is right",
+            "comment_id": "378911",
+            "upvote_count": "2",
+            "timestamp": "1623317100.0",
+            "poster": "vmart"
+          },
+          {
+            "poster": "mcaromit",
+            "timestamp": "1620798540.0",
+            "upvote_count": "1",
+            "comment_id": "355298",
+            "content": "A is correct"
+          },
+          {
+            "content": "Correct answer is A",
+            "poster": "yuvi69",
+            "upvote_count": "1",
+            "comment_id": "318746",
+            "timestamp": "1616558520.0"
+          },
+          {
+            "content": "Vote for A",
+            "poster": "sumanshu",
+            "timestamp": "1615868160.0",
+            "comment_id": "311995",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "EABDAJA",
+            "comment_id": "305878",
+            "upvote_count": "1",
+            "timestamp": "1615228500.0",
+            "content": "A is the Answer."
+          },
+          {
+            "poster": "kartikjena31",
+            "upvote_count": "1",
+            "comment_id": "302774",
+            "timestamp": "1614792660.0",
+            "content": "Ans is A"
+          },
+          {
+            "content": "A. is the correct answer:\n1. Go to the Logs ingestion window in Stackdriver Logging, and disable the log source for the GKE container resource.",
+            "poster": "nliaustemac",
+            "timestamp": "1614250500.0",
+            "comment_id": "298941",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "GCP_Student1",
+            "timestamp": "1613931300.0",
+            "upvote_count": "1",
+            "comment_id": "295994",
+            "content": "A. 1. Go to the Logs ingestion window in Stackdriver Logging, and disable the log source for the GKE container resource."
+          },
+          {
+            "comment_id": "279135",
+            "upvote_count": "1",
+            "timestamp": "1611904980.0",
+            "poster": "DucSiu",
+            "content": "B. 1. Go to the Logs ingestion window in Stackdriver Logging, and disable the log source for the GKE Cluster Operations resource.",
+            "comments": [
+              {
+                "content": "Why disabling logging for the cluster? The question is not about a cluster but about a container. A is the correct answer.",
+                "comment_id": "402578",
+                "upvote_count": "2",
+                "timestamp": "1625821800.0",
+                "poster": "pas77"
+              }
+            ]
+          },
+          {
+            "poster": "victory108",
+            "timestamp": "1611393300.0",
+            "comment_id": "274446",
+            "upvote_count": "1",
+            "content": "A - 1. Go to the Logs ingestion window in Stackdriver Logging, and disable the log source for the GKE container resource."
+          },
+          {
+            "comments": [
+              {
+                "content": "containers are ephemeral, you can disable logging for the pod containing the specific offending container, but that could be recreated anytime, resulting in a new pod/container to chase. You could get offending log surge again, even before figuring out the reason in the first place.",
+                "comments": [
+                  {
+                    "content": "re-reading https://cloud.google.com/logging/docs/api/v2/resource-list. \n\ni change vote to A, as it is possible to go to StackDriver Logging and disable the source for a specific container. This will stop logging on that container asap, while you troubleshoot\n\nA",
+                    "poster": "pca2b",
+                    "comment_id": "327578",
+                    "upvote_count": "1",
+                    "timestamp": "1617478560.0"
+                  }
+                ],
+                "timestamp": "1617207420.0",
+                "comment_id": "325204",
+                "upvote_count": "1",
+                "poster": "pca2b"
+              }
+            ],
+            "content": "Answer: B\nCloud Logging monitored resource type is \"gke_cluster\", \"GKE Cluster Operations\" - https://cloud.google.com/logging/docs/api/v2/resource-list#resource-types\nThough a container is the source of the logs, the smallest unit of deployment in GKE is the Pod. Therefore I don't think you can make the change at the container level, ruling out answer A.\nC & D are incorrect because they delete the clusters.",
+            "poster": "mselway",
+            "comment_id": "255426",
+            "upvote_count": "2",
+            "timestamp": "1609312980.0"
+          },
+          {
+            "comments": [
+              {
+                "poster": "pas77",
+                "timestamp": "1625821920.0",
+                "comment_id": "402581",
+                "upvote_count": "1",
+                "content": "If you read the question you'll notice the correct answer is A.\nContainer vs Cluster"
+              },
+              {
+                "timestamp": "1607914800.0",
+                "comment_id": "243178",
+                "upvote_count": "2",
+                "poster": "alpharomeo9",
+                "content": "I would go with A. \nhttps://cloud.google.com/logging/docs/api/v2/resource-list\n\nAs mentioned by Fidget_ in the above comments, GKE Container has more labels and the question is container specific."
+              }
+            ],
+            "content": "You guys again confused every one...A or B ? what is the best option to choose?",
+            "poster": "Bhagirathi",
+            "timestamp": "1607264460.0",
+            "comment_id": "236539",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "swatititame",
+            "timestamp": "1605542100.0",
+            "upvote_count": "1",
+            "comment_id": "220448",
+            "content": "• A. 1. Go to the Logs ingestion window in Stackdriver Logging, and disable the log source for the GKE container resource."
+          },
+          {
+            "content": "I vote for A",
+            "comment_id": "207713",
+            "upvote_count": "1",
+            "timestamp": "1603883400.0",
+            "poster": "Kuchaarun"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "206106",
+            "timestamp": "1603702200.0",
+            "poster": "nwk",
+            "content": "https://cloud.google.com/monitoring/api/resources?&_ga=2.184300006.-1717116192.1589361446#tag_gke_container"
+          },
+          {
+            "poster": "nwk",
+            "timestamp": "1603702140.0",
+            "comment_id": "206105",
+            "upvote_count": "1",
+            "content": "Vote A"
+          },
+          {
+            "content": "B is the correct answer",
+            "poster": "kahina",
+            "timestamp": "1602852000.0",
+            "upvote_count": "1",
+            "comment_id": "201071"
+          },
+          {
+            "content": "A. 1. Go to the Logs ingestion window in Stackdriver Logging, and disable the log source for the GKE container resource.",
+            "poster": "glam",
+            "comment_id": "196043",
+            "upvote_count": "3",
+            "timestamp": "1602159060.0"
+          },
+          {
+            "comment_id": "180685",
+            "upvote_count": "2",
+            "timestamp": "1600317780.0",
+            "poster": "TT_1234",
+            "content": "B is correct - https://cloud.google.com/kubernetes-engine/docs/how-to/audit-logging#filtering_your_admin_activity_log_by_resource_type",
+            "comments": [
+              {
+                "upvote_count": "4",
+                "comment_id": "180691",
+                "timestamp": "1600318560.0",
+                "poster": "TT_1234",
+                "content": "Sorry I will go with A as it is mentioned specifically in the question that container emitted huge logs. Both resource types are valid though."
+              },
+              {
+                "content": "https://cloud.google.com/stackdriver/docs/solutions/gke/legacy-stackdriver/logging You have gke_container as a resource type. \nAnswer is A",
+                "upvote_count": "1",
+                "comment_id": "248525",
+                "timestamp": "1608458460.0",
+                "poster": "cRobert"
+              }
+            ]
+          },
+          {
+            "timestamp": "1598170140.0",
+            "upvote_count": "2",
+            "comment_id": "164256",
+            "poster": "SSPC",
+            "content": "A is correct"
+          },
+          {
+            "content": "https://cloud.google.com/logging/docs/api/v2/resource-list\nGKE Container logs include more logs about the container itself, whereas GKE Cluster Operations logs only have project ID, cluster name, and location. I'd argue it's A.",
+            "timestamp": "1596786360.0",
+            "upvote_count": "6",
+            "comment_id": "152409",
+            "poster": "Fidget_"
+          },
+          {
+            "poster": "samvegas",
+            "timestamp": "1595382240.0",
+            "upvote_count": "1",
+            "comment_id": "140787",
+            "content": "Answer is B - even though its mentioned GKE Container Emitted logs, verified from Logging -> Logs Ingestion. Running an application on GKE, it emitting logs for \"GKE Cluster Operations\", Kubernetes Cluster, Kubernetes Container, Kubernetes Node, Kubernetes Pod. Not specifically for GKE Container Resource. But specifically for GKE Cluster Operations. So I will go with B"
+          },
+          {
+            "comment_id": "120351",
+            "upvote_count": "5",
+            "timestamp": "1593161820.0",
+            "poster": "voler",
+            "content": "A is right as the resource type is \"Kubernetes Container\""
+          },
+          {
+            "content": "Each log entry in your Admin Activity log applies to a certain type of resource. These are the resource types that are the most relevant to Kubernetes clusters:\n\nResource type Display name\nk8s_cluster Kubernetes Cluster\ngke_cluster GKE Cluster Operations\nLog entries written by the Kubernetes API server apply to the k8s_cluster resource type. These log entries describe operations on Kubernetes resources in your cluster, for example, Pods, Deployments, and Secrets.\n\nLog entries written by the Kubernetes Engine API server apply to the gke_cluster resource. These log entries describe operations like cluster creation and deletion.",
+            "timestamp": "1593107700.0",
+            "upvote_count": "1",
+            "comment_id": "119677",
+            "poster": "ahmed812"
+          },
+          {
+            "content": "A correct",
+            "upvote_count": "11",
+            "comment_id": "95328",
+            "timestamp": "1590401040.0",
+            "poster": "berezinsn"
+          },
+          {
+            "content": "B is the correct answer. The audi resources for GKE is GKE cluster operations",
+            "poster": "Agents89",
+            "comment_id": "82257",
+            "upvote_count": "2",
+            "timestamp": "1588351260.0"
+          }
+        ],
+        "question_text": "Your projects incurred more costs than you expected last month. Your research reveals that a development GKE container emitted a huge number of logs, which resulted in higher costs. You want to disable the logs quickly using the minimum number of steps. What should you do?",
+        "timestamp": "2020-05-01 18:41:00",
+        "answer": "A",
+        "exam_id": 1,
+        "answer_ET": "A",
+        "question_id": 254,
+        "isMC": true,
+        "answer_images": [],
+        "question_images": [],
+        "answer_description": ""
+      },
+      {
+        "id": "vGTDojvxQhVweoinzxsg",
+        "answer_images": [],
+        "question_images": [],
+        "answer_description": "",
+        "question_id": 255,
+        "isMC": true,
+        "choices": {
+          "D": "Create a new App Engine application in the same project. Deploy the new version in that application. Configure your network load balancer to send 1% of the traffic to that new application.",
+          "C": "Create a new App Engine application in the same project. Deploy the new version in that application. Use the App Engine library to proxy 1% of the requests to the new version.",
+          "A": "Deploy the new version in the same application and use the --migrate option.",
+          "B": "Deploy the new version in the same application and use the --splits option to give a weight of 99 to the current version and a weight of 1 to the new version."
+        },
+        "discussion": [
+          {
+            "content": "I will prefer B as the answer.. why we need create new application?",
+            "comments": [
+              {
+                "poster": "sanhoo",
+                "upvote_count": "10",
+                "comment_id": "371691",
+                "timestamp": "1654071360.0",
+                "content": "Agree B is correct. creating a new application in the same project for app engine is anyways not possible."
+              },
+              {
+                "content": "\"yasu\"...nana?",
+                "poster": "nmnm22",
+                "timestamp": "1730833800.0",
+                "upvote_count": "2",
+                "comment_id": "1063197"
+              },
+              {
+                "content": "more over, in app engine we cannot create \"new application\", we have to create a new Project to do that, an app engine projet has 1 application (which can have multiple versions and services)",
+                "upvote_count": "21",
+                "comment_id": "413051",
+                "timestamp": "1658650800.0",
+                "poster": "YAS007"
+              }
+            ],
+            "upvote_count": "57",
+            "comment_id": "68341",
+            "timestamp": "1616765820.0",
+            "poster": "yasu"
+          },
+          {
+            "content": "I agree with yasu. And only one app engine can exist in one project. B is the best choice, simple and easy.",
+            "upvote_count": "18",
+            "comment_id": "70635",
+            "timestamp": "1617428460.0",
+            "poster": "Gini"
+          },
+          {
+            "content": "Selected Answer: B\nB is the correct answer",
+            "timestamp": "1725250740.0",
+            "comment_id": "996551",
+            "upvote_count": "3",
+            "poster": "Captain1212"
+          },
+          {
+            "poster": "Buruguduystunstugudunstuy",
+            "comment_id": "814853",
+            "upvote_count": "11",
+            "timestamp": "1708407180.0",
+            "comments": [
+              {
+                "poster": "Jelly_Wang",
+                "timestamp": "1714332240.0",
+                "upvote_count": "4",
+                "comment_id": "883848",
+                "content": "While I agree with your choice and your explanation of B. I also believe C and D are wrong simply because you can only have one App Engine within a project https://cloud.google.com/appengine/docs/flexible/managing-projects-apps-billing#:~:text=Important%3A%20Each%20Cloud%20project%20can,of%20your%20App%20Engine%20application."
+              }
+            ],
+            "content": "Selected Answer: B\nThe correct answer is B.\n\nBy using the App Engine's traffic splitting feature, we can easily direct a certain percentage of traffic to a specific version of our application. In this case, we want to send 1% of traffic to the new test version and keep the remaining 99% on the current version. This can be achieved by deploying the new version in the same application and using the `--splits` option to give a weight of 99 to the current version and a weight of 1 to the new version.\n\nAnswer A is incorrect because the `--migrate` option is used for migrating traffic to a new version after it has been fully tested and is ready for full deployment.\n\nAnswer C is incorrect because it requires additional configuration to proxy requests to the new version, increasing complexity unnecessarily.\n\nAnswer D is incorrect because it involves configuring a network load balancer, which is not necessary for this use case and adds unnecessary complexity."
+          },
+          {
+            "content": "Selected Answer: B\nB is correct",
+            "poster": "cslince",
+            "timestamp": "1701878820.0",
+            "comment_id": "736971",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1698158160.0",
+            "comment_id": "703124",
+            "upvote_count": "1",
+            "poster": "leogor",
+            "content": "Selected Answer: B\nB. deploy new version with --splits option"
+          },
+          {
+            "poster": "Cornholio_LMC",
+            "upvote_count": "2",
+            "comment_id": "677982",
+            "timestamp": "1695572460.0",
+            "content": "had this question today"
+          },
+          {
+            "content": "B! A very natural answer… Perfect for switching users over to new version. Imagine creating multiple projects to update App Engine deployments, isn’t that logically unnecessary?",
+            "poster": "habros",
+            "upvote_count": "1",
+            "comment_id": "644176",
+            "timestamp": "1691505180.0"
+          },
+          {
+            "poster": "Madj",
+            "timestamp": "1687754460.0",
+            "comment_id": "622346",
+            "upvote_count": "4",
+            "content": "Hint:\nOne app engine per project. So Option C,D eliminated. this hint will help in many similar questions.\nSplitting traffic hint will help as well"
+          },
+          {
+            "content": "B is right.",
+            "poster": "AzureDP900",
+            "timestamp": "1687535400.0",
+            "comment_id": "621089",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Selected Answer: B\nb is my answer.\na: --migrate is for enabling gradual traffic migration as opposed to migrating traffic immediately\nc & d: no need to create a project. You can split the traffic any time",
+            "timestamp": "1686194040.0",
+            "comment_id": "613049",
+            "upvote_count": "3",
+            "poster": "mplibunao"
+          },
+          {
+            "content": "Go for B",
+            "comment_id": "610684",
+            "upvote_count": "1",
+            "timestamp": "1685722680.0",
+            "poster": "haroldbenites"
+          },
+          {
+            "poster": "Durgesh1997",
+            "timestamp": "1675013460.0",
+            "upvote_count": "2",
+            "comment_id": "535622",
+            "content": "B is the correct answer as there is only one app engine can be created per project"
+          },
+          {
+            "content": "This question was there , go with community answers.",
+            "timestamp": "1673940420.0",
+            "comment_id": "525527",
+            "upvote_count": "2",
+            "poster": "Priyankahere"
+          },
+          {
+            "content": "B. Deploy the new version in the same application and use the --splits option to give a weight of 99 to the current version and a weight of 1 to the new version.",
+            "comment_id": "482238",
+            "upvote_count": "1",
+            "timestamp": "1668913860.0",
+            "poster": "vishnukumartr"
+          },
+          {
+            "content": "Ans - B",
+            "timestamp": "1668815700.0",
+            "upvote_count": "2",
+            "comment_id": "481226",
+            "poster": "Jaira1256"
+          },
+          {
+            "content": "https://cloud.google.com/appengine/docs/standard/python/splitting-traffic#gcloud\nOption-(B)",
+            "upvote_count": "5",
+            "comment_id": "430522",
+            "timestamp": "1661324220.0",
+            "poster": "Rahul183"
+          },
+          {
+            "comment_id": "378922",
+            "upvote_count": "2",
+            "timestamp": "1654854180.0",
+            "poster": "vmart",
+            "content": "B is correct"
+          },
+          {
+            "timestamp": "1653052440.0",
+            "comment_id": "362184",
+            "upvote_count": "1",
+            "poster": "arsh1916",
+            "content": "B is correct"
+          },
+          {
+            "content": "Answer is B, new application is not possible at all.",
+            "timestamp": "1652608140.0",
+            "comment_id": "357728",
+            "upvote_count": "1",
+            "poster": "Agraved"
+          },
+          {
+            "poster": "mcaromit",
+            "timestamp": "1652334720.0",
+            "upvote_count": "1",
+            "comment_id": "355300",
+            "content": "B is the only correct option"
+          },
+          {
+            "content": "Correct answer is B",
+            "timestamp": "1648094580.0",
+            "comment_id": "318747",
+            "upvote_count": "1",
+            "poster": "yuvi69"
+          },
+          {
+            "poster": "nliaustemac",
+            "upvote_count": "1",
+            "comment_id": "299253",
+            "timestamp": "1645810260.0",
+            "content": "B. is the correct answer:\nDeploy the new version in the same application and use the --splits option to give a weight of 99 to the current version and a weight of 1 to the new version."
+          },
+          {
+            "content": "B. Deploy the new version in the same application and use the --splits option to give a weight of 99 to the current version and a weight of 1 to the new version.",
+            "timestamp": "1645467540.0",
+            "comment_id": "295997",
+            "upvote_count": "1",
+            "poster": "GCP_Student1"
+          },
+          {
+            "content": "I think B is the answer",
+            "upvote_count": "1",
+            "comment_id": "294173",
+            "timestamp": "1645271940.0",
+            "poster": "iPablo26"
+          },
+          {
+            "content": "B is correct.\n --splits=SPLITS,[SPLITS,...]\n Key-value pairs describing what proportion of traffic should go to each\n version. The split values are added together and used as weights. The\n exact values do not matter, only their relation to each other. For\n example, v1=2,v2=2 is equivalent to v1=.5,v2=.5",
+            "upvote_count": "3",
+            "comment_id": "284273",
+            "timestamp": "1644079560.0",
+            "poster": "d18mph23"
+          },
+          {
+            "poster": "DucSiu",
+            "upvote_count": "4",
+            "comment_id": "279136",
+            "timestamp": "1643441040.0",
+            "content": "B. Deploy the new version in the same application and use the --splits option to give a weight of 99 to the current version and a weight of 1 to the new version."
+          },
+          {
+            "content": "B is right",
+            "poster": "INASR",
+            "upvote_count": "2",
+            "comment_id": "276538",
+            "timestamp": "1643166060.0"
+          },
+          {
+            "poster": "swatititame",
+            "upvote_count": "3",
+            "comment_id": "220462",
+            "timestamp": "1637080620.0",
+            "content": "• B. Deploy the new version in the same application and use the --splits option to give a weight of 99 to the current version and a weight of 1 to the new version."
+          },
+          {
+            "content": "B should be the right answer",
+            "poster": "Kuchaarun",
+            "timestamp": "1635412320.0",
+            "upvote_count": "1",
+            "comment_id": "207716"
+          },
+          {
+            "timestamp": "1635231120.0",
+            "comment_id": "206108",
+            "upvote_count": "2",
+            "poster": "nwk",
+            "content": "(B) https://cloud.google.com/appengine/docs/standard/python3/splitting-traffic#splitting_traffic_across_multiple_versions"
+          },
+          {
+            "poster": "glam",
+            "timestamp": "1633695360.0",
+            "comment_id": "196046",
+            "upvote_count": "4",
+            "content": "B. Deploy the new version in the same application and use the --splits option to give a weight of 99 to the current version and a weight of 1 to the new version."
+          },
+          {
+            "timestamp": "1629598500.0",
+            "comment_id": "163291",
+            "upvote_count": "5",
+            "poster": "yas_cloud",
+            "content": "B is right. C cannot be right because you cannot have 2 App Engine running in same project."
+          },
+          {
+            "content": "gcloud app services set-traffic serv1 --splits v1=.99,v2=.1\nAnswer: B",
+            "poster": "knr_cloud",
+            "timestamp": "1626040560.0",
+            "upvote_count": "10",
+            "comment_id": "132372"
+          },
+          {
+            "content": "B for sure",
+            "timestamp": "1622988840.0",
+            "comment_id": "103829",
+            "upvote_count": "5",
+            "poster": "mlantonis"
+          },
+          {
+            "content": "B is correct",
+            "upvote_count": "4",
+            "comment_id": "91196",
+            "timestamp": "1621335720.0",
+            "poster": "laze"
+          },
+          {
+            "comment_id": "75811",
+            "upvote_count": "7",
+            "timestamp": "1618678080.0",
+            "poster": "Agents89",
+            "content": "B is the correct answer. only one app engine can exist in one project"
+          },
+          {
+            "content": "B is right\ngcloud app services set-traffic s1 --splits v2=.5,v1=.5",
+            "poster": "ahmed812",
+            "comment_id": "71447",
+            "upvote_count": "10",
+            "timestamp": "1617630240.0"
+          }
+        ],
+        "question_text": "You have a website hosted on App Engine standard environment. You want 1% of your users to see a new test version of the website. You want to minimize complexity. What should you do?",
+        "exam_id": 1,
+        "answer_ET": "B",
+        "answer": "B",
+        "timestamp": "2020-03-26 14:37:00",
+        "unix_timestamp": 1585229820,
+        "url": "https://www.examtopics.com/discussions/google/view/17514-exam-associate-cloud-engineer-topic-1-question-56-discussion/",
+        "topic": "1",
+        "answers_community": [
+          "B (100%)"
+        ]
+      }
+    ],
+    "exam": {
+      "id": 1,
+      "isMCOnly": true,
+      "provider": "Google",
+      "isImplemented": true,
+      "name": "Associate Cloud Engineer",
+      "numberOfQuestions": 302,
+      "lastUpdated": "05 Aug 2025",
+      "isBeta": false
+    },
+    "currentPage": 51
+  },
+  "__N_SSP": true
+}

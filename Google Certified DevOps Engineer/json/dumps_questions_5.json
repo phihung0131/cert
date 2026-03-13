@@ -1,0 +1,443 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "r9AXcqflUglxFfrOiRXu",
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/122062-exam-professional-cloud-devops-engineer-topic-1-question-117/",
+        "timestamp": "2023-10-01 16:30:00",
+        "topic": "1",
+        "question_text": "You are building the CI/CD pipeline for an application deployed to Google Kubernetes Engine (GKE). The application is deployed by using a Kubernetes Deployment, Service, and Ingress. The application team asked you to deploy the application by using the blue/green deployment methodology. You need to implement the rollback actions. What should you do?",
+        "exam_id": 7,
+        "question_id": 21,
+        "answers_community": [
+          "C (100%)"
+        ],
+        "answer": "C",
+        "answer_description": "",
+        "answer_images": [],
+        "isMC": true,
+        "discussion": [
+          {
+            "timestamp": "1712673360.0",
+            "comment_id": "1038752",
+            "upvote_count": "11",
+            "poster": "florian_cartron",
+            "content": "Selected Answer: C\nThe point of using blue/green deployment is to have both blue & green versions deployed, and we chose the active one at service level, so rollback should only consist of updating the service to serve the other version."
+          },
+          {
+            "timestamp": "1723707060.0",
+            "comment_id": "1150840",
+            "upvote_count": "1",
+            "poster": "alpha_canary",
+            "content": "Selected Answer: C\nAs seen in question 112, we can have blue & green deployments and just need to point the service to the correct deployment for rollback"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "xhilmi",
+            "timestamp": "1717656960.0",
+            "comment_id": "1089116",
+            "content": "Selected Answer: C\nTo implement rollback actions in a blue/green deployment methodology for an application deployed on Google Kubernetes Engine (GKE), the recommended approach is (Option C).\n\nUpdating the Kubernetes Service to point to the previous Kubernetes Deployment effectively rolls back the service to the previous version. This action ensures that traffic is directed to the previous deployment, mitigating any issues introduced by the new version. It is a controlled and Kubernetes-native way to perform rollbacks, allowing for seamless transitions between different versions of the application without downtime. Using the kubectl rollout undo command (option A) is another rollback method, but updating the Service provides a cleaner and more declarative approach within the Kubernetes environment."
+          },
+          {
+            "content": "A appears correct answer",
+            "poster": "PrayasMohanty",
+            "upvote_count": "1",
+            "comment_id": "1027049",
+            "timestamp": "1712459820.0",
+            "comments": [
+              {
+                "content": "C appears more correct as it is a blue/green deployment.",
+                "comment_id": "1041319",
+                "timestamp": "1712892420.0",
+                "upvote_count": "2",
+                "poster": "PrayasMohanty"
+              }
+            ]
+          },
+          {
+            "poster": "ManishKS",
+            "upvote_count": "1",
+            "comment_id": "1022358",
+            "timestamp": "1711981800.0",
+            "content": "Answer should be A"
+          }
+        ],
+        "answer_ET": "C",
+        "choices": {
+          "B": "Delete the new container image, and delete the running Pods.",
+          "D": "Scale the new Kubernetes Deployment to zero.",
+          "C": "Update the Kubernetes Service to point to the previous Kubernetes Deployment.",
+          "A": "Run the kubectl rollout undo command."
+        },
+        "unix_timestamp": 1696170600
+      },
+      {
+        "id": "eqDgTNuo2ZdzpU7QfzDr",
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/123007-exam-professional-cloud-devops-engineer-topic-1-question-118/",
+        "timestamp": "2023-10-09 16:40:00",
+        "question_text": "You are building and running client applications in Cloud Run and Cloud Functions. Your client requires that all logs must be available for one year so that the client can import the logs into their logging service. You must minimize required code changes. What should you do?",
+        "topic": "1",
+        "exam_id": 7,
+        "question_id": 22,
+        "answers_community": [
+          "D (100%)"
+        ],
+        "answer": "D",
+        "answer_description": "",
+        "isMC": true,
+        "answer_images": [],
+        "discussion": [
+          {
+            "content": "Selected Answer: D\nChoose Option D.\n\nCreating a logs bucket and logging sink, is the recommended approach to meet the client's requirement of retaining logs for one year while minimizing code changes. By configuring a logging sink to send logs to a bucket and setting the retention period on the bucket to 365 days, you leverage Google Cloud's managed logging and storage services.\n\nThis approach abstracts the log storage from your applications running in Cloud Run and Cloud Functions, ensuring that logs are retained for the specified duration without requiring modifications to individual codebases. Additionally, providing your client access to the designated bucket allows them to retrieve the logs seamlessly. It's a centralized and efficient solution that aligns with best practices for log management in oogle Cloud.",
+            "comment_id": "1089135",
+            "timestamp": "1733475780.0",
+            "poster": "xhilmi",
+            "upvote_count": "3"
+          },
+          {
+            "timestamp": "1729935900.0",
+            "comment_id": "1054428",
+            "poster": "Jason_Cloud_at",
+            "upvote_count": "4",
+            "content": "Selected Answer: D\nRight answer"
+          },
+          {
+            "timestamp": "1729030680.0",
+            "comment_id": "1044472",
+            "upvote_count": "1",
+            "poster": "activist",
+            "content": "Answer D is a secure solution."
+          },
+          {
+            "content": "Selected Answer: D\nAnswer D: sink logs in a bucket is the cleanest and quickest solution.",
+            "poster": "florian_cartron",
+            "upvote_count": "3",
+            "comment_id": "1038756",
+            "timestamp": "1728484800.0"
+          }
+        ],
+        "answer_ET": "D",
+        "choices": {
+          "B": "Create a Pub/Sub topic, subscription, and logging sink. Configure the logging sink to send all logs into the topic. Give your client access to the topic to retrieve the logs.",
+          "D": "Create a logs bucket and logging sink. Set the retention on the logs bucket to 365 days. Configure the logging sink to send logs to the bucket. Give your client access to the bucket to retrieve the logs.",
+          "C": "Create a storage bucket and appropriate VPC firewall rules. Update all images in Cloud Run and all functions in Cloud Functions to send logs to a file within the storage bucket.",
+          "A": "Update all images in Cloud Run and all functions in Cloud Functions to send logs to both Cloud Logging and the client's logging service. Ensure that all the ports required to send logs are open in the VPC firewall."
+        },
+        "unix_timestamp": 1696862400
+      },
+      {
+        "id": "X3iFqD6azpy6a6cPOnIz",
+        "unix_timestamp": 1696862400,
+        "discussion": [
+          {
+            "content": "it seems that the question doesn't match the answers.",
+            "poster": "florian_cartron",
+            "upvote_count": "12",
+            "comment_id": "1038757",
+            "timestamp": "1712673600.0"
+          },
+          {
+            "content": "Selected Answer: C\nMaybe this is the correct question for them:\n\nAs part of your company's initiative to shift left on security, the InfoSec team is asking all teams to implement guard rails on all the Google Kubernetes Engine (GKE) clusters to only allow the deployment of trusted and approved images. You need to determine how to satisfy the InfoSec team's goal of shifting left on security. What should you do?\n\nAnd the answer should be option C:\n\nBinary Authorization allows you to define and enforce policies that determine which container images can run in your GKE environment based on image signatures. By integrating Binary Authorization into your CI/CD pipeline, you can ensure that only trusted and approved images, with the correct attestations, are deployed to the GKE clusters.",
+            "poster": "xhilmi",
+            "upvote_count": "5",
+            "comment_id": "1089996",
+            "timestamp": "1717735140.0"
+          },
+          {
+            "content": "Question 119 is a duplicate of question 118.",
+            "poster": "activist",
+            "upvote_count": "3",
+            "timestamp": "1717975200.0",
+            "comment_id": "1092223"
+          },
+          {
+            "comment_id": "1089994",
+            "timestamp": "1717735020.0",
+            "poster": "xhilmi",
+            "upvote_count": "2",
+            "content": "Maybe this is the correct question for them:\n\nAs part of your company's initiative to shift left on security, the InfoSec team is asking all teams to implement guard rails on all the Google Kubernetes Engine (GKE) clusters to only allow the deployment of trusted and approved images. You need to determine how to satisfy the InfoSec team's goal of shifting left on security. What should you do?"
+          },
+          {
+            "content": "It seems like questions doesnt match with the answers given",
+            "poster": "Jason_Cloud_at",
+            "upvote_count": "4",
+            "timestamp": "1714124820.0",
+            "comment_id": "1054429"
+          },
+          {
+            "content": "Agreed! The question implies availability: \"all logs must be available for one year so that the client can import the logs into their logging service. You must minimize required code changes.\" However, the answers refer to security (IAM, vulnerabilities, binary authorization, etc.).",
+            "timestamp": "1713408780.0",
+            "comment_id": "1046501",
+            "upvote_count": "1",
+            "poster": "activist"
+          }
+        ],
+        "choices": {
+          "D": "Enable Container Analysis in Artifact Registry, and check for common vulnerabilities and exposures (CVEs) in your container images.",
+          "B": "Configure Identity and Access Management (IAM) policies to create a least privilege model on your GKE clusters.",
+          "A": "Deploy Falco or Twistlock on GKE to monitor for vulnerabilities on your running Pods.",
+          "C": "Use Binary Authorization to attest images during your CI/CD pipeline."
+        },
+        "answer_ET": "C",
+        "answer_description": "",
+        "isMC": true,
+        "answer_images": [],
+        "answers_community": [
+          "C (100%)"
+        ],
+        "answer": "C",
+        "question_id": 23,
+        "topic": "1",
+        "question_text": "You are building and running client applications in Cloud Run and Cloud Functions. Your client requires that all logs must be available for one year so that the client can import the logs into their logging service. You must minimize required code changes. What should you do?",
+        "timestamp": "2023-10-09 16:40:00",
+        "exam_id": 7,
+        "url": "https://www.examtopics.com/discussions/google/view/123008-exam-professional-cloud-devops-engineer-topic-1-question-119/",
+        "question_images": []
+      },
+      {
+        "id": "6UmES2Vdfv28RWbRULUX",
+        "unix_timestamp": 1622646240,
+        "answer_ET": "B",
+        "choices": {
+          "B": "Develop a post-mortem to be distributed to stakeholders.",
+          "D": "Require the engineer responsible to write an apology email to all stakeholders.",
+          "C": "Send the Incident State Document to all the stakeholders.",
+          "A": "Call individual stakeholders to explain what happened."
+        },
+        "discussion": [
+          {
+            "content": "B postmortem analysis report to stakeholders",
+            "timestamp": "1638464640.0",
+            "comment_id": "372811",
+            "comments": [
+              {
+                "poster": "akg001",
+                "upvote_count": "3",
+                "timestamp": "1639307880.0",
+                "comment_id": "380347",
+                "content": "correct."
+              }
+            ],
+            "poster": "devopsbatch",
+            "upvote_count": "25"
+          },
+          {
+            "timestamp": "1640025300.0",
+            "comment_id": "386413",
+            "poster": "francisco_guerra",
+            "upvote_count": "7",
+            "content": "A: No\nB: Correct\nC: No, Incident State document is used for consultation with incident participants.\nD: No, Blameless"
+          },
+          {
+            "comment_id": "1167981",
+            "timestamp": "1725705420.0",
+            "poster": "jinaldesailive",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nObviously B is the answer."
+          },
+          {
+            "poster": "jomonkp",
+            "upvote_count": "1",
+            "comment_id": "1085737",
+            "timestamp": "1717301160.0",
+            "content": "option B -Develop a post-mortem to be distributed to stakeholders."
+          },
+          {
+            "content": "Selected Answer: B\nAns : A\nI don't know why A is correct\nIs important to write a postmortem to ensure that the incident is documented",
+            "timestamp": "1709679180.0",
+            "comment_id": "999899",
+            "poster": "carloscorreia",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "890375",
+            "timestamp": "1699234320.0",
+            "comments": [
+              {
+                "comment_id": "1053464",
+                "timestamp": "1714021980.0",
+                "poster": "Jason_Cloud_at",
+                "upvote_count": "2",
+                "content": "Your suggestion belongs to previous question Sir. \nIn this question it is option B"
+              }
+            ],
+            "poster": "Rog_4444",
+            "upvote_count": "1",
+            "content": "I choose option D.\n\n\nOption B, which suggests configuring network services on the Standard Tier, can help reduce network costs to some extent, but it may not be the most effective solution. The Standard Tier offers lower-cost network services compared to the Premium Tier, which can result in lower network costs. However, the Standard Tier may not offer the same level of functionality and features as the Premium Tier, which can limit your ability to optimize your network for your specific needs.\n\nIn contrast, using a Google Cloud HTTP Load Balancer as Ingress, as suggested in option D, can provide more fine-grained control over network traffic, which can help you optimize your network usage and reduce network costs. Additionally, a load balancer can distribute incoming traffic across multiple backend instances, which can help reduce the amount of network bandwidth used by each instance."
+          },
+          {
+            "content": "Selected Answer: B\nB. Develop a post-mortem to be distributed to stakeholders. This is a common practice in Site Reliability Engineering (SRE) where an incident summary is written to document the incident, including root causes, resolution, lessons learned, and a prioritized list of action items. This information can be used to improve processes, identify areas for improvement, and prevent similar incidents from occurring in the future.",
+            "upvote_count": "1",
+            "poster": "JonathanSJ",
+            "timestamp": "1689044640.0",
+            "comment_id": "772041"
+          },
+          {
+            "comment_id": "716969",
+            "timestamp": "1683925980.0",
+            "poster": "abhishrek",
+            "upvote_count": "4",
+            "content": "why is A showing as correct ans."
+          },
+          {
+            "content": "Selected Answer: B\nThe correct answer is \"C\"",
+            "upvote_count": "2",
+            "poster": "GCP72",
+            "comments": [
+              {
+                "content": "Plz ignore my previous ans ,the correct answer is \"B\"",
+                "timestamp": "1676359020.0",
+                "comment_id": "646573",
+                "upvote_count": "2",
+                "poster": "GCP72"
+              }
+            ],
+            "timestamp": "1676358840.0",
+            "comment_id": "646572"
+          },
+          {
+            "poster": "[Removed]",
+            "upvote_count": "2",
+            "comment_id": "639326",
+            "timestamp": "1675017660.0",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "poster": "AzureDP900",
+                "comment_id": "707459",
+                "timestamp": "1682798880.0",
+                "content": "B is right"
+              }
+            ],
+            "content": "Selected Answer: B\nDon't understand why the A shows as the right answer. BBBBBBB of course. Does anyone know, why so many questions here choose the wrong item as correct answer? But also shows the percent of vote (most of time are right) as well. So confuse."
+          },
+          {
+            "content": "B postmortem report to be share with stakeholders as per SRE.",
+            "poster": "skm4690",
+            "upvote_count": "3",
+            "timestamp": "1665420780.0",
+            "comment_id": "583820"
+          },
+          {
+            "upvote_count": "5",
+            "poster": "chidambaram",
+            "comment_id": "501508",
+            "timestamp": "1655217240.0",
+            "content": "Selected Answer: B\nAs per SRE culture, postmortem is the correct one."
+          },
+          {
+            "poster": "alaahakim",
+            "upvote_count": "2",
+            "timestamp": "1654423500.0",
+            "comment_id": "494303",
+            "content": "Selected Answer: B\nAns : B"
+          },
+          {
+            "content": "Selected Answer: B\nB for sure",
+            "timestamp": "1654073040.0",
+            "comment_id": "491544",
+            "poster": "Wwhite44",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "480775",
+            "timestamp": "1652876280.0",
+            "poster": "edner",
+            "upvote_count": "3",
+            "content": "Selected Answer: B\nB, blameless postmortem\nhttps://sre.google/sre-book/postmortem-culture/"
+          },
+          {
+            "poster": "Charun",
+            "upvote_count": "5",
+            "comment_id": "393259",
+            "timestamp": "1640734380.0",
+            "content": "B correct"
+          }
+        ],
+        "isMC": true,
+        "answer_images": [],
+        "answer_description": "",
+        "answer": "B",
+        "answers_community": [
+          "B (100%)"
+        ],
+        "question_id": 24,
+        "exam_id": 7,
+        "timestamp": "2021-06-02 17:04:00",
+        "topic": "1",
+        "question_text": "You encountered a major service outage that affected all users of the service for multiple hours. After several hours of incident management, the service returned to normal, and user access was restored. You need to provide an incident summary to relevant stakeholders following the Site Reliability Engineering recommended practices. What should you do first?",
+        "url": "https://www.examtopics.com/discussions/google/view/54238-exam-professional-cloud-devops-engineer-topic-1-question-12/",
+        "question_images": []
+      },
+      {
+        "id": "gGmPcIL30p4eEIe9xScS",
+        "answer_ET": "B",
+        "choices": {
+          "D": "Configure an alert to notify you whenever a Pod returns 403 errors.",
+          "B": "Add a HTTP liveness probe to the microservice's deployment.",
+          "A": "Create a cron job to terminate any Pods that have been running for more than five hours.",
+          "C": "Monitor the Pods, and terminate any Pods that have been running for more than five hours."
+        },
+        "discussion": [
+          {
+            "poster": "Jason_Cloud_at",
+            "upvote_count": "8",
+            "comment_id": "1054441",
+            "timestamp": "1729936920.0",
+            "content": "Selected Answer: B\nLiveness probes are used to monitor the health of containers inside pods. They can identify application instances that have failed, even if the pod appears to be operational, If a liveness probe detects an unhealthy state, Kubernetes kills the container and tries to redeploy it. If the probe succeeds, no action is taken and no events are logged."
+          },
+          {
+            "content": "Selected Answer: B\nThe recommended solution is (option B)\n\nAdd a HTTP liveness probe to the microservice's deployment. By implementing a liveness probe, the Kubernetes system periodically checks the specified endpoint of the microservice to determine its health. If the microservice becomes unresponsive or encounters the 403 errors, Kubernetes will automatically restart the Pod.\n\nThis approach ensures continuous operations by proactively detecting and addressing issues, minimizing manual intervention. It aligns with Google-recommended practices for handling service health and availability in a Kubernetes environment with minimal steps and complexity.",
+            "timestamp": "1733476380.0",
+            "comment_id": "1089147",
+            "poster": "xhilmi",
+            "upvote_count": "2"
+          },
+          {
+            "content": "B is Answer.",
+            "poster": "mshafa",
+            "upvote_count": "1",
+            "timestamp": "1730581260.0",
+            "comment_id": "1060899"
+          },
+          {
+            "content": "Answer should be B",
+            "timestamp": "1727793720.0",
+            "comment_id": "1022363",
+            "poster": "ManishKS",
+            "upvote_count": "1"
+          }
+        ],
+        "unix_timestamp": 1696171320,
+        "answer": "B",
+        "answers_community": [
+          "B (100%)"
+        ],
+        "answer_images": [],
+        "isMC": true,
+        "answer_description": "",
+        "exam_id": 7,
+        "timestamp": "2023-10-01 16:42:00",
+        "topic": "1",
+        "question_text": "You have an application that runs in Google Kubernetes Engine (GKE). The application consists of several microservices that are deployed to GKE by using Deployments and Services. One of the microservices is experiencing an issue where a Pod returns 403 errors after the Pod has been running for more than five hours. Your development team is working on a solution, but the issue will not be resolved for a month. You need to ensure continued operations until the microservice is fixed. You want to follow Google-recommended practices and use the fewest number of steps. What should you do?",
+        "question_id": 25,
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/122063-exam-professional-cloud-devops-engineer-topic-1-question-120/"
+      }
+    ],
+    "exam": {
+      "name": "Professional Cloud DevOps Engineer",
+      "isMCOnly": true,
+      "id": 7,
+      "isBeta": false,
+      "lastUpdated": "05 Aug 2025",
+      "numberOfQuestions": 202,
+      "isImplemented": true,
+      "provider": "Google"
+    },
+    "currentPage": 5
+  },
+  "__N_SSP": true
+}

@@ -1,0 +1,841 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "2JitYMJzoMEA8seGVCwv",
+        "unix_timestamp": 1712728020,
+        "answer": "D",
+        "exam_id": 32,
+        "answer_images": [],
+        "topic": "1",
+        "choices": {
+          "C": "Configure SSL encryption using AWS Key Management Service (AWS KMS) keys to encrypt database volumes.",
+          "A": "Deploy AWS Certificate Manager to generate certificates. Use the certificates to encrypt the database volume.",
+          "B": "Deploy AWS CloudHSM, generate encryption keys, and use the keys to encrypt database volumes.",
+          "D": "Configure Amazon Elastic Block Store (Amazon EBS) encryption and Amazon RDS encryption with AWS Key Management Service (AWS KMS) keys to encrypt instance and database volumes."
+        },
+        "discussion": [
+          {
+            "content": "Selected Answer: D\nAmazon RDS relies on Amazon EBS volumes for storage.\nBy configuring Amazon EBS encryption, the underlying storage volumes are encrypted.",
+            "upvote_count": "6",
+            "comment_id": "1195192",
+            "poster": "boluwatito",
+            "timestamp": "1713058020.0"
+          },
+          {
+            "content": "Selected Answer: D\n- Option D requires the least infrastructure modification as it leverages existing features of EBS and RDS to enable encryption with KMS keys.\n\n- This is the most straightforward way to meet the compliance requirement without significant changes to the existing setup.",
+            "upvote_count": "1",
+            "comment_id": "1320283",
+            "poster": "JA2018",
+            "timestamp": "1732981320.0"
+          },
+          {
+            "timestamp": "1729400760.0",
+            "poster": "mk168898",
+            "upvote_count": "2",
+            "comment_id": "1300284",
+            "content": "SSL/Certificate => encrypt in transit, so A and C are wrong.\nso i feel the answer is between B and D."
+          },
+          {
+            "poster": "sandordini",
+            "timestamp": "1714379280.0",
+            "content": "Selected Answer: D\nEncryption should be KMS, SSL is for transit not at rest... \nEven though the question never mentioned any EBS volumes whatsoever, I would still go for D....",
+            "upvote_count": "4",
+            "comment_id": "1203912"
+          },
+          {
+            "poster": "zinabu",
+            "timestamp": "1712728020.0",
+            "content": "answer:C",
+            "comment_id": "1192731",
+            "upvote_count": "2"
+          }
+        ],
+        "answers_community": [
+          "D (100%)"
+        ],
+        "answer_ET": "D",
+        "question_text": "A company is running a highly sensitive application on Amazon EC2 backed by an Amazon RDS database. Compliance regulations mandate that all personally identifiable information (PII) be encrypted at rest.\n\nWhich solution should a solutions architect recommend to meet this requirement with the LEAST amount of changes to the infrastructure?",
+        "isMC": true,
+        "question_images": [],
+        "timestamp": "2024-04-10 07:47:00",
+        "answer_description": "",
+        "url": "https://www.examtopics.com/discussions/amazon/view/138289-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_id": 841
+      },
+      {
+        "id": "8GXwXkMlkWNAPX4HqtGE",
+        "answers_community": [
+          "C (92%)",
+          "8%"
+        ],
+        "timestamp": "2024-04-01 18:31:00",
+        "answer_description": "",
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/137712-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_id": 842,
+        "isMC": true,
+        "answer_ET": "C",
+        "question_text": "A company runs an AWS Lambda function in private subnets in a VPC. The subnets have a default route to the internet through an Amazon EC2 NAT instance. The Lambda function processes input data and saves its output as an object to Amazon S3.\n\nIntermittently, the Lambda function times out while trying to upload the object because of saturated traffic on the NAT instance's network. The company wants to access Amazon S3 without traversing the internet.\n\nWhich solution will meet these requirements?",
+        "unix_timestamp": 1711989060,
+        "answer_images": [],
+        "topic": "1",
+        "choices": {
+          "D": "Provision a transit gateway. Place transit gateway attachments in the private subnets where the Lambda function is running.",
+          "C": "Provision a gateway endpoint for Amazon S3 in the VPUpdate the route tables of the subnets accordingly.",
+          "B": "Increase the size of the EC2 NAT instance in the VPC to a network optimized instance type.",
+          "A": "Replace the EC2 NAT instance with an AWS managed NAT gateway."
+        },
+        "discussion": [
+          {
+            "poster": "mk168898",
+            "timestamp": "1729400940.0",
+            "content": "without internet => gateway endpoints",
+            "upvote_count": "3",
+            "comment_id": "1300285"
+          },
+          {
+            "timestamp": "1717879440.0",
+            "poster": "Scheldon",
+            "upvote_count": "4",
+            "comment_id": "1226926",
+            "content": "Selected Answer: C\nAnswer C\n\n\"The company wants to access Amazon S3 without traversing the internet.\" so we cannot use any NAT like in answer A & B. Transit Gateways is allowing reach Direct Connect or VPN connection from VPC. Hence C need to be a good answer"
+          },
+          {
+            "content": "why not D? i don't understand",
+            "comment_id": "1207245",
+            "upvote_count": "2",
+            "poster": "boubie44",
+            "timestamp": "1714982520.0",
+            "comments": [
+              {
+                "timestamp": "1719328980.0",
+                "poster": "DanielWuTRT",
+                "upvote_count": "2",
+                "comment_id": "1236961",
+                "content": "Complexity and cost are high and too complicated for scenarios where only S3 access is required."
+              }
+            ]
+          },
+          {
+            "poster": "waldirlsantos",
+            "timestamp": "1713028500.0",
+            "content": "Selected Answer: C\nThe Key words are \"Without traversig the internet\". So, the awser is C.\nhttps://docs.aws.amazon.com/pt_br/vpc/latest/privatelink/gateway-endpoints.html",
+            "comment_id": "1195062",
+            "upvote_count": "4"
+          },
+          {
+            "content": "Selected Answer: C\nBy provisioning a gateway endpoint for Amazon S3 in the VPC, you enable the Lambda function running in the private subnets to access S3 directly without needing to go through the NAT instance or traverse the internet. This solution helps alleviate the network congestion issue and reduces latency since the traffic between Lambda and S3 stays within the AWS network. Additionally, updating the route tables of the subnets to route S3 traffic through the gateway endpoint ensures that the Lambda function can seamlessly communicate with S3 without encountering timeouts caused by network saturation on the NAT instance.",
+            "upvote_count": "3",
+            "comment_id": "1188719",
+            "poster": "AlvinC2024",
+            "timestamp": "1712154660.0"
+          },
+          {
+            "comments": [
+              {
+                "upvote_count": "4",
+                "comment_id": "1203915",
+                "content": "And uses the internet... So it can be a good solution, but not here, as: Without traversing the internet",
+                "timestamp": "1714379580.0",
+                "poster": "sandordini"
+              }
+            ],
+            "timestamp": "1712078040.0",
+            "poster": "dds69",
+            "upvote_count": "1",
+            "comment_id": "1188188",
+            "content": "Selected Answer: A\nNAT gateways are highly available and can automatically scale up to meet increased traffic demands."
+          },
+          {
+            "poster": "hpmargathia",
+            "timestamp": "1711989060.0",
+            "content": "A\nhttps://aws.amazon.com/about-aws/whats-new/2015/12/introducing-amazon-vpc-nat-gateway-a-managed-nat-service/",
+            "comment_id": "1187561",
+            "upvote_count": "1"
+          }
+        ],
+        "exam_id": 32,
+        "answer": "C"
+      },
+      {
+        "id": "3qkiOduYZj261Yaz6Cjz",
+        "question_text": "A company wants to reduce the cost of its existing three-tier web architecture. The web, application, and database servers are running on Amazon EC2 instances for the development, test, and production environments. The EC2 instances average 30% CPU utilization during peak hours and 10% CPU utilization during non-peak hours.\nThe production EC2 instances run 24 hours a day. The development and test EC2 instances run for at least 8 hours each day. The company plans to implement automation to stop the development and test EC2 instances when they are not in use.\nWhich EC2 instance purchasing solution will meet the company's requirements MOST cost-effectively?",
+        "answer_ET": "B",
+        "isMC": true,
+        "question_images": [],
+        "timestamp": "2022-10-17 10:06:00",
+        "answer_description": "",
+        "question_id": 843,
+        "url": "https://www.examtopics.com/discussions/amazon/view/85665-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answers_community": [
+          "B (97%)",
+          "3%"
+        ],
+        "answer": "B",
+        "exam_id": 32,
+        "topic": "1",
+        "answer_images": [],
+        "discussion": [
+          {
+            "content": "Selected Answer: B\nSpot blocks are not longer available, and you can't use spot instances on Prod machines 24x7, so option B should be valid.",
+            "comment_id": "697092",
+            "upvote_count": "20",
+            "poster": "ArielSchivo",
+            "timestamp": "1665993960.0"
+          },
+          {
+            "comments": [
+              {
+                "content": "In addition to this, we can set up an automated process to start and stop the EC2 instances in the test and dev environment",
+                "comment_id": "999717",
+                "upvote_count": "3",
+                "poster": "devmon",
+                "timestamp": "1693932540.0"
+              }
+            ],
+            "poster": "cookieMr",
+            "timestamp": "1687367340.0",
+            "content": "Selected Answer: B\nOption B, would indeed be the most cost-effective solution. Reserved Instances provide cost savings for instances that run consistently, such as the production environment in this case, while On-Demand Instances offer flexibility and are suitable for instances with variable usage patterns like the development and test environments. This combination ensures cost optimization based on the specific requirements and usage patterns described in the question.",
+            "comment_id": "929758",
+            "upvote_count": "9"
+          },
+          {
+            "timestamp": "1736010060.0",
+            "poster": "satyaammm",
+            "upvote_count": "1",
+            "comment_id": "1336450",
+            "content": "Selected Answer: B\nUsing Reserved Instances is suitable for predictable workloads while using On-demand is suitable for dev and test instances as we want to reduce their costs by paying for only resources that we use."
+          },
+          {
+            "comment_id": "1324429",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nproduction - reserved\ntest/dev - on-demand",
+            "timestamp": "1733817240.0",
+            "poster": "EllenLiu"
+          },
+          {
+            "comment_id": "1284107",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nAns B - \nA: Spot instances are not ideal for production due to possibility of not running \nC,D: Spot blocks discontinued. \nThat leaves option B",
+            "timestamp": "1726404060.0",
+            "poster": "PaulGa"
+          },
+          {
+            "content": "Selected Answer: B\nB is the right answer",
+            "comment_id": "1252403",
+            "upvote_count": "1",
+            "poster": "jaradat02",
+            "timestamp": "1721561460.0"
+          },
+          {
+            "poster": "KTEgghead",
+            "timestamp": "1719193920.0",
+            "comments": [
+              {
+                "timestamp": "1731134460.0",
+                "poster": "TheTeaBoy",
+                "comment_id": "1309008",
+                "upvote_count": "2",
+                "content": "Indeed, and anyway Spot blocks only run for a finite duration (1-6 hours), the question says these development and test instances need to run for at least 8, so that makes B the correct answer (even if Spot Blocks were still supported).\nhttps://aws.amazon.com/blogs/aws/new-ec2-spot-blocks-for-defined-duration-workloads/"
+              }
+            ],
+            "content": "Either a trick question, or an old question. The answer is B; spot blocks were discontinued by Amazon, July 2021.",
+            "upvote_count": "3",
+            "comment_id": "1236087"
+          },
+          {
+            "timestamp": "1712604600.0",
+            "poster": "MehulKapadia",
+            "comment_id": "1191797",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nOption A,C: Production workload must not run on spot instances. \nOption D: No savings(compared to reserved Instances) for prod as its on-demand, Spot Blocks are no longer available.\n\nSo correct answer is B"
+          },
+          {
+            "timestamp": "1705265100.0",
+            "poster": "awsgeek75",
+            "comment_id": "1122824",
+            "upvote_count": "3",
+            "content": "Selected Answer: B\nIsn't this simple or am I thinking wrong?\n\"The production EC2 instances run 24 hours a day\"\nAC are not going to give the 24 hour usage as spot is for intermittent pattern.\nD is just normal cost without any discounts for production\nB use \"reserved\" instances so there is an option for discount in billing. On-demand for dev/test is ok as their usage patter doesn't really fall in reserved or spot usage discounts"
+          },
+          {
+            "comment_id": "1074011",
+            "upvote_count": "5",
+            "content": "B = Reserved for Prod and On Demand for Dev",
+            "timestamp": "1700314140.0",
+            "poster": "MrPCarrot"
+          },
+          {
+            "timestamp": "1684651500.0",
+            "poster": "Bmarodi",
+            "comment_id": "902966",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nB meets the requirements, and most cost-effective."
+          },
+          {
+            "timestamp": "1681649940.0",
+            "poster": "ChanghyeonYoon",
+            "upvote_count": "3",
+            "comment_id": "871765",
+            "content": "Selected Answer: B\nSpot instances are not suitable for production due to the possibility of not running."
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "854053",
+            "content": "Answeer B:\nSopt block are not longer available and you can't use spot instace on production",
+            "timestamp": "1680069360.0",
+            "poster": "alexiscloud"
+          },
+          {
+            "timestamp": "1672226400.0",
+            "poster": "Nandan747",
+            "upvote_count": "7",
+            "comment_id": "759745",
+            "content": "Selected Answer: B\nWell, AWS has DISCONTINUED the Spot-Block option. so that rules out the two options that use spot-block. Wait, this question must be from SAA-C02 or even 01. STALE QUESTION. I don't think this will feature in SAA-C03. Anyhow, the most cost-effective solution would be Option \"b\""
+          },
+          {
+            "poster": "Wajif",
+            "timestamp": "1671942360.0",
+            "comments": [
+              {
+                "comment_id": "906109",
+                "upvote_count": "2",
+                "content": "https://aws.amazon.com/ec2/spot/?cards.sort-by=item.additionalFields.startDateTime&cards.sort-order=asc&trk=8e336330-37e5-41e0-8438-bc1c75320d09&sc_channel=ps&ef_id=CjwKCAjw67ajBhAVEiwA2g_jECgIX_lcbqawbH-wVx2Y_EozBm8xv3g3Ci1eps0V49XcZRyfuy9xPhoCOkcQAvD_BwE:G:s&s_kwcid=AL!4422!3!517520538467!p!!g!!aws%20ec2%20spot!12831094520!122300635918",
+                "timestamp": "1684954680.0",
+                "poster": "sparky231"
+              }
+            ],
+            "content": "Selected Answer: B\nChoosing B as spot blocks (Spot instances with a finite duration) are no longer offered since July 2021",
+            "comment_id": "755404",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "751851",
+            "content": "Selected Answer: A\nThe most cost-effective solution for the company's requirements would be to use Spot Instances for the development and test EC2 instances and Reserved Instances for the production EC2 instances.\n\nSpot Instances are a cost-effective choice for non-critical, flexible workloads that can be interrupted. Since the development and test EC2 instances are only needed for at least 8 hours per day and can be stopped when not in use, they would be a good fit for Spot Instances.",
+            "comments": [
+              {
+                "content": "Spot instances can't be used for production environment as they are not long lived in nature.",
+                "comment_id": "1340559",
+                "upvote_count": "1",
+                "poster": "vincent2023",
+                "timestamp": "1736897220.0"
+              },
+              {
+                "comments": [
+                  {
+                    "comments": [
+                      {
+                        "upvote_count": "3",
+                        "comment_id": "823229",
+                        "content": "Can't use Spot instances for Production environment that needs to run 24/7. That should tell you that Production instances can't have a downtime. Spot instances are used when an application or service can allow disruption and 24/7 production environment won't allow that.",
+                        "timestamp": "1677475560.0",
+                        "poster": "WherecanIstart"
+                      },
+                      {
+                        "poster": "Buruguduystunstugudunstuy",
+                        "timestamp": "1671594720.0",
+                        "content": "Option D is not the correct solution because it suggests using On-Demand Instances for the production EC2 instances, which would be more expensive than using Reserved Instances. On-Demand Instances are a good choice for workloads that require a guaranteed capacity and can't be interrupted, but they are more expensive than Reserved Instances in the long run. Using Reserved Instances for the production EC2 instances would offer a significant discount compared to On-Demand Instances in exchange for a one-time payment and a commitment to use the instances for a certain period of time.",
+                        "comment_id": "751854",
+                        "upvote_count": "1"
+                      }
+                    ],
+                    "timestamp": "1671594720.0",
+                    "poster": "Buruguduystunstugudunstuy",
+                    "upvote_count": "1",
+                    "comment_id": "751853",
+                    "content": "Option B is not the most cost-effective solution because it suggests using On-Demand Instances for the development and test EC2 instances, which would be more expensive than using Spot Instances. On-Demand Instances are a good choice for workloads that require a guaranteed capacity and can't be interrupted, but they are more expensive than Spot Instances.\n\nOption C is not the correct solution because Spot blocks are a variant of Spot Instances that offer a guaranteed capacity and duration, but they are not available for all instance types and are not necessarily the most cost-effective option in all cases. In this case, it would be more cost-effective to use Spot Instances for the development and test EC2 instances, as they can be interrupted when not in use."
+                  }
+                ],
+                "poster": "Buruguduystunstugudunstuy",
+                "timestamp": "1671594660.0",
+                "content": "Reserved Instances are a good fit for production EC2 instances that need to run 24 hours a day, as they offer a significant discount compared to On-Demand Instances in exchange for a one-time payment and a commitment to use the instances for a certain period of time.\n\nOption A is the correct answer because it meets the company's requirements for cost-effectively running the development and test EC2 instances and the production EC2 instances.",
+                "comment_id": "751852",
+                "upvote_count": "2"
+              },
+              {
+                "comment_id": "1253732",
+                "upvote_count": "2",
+                "content": "Reserved instances are a better choice when compared to spot instances because spot instance cannot be used for 24/7 running instances as stated in this scenario.",
+                "timestamp": "1721746440.0",
+                "poster": "AWSSURI"
+              },
+              {
+                "timestamp": "1672097100.0",
+                "poster": "PassNow1234",
+                "comment_id": "757925",
+                "upvote_count": "2",
+                "content": "The production EC2 instances run 24 hours a day."
+              },
+              {
+                "content": "A says to use Spot instances for production, which is nonsense as production must run \"24 hours a day.\" Even DEV and TEST can't use Spot because you can't guarantee that they are available for \"at least 8 hours each day\". That rules out everything but B.",
+                "upvote_count": "1",
+                "comment_id": "1105258",
+                "poster": "pentium75",
+                "timestamp": "1703506500.0"
+              }
+            ],
+            "timestamp": "1671594660.0",
+            "poster": "Buruguduystunstugudunstuy"
+          },
+          {
+            "content": "Selected Answer: B\nOption B",
+            "comment_id": "749281",
+            "upvote_count": "1",
+            "poster": "career360guru",
+            "timestamp": "1671404940.0"
+          },
+          {
+            "poster": "career360guru",
+            "timestamp": "1671236700.0",
+            "content": "Selected Answer: B\nOption B",
+            "upvote_count": "1",
+            "comment_id": "747693"
+          },
+          {
+            "timestamp": "1671198180.0",
+            "poster": "Vickysss",
+            "upvote_count": "1",
+            "comment_id": "747238",
+            "content": "Selected Answer: B\nReserved instances for 24/7 production instances seems reasonable. By exclusion I will choose the on-demand for dev and test (despite thinking that Spot Flees may be even a better solution from a cost-wise perspective)"
+          },
+          {
+            "poster": "Wpcorgan",
+            "timestamp": "1669047840.0",
+            "content": "B is correct",
+            "comment_id": "723739",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1668371100.0",
+            "poster": "Jtic",
+            "upvote_count": "1",
+            "comment_id": "717511",
+            "content": "Selected Answer: B\nReserved Instances and On-demand\n\nSpot is out as the use case required continues instance running"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "712783",
+            "content": "B is the answer\n\nhttps://www.examtopics.com/discussions/amazon/view/80956-exam-aws-certified-solutions-architect-associate-saa-c02/",
+            "timestamp": "1667791080.0",
+            "poster": "Nigma"
+          }
+        ],
+        "choices": {
+          "D": "Use On-Demand Instances for the production EC2 instances. Use Spot blocks for the development and test EC2 instances.",
+          "C": "Use Spot blocks for the production EC2 instances. Use Reserved Instances for the development and test EC2 instances.",
+          "B": "Use Reserved Instances for the production EC2 instances. Use On-Demand Instances for the development and test EC2 instances.",
+          "A": "Use Spot Instances for the production EC2 instances. Use Reserved Instances for the development and test EC2 instances."
+        },
+        "unix_timestamp": 1665993960
+      },
+      {
+        "id": "ShzEjGrvE6JG0nU5RxPo",
+        "unix_timestamp": 1711015560,
+        "topic": "1",
+        "answer_images": [],
+        "discussion": [
+          {
+            "comments": [
+              {
+                "timestamp": "1711908180.0",
+                "poster": "Mikado211",
+                "comment_id": "1186933",
+                "upvote_count": "3",
+                "content": "So the answer is B :)"
+              }
+            ],
+            "poster": "Mikado211",
+            "timestamp": "1711908180.0",
+            "content": "HTTP(S) -> Cloudfront\nOther TCP -> AWS Global Accelerator",
+            "upvote_count": "5",
+            "comment_id": "1186932"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "1300286",
+            "content": "I see TCP/UDP related connection => AWS Global accelerator",
+            "timestamp": "1729401000.0",
+            "poster": "mk168898"
+          },
+          {
+            "comment_id": "1281672",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nLooks like the question is very old, but before the right answer was Cloudfront. Now AWS says that \"All RTMP workloads should begin migrating to a standard CloudFront Web distribution and use one of several HTTP streaming protocols such as HTTP Live Streaming (HLS), Dynamic Adaptive Streaming over HTTP (DASH), Microsoft Smooth Streaming (MSS), or HTTP Dynamic Streaming (HDS).\" https://repost.aws/questions/QUoUZgHZh7SEWlnQUPlBmVNQ/announcement-rtmp-support-discontinuing-on-december-31-2020",
+            "timestamp": "1725986520.0",
+            "poster": "elmyth"
+          },
+          {
+            "content": "Selected Answer: B\nAnswerB\n\nWe can eliminate C and D, A is for Web apps hence B should be ok\n\nadditionally https://docs.aws.amazon.com/global-accelerator/latest/dg/introduction-how-it-works.html",
+            "upvote_count": "2",
+            "comment_id": "1226928",
+            "poster": "Scheldon",
+            "timestamp": "1717879800.0"
+          },
+          {
+            "poster": "sandordini",
+            "timestamp": "1714379700.0",
+            "content": "Selected Answer: B\nUpload, TCP > AWS Global Accelerator",
+            "comment_id": "1203917",
+            "upvote_count": "4"
+          },
+          {
+            "comments": [
+              {
+                "timestamp": "1712176320.0",
+                "poster": "Awsbeginner87",
+                "comment_id": "1188892",
+                "upvote_count": "4",
+                "content": "They added 40 more questions today😔"
+              }
+            ],
+            "timestamp": "1711909380.0",
+            "poster": "Drew3000",
+            "comment_id": "1186942",
+            "upvote_count": "2",
+            "content": "Last time I made it to the last question, they added more questions 2 mins later."
+          },
+          {
+            "poster": "chasingsummer",
+            "timestamp": "1711649340.0",
+            "content": "Selected Answer: B\nCan't believe I finally made it to the last question. Good luck to everyone!",
+            "comment_id": "1184930",
+            "upvote_count": "4"
+          },
+          {
+            "content": "OptionB",
+            "upvote_count": "2",
+            "comment_id": "1182975",
+            "poster": "TruthWS",
+            "timestamp": "1711423740.0"
+          },
+          {
+            "comment_id": "1180968",
+            "upvote_count": "2",
+            "content": "Where are questions 841-848? \nI am I missing something?",
+            "timestamp": "1711206600.0",
+            "poster": "Kaula"
+          },
+          {
+            "poster": "Kaula",
+            "timestamp": "1711206540.0",
+            "content": "Selected Answer: B\nB makes sense not A since CloudFront is CDN",
+            "upvote_count": "2",
+            "comment_id": "1180967"
+          },
+          {
+            "timestamp": "1711015560.0",
+            "poster": "dds69",
+            "upvote_count": "4",
+            "comment_id": "1179098",
+            "content": "Selected Answer: B\nGlobal accelerator provides the acceleration for TCP"
+          }
+        ],
+        "choices": {
+          "A": "Amazon CloudFront",
+          "B": "AWS Global Accelerator",
+          "C": "AWS Client VPN",
+          "D": "Amazon EC2 instances and AWS Elastic IP addresses"
+        },
+        "exam_id": 32,
+        "answer": "B",
+        "answers_community": [
+          "B (94%)",
+          "6%"
+        ],
+        "question_images": [],
+        "timestamp": "2024-03-21 11:06:00",
+        "answer_description": "",
+        "question_id": 844,
+        "url": "https://www.examtopics.com/discussions/amazon/view/136812-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_text": "A news company that has reporters all over the world is hosting its broadcast system on AWS. The reporters send live broadcasts to the broadcast system. The reporters use software on their phones to send live streams through the Real Time Messaging Protocol (RTMP).\n\nA solutions architect must design a solution that gives the reporters the ability to send the highest quality streams. The solution must provide accelerated TCP connections back to the broadcast system.\n\nWhat should the solutions architect use to meet these requirements?",
+        "answer_ET": "B",
+        "isMC": true
+      },
+      {
+        "id": "a1TxHzKuwBU1fPO1QVUS",
+        "unix_timestamp": 1712176320,
+        "choices": {
+          "D": "Keep the daily snapshot in the EBS snapshot standard tier. Use EBS direct APIs to take snapshots of all the EBS volumes every month. Store the snapshots in an Amazon S3 bucket in the Infrequent Access tier for 7 years.",
+          "B": "Continue with the current EBS snapshot policy. Add a new policy to move the monthly snapshot to Amazon EBS Snapshots Archive with a 7-year retention period.",
+          "A": "Keep the daily snapshot in the EBS snapshot standard tier for 1 month. Copy the monthly snapshot to Amazon S3 Glacier Deep Archive with a 7-year retention period.",
+          "C": "Keep the daily snapshot in the EBS snapshot standard tier for 1 month. Keep the monthly snapshot in the standard tier for 7 years. Use incremental snapshots."
+        },
+        "discussion": [
+          {
+            "comment_id": "1223593",
+            "upvote_count": "9",
+            "content": "Selected Answer: B\nAnswerB\nThe problem is that we need to choose best solution which is most cost-effective and have minimal administrative effort.\nGlacier is the best choice for 1st look, but there is one problem with that solution. From what I know there is no easy way to copy from EBS to Glacier and additionally curent strategy is to make incremental snapshots. To copy file from EBS to (s3) Glacier we would need to run linux to which we will mount EBS and we will need copy everything to S3 and then move to glaceir deep archive. And what is more you will have only incremental snapshot. Hence every solution which will say copy/move to S3 is not minimal administrative effort. Not mentionig that you will not have full snapshot\nhttps://repost.aws/questions/QUsaCoBAfbR6WMOz6BH3vqHA/move-ebs-to-glacier",
+            "timestamp": "1717420560.0",
+            "poster": "Scheldon",
+            "comments": [
+              {
+                "content": "I first thought the same, but NO: \"Which solution will meet these requirements MOST cost-effectively?\" There is no mention to \"operational overhead\" or \"minimal changes\", etc. The question is asking purely \"what is cheaper\". So, A is the answer.\n\n\"We charge you $0.0125 per GB-month of stored data and $0.03 per GB retrieved. \"\n\n\"All Storage / Month $0.0036 per GB\nS3 Glacier Deep Archive *** - For long-term data archiving that is accessed once or twice in a year and can be restored within 12 hours\"",
+                "upvote_count": "2",
+                "comment_id": "1290541",
+                "poster": "MatAlves",
+                "timestamp": "1727504580.0",
+                "comments": [
+                  {
+                    "content": "\"to ensure that data is available with minimal administrative effort.\" - there are 2 conditions",
+                    "upvote_count": "4",
+                    "comment_id": "1305073",
+                    "poster": "elmyth",
+                    "timestamp": "1730306400.0"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "comment_id": "1194322",
+            "upvote_count": "7",
+            "content": "Selected Answer: A\nHow much does EBS snapshots archive cost?\nPricing and billing. Archived snapshots are billed at a rate of $0.0125 per GB-month. For example, if you archive a 100 GiB snapshot, you are billed $1.25 (100 GiB * $0.0125) per month.\n\nWhat is the cost of Glacier?\nEven though uploading data to Amazon S3 Glacier is free, there is a pricing method for upload requests, which is $0.03 per 1,000 requests. Transferring data out of S3 Glacier to the same region is free; however, there is a cost for transferring data to a different region.\n• $0.0036 per GB / Month",
+            "timestamp": "1712923620.0",
+            "poster": "rondelldell"
+          },
+          {
+            "timestamp": "1745764080.0",
+            "poster": "TEC65",
+            "upvote_count": "1",
+            "comment_id": "1564172",
+            "content": "Selected Answer: B\nsnapshots archive designed for low cost snapshots"
+          },
+          {
+            "content": "Selected Answer: B\nThe correct answer is B: Continue with the current EBS snapshot policy. Add a new policy to move the monthly snapshot to Amazon EBS Snapshots Archive with a 7-year retention period.",
+            "comment_id": "1560318",
+            "upvote_count": "1",
+            "poster": "0c21057",
+            "timestamp": "1744551000.0"
+          },
+          {
+            "content": "Selected Answer: A\nA: Amazon S3 Glacier Deep Archive",
+            "comment_id": "1415638",
+            "upvote_count": "1",
+            "poster": "gigilla",
+            "timestamp": "1743472920.0"
+          },
+          {
+            "content": "Selected Answer: B\nCost Efficiency : Amazon EBS Snapshots Archive is designed to provide a cost-effective option for long-term storage of EBS snapshots. By moving monthly snapshots to the archive tier, you will significantly reduce the cost",
+            "upvote_count": "1",
+            "comment_id": "1366622",
+            "poster": "nadeerm",
+            "timestamp": "1741447320.0"
+          },
+          {
+            "timestamp": "1740889560.0",
+            "poster": "tch",
+            "upvote_count": "1",
+            "comment_id": "1363773",
+            "content": "Selected Answer: B\nAmazon EBS Snapshots Archive is a storage tier that you can use for low-cost, long-term storage of your rarely-accessed snapshots that do not need frequent or fast retrieval.\n\nMove to S3... more job, so A is not a good idea...\n\nOnly 5% daily change.. would consider cheaper than S3 for long run... (MOST cost-effectively)\n\nI don't think in the exam need to calculate cost per $, how to remember?\n\nJust add new policy to move the snapshot to Amazon EBS Snapshots Archive (minimal administrative effort)"
+          },
+          {
+            "timestamp": "1740071700.0",
+            "poster": "Dantecito",
+            "comment_id": "1359377",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nA or B but I will choose A because Is the MOST cost-effectively and companies will always choose to save money."
+          },
+          {
+            "timestamp": "1735935240.0",
+            "poster": "Salilgen",
+            "upvote_count": "1",
+            "comment_id": "1336145",
+            "content": "Selected Answer: B\n\"EBS Snapshots are stored incrementally.\"\n\"The snapshots are automatically saved to Amazon Simple Storage Service (Amazon S3) for long-term retention\"\n\"Save up to 75% in snapshot storage costs by using EBS Snapshots Archive for the long-term retention (over 90 days) of seldom-accessed snapshots.\"\nMoreover, copy files (option A) requires more administrative effort than automatic policy.\n\nhttps://aws.amazon.com/ebs/snapshots/#:~:text=available%20and%20durable-,Amazon%20EBS%20Snapshots%20are%20a%20convenient%20way%20to%20back%20up,availability%20of%20your%20EBS%20Snapshots."
+          },
+          {
+            "timestamp": "1735367760.0",
+            "poster": "LeonSauveterre",
+            "upvote_count": "2",
+            "comment_id": "1332819",
+            "content": "Selected Answer: A\nA - S3 Glacier Deep Archive is designed for long-term data archiving with a retention period of up to 7 years or more at an extremely low cost (the most cost-effective S3 storage class).\nB - OK but EBS Snapshots Archive costs more.\nC - Keep the monthly snapshot in the standard tier for 1 month, OK. For 7 years??? You'll pay so much money for that. The standard EBS snapshot tier is designed for frequent access.\nD - Storing snapshots directly in Amazon S3 (even in the Infrequent Access tier) is not ideal for EBS snapshots because it doesn't leverage EBS snapshot mechanisms, which are designed for efficient storage and management of EBS backup data."
+          },
+          {
+            "timestamp": "1732841160.0",
+            "poster": "ARV14",
+            "comment_id": "1319500",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nhttps://repost.aws/knowledge-center/ebs-copy-snapshot-data-s3-create-volume. =>I want to copy an Amazon Elastic Block Store (Amazon EBS) snapshot to my Amazon Simple Storage Service (Amazon S3) bucket. I also want to create Amazon EBS volumes from data that's stored in my S3 bucket.\n\nLooks like B\n\nShort description\nWhen you create an EBS snapshot, it's automatically stored in an Amazon S3 bucket that AWS manages. You can copy snapshots within the same AWS Region, or from one Region to another. However, you can't copy snapshots to S3 buckets that you manage."
+          },
+          {
+            "comment_id": "1287110",
+            "upvote_count": "4",
+            "content": "Selected Answer: B\nIf we consider both cost and administrative effort more closely:\n\nEBS Snapshots Archive may be easier to manage but could incur higher costs over 7 years compared to S3 Glacier.\nS3 Glacier, despite its complexity for initial transfers, could end up being more cost-effective in the long run, especially for large data volumes.\nUltimately, if minimizing costs is a primary concern and the organization can handle the initial complexity of transferring snapshots, using S3 Glacier (Option A) could still be worth considering.\n\nSo, while Option B is easier, if cost is a significant factor, Option A might be the better choice despite the additional administrative effort involved. It's a trade-off that depends on the organization's priorities regarding cost and operational simplicity.",
+            "comments": [
+              {
+                "poster": "MatAlves",
+                "timestamp": "1727504460.0",
+                "content": "\"We charge you $0.0125 per GB-month of stored data and $0.03 per GB retrieved. \"\n\nhttps://aws.amazon.com/blogs/aws/new-amazon-ebs-snapshots-archive/\n\n\"All Storage / Month $0.0036 per GB\nS3 Glacier Deep Archive *** - For long-term data archiving that is accessed once or twice in a year and can be restored within 12 hours\"\n\nhttps://aws.amazon.com/s3/pricing/\n\n2nd time reviewing this question and, yeah, \"A\" is the option that better meets the \"cost\" requirement.",
+                "comment_id": "1290538",
+                "upvote_count": "2"
+              }
+            ],
+            "timestamp": "1726887000.0",
+            "poster": "MatAlves"
+          },
+          {
+            "comment_id": "1270946",
+            "upvote_count": "4",
+            "content": "Selected Answer: A\nKeyword here is cost. S3 Glacier deep archive is significantly cheaper than keeping snapshots in the EBS snapshot standard tier or even the EBS Snapshots Archive.",
+            "timestamp": "1724361480.0",
+            "poster": "dhewa"
+          },
+          {
+            "comment_id": "1270499",
+            "upvote_count": "3",
+            "content": "Selected Answer: A\nA is correct answer",
+            "timestamp": "1724303760.0",
+            "poster": "Abdullah2004"
+          },
+          {
+            "timestamp": "1723792860.0",
+            "poster": "Johnoppong101",
+            "comment_id": "1266889",
+            "upvote_count": "3",
+            "content": "Selected Answer: B\nChoose EBS Snapshot Archive when:\n\nData is associated with EBS volumes.\nYou need to maintain point-in-time copies of your EBS volumes.   \nYou require faster restore times than S3 Glacier Archive.\nYou need to comply with regulations requiring EBS snapshot retention."
+          },
+          {
+            "poster": "Zahran23",
+            "timestamp": "1721071680.0",
+            "comments": [
+              {
+                "content": "the company needs to keep the monthly snapshots for 7 years. not daily",
+                "comment_id": "1320479",
+                "upvote_count": "1",
+                "poster": "Cpso",
+                "timestamp": "1733038260.0"
+              }
+            ],
+            "content": "Selected Answer: A\nOption (B) is incorrect due to the following:\nArchiving is recommended for monthly, quarterly, or yearly snapshots. Archiving daily incremental snapshots of a single volume can lead to higher costs when compared to keeping them in the standard tier.\n\nhttps://docs.aws.amazon.com/ebs/latest/userguide/snapshot-archive.html",
+            "upvote_count": "5",
+            "comment_id": "1248544"
+          },
+          {
+            "timestamp": "1719752400.0",
+            "poster": "Lin878",
+            "comment_id": "1239645",
+            "upvote_count": "3",
+            "content": "Selected Answer: A\nI would like to vote \"A\". we have to focus on the cost as per question."
+          },
+          {
+            "timestamp": "1718654760.0",
+            "poster": "NSA_Poker",
+            "upvote_count": "1",
+            "comment_id": "1232100",
+            "content": "Selected Answer: B\n(A) is incorrect. Although S3 Glacier Deep Archive is cheaper, to copy the monthly EBS snapshot to S3 would leave a container filled with incremental snapshots that would need to be first assembled into a full snapshot before it could be available. Amazon EBS Snapshots Archive stores full snapshots ensuring 'that data is available with minimal administrative effort'."
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "1213918",
+            "content": "Selected Answer: B\nlooks like an archivesituation for me\nhttps://docs.aws.amazon.com/ebs/latest/userguide/snapshot-archive.html\nThe option A is actually cheaper, but i do not like the word copy, and as far as i know there is no way, without writing custom code, to automate che move of snapshot to glacier and i think that the purposu of this question is to show that you know that there is the snapshot archive option",
+            "timestamp": "1716142620.0",
+            "poster": "TwinSpark"
+          },
+          {
+            "comment_id": "1206976",
+            "upvote_count": "2",
+            "content": "B , there is not admin effort for bringing it back",
+            "timestamp": "1714929180.0",
+            "poster": "kelmryan1"
+          },
+          {
+            "comment_id": "1203989",
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nDaily and Monthly Snapshots: Keeping daily snapshots in the EBS snapshot standard tier for 1 month ensures that recent backups are readily available for quick recovery.\n\nIncremental Snapshots: Using incremental snapshots reduces storage costs by only capturing and storing the changes made since the last snapshot. This approach minimizes the amount of data transferred and stored, optimizing costs while ensuring that backup data is up to date.\n\nMinimal Administrative Effort: This solution requires minimal administrative effort as it leverages existing EBS snapshot functionality and does not require manual intervention to move snapshots to other storage classes or manage additional backup policies.",
+            "timestamp": "1714390320.0",
+            "poster": "Arnaud92",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "comment_id": "1203990",
+                "content": "nope I am wrong B is correct",
+                "comments": [
+                  {
+                    "timestamp": "1716359880.0",
+                    "poster": "f07ed8f",
+                    "comment_id": "1215470",
+                    "upvote_count": "3",
+                    "content": "When archive a snapshot, the incremental snapshot is converted to a full snapshot. You need to store the full snapshot every month. 12 FULL snapshots for a year. 7 years would be 84 full snapshots (350TB). The cost would be much more than S3 Deep archive\n\n###\nWhen you archive a snapshot, the incremental snapshot is converted to a full snapshot, and it is moved from the standard tier to the Amazon EBS Snapshots Archive tier (archive tier). Full snapshots include all of the blocks that were written to the volume at the time when the snapshot was created.\n###\n\nhttps://docs.aws.amazon.com/ebs/latest/userguide/snapshot-archive.html"
+                  }
+                ],
+                "timestamp": "1714390440.0",
+                "poster": "Arnaud92"
+              }
+            ]
+          },
+          {
+            "timestamp": "1713437460.0",
+            "poster": "802c4ff",
+            "upvote_count": "4",
+            "comment_id": "1197883",
+            "content": "Selected Answer: A\nit's not possibile to automate the moving from ebs to ebs archive so i'll go with A, that also cost less"
+          },
+          {
+            "poster": "Tanidanindo",
+            "timestamp": "1712949960.0",
+            "content": "Selected Answer: B\nhttps://docs.aws.amazon.com/ebs/latest/userguide/snapshot-archive.html",
+            "comment_id": "1194507",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1712531580.0",
+            "poster": "Awsbeginner87",
+            "comment_id": "1191246",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nBy default, when you create a snapshot, it is stored in the Amazon EBS Snapshot Standard tier (standard tier). Snapshots stored in the standard tier are incremental. This means that only the blocks on the volume that have changed after your most recent snapshot are saved.\n\nSome typical use cases include:\nArchiving the only snapshot of a volume, such as end-of-project snapshots\nArchiving full, point-in-time incremental snapshots for compliance reasons.\nArchiving monthly, quarterly, or yearly incremental snapshots.\n\nhttps://docs.aws.amazon.com/ebs/latest/userguide/\nsnapshot-archive.html"
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "1189866",
+            "content": "Selected Answer: B\nMaybe B?\n\nhttps://repost.aws/knowledge-center/ebs-copy-snapshot-data-s3-create-volume",
+            "timestamp": "1712313240.0",
+            "poster": "joseantoniopolo"
+          },
+          {
+            "comment_id": "1188894",
+            "upvote_count": "2",
+            "content": "Selected Answer: D\ni know S3 Glacier Deep is much cheaper than S3 Standard IA in optionD\nbut A also says Copy, not move. does it mean it will still keep a copy on the snapshot on EBS?\n\ni forgot to vote D",
+            "timestamp": "1712176440.0",
+            "poster": "xBUGx"
+          },
+          {
+            "poster": "xBUGx",
+            "timestamp": "1712176320.0",
+            "content": "i know S3 Glacier Deep is much cheaper than S3 Standard IA in optionD\nbut A also says Copy, not move. does it mean it will still keep a copy on the snapshot on EBS?",
+            "upvote_count": "2",
+            "comment_id": "1188893"
+          }
+        ],
+        "answer_images": [],
+        "topic": "1",
+        "exam_id": 32,
+        "answer": "B",
+        "answers_community": [
+          "B (49%)",
+          "A (46%)",
+          "3%"
+        ],
+        "url": "https://www.examtopics.com/discussions/amazon/view/137844-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_id": 845,
+        "question_images": [],
+        "timestamp": "2024-04-03 22:32:00",
+        "answer_description": "",
+        "answer_ET": "B",
+        "question_text": "A company uses Amazon EC2 instances and Amazon Elastic Block Store (Amazon EBS) to run its self-managed database. The company has 350 TB of data spread across all EBS volumes. The company takes daily EBS snapshots and keeps the snapshots for 1 month. The daily change rate is 5% of the EBS volumes.\n\nBecause of new regulations, the company needs to keep the monthly snapshots for 7 years. The company needs to change its backup strategy to comply with the new regulations and to ensure that data is available with minimal administrative effort.\n\nWhich solution will meet these requirements MOST cost-effectively?",
+        "isMC": true
+      }
+    ],
+    "exam": {
+      "numberOfQuestions": 1019,
+      "isMCOnly": true,
+      "isImplemented": true,
+      "provider": "Amazon",
+      "lastUpdated": "06 Aug 2025",
+      "id": 32,
+      "name": "AWS Certified Solutions Architect - Associate SAA-C03",
+      "isBeta": false
+    },
+    "currentPage": 169
+  },
+  "__N_SSP": true
+}

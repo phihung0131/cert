@@ -1,0 +1,467 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "APBbGtfQnLoBDFoehbhu",
+        "answer": "ACE",
+        "discussion": [
+          {
+            "upvote_count": "4",
+            "comment_id": "1291469",
+            "timestamp": "1727683320.0",
+            "content": "Selected Answer: ACE\nhttps://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-update-security-groups.html\nThe following rules are recommended for an internet-facing load balancer.",
+            "poster": "spoved"
+          },
+          {
+            "comment_id": "1289762",
+            "timestamp": "1727395680.0",
+            "content": "Selected Answer: ACE\nThis question is poorly worded: assuming that, by default in security groups, all OUTBOUND connections are ALLOWE and all INBOUND connections are DENIED, options C and E would not even need to be configured. What would be needed is to create a security group for the EC2 instances allowing INBOUND connections from the ALB security group to the EC2 instances security group on ports 443 and 8443.",
+            "upvote_count": "3",
+            "poster": "JoeTromundo"
+          },
+          {
+            "upvote_count": "4",
+            "timestamp": "1724124240.0",
+            "content": "Selected Answer: ACE\nA. This allows the ALB to receive HTTPS traffic from the public internet.\nC. This ensures that the ALB can send HTTPS traffic to the web application servers.\nE. This allows the ALB to perform health checks on the web application servers over HTTPS on port 8443.",
+            "comment_id": "1269031",
+            "poster": "dhewa"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1269030",
+            "content": "Selected Answer: ADE\nA. This allows the ALB to receive HTTPS traffic from the public internet.\nC. This ensures that the ALB can send HTTPS traffic to the web application servers.\nE. This allows the ALB to perform health checks on the web application servers over HTTPS on port 8443.",
+            "timestamp": "1724124180.0",
+            "poster": "dhewa"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1724108760.0",
+            "content": "Selected Answer: ACE\nAnswer is ACE",
+            "comment_id": "1268963",
+            "poster": "aragon_saa"
+          }
+        ],
+        "timestamp": "2024-08-19 17:31:00",
+        "topic": "1",
+        "question_text": "A company is designing a web application with an internet-facing Application Load Balancer (ALB).\n\nThe company needs the ALB to receive HTTPS web traffic from the public internet. The ALB must send only HTTPS traffic to the web application servers hosted on the Amazon EC2 instances on port 443. The ALB must perform a health check of the web application servers over HTTPS on port 8443.\n\nWhich combination of configurations of the security group that is associated with the ALB will meet these requirements? (Choose three.)",
+        "question_id": 991,
+        "exam_id": 32,
+        "answer_ET": "ACE",
+        "answers_community": [
+          "ACE (93%)",
+          "7%"
+        ],
+        "unix_timestamp": 1724081460,
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/146030-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer_images": [],
+        "isMC": true,
+        "choices": {
+          "A": "Allow HTTPS inbound traffic from 0.0.0.0/0 for port 443.",
+          "E": "Allow HTTPS outbound traffic to the web application instances for the health check on port 8443.",
+          "F": "Allow HTTPS inbound traffic from the web application instances for the health check on port 8443.",
+          "D": "Allow HTTPS inbound traffic from the web application instances for port 443.",
+          "C": "Allow HTTPS outbound traffic to the web application instances for port 443.",
+          "B": "Allow all outbound traffic to 0.0.0.0/0 for port 443."
+        },
+        "answer_description": ""
+      },
+      {
+        "id": "DsQRWhJTDZWp7gIF3Tfc",
+        "choices": {
+          "A": "Use AWS Certificate Manager (ACM) to create a public certificate in the us-east-1 Region. Use the certificate in CloudFront.",
+          "D": "Configure Amazon S3 to allow uploads from CloudFront origin access control (OAC).",
+          "B": "Use AWS Certificate Manager (ACM) to create a public certificate in eu-west-1. Use the certificate in CloudFront.",
+          "C": "Configure Amazon S3 to allow uploads from CloudFront. Configure S3 Transfer Acceleration.",
+          "E": "Configure Amazon S3 to allow uploads from CloudFront. Configure an Amazon S3 website endpoint."
+        },
+        "answer_description": "",
+        "isMC": true,
+        "answer_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/144941-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "unix_timestamp": 1722677580,
+        "question_images": [],
+        "answer_ET": "AD",
+        "answers_community": [
+          "AD (78%)",
+          "BD (17%)",
+          "4%"
+        ],
+        "topic": "1",
+        "question_text": "A company hosts an application on AWS. The application gives users the ability to upload photos and store the photos in an Amazon S3 bucket. The company wants to use Amazon CloudFront and a custom domain name to upload the photo files to the S3 bucket in the eu-west-1 Region.\n\nWhich solution will meet these requirements? (Choose two.)",
+        "question_id": 992,
+        "exam_id": 32,
+        "answer": "AD",
+        "discussion": [
+          {
+            "upvote_count": "9",
+            "comment_id": "1289765",
+            "timestamp": "1727395980.0",
+            "content": "Selected Answer: AD\nAmazon CloudFront requires an SSL/TLS certificate to use HTTPS with a custom domain name. This certificate MUST be provisioned in the us-east-1 Region, regardless of where your content is hosted. This is because CloudFront only supports certificates in the us-east-1 Region for use with custom domain names.\nOrigin Access Control (OAC) is a feature that allows you to securely upload content to an S3 bucket using CloudFront. It provides fine-grained access control and ensures that only CloudFront can upload files to the S3 bucket, preventing direct access. Configuring S3 to allow uploads from CloudFront using OAC ensures that only CloudFront can interact with the S3 bucket, adding an extra layer of security.",
+            "poster": "JoeTromundo"
+          },
+          {
+            "comment_id": "1261662",
+            "content": "Correct is BD",
+            "timestamp": "1722947160.0",
+            "upvote_count": "6",
+            "poster": "George1990"
+          },
+          {
+            "comment_id": "1366618",
+            "content": "Selected Answer: AC\nOAC do not support uploads from CloudFront to the S3 bucket.",
+            "timestamp": "1741446120.0",
+            "upvote_count": "1",
+            "poster": "yangbo"
+          },
+          {
+            "poster": "TicDcNess",
+            "upvote_count": "2",
+            "timestamp": "1727289420.0",
+            "content": "AWS Region for AWS Certificate Manager\n\nTo use a certificate in AWS Certificate Manager (ACM) to require HTTPS between viewers and CloudFront, make sure you request (or import) the certificate in the US East (N. Virginia) Region (us-east-1)",
+            "comment_id": "1289134"
+          },
+          {
+            "comment_id": "1283894",
+            "content": "Selected Answer: AD\ncloud front require all SSL certificate to be in us-east region regardless the origin location of the site server.",
+            "timestamp": "1726371600.0",
+            "upvote_count": "2",
+            "poster": "rpmaws"
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "1269034",
+            "content": "Selected Answer: AD\nA. Use AWS Certificate Manager (ACM) to create a public certificate in the us-east-1 Region. Use the certificate in CloudFront: CloudFront requires the certificate to be in the us-east-1 Region for custom domain names.\nD. Configure Amazon S3 to allow uploads from CloudFront origin access control (OAC): This ensures secure uploads from CloudFront to the S3 bucket.",
+            "timestamp": "1724124600.0",
+            "poster": "dhewa"
+          },
+          {
+            "comment_id": "1260208",
+            "timestamp": "1722678240.0",
+            "content": "Selected Answer: AD\nAnswer is AD",
+            "upvote_count": "4",
+            "poster": "komorebi"
+          },
+          {
+            "comment_id": "1260200",
+            "content": "Selected Answer: BD\nBD correct answer",
+            "timestamp": "1722677580.0",
+            "upvote_count": "4",
+            "poster": "JunsK1e"
+          }
+        ],
+        "timestamp": "2024-08-03 11:33:00"
+      },
+      {
+        "id": "KglO49uzXip6MZ8SX2Vw",
+        "question_id": 993,
+        "exam_id": 32,
+        "question_text": "A weather forecasting company collects temperature readings from various sensors on a continuous basis. An existing data ingestion process collects the readings and aggregates the readings into larger Apache Parquet files. Then the process encrypts the files by using client-side encryption with KMS managed keys (CSE-KMS). Finally, the process writes the files to an Amazon S3 bucket with separate prefixes for each calendar day.\n\nThe company wants to run occasional SQL queries on the data to take sample moving averages for a specific calendar day.\n\nWhich solution will meet these requirements MOST cost-effectively?",
+        "topic": "1",
+        "timestamp": "2024-08-09 23:11:00",
+        "discussion": [
+          {
+            "poster": "FlyingHawk",
+            "upvote_count": "1",
+            "comment_id": "1346678",
+            "content": "Selected Answer: A\nhttps://aws.amazon.com/blogs/storage/how-to-optimize-querying-your-data-in-amazon-s3/",
+            "timestamp": "1737842820.0"
+          },
+          {
+            "poster": "LeonSauveterre",
+            "upvote_count": "2",
+            "comment_id": "1337486",
+            "content": "Selected Answer: A\nSeems like \"sample moving averages\" is a typo of \"simple moving averages\". A simple moving average is formed by computing the average price of a security over a specific number of periods, but let's just ignore it if you don't care one bit haha\n\nA - Athena is serverless, works perfectly with Parquet files, can handle encrypted data, and super cost-effective because you only pay for the amount of data you query.\nB - Amazon S3 Select is fast for simple filtering or lightweight queries, not for complex queries like calculating moving averages.\nC - Redshift with Redshift Spectrum is extremely powerful and competent to crunch heavy-duty data, so overkill for occasional SQL queries.\nD - EMR is scalable and fast but is usually for heavy data pipelines, not casual SQL analysis. Like C, this is overkill.",
+            "timestamp": "1736237040.0"
+          },
+          {
+            "poster": "EllenLiu",
+            "comment_id": "1331537",
+            "timestamp": "1735130220.0",
+            "content": "Selected Answer: A\nit is a simple SQL just in S3, believe it is a use case of Athena which supports client-side decryption",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1732908600.0",
+            "content": "Selected Answer: D\nKey: CSE-KMS\n\nA,B,C not support decrypted by CSE-KMS",
+            "comment_id": "1319886",
+            "upvote_count": "3",
+            "poster": "Cpso"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "1295360",
+            "timestamp": "1728525060.0",
+            "content": "A. Athena would be overkill and more expensive for simple queries on specific files.\nC. Amazon Redshift with Redshift Spectrum would be significantly more complex and costly to set up and maintain for occasional queries.\nD. EMR Serverless with Apache SparkSQL would also be more complex and likely more expensive for this use case.\nS3 Select provides the right balance of functionality and cost-effectiveness for the described scenario, making it the most suitable choice",
+            "poster": "Ronanh",
+            "comments": [
+              {
+                "poster": "elmyth",
+                "comments": [
+                  {
+                    "poster": "FlyingHawk",
+                    "content": "Thank for sharing this, I just checked, \nAfter careful consideration, we have made the decision to close new customer access to Amazon S3 Select and Amazon S3 Glacier Select, effective July 25, 2024. Amazon S3 Select and Amazon S3 Glacier Select existing customers can continue to use the service as usual.",
+                    "timestamp": "1737842760.0",
+                    "comment_id": "1346677",
+                    "upvote_count": "1"
+                  }
+                ],
+                "upvote_count": "3",
+                "content": "S3 Select is deprecated, right answer is A, clue word is \"occasional\", otherwise it would be Redshift.",
+                "timestamp": "1729959660.0",
+                "comment_id": "1303329"
+              }
+            ]
+          },
+          {
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nA is my choice.",
+            "timestamp": "1724124960.0",
+            "comment_id": "1269035",
+            "poster": "dhewa"
+          },
+          {
+            "poster": "swati1508",
+            "upvote_count": "3",
+            "comment_id": "1263226",
+            "content": "Selected Answer: A\nAthena for sql",
+            "timestamp": "1723237860.0"
+          }
+        ],
+        "answer": "A",
+        "question_images": [],
+        "unix_timestamp": 1723237860,
+        "answers_community": [
+          "A (75%)",
+          "D (25%)"
+        ],
+        "answer_ET": "A",
+        "isMC": true,
+        "answer_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/145367-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer_description": "",
+        "choices": {
+          "A": "Configure Amazon Athena to read the encrypted files. Run SQL queries on the data directly in Amazon S3.",
+          "D": "Configure Amazon EMR Serverless to read the encrypted files. Use Apache SparkSQL to run SQL queries on the data directly in Amazon S3.",
+          "C": "Configure Amazon Redshift to read the encrypted files. Use Redshift Spectrum and Redshift query editor v2 to run SQL queries on the data directly in Amazon S3.",
+          "B": "Use Amazon S3 Select to run SQL queries on the data directly in Amazon S3."
+        }
+      },
+      {
+        "id": "08OVpZWByHynb1SBc0P1",
+        "discussion": [
+          {
+            "comment_id": "1269038",
+            "timestamp": "1724125440.0",
+            "content": "Selected Answer: B\nKeyword closest.\n\nAmazon Route 53 Geoproximity Routing: This routing policy directs traffic based on the geographic location of your users and your resources, ensuring that users are routed to the closest EC2 instances.",
+            "upvote_count": "9",
+            "poster": "dhewa"
+          },
+          {
+            "content": "Selected Answer: A\nCorrect answer is A \nGeo location is based on users location\nGeoProximity is based on the AWS services used by users.",
+            "timestamp": "1723396440.0",
+            "comment_id": "1264245",
+            "upvote_count": "8",
+            "comments": [
+              {
+                "upvote_count": "4",
+                "comment_id": "1312719",
+                "content": "The main purpose of geolocation policy is to enforce regional restrictions, provide language-specific content, or balance load across regional endpoints. It doesn’t return “closest” records but only relevant (location) records.",
+                "timestamp": "1731689160.0",
+                "poster": "Sergantus"
+              }
+            ],
+            "poster": "nebajp"
+          },
+          {
+            "poster": "MortisG",
+            "upvote_count": "1",
+            "comment_id": "1571359",
+            "content": "Selected Answer: A\nGeolocation routing ensures users are routed to their nearest region and is quite simpe to set up while geoproximity routing is more suited for custom routing control, requires traffic flow and is more complex to set up.",
+            "timestamp": "1747931280.0"
+          },
+          {
+            "poster": "bora4motion",
+            "comment_id": "1569349",
+            "content": "Selected Answer: A\nI am going with A. Its web, which translates to HTTP and therefore ALB.",
+            "timestamp": "1747393380.0",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Selected Answer: B\nhttps://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-geoproximity.html",
+            "timestamp": "1736602860.0",
+            "comment_id": "1339167",
+            "upvote_count": "2",
+            "poster": "Salilgen"
+          },
+          {
+            "poster": "LeonSauveterre",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "timestamp": "1738148580.0",
+                "content": "Agree, if the question does not state \"web\", \"ALB\", or something \"layer 7 specific\" we should not assume it",
+                "comment_id": "1348480",
+                "poster": "robotgeek"
+              }
+            ],
+            "upvote_count": "4",
+            "comment_id": "1337491",
+            "timestamp": "1736238300.0",
+            "content": "Selected Answer: B\nA - \"geolocation\" is simple and effective, but it might not always direct users to the physically closest Region. It’s more about their geographic \"label\" (country/region).\nB - \"geoproximity\" is better for ensuring actual closeness but adds a bit more complexity.\n\nThen, I don't think ALB or NLB should be an argument here. NLBs are generally preferred for applications that require high throughput and low latency, especially if they are not using HTTP/HTTPS. NLBs operate at Layer 4 (TCP/UDP), so suitable for a wider range of applications than ALBs (Layer 7, HTTP/HTTPS). Even if the application does use HTTP/HTTPS, NLBs can still be used if you don't need the advanced features of an ALB (like content-based routing or host-based routing).\n\nThen again, the question haven't explicitly stated the protocol so oh well, I'm gonna go with B."
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nYou can argue geolocation vs geoproximity all day but why would one use a NLB for an internet based app? The is the perfect use case for an ALB. \nA is the correct answer.",
+            "timestamp": "1735050840.0",
+            "comment_id": "1331152",
+            "poster": "deacon967",
+            "comments": [
+              {
+                "timestamp": "1736238480.0",
+                "content": "It's not necessary that an internet based app is bound to use ALBs for traffic balancing. If you immediately go to ALBs when a question mentions web-based apps, you're gonna get so many questions wrong.",
+                "comment_id": "1337492",
+                "upvote_count": "2",
+                "poster": "LeonSauveterre"
+              }
+            ]
+          },
+          {
+            "poster": "dragossky",
+            "upvote_count": "1",
+            "comment_id": "1327008",
+            "timestamp": "1734286800.0",
+            "content": "Selected Answer: B\nWhich AWS Route 53 routing policy should be used to route traffic based on users' location?\nGeoproximity routing\nGeoproximity routing lets Amazon Route 53 route traffic to your resources based on the geographic location of your users and your resources."
+          },
+          {
+            "poster": "8621a7c",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nGo with A",
+            "timestamp": "1730410080.0",
+            "comment_id": "1305592"
+          },
+          {
+            "poster": "b3b5fdd",
+            "upvote_count": "4",
+            "comment_id": "1299050",
+            "timestamp": "1729134420.0",
+            "content": "Selected Answer: B\nCorrect answer is B!"
+          },
+          {
+            "comment_id": "1297689",
+            "timestamp": "1728916680.0",
+            "content": "Selected Answer: A\nThe answer is A. routing traffic to the user region. Also, it can't be B. It says using a Network Load Balancer. you can't use a network load balancer for internet traffic",
+            "upvote_count": "4",
+            "comments": [
+              {
+                "poster": "mk168898",
+                "content": "TCP UDP traffic?",
+                "timestamp": "1731483960.0",
+                "comment_id": "1311157",
+                "upvote_count": "2"
+              }
+            ],
+            "poster": "Bwhizzy"
+          },
+          {
+            "comment_id": "1293287",
+            "content": "Selected Answer: A\nCorrect answer is A",
+            "timestamp": "1728083760.0",
+            "upvote_count": "2",
+            "poster": "kbgsgsgs"
+          },
+          {
+            "poster": "blehbleh",
+            "upvote_count": "3",
+            "content": "Selected Answer: B\nIt is B:\n\nGeolocation:\nPrimarily focuses on the user's location, allowing you to serve different content based on their geographic region. \n\nGeoproximity:\nConsiders both the user's location and the location of your resources, dynamically choosing the closest option based on network latency.",
+            "timestamp": "1727618160.0",
+            "comment_id": "1291163"
+          },
+          {
+            "upvote_count": "5",
+            "content": "Selected Answer: B\nAnswer is B",
+            "timestamp": "1723412460.0",
+            "comment_id": "1264305",
+            "poster": "komorebi"
+          }
+        ],
+        "timestamp": "2024-08-11 19:14:00",
+        "answer": "B",
+        "question_text": "A company is implementing a new application on AWS. The company will run the application on multiple Amazon EC2 instances across multiple Availability Zones within multiple AWS Regions. The application will be available through the internet. Users will access the application from around the world.\n\nThe company wants to ensure that each user who accesses the application is sent to the EC2 instances that are closest to the user’s location.\n\nWhich solution will meet these requirements?",
+        "topic": "1",
+        "exam_id": 32,
+        "question_id": 994,
+        "answers_community": [
+          "B (60%)",
+          "A (40%)"
+        ],
+        "answer_ET": "B",
+        "unix_timestamp": 1723396440,
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/145571-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "isMC": true,
+        "answer_images": [],
+        "answer_description": "",
+        "choices": {
+          "A": "Implement an Amazon Route 53 geolocation routing policy. Use an internet-facing Application Load Balancer to distribute the traffic across all Availability Zones within the same Region.",
+          "D": "Implement an Amazon Route 53 weighted routing policy. Use an internet-facing Network Load Balancer to distribute the traffic across all Availability Zones within the same Region.",
+          "B": "Implement an Amazon Route 53 geoproximity routing policy. Use an internet-facing Network Load Balancer to distribute the traffic across all Availability Zones within the same Region.",
+          "C": "Implement an Amazon Route 53 multivalue answer routing policy. Use an internet-facing Application Load Balancer to distribute the traffic across all Availability Zones within the same Region."
+        }
+      },
+      {
+        "id": "tqJ4Nu8v1ChVMvW2bRIN",
+        "answer_ET": "A",
+        "answers_community": [
+          "A (100%)"
+        ],
+        "question_images": [],
+        "unix_timestamp": 1724089320,
+        "answer": "A",
+        "timestamp": "2024-08-19 19:42:00",
+        "discussion": [
+          {
+            "poster": "JoeTromundo",
+            "upvote_count": "4",
+            "comment_id": "1289768",
+            "content": "Selected Answer: A\nAmazon RDS for MySQL supports encryption at rest using AWS Key Management Service (KMS) managed keys. This encryption is easy to enable during the creation of the RDS instance and requires minimal configuration. AWS KMS provides a fully managed solution for managing encryption keys, and using KMS managed keys reduces operational overhead related to key management and rotation.\nEncryption in transit ensures that data transmitted between the application and the RDS database is secure. AWS Certificate Manager (ACM) can be used to provide SSL/TLS certificates, which are required to encrypt data in transit. ACM simplifies the management of SSL/TLS certificates by handling certificate renewal and deployment, reducing operational overhead.",
+            "timestamp": "1727396580.0"
+          },
+          {
+            "comment_id": "1269039",
+            "timestamp": "1724125560.0",
+            "content": "Selected Answer: A\nA is my choice anyday.",
+            "upvote_count": "4",
+            "poster": "dhewa"
+          }
+        ],
+        "exam_id": 32,
+        "question_id": 995,
+        "question_text": "A financial services company plans to launch a new application on AWS to handle sensitive financial transactions. The company will deploy the application on Amazon EC2 instances. The company will use Amazon RDS for MySQL as the database. The company’s security policies mandate that data must be encrypted at rest and in transit.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
+        "topic": "1",
+        "choices": {
+          "B": "Configure encryption at rest for Amazon RDS for MySQL by using AWS KMS managed keys. Configure IPsec tunnels for encryption in transit.",
+          "C": "Implement third-party application-level data encryption before storing data in Amazon RDS for MySQL. Configure AWS Certificate Manager (ACM) SSL/TLS certificates for encryption in transit.",
+          "D": "Configure encryption at rest for Amazon RDS for MySQL by using AWS KMS managed keys. Configure a VPN connection to enable private connectivity to encrypt data in transit.",
+          "A": "Configure encryption at rest for Amazon RDS for MySQL by using AWS KMS managed keys. Configure AWS Certificate Manager (ACM) SSL/TLS certificates for encryption in transit."
+        },
+        "answer_description": "",
+        "url": "https://www.examtopics.com/discussions/amazon/view/146035-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "isMC": true,
+        "answer_images": []
+      }
+    ],
+    "exam": {
+      "isBeta": false,
+      "isImplemented": true,
+      "id": 32,
+      "provider": "Amazon",
+      "numberOfQuestions": 1019,
+      "isMCOnly": true,
+      "name": "AWS Certified Solutions Architect - Associate SAA-C03",
+      "lastUpdated": "06 Aug 2025"
+    },
+    "currentPage": 199
+  },
+  "__N_SSP": true
+}

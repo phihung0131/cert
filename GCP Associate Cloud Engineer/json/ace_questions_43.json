@@ -1,0 +1,483 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "nJnEJDD1JQQ648WKncx2",
+        "answer_ET": "B",
+        "choices": {
+          "B": "Enable Cloud Storage object versioning on your bucket. Configure Pub/Sub notifications for your Cloud Storage buckets.",
+          "D": "Configure Object change notifications on the Cloud Storage buckets. Send the events to Pub/Sub.",
+          "C": "Enable versioning on the Cloud Storage bucket. Set up a custom script that scans versions of Cloud Storage objects being modified and alert the admin by using the script.",
+          "A": "View Cloud Audit logs for all Cloud Storage files in Logs Explorer. Filter by Admin Activity logs."
+        },
+        "answer": "B",
+        "question_images": [],
+        "answer_description": "",
+        "exam_id": 1,
+        "discussion": [
+          {
+            "upvote_count": "1",
+            "timestamp": "1747836900.0",
+            "poster": "PythonPL",
+            "comment_id": "1570972",
+            "content": "Selected Answer: B\nOption B is recommended by Google."
+          },
+          {
+            "comment_id": "1413895",
+            "content": "Selected Answer: D\nOptions B and D both will work. Probably option D will be correct answer here in terms of just notifications without additional cost on versioning.",
+            "upvote_count": "1",
+            "poster": "85c887f",
+            "timestamp": "1743386280.0"
+          },
+          {
+            "timestamp": "1741007220.0",
+            "poster": "Mika_Ro",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nObject change notification is an older method and deprecated in favor of Pub/Sub notifications",
+            "comment_id": "1364410"
+          },
+          {
+            "poster": "Ahamza",
+            "timestamp": "1739846100.0",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nOption B follows Google-recommended best practices to ensure you receive notifications for all modifications to files and documents in Cloud Storage while minimizing management overhead:\n\nEnable Cloud Storage Object Versioning → Ensures that previous versions of objects are retained, preventing data loss in case of accidental modifications.\nConfigure Pub/Sub Notifications for Cloud Storage → Enables real-time alerts whenever a file is modified, deleted, or created.\nMinimizes manual effort → Pub/Sub automates notifications without requiring manual log checking or custom scripts.\nThis setup ensures you are notified immediately when files are changed while also keeping old versions for compliance and recovery.",
+            "comment_id": "1358091"
+          }
+        ],
+        "isMC": true,
+        "url": "https://www.examtopics.com/discussions/google/view/156756-exam-associate-cloud-engineer-topic-1-question-289/",
+        "unix_timestamp": 1739846100,
+        "timestamp": "2025-02-18 03:35:00",
+        "topic": "1",
+        "question_text": "You are the Organization Administrator for your company's Google Cloud resources. Your company has strict compliance rules that require you to be notified about any modifications to files and documents hosted on Cloud Storage. In a recent incident, one of your team members was able to modify files and you did not receive any notifications, causing other production jobs to fail. You must ensure that you receive notifications for all changes to files and documents in Cloud Storage while minimizing management overhead. What should you do?",
+        "answer_images": [],
+        "question_id": 211,
+        "answers_community": [
+          "B (83%)",
+          "D (17%)"
+        ]
+      },
+      {
+        "id": "XUcaKxbR56vPa1ksPWBT",
+        "answer": "A",
+        "question_images": [],
+        "answer_ET": "A",
+        "choices": {
+          "C": "Configure the storage bucket as a static website and furnish the object's URL to the company. Delete the object from the storage bucket after four hours.",
+          "A": "Create a signed URL with a four-hour expiration and share the URL with the company.",
+          "B": "Set object access to 'public' and use object lifecycle management to remove the object after four hours.",
+          "D": "Create a new Cloud Storage bucket specifically for the external company to access. Copy the object to that bucket. Delete the bucket after four hours have passed."
+        },
+        "url": "https://www.examtopics.com/discussions/google/view/18518-exam-associate-cloud-engineer-topic-1-question-29-discussion/",
+        "isMC": true,
+        "discussion": [
+          {
+            "poster": "JJ_ME",
+            "timestamp": "1617665460.0",
+            "upvote_count": "44",
+            "content": "A.\nSigned URLs are used to give time-limited resource access to anyone in possession of the URL, regardless of whether they have a Google account.\nhttps://cloud.google.com/storage/docs/access-control/signed-urls",
+            "comment_id": "193817"
+          },
+          {
+            "upvote_count": "9",
+            "poster": "Agents89",
+            "timestamp": "1602792240.0",
+            "comment_id": "75026",
+            "content": "A is correct"
+          },
+          {
+            "poster": "kewgard",
+            "timestamp": "1748794020.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nA. Signed URL. this creates credentials to access the file for a time period. You are then completely responsible to distribute the URL to whom needs its. Not advisable for most usecases. Howerver it is the correct answer to this question. This will fail most corporate security assessments.",
+            "comment_id": "1573984"
+          },
+          {
+            "comment_id": "1354567",
+            "content": "Selected Answer: A\nBased on Google best practice and Doc, Signed URLs give time-limited access to a specific Cloud Storage resource. Anyone in possession of the signed URL can use it while it's active, regardless of whether they have a Google account or not.",
+            "upvote_count": "1",
+            "timestamp": "1739205540.0",
+            "poster": "Cloudmoh"
+          },
+          {
+            "comment_id": "1339592",
+            "content": "Selected Answer: A\nSigned URLs give time-limited access to a specific Cloud Storage resource. Anyone in possession of the signed URL can use it while it's active, regardless of whether they have a Google account.",
+            "upvote_count": "1",
+            "timestamp": "1736696940.0",
+            "poster": "SteveXs"
+          },
+          {
+            "content": "Option A",
+            "comment_id": "1099723",
+            "timestamp": "1718709240.0",
+            "poster": "JB28",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1714921980.0",
+            "poster": "nmnm22",
+            "comment_id": "1063134",
+            "content": "signed URL for timed access"
+          },
+          {
+            "timestamp": "1711647660.0",
+            "poster": "YourCloudGuru",
+            "upvote_count": "6",
+            "content": "Selected Answer: A\nThe correct answer is A\n\nTo do this, follow these steps:\n\n1 Go to the Google Cloud Console\n2 Click on the Storage menu\n3 Click on the Browser tab\n4 Click on the name of the bucket containing the object that you want to share\n5 Click on the name of the object that you want to share\n6 Click on the Create signed URL button\n7 In the Expires field, enter 4\n8 Click on the Create button\n\nThe company will be able to access the object using the signed URL for four hours. After four hours, the signed URL will expire and the company will no longer be able to access the object.\n\nThe other options are not as secure or efficient:\nB not as secure because it makes the object accessible to anyone who has the URL of the object\nC requires you to configure the storage bucket as a static website and to delete the object after four hours\nD requires you to create a new Cloud Storage bucket and to copy the object to that bucket\n\nhttps://cloud.google.com/storage/docs/access-control/signed-urls",
+            "comment_id": "1020066"
+          },
+          {
+            "content": "A seems more legit",
+            "comment_id": "996218",
+            "poster": "Captain1212",
+            "timestamp": "1709316060.0",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "Neha_Pallavi",
+            "timestamp": "1706091240.0",
+            "comment_id": "961323",
+            "content": "A. This page provides an overview of signed URLs, which give time-limited access to a specific Cloud Storage resource. Anyone in possession of the signed URL can use it while it's active, regardless of whether they have a Google account"
+          },
+          {
+            "comment_id": "957436",
+            "content": "Selected Answer: A\nA is correct",
+            "upvote_count": "1",
+            "poster": "ExamsFR",
+            "timestamp": "1705756140.0"
+          },
+          {
+            "upvote_count": "3",
+            "poster": "Buruguduystunstugudunstuy",
+            "timestamp": "1692414060.0",
+            "comment_id": "813762",
+            "content": "Selected Answer: A\nAnswer A is correct. Creating a signed URL with a short expiration time is a secure way to share objects in a Cloud Storage bucket with an external party, especially when the external company does not have a Google account.\n\nAnswer B is incorrect because setting object access to 'public' could potentially expose sensitive data to anyone who knows the object URL.\n\nAnswer C is incorrect because configuring the storage bucket as a static website would make the entire bucket contents available publicly, which is not secure.\n\nAnswer D is incorrect because creating a new Cloud Storage bucket for the external company to access, and then deleting the bucket after four hours, is a cumbersome and unnecessary approach. It also adds additional complexity to your environment."
+          },
+          {
+            "upvote_count": "1",
+            "poster": "owliguess",
+            "timestamp": "1691133780.0",
+            "comment_id": "797772",
+            "content": "Selected Answer: A\nA minimal... B C D too much steps"
+          },
+          {
+            "content": "Selected Answer: A\nA. Signed URL for a certain period of time.",
+            "comment_id": "731451",
+            "poster": "ChristN",
+            "timestamp": "1685442600.0",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "702209",
+            "content": "A. signed URL",
+            "upvote_count": "1",
+            "poster": "leogor",
+            "timestamp": "1682256960.0"
+          },
+          {
+            "content": "Selected Answer: A\nA is correct",
+            "comment_id": "697321",
+            "poster": "Vidhey",
+            "timestamp": "1681728060.0",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "RanjithK",
+            "timestamp": "1672646640.0",
+            "upvote_count": "1",
+            "content": "Answer is A",
+            "comment_id": "625973"
+          },
+          {
+            "content": "Selected Answer: A\nA is correct",
+            "comment_id": "625191",
+            "poster": "sandeshsegu",
+            "timestamp": "1672403940.0",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1671854760.0",
+            "poster": "Alok17",
+            "comment_id": "621402",
+            "content": "A is correct"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1671748020.0",
+            "poster": "AzureDP900",
+            "comment_id": "620613",
+            "content": "A is right."
+          },
+          {
+            "timestamp": "1669346940.0",
+            "poster": "haroldbenites",
+            "upvote_count": "1",
+            "content": "go for A",
+            "comment_id": "606968"
+          },
+          {
+            "content": "A IS CORRECT. signed URLs give time-limited access to a specific Cloud Storage resource.",
+            "comment_id": "606778",
+            "poster": "Himadhar1997",
+            "timestamp": "1669309620.0",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Go for A",
+            "comment_id": "605904",
+            "poster": "haroldbenites",
+            "timestamp": "1669196520.0",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "gielda211",
+            "timestamp": "1664903880.0",
+            "comment_id": "580859",
+            "content": "Selected Answer: A\nA IS CORRECT. signed URLs give time-limited access to a specific Cloud Storage resource. Anyone in possession of the signed URL can use it while it's active, regardless of whether they have a Google account"
+          },
+          {
+            "comment_id": "497328",
+            "content": "Selected Answer: A\nSigned URLs are very effective to give a time limited access to anyone",
+            "upvote_count": "3",
+            "poster": "PawanS",
+            "timestamp": "1654742700.0"
+          },
+          {
+            "comment_id": "481477",
+            "content": "A. Create a signed URL with a four-hour expiration and share the URL with the company.",
+            "upvote_count": "1",
+            "poster": "shawnkkk",
+            "timestamp": "1652940240.0"
+          },
+          {
+            "comment_id": "481398",
+            "content": "A. Create a signed URL with a four-hour expiration and share the URL with the company.",
+            "upvote_count": "1",
+            "timestamp": "1652934360.0",
+            "poster": "vishnukumartr"
+          },
+          {
+            "timestamp": "1652905440.0",
+            "poster": "Jaira1256",
+            "upvote_count": "1",
+            "content": "A is correct",
+            "comment_id": "481157"
+          },
+          {
+            "timestamp": "1636622700.0",
+            "poster": "mcaromit",
+            "upvote_count": "1",
+            "content": "A correct answer",
+            "comment_id": "354430"
+          },
+          {
+            "comment_id": "340151",
+            "content": "option A is correct",
+            "upvote_count": "2",
+            "poster": "gspb",
+            "timestamp": "1634800980.0"
+          },
+          {
+            "timestamp": "1631109300.0",
+            "poster": "EABDAJA",
+            "upvote_count": "1",
+            "content": "A. Create a signed URL with a four-hour expiration and share the URL with the company.",
+            "comment_id": "305805"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "nliaustemac",
+            "timestamp": "1629827760.0",
+            "comment_id": "298525",
+            "content": "A. Is the correct answer:\nCreate a signed URL with a four-hour expiration and share the URL with the company"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1629827340.0",
+            "poster": "nliaustemac",
+            "comment_id": "298523",
+            "content": "A. Is the correct answer:\nCreate a signed URL with a four-hour expiration and share the URL with the company."
+          },
+          {
+            "comment_id": "295456",
+            "content": "A. Create a signed URL with a four-hour expiration and share the URL with the company.",
+            "upvote_count": "1",
+            "poster": "GCP_Student1",
+            "timestamp": "1629498240.0"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "Gohs",
+            "timestamp": "1627842600.0",
+            "comment_id": "281423",
+            "content": "Ans: A"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "DucSiu",
+            "timestamp": "1627529940.0",
+            "comment_id": "279062",
+            "content": "A is correct"
+          },
+          {
+            "comment_id": "276474",
+            "content": "A for sure",
+            "upvote_count": "1",
+            "timestamp": "1627254960.0",
+            "poster": "INASR"
+          },
+          {
+            "comment_id": "220049",
+            "content": "• A. Create a signed URL with a four-hour expiration and share the URL with the company.",
+            "upvote_count": "1",
+            "poster": "swatititame",
+            "timestamp": "1621131300.0"
+          },
+          {
+            "comment_id": "194960",
+            "content": "A. Create a signed URL with a four-hour expiration and share the URL with the company.",
+            "upvote_count": "2",
+            "poster": "glam",
+            "timestamp": "1617780720.0"
+          },
+          {
+            "poster": "SSPC",
+            "timestamp": "1614068760.0",
+            "upvote_count": "1",
+            "content": "A is correct",
+            "comment_id": "164188"
+          }
+        ],
+        "answer_description": "",
+        "exam_id": 1,
+        "unix_timestamp": 1586981040,
+        "answer_images": [],
+        "answers_community": [
+          "A (100%)"
+        ],
+        "question_id": 212,
+        "timestamp": "2020-04-15 22:04:00",
+        "question_text": "You have an object in a Cloud Storage bucket that you want to share with an external company. The object contains sensitive data. You want access to the content to be removed after four hours. The external company does not have a Google account to which you can grant specific user-based access privileges. You want to use the most secure method that requires the fewest steps. What should you do?",
+        "topic": "1"
+      },
+      {
+        "id": "Acat4FDHOrxqoz7yEzuu",
+        "topic": "1",
+        "question_text": "Your company would like to store invoices and other financial documents in Google Cloud. You need to identify a Google-managed solution to store this information for your company. You must ensure that the documents are kept for a duration of three years. Your company’s analysts need frequent access to invoices from the past six months. After six months, invoices should be archived for audit purposes only. You want to minimize costs and follow Google-recommended practices. What should you do?",
+        "timestamp": "2025-05-18 13:47:00",
+        "question_id": 213,
+        "answers_community": [
+          "A (100%)"
+        ],
+        "answer_images": [],
+        "unix_timestamp": 1747568820,
+        "exam_id": 1,
+        "answer_description": "",
+        "discussion": [
+          {
+            "content": "Selected Answer: A\nCost optimization --> Cloud Storage\nArchiving after six month --> Coldline",
+            "comment_id": "1569814",
+            "timestamp": "1747568820.0",
+            "poster": "MohannadSamir",
+            "upvote_count": "1"
+          }
+        ],
+        "isMC": true,
+        "url": "https://www.examtopics.com/discussions/google/view/303702-exam-associate-cloud-engineer-topic-1-question-290/",
+        "choices": {
+          "C": "Store your documents on Filestore, and move the documents to Cloud Storage with object storage class set to Coldline after six months.",
+          "A": "Use Cloud Storage with Object Lifecycle Management to change the object storage class to Coldline after six months.",
+          "B": "Use Cloud Storage with Object Lifecycle Management to change the object storage class to Standard after six months.",
+          "D": "Store your documents on Filestore, and move the documents to Cloud Storage with object storage class set to Standard after six months."
+        },
+        "answer_ET": "A",
+        "question_images": [],
+        "answer": "A"
+      },
+      {
+        "id": "B72qxG0o9Fq5bzjLLNxT",
+        "exam_id": 1,
+        "answer_description": "",
+        "isMC": true,
+        "discussion": [
+          {
+            "upvote_count": "1",
+            "poster": "MohannadSamir",
+            "timestamp": "1747568880.0",
+            "comment_id": "1569815",
+            "content": "Selected Answer: D\nGoogle-recommended practices --> Autopilot"
+          }
+        ],
+        "url": "https://www.examtopics.com/discussions/google/view/303703-exam-associate-cloud-engineer-topic-1-question-291/",
+        "choices": {
+          "B": "Configure a Standard zonal GKE duster.",
+          "D": "Configure an Autopilot GKE cluster.",
+          "C": "Configure a Standard multi-zonal GKE cluster.",
+          "A": "Configure a Standard regional GKE duster."
+        },
+        "answer_ET": "D",
+        "question_images": [],
+        "answer": "D",
+        "topic": "1",
+        "question_text": "You are planning to migrate your containerized workloads to Google Kubernetes Engine (GKE). You need to determine which GKE option to use. Your solution must have high availability, minimal downtime, and the ability to promptly apply security updates to your nodes. You also want to pay only for the compute resources that your workloads use without managing nodes. You want to follow Google-recommended practices and minimize operational costs. What should you do?",
+        "timestamp": "2025-05-18 13:48:00",
+        "question_id": 214,
+        "answers_community": [
+          "D (100%)"
+        ],
+        "answer_images": [],
+        "unix_timestamp": 1747568880
+      },
+      {
+        "id": "R9S5YOFgUpsYID1fo4fv",
+        "answer": "A",
+        "question_images": [],
+        "answer_ET": "C",
+        "choices": {
+          "B": "Use Cloud SQL for customer data. Cloud Storage (Coldline) for historical logs, and BigQuery for sensor data.",
+          "D": "Use Spanner for all data.",
+          "C": "Use Cloud SQL for customer data. Cloud Storage (Archive) for historical logs, and Bigtable for sensor data.",
+          "A": "Use Firestore for customer data, Cloud Storage (Nearline) for historical logs, and Bigtable for sensor data."
+        },
+        "url": "https://www.examtopics.com/discussions/google/view/303704-exam-associate-cloud-engineer-topic-1-question-292/",
+        "isMC": true,
+        "discussion": [
+          {
+            "content": "Selected Answer: A\nStructured and complex queries --> Firestore can handle it\nLarge volume and infrequent --> Cloud storage Nearline\nReal-time and write high velocity --> Bigtable",
+            "comment_id": "1569816",
+            "timestamp": "1747569240.0",
+            "poster": "MohannadSamir",
+            "upvote_count": "2"
+          }
+        ],
+        "answer_description": "",
+        "exam_id": 1,
+        "unix_timestamp": 1747569240,
+        "answer_images": [],
+        "answers_community": [
+          "A (100%)"
+        ],
+        "question_id": 215,
+        "timestamp": "2025-05-18 13:54:00",
+        "topic": "1",
+        "question_text": "Your company stores data from multiple sources that have different data storage requirements. These data include:\n1. Customer data that is structured and read with complex queries\n2. Historical log data that is large in volume and accessed infrequently\n3. Real-time sensor data with high-velocity writes, which needs to be available for analysis but can tolerate some data loss\n\nYou need to design the most cost-effective storage solution that fulfills all data storage requirements. What should you do?"
+      }
+    ],
+    "exam": {
+      "provider": "Google",
+      "id": 1,
+      "name": "Associate Cloud Engineer",
+      "isImplemented": true,
+      "isBeta": false,
+      "isMCOnly": true,
+      "lastUpdated": "05 Aug 2025",
+      "numberOfQuestions": 302
+    },
+    "currentPage": 43
+  },
+  "__N_SSP": true
+}

@@ -1,0 +1,962 @@
+[
+    {
+        "qid": "45",
+        "questionId": "",
+        "query": "Riverton Labs is preparing to list an internal GitHub Action on the GitHub Marketplace so that other projects can adopt it. To maximize how easily people find it and understand its purpose, what should the maintainer do?",
+        "answer": "<p>The correct option is <b>write a concise and clear action description and choose the single most relevant category to match its purpose<\/b>.<\/p><p>This approach matches how users browse and search in GitHub Marketplace because a short and clear description helps people quickly understand what the action does and whether it fits their need. Choosing the most relevant category improves how it appears in category listings and filters and it sets accurate expectations for users which typically increases both discoverability and adoption.<\/p><p><i>integrate the action with Cloud Build to increase discovery by developers<\/i> is incorrect because integrating with an external build service does not affect how GitHub Marketplace indexes or surfaces an action. Marketplace discovery depends on the listing metadata and not on unrelated third party integrations.<\/p><p><i>publish a very long feature list in the description to appeal to many teams<\/i> is incorrect because overly long descriptions reduce clarity and make it harder for users to quickly grasp the value of the action. Concise summaries are more effective for search results and listing pages.<\/p><p><i>provide a short description and add it to several categories to reach more viewers<\/i> is incorrect because adding it to many categories is not how Marketplace is designed to work and broad categorization dilutes relevance. The best practice is to use the most accurate category so that the listing reaches the right audience.<\/p><p><b>Exam Tip<\/b><\/p><p>When choices mention marketplace visibility, favor options that emphasize <i>clarity<\/i>, accurate <i>categorization<\/i>, and good listing <i>metadata<\/i> rather than unrelated integrations or breadth for its own sake.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/actions\/creating-actions\/publishing-actions-in-github-marketplace\">https:\/\/docs.github.com\/en\/actions\/creating-actions\/publishing-actions-in-github-marketplace<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/marketplace\/marketplace-overview\/about-github-marketplace\">https:\/\/docs.github.com\/en\/marketplace\/marketplace-overview\/about-github-marketplace<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/creating-actions\/metadata-syntax-for-github-actions\">https:\/\/docs.github.com\/en\/actions\/creating-actions\/metadata-syntax-for-github-actions<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "integrate the action with Cloud Build to increase discovery by developers",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "publish a very long feature list in the description to appeal to many teams",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "provide a short description and add it to several categories to reach more viewers",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "write a concise and clear action description and choose the single most relevant category to match its purpose",
+                "correct": true,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "55",
+        "questionId": "",
+        "query": "Your team at scrumtuous.com is configuring a GitHub Actions workflow for push events and you specify both branches and paths filters in the same trigger. Under what condition will the workflow actually run?",
+        "answer": "<p>The correct option is <b>The workflow runs only when both the branch pattern and the path pattern match the event<\/b>.<\/p><p>When you configure a push trigger with both branches and paths filters, GitHub evaluates them together using a logical and. This means the push must target a branch that matches the branch filter and the changes in the push must include at least one file that matches the paths filter. If either filter does not match then the workflow does not run.<\/p><p><i>Only the branches filter is evaluated and the paths filter is ignored<\/i> is incorrect because GitHub evaluates both filters when both are defined for a push trigger.<\/p><p><i>The workflow runs when either the branch pattern or the path pattern matches the event<\/i> is incorrect because the filters do not use an either or relationship. They must both match for the workflow to run.<\/p><p><i>The paths filter only applies to pull_request events so push triggers are governed only by branches<\/i> is incorrect because the paths filter is supported for push events and it works together with the branches filter.<\/p><p><b>Exam Tip<\/b><\/p><p>When multiple filters appear on the same trigger, remember that they combine with a logical <i>and<\/i>. Verify the <i>event type<\/i> and confirm that filters like <i>paths<\/i> apply to it, then check that <i>both<\/i> the branch and path conditions are satisfied.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-workflows\/events-that-trigger-workflows#push\">https:\/\/docs.github.com\/en\/actions\/using-workflows\/events-that-trigger-workflows#push<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-workflows\/workflow-syntax-for-github-actions#using-filters\">https:\/\/docs.github.com\/en\/actions\/using-workflows\/workflow-syntax-for-github-actions#using-filters<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Only the branches filter is evaluated and the paths filter is ignored",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "The workflow runs when either the branch pattern or the path pattern matches the event",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "The workflow runs only when both the branch pattern and the path pattern match the event",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "The paths filter only applies to pull_request events so push triggers are governed only by branches",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "42",
+        "questionId": "",
+        "query": "At Nimbus Robotics the team configured a GitHub Actions workflow to trigger on the check_suite event, but runs initiated from the featureX branch never start even after checks finish. Which statement best explains this behavior?",
+        "answer": "<p>The correct option is <b>The check_suite event only starts a workflow run when the workflow file resides on the repository&apos;s default branch<\/b>.<\/p><p>This event only triggers a workflow if the workflow definition is present on the default branch. If the workflow file exists only on a feature branch then GitHub Actions will not load it for this trigger which means runs will not start even when checks finish on that branch.<\/p><p><i>The repository&apos;s actions permissions are read only which prevents check_suite from launching jobs on feature branches<\/i> is incorrect because token or repository permission settings affect what a job can access after it starts rather than whether the event triggers a run. The issue here is the branch location of the workflow file.<\/p><p><i>The check_suite event triggers from any branch regardless of where the workflow file lives<\/i> is incorrect because this event only starts workflow runs from the default branch where the workflow file must reside.<\/p><p><i>You must set types to completed for check_suite or runs from nondefault branches will never fire<\/i> is incorrect because the types filter only narrows which activity subtypes trigger the workflow and it does not alter the default branch requirement.<\/p><p><b>Exam Tip<\/b><\/p><p>If an event based workflow does not start, first confirm whether the workflow file is on the <i>default branch<\/i>. Do this before changing <i>types<\/i> filters or permissions because branch location is often the deciding factor.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-workflows\/events-that-trigger-workflows#check_suite\">https:\/\/docs.github.com\/en\/actions\/using-workflows\/events-that-trigger-workflows#check_suite<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-workflows\/events-that-trigger-workflows#using-event-activity-types\">https:\/\/docs.github.com\/en\/actions\/using-workflows\/events-that-trigger-workflows#using-event-activity-types<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-workflows\/events-that-trigger-workflows#check_run\">https:\/\/docs.github.com\/en\/actions\/using-workflows\/events-that-trigger-workflows#check_run<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-workflows\/workflow-syntax-for-github-actions#onevent_nametypes\">https:\/\/docs.github.com\/en\/actions\/using-workflows\/workflow-syntax-for-github-actions#onevent_nametypes<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "The repository&apos;s actions permissions are read only which prevents check_suite from launching jobs on feature branches",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "The check_suite event triggers from any branch regardless of where the workflow file lives",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "The check_suite event only starts a workflow run when the workflow file resides on the repository&apos;s default branch",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "You must set types to completed for check_suite or runs from nondefault branches will never fire",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "37",
+        "questionId": "",
+        "query": "Blue Harbor Labs builds several internal tools on GitHub and runs workflows in GitHub Actions across eight squads. The teams need to share custom composite actions and shell scripts with other repositories while keeping the source private from the public. What is the best way to distribute these shared components inside the organization?",
+        "answer": "<p>The correct option is <b>Store them in an organization owned private repository and control access with teams and repository permissions<\/b>.<\/p><p>This approach keeps the source private and still allows reuse across many repositories. You can place composite actions and shell scripts in a dedicated repository under the organization and then reference them from other repositories using the uses keyword that points to the organization and repository and path at a specific tag or commit. Teams and repository permissions give fine grained control over which squads can consume or contribute while reviews and tags provide a clear versioning and audit trail. If your plan supports internal repositories you can use them to make the code visible only to members of the organization while keeping it hidden from the public.<\/p><p><i>Copy the scripts and action definitions directly into each application repository so each squad manages its own copy<\/i> is inefficient and risky because it creates duplication and drift. Fixes and improvements must be applied in many places and you lose centralized versioning and review for shared logic.<\/p><p><i>Artifact Registry<\/i> is not suitable for distributing GitHub Actions since Actions must live in GitHub repositories to be referenced by workflows. Artifact registries are for packages and container images and GitHub Actions will not resolve an action from that service.<\/p><p><i>Put them in a public repository and rely on branch protection and CODEOWNERS for safety<\/i> exposes the source to everyone since public visibility grants read access to all. Branch protection and CODEOWNERS control who can change code but they do not prevent the public from viewing or cloning it.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question stresses <i>private<\/i> sharing across many repositories inside one organization, prefer an organization owned private or internal repository with team based access and versioned references. Watch for wording that contrasts reuse and central control with the need to hide source from the public.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/actions\/creating-actions\/about-custom-actions\">https:\/\/docs.github.com\/en\/actions\/creating-actions\/about-custom-actions<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/creating-actions\/creating-a-composite-action\">https:\/\/docs.github.com\/en\/actions\/creating-actions\/creating-a-composite-action<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/organizations\/managing-access-to-your-organizations-repositories\/about-internal-repositories\">https:\/\/docs.github.com\/en\/organizations\/managing-access-to-your-organizations-repositories\/about-internal-repositories<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/enterprise-cloud@latest\/actions\/creating-actions\/sharing-actions-and-workflows-with-your-enterprise\">https:\/\/docs.github.com\/en\/enterprise-cloud@latest\/actions\/creating-actions\/sharing-actions-and-workflows-with-your-enterprise<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/creating-actions\/publishing-actions-in-github-marketplace\">https:\/\/docs.github.com\/en\/actions\/creating-actions\/publishing-actions-in-github-marketplace<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Copy the scripts and action definitions directly into each application repository so each squad manages its own copy",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Artifact Registry",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Store them in an organization owned private repository and control access with teams and repository permissions",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Put them in a public repository and rely on branch protection and CODEOWNERS for safety",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "41s",
+        "questionId": "",
+        "query": "A JavaScript GitHub Action intermittently fails within the first 60 seconds on a hosted runner. What is the quickest initial step to determine what failed and why?",
+        "answer": "<p>The correct answer is <b>Open the workflow run and read the failed step logs for errors<\/b>. This is the fastest way to see exactly which command failed, what error was printed, and the exit code that GitHub recorded without changing the workflow or rerunning the job.<\/p><p>Opening the run and inspecting the failed step gives immediate context such as timestamps, the specific action output, and any stack traces. This is especially helpful for intermittent failures in the first minute on a hosted runner because the default logs already include the information you need to pinpoint the failing step and start remediation.<\/p><p><i>Enable step debug logs with ACTIONS_STEP_DEBUG<\/i> is not the quickest first step because it requires enabling a setting or adding a secret and then rerunning the workflow to capture the extra verbosity. It is useful when the standard logs do not provide enough detail, but you should first read what the failed step already reported.<\/p><p><i>Switch the JavaScript action to a Docker container action<\/i> is not a diagnostic step and it adds complexity and runtime overhead on a hosted runner. Changing the action type does not explain why the failure occurred and it can introduce new variables that make troubleshooting slower.<\/p><p><b>Exam Tip<\/b><\/p><p>Start with the <i>default logs<\/i> of the failed step to get quick evidence, then escalate to <i>debug logging<\/i> only if the baseline output is insufficient.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/actions\/monitoring-and-troubleshooting-workflows\/using-workflow-run-logs\">https:\/\/docs.github.com\/actions\/monitoring-and-troubleshooting-workflows\/using-workflow-run-logs<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/actions\/monitoring-and-troubleshooting-workflows\/enabling-debug-logging\">https:\/\/docs.github.com\/actions\/monitoring-and-troubleshooting-workflows\/enabling-debug-logging<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/actions\/creating-actions\/creating-a-javascript-action\">https:\/\/docs.github.com\/actions\/creating-actions\/creating-a-javascript-action<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/actions\/creating-actions\/creating-a-docker-container-action\">https:\/\/docs.github.com\/actions\/creating-actions\/creating-a-docker-container-action<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Switch the JavaScript action to a Docker container action",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Enable step debug logs with ACTIONS_STEP_DEBUG",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Open the workflow run and read the failed step logs for errors",
+                "correct": true,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "56",
+        "questionId": "",
+        "query": "A platform engineer at Ravel Systems is preparing guidance for the next 120 days of CI workflows and needs to clearly explain how GitHub-hosted runners differ from self-hosted runners for the team&apos;s pipelines. Which statements would best communicate the practical differences between these two runner types?",
+        "answer": "<p>The correct options are <b>GitHub-hosted runners execute each job on a short lived virtual machine so every run starts from a clean environment<\/b>, <b>Self-hosted runners can reach private network resources such as on premises systems or VPC subnets while GitHub-hosted runners cannot by default<\/b>, and <b>Self-hosted runners commonly run persistently and can keep custom tools caches and configurations available across jobs if desired<\/b>.<\/p><p>With <b>GitHub-hosted runners<\/b>, each job receives a fresh virtual machine that is created for that job and destroyed when it finishes. This provides clean isolation for files processes and credentials which improves reproducibility and reduces the chance of cross job contamination.<\/p><p><b>Self-hosted runners<\/b> run on infrastructure you manage so they can directly reach private networks such as data centers or VPC subnets. In contrast, <b>GitHub-hosted runners<\/b> run in GitHub infrastructure and have public outbound connectivity by default which means they cannot reach your private resources unless you add secure connectivity such as a VPN or proxy.<\/p><p><b>Self-hosted runners<\/b> commonly operate as persistent services so they can retain custom tools caches and configuration between jobs if you choose. This can significantly speed builds that rely on large toolchains or dependencies. You are responsible for maintenance and cleanup and you can also choose ephemeral self-hosted setups when one time isolation is required.<\/p><p><i>Self-hosted runners are simpler to set up than GitHub-hosted runners and usually require little ongoing maintenance<\/i> is incorrect. Managing your own runners involves provisioning machines installing and updating the runner service securing the hosts managing tooling and scaling capacity which is more complex than using the hosted option.<\/p><p><i>GitHub-hosted runners provide direct inbound SSH access after a job completes so you can inspect the machine later<\/i> is incorrect. The virtual machine is discarded after the job ends so there is nothing to connect to later. Interactive debugging is possible only during a job through temporary sessions and is not available after completion.<\/p><p><b>Exam Tip<\/b><\/p><p>Identify who controls the compute. If the provider controls it think <i>ephemeral<\/i> and locked down. If you control it think <i>private network access<\/i> and <i>maintenance<\/i>. Match these traits to the question scenario.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/actions\/using-github-hosted-runners\/about-github-hosted-runners\">https:\/\/docs.github.com\/actions\/using-github-hosted-runners\/about-github-hosted-runners<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/actions\/hosting-your-own-runners\/about-self-hosted-runners\">https:\/\/docs.github.com\/actions\/hosting-your-own-runners\/about-self-hosted-runners<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/actions\/security-guides\/security-hardening-for-github-actions#self-hosted-runners\">https:\/\/docs.github.com\/actions\/security-guides\/security-hardening-for-github-actions#self-hosted-runners<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/actions\/using-github-hosted-runners\/specifications-for-github-hosted-runners\">https:\/\/docs.github.com\/actions\/using-github-hosted-runners\/specifications-for-github-hosted-runners<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "GitHub-hosted runners execute each job on a short lived virtual machine so every run starts from a clean environment",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Self-hosted runners are simpler to set up than GitHub-hosted runners and usually require little ongoing maintenance",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Self-hosted runners can reach private network resources such as on premises systems or VPC subnets while GitHub-hosted runners cannot by default",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "GitHub-hosted runners provide direct inbound SSH access after a job completes so you can inspect the machine later",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Self-hosted runners commonly run persistently and can keep custom tools caches and configurations available across jobs if desired",
+                "correct": true,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "67",
+        "questionId": "",
+        "query": "Arcadia Analytics is moving its continuous integration workloads to GitHub Actions for a portfolio of services. Some jobs such as linting and unit tests finish in under 6 minutes and use standard toolchains, while others such as container image builds and kernel module compilation need 24 vCPUs, GPUs, and custom dependencies and can run for about 45 minutes. The team wants to keep costs predictable and still deliver fast feedback for developers. In which situation would a hybrid setup that uses both GitHub hosted runners and self hosted runners be the most appropriate?",
+        "answer": "<p>The correct option is <b>When you have a mix of quick CI checks and specialized or compute heavy builds and you want to balance cost and throughput<\/b>.<\/p><p>A hybrid model fits when short tasks like linting and unit tests can run on GitHub hosted runners for fast startup and minimal setup, while long running or hardware intensive work benefits from self hosted runners. You can give the self hosted fleet 24 vCPUs, GPUs, and custom dependencies, and you can cache layers and toolchains to speed up repeated builds. This split keeps developer feedback fast for common checks while keeping costs predictable and performance high for specialized jobs.<\/p><p>Hosted runners are great for standardized toolchains and quick feedback. Self hosted runners are ideal when you need specific hardware, custom OS images, or strict control over dependencies and runtime, which aligns with compute heavy builds and specialized workloads.<\/p><p><i>When you must isolate every job and prioritize maximum security above speed and cost<\/i> is not a strong case for a mixed approach because you would usually standardize on a single tightly controlled environment to minimize surface area and policy complexity, often a purely self hosted setup.<\/p><p><i>When all work is personal and has almost no dependencies or concurrency needs<\/i> does not justify the added management of two runner types since simple workloads are well served by only GitHub hosted runners.<\/p><p><i>When the entire pipeline runs on Cloud Build with no need for GitHub hosted runners<\/i> does not call for a hybrid because the scenario already excludes GitHub hosted usage and there is no reason to introduce self hosted runners within GitHub Actions.<\/p><p><b>Exam Tip<\/b><\/p><p>Look for a mix of <i>quick checks<\/i> and <i>compute heavy<\/i> or <i>specialized<\/i> jobs. Map fast standardized tasks to hosted runners for speed and map hardware or dependency sensitive jobs to self hosted runners for control and <i>cost<\/i> predictability.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-github-hosted-runners\/about-github-hosted-runners\">https:\/\/docs.github.com\/en\/actions\/using-github-hosted-runners\/about-github-hosted-runners<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/hosting-your-own-runners\/about-self-hosted-runners\">https:\/\/docs.github.com\/en\/actions\/hosting-your-own-runners\/about-self-hosted-runners<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/billing\/managing-billing-for-github-actions\/about-billing-for-github-actions\">https:\/\/docs.github.com\/en\/billing\/managing-billing-for-github-actions\/about-billing-for-github-actions<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-github-hosted-runners\/using-github-hosted-runners#supported-runners-and-hardware-resources\">https:\/\/docs.github.com\/en\/actions\/using-github-hosted-runners\/using-github-hosted-runners#supported-runners-and-hardware-resources<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "When you must isolate every job and prioritize maximum security above speed and cost",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "When all work is personal and has almost no dependencies or concurrency needs",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "When you have a mix of quick CI checks and specialized or compute heavy builds and you want to balance cost and throughput",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "When the entire pipeline runs on Cloud Build with no need for GitHub hosted runners",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "36s",
+        "questionId": "",
+        "query": "Which repository step is required to list a public custom GitHub Action on GitHub Marketplace?",
+        "answer": "<p>The correct option is <b>Tag a release then use the Releases page to Publish to Marketplace<\/b>.<\/p><p>This is the required workflow for listing a public custom action in GitHub Marketplace. You must have a public repository with a valid action metadata file and a clear README. After you create a versioned release such as v1.0.0 the Releases page provides a control to publish the action to the Marketplace where you select the category and confirm publication. Versioned releases also establish stable tags that consumers can reference safely.<\/p><p><i>Open a pull request and merge it<\/i> is a collaboration step for proposing and integrating changes and it does not publish or list an action in the Marketplace.<\/p><p><i>Publish the action image to GitHub Container Registry<\/i> only hosts the container image for a container action and it does not create a Marketplace listing without the release and publish step from the repository.<\/p><p><i>Create a new branch named marketplace and push changes<\/i> is not part of the Marketplace publishing process and branch names do not control whether an action is listed.<\/p><p><b>Exam Tip<\/b><\/p><p>When options look similar, look for the one that triggers a Marketplace workflow. Publishing a listing starts from a <i>release<\/i> and the <i>Releases<\/i> page, not from pull requests or registries.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/actions\/creating-actions\/publishing-actions-in-github-marketplace\">https:\/\/docs.github.com\/en\/actions\/creating-actions\/publishing-actions-in-github-marketplace<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/creating-actions\/releasing-and-maintaining-actions\">https:\/\/docs.github.com\/en\/actions\/creating-actions\/releasing-and-maintaining-actions<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/creating-actions\/metadata-syntax-for-github-actions\">https:\/\/docs.github.com\/en\/actions\/creating-actions\/metadata-syntax-for-github-actions<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Open a pull request and merge it",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Publish the action image to GitHub Container Registry",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Tag a release then use the Releases page to Publish to Marketplace",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Create a new branch named marketplace and push changes",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "47",
+        "questionId": "",
+        "query": "Mariner Apps maintains a GitHub repository with a workflow that runs a five variant build and test matrix. Some lint warnings are noncritical and the team wants the pipeline to continue to later steps even when a lint step fails. In the context of a single step in GitHub Actions what does the &quot;continue-on-error&quot; key achieve?",
+        "answer": "<p>The correct option is <b>It tells the workflow to keep going even if that step reports a failure<\/b>.<\/p><p>When you set the continue on error key on a step in GitHub Actions, the job will proceed to the following steps even if that step fails. The step is still recorded as failed, yet the job does not immediately stop and later steps can run, which is useful for noncritical checks such as linting in a matrix build.<\/p><p>This setting only changes what happens after the step fails. It does not change when the step runs and it does not affect matrix cancellation behavior at the job level.<\/p><p><i>It configures the number of automatic retries for that step until it passes<\/i> is incorrect because this key does not control retries and there is no built in step retry count in workflow syntax.<\/p><p><i>It forces the step to run every time regardless of earlier failures or conditions<\/i> is incorrect because continue on error does not force execution. To run a step even after previous failures you would use an if expression with the always function.<\/p><p><i>It disables fail fast behavior for matrix jobs so parallel runs are not cancelled<\/i> is incorrect because fail fast is controlled at the job strategy level and disabling it requires changing the strategy setting for the matrix.<\/p><p><b>Exam Tip<\/b><\/p><p>Map the clue to the scope. If you want later steps to run despite a step failing, think <i>continue-on-error<\/i> at the step level. If you want all matrix jobs to keep running, look for the <i>fail fast<\/i> setting in the job strategy. If you need a step to always run, consider an <i>if<\/i> expression using the <i>always<\/i> function.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-workflows\/workflow-syntax-for-github-actions#jobsjob_idstepscontinue-on-error\">Workflow syntax for GitHub Actions: steps continue-on-error<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-workflows\/workflow-syntax-for-github-actions#jobsjob_idstrategyfail-fast\">Workflow syntax for GitHub Actions: strategy fail-fast<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/learn-github-actions\/expressions#always\">Expressions in GitHub Actions: always function<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "It configures the number of automatic retries for that step until it passes",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "It tells the workflow to keep going even if that step reports a failure",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "It forces the step to run every time regardless of earlier failures or conditions",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "It disables fail fast behavior for matrix jobs so parallel runs are not cancelled",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "64",
+        "questionId": "",
+        "query": "Priya needs Sam&apos;s feedback on a specific line from the logs of a GitHub Actions workflow run in the mcnz.com repository. What is the most efficient way to let Sam view that exact line within the run interface?",
+        "answer": "<p>The correct option is <b>Click the line number in the step log to create a permalink and share that URL<\/b>. This opens the run interface at the exact step and line that Priya wants Sam to review.<\/p><p>This approach uses the built in log viewer capability to generate a URL that anchors to a specific line. It preserves full context in the run UI and is the fastest way to share the precise location without downloading anything or changing repository permissions.<\/p><p><i>Download the workflow logs archive and email the file to Sam<\/i> is inefficient and removes the context of the run interface. It also creates unnecessary file handling and potential version mismatch if logs are regenerated.<\/p><p><i>Grant Sam write access to the repository so he can open the complete run logs<\/i> is unnecessary for viewing. Write access exceeds what is needed and increases risk when simple viewing can be done with the shared link.<\/p><p><i>Paste the line into a GitHub Gist and share the Gist link<\/i> loses the surrounding step and run context and does not open the run interface at that line. It also requires manual copying and may expose sensitive information outside the repository.<\/p><p><b>Exam Tip<\/b><\/p><p>When asked for the most efficient sharing method in GitHub, look for a built in <i>permalink<\/i> feature such as clicking a <i>line number<\/i> to generate a URL that opens the exact context.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/actions\/monitoring-and-troubleshooting-workflows\/using-workflow-run-logs\">https:\/\/docs.github.com\/en\/actions\/monitoring-and-troubleshooting-workflows\/using-workflow-run-logs<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/monitoring-and-troubleshooting-workflows\/viewing-workflow-run-history\">https:\/\/docs.github.com\/en\/actions\/monitoring-and-troubleshooting-workflows\/viewing-workflow-run-history<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Download the workflow logs archive and email the file to Sam",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Grant Sam write access to the repository so he can open the complete run logs",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Click the line number in the step log to create a permalink and share that URL",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Paste the line into a GitHub Gist and share the Gist link",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "50",
+        "questionId": "",
+        "query": "A team at scrumtuous.com is preparing to list a new GitHub Action in GitHub Marketplace and wants to confirm the repository meets the publishing prerequisites. Which step must be completed before they can submit the listing?",
+        "answer": "<p>The correct option is <b>Place the action metadata file in the root of the repository<\/b>.<\/p><p>GitHub requires an action metadata file named action.yml or action.yaml to live at the repository root so the runner and marketplace validation can discover it. Keeping the <b>metadata file in the root<\/b> follows the standard action structure and is expected before you can publish the action in GitHub Marketplace.<\/p><p><i>Configure Cloud Build integration for the repository<\/i> is unrelated to GitHub Actions publishing since Cloud Build is a Google Cloud service and it is not a prerequisite for listing an action in GitHub Marketplace.<\/p><p><i>Host the action in a private repository<\/i> is wrong because GitHub Marketplace listings for actions must come from public repositories.<\/p><p><i>Place the action metadata file inside an actions subdirectory<\/i> is incorrect because the metadata file must be located at the repository root and not inside nested folders.<\/p><p><b>Exam Tip<\/b><\/p><p>When an option references third party products or private repositories it is often a distractor. Focus on GitHub specific requirements such as an <i>action.yml<\/i> at the repository <i>root<\/i> and a <i>public<\/i> repository.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/actions\/creating-actions\/metadata-syntax-for-github-actions\">https:\/\/docs.github.com\/en\/actions\/creating-actions\/metadata-syntax-for-github-actions<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/creating-actions\/publishing-actions-in-github-marketplace\">https:\/\/docs.github.com\/en\/actions\/creating-actions\/publishing-actions-in-github-marketplace<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Configure Cloud Build integration for the repository",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Host the action in a private repository",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Place the action metadata file in the root of the repository",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Place the action metadata file inside an actions subdirectory",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "40",
+        "questionId": "",
+        "query": "An engineer at NovaByte wants the GitHub Actions badge in their repository README to show the build status for a particular branch instead of the default branch. Which query parameter should be appended to the workflow badge URL so the badge reflects that specific branch?",
+        "answer": "<p>The correct option is <b>?branch=release-24-09<\/b> because the GitHub Actions badge supports a branch query parameter that directs the badge to show the workflow status for that specific branch rather than the default branch.<\/p><p>GitHub constructs workflow badges using the workflow file path in the URL and it allows optional query parameters. Using the branch query parameter filters the badge to the named branch, which matches the documented way to target a branch for the status badge.<\/p><p>The <i>?workflow=build-and-test<\/i> option is incorrect because the workflow is identified by the path segment to the workflow file in the badge URL and there is no supported workflow query parameter for badges.<\/p><p>The <i>?ref=main<\/i> option is incorrect because ref is used in other GitHub contexts, yet the badge expects the branch query parameter when you want to show status for a particular branch.<\/p><p>The <i>?commit=1a2b3c4d5e6f<\/i> option is incorrect because the badge does not accept a commit parameter and you cannot pin the badge to a specific commit. You should use the branch query parameter when you need a specific branch.<\/p><p><b>Exam Tip<\/b><\/p><p>Look for query keys used in official examples and remember that a branch specific badge uses the <i>branch<\/i> parameter. When the URL path already identifies the workflow, an extra <i>workflow<\/i> query is usually a red flag.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/actions\/monitoring-and-troubleshooting-workflows\/adding-a-workflow-status-badge\">https:\/\/docs.github.com\/en\/actions\/monitoring-and-troubleshooting-workflows\/adding-a-workflow-status-badge<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "?workflow=build-and-test",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "?ref=main",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "?branch=release-24-09",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "?commit=1a2b3c4d5e6f",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "49s",
+        "questionId": "",
+        "query": "In GitHub Actions, what is the recommended way to reference file system paths to ensure workflows remain portable across different runners?",
+        "answer": "<p>The correct option is <b>Use runner environment variables for paths<\/b>.<\/p><p><b>Use runner environment variables for paths<\/b> keeps workflows portable because values like GITHUB_WORKSPACE and RUNNER_TEMP are provided by the runner and always point to the right directories on Linux, macOS, and Windows. You can compose paths from github.workspace or runner.temp so your steps resolve to the correct locations without hardcoding absolute directories or path separators.<\/p><p>These environment driven paths abstract away platform differences. The workspace location differs between hosted runners and self hosted machines and between operating systems, yet using github.workspace or the GITHUB_WORKSPACE variable makes the path correct in every case.<\/p><p><i>Use relative paths from the repository root<\/i> can work in simple cases but it still relies on the underlying workspace directory and shell and it can break when actions change the working directory or when shells interpret paths differently on different operating systems.<\/p><p><i>Set a custom working directory for each job<\/i> does not make paths portable across runners. It adds configuration overhead and it still depends on where the runner places the workspace so absolute locations and separators can differ by platform.<\/p><p><i>Build paths from matrix variables<\/i> is for varying inputs like operating system or Node versions and not for discovering filesystem roots. It tends to hardcode platform specifics and can lead to brittle path logic.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question mentions portability across different runners or operating systems, prefer <i>environment variables<\/i> and <i>contexts<\/i> such as <i>runner<\/i> and <i>github<\/i> to build paths rather than hardcoded directories.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/actions\/learn-github-actions\/variables#default-environment-variables\">https:\/\/docs.github.com\/en\/actions\/learn-github-actions\/variables#default-environment-variables<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/writing-workflows\/using-contexts#runner-context\">https:\/\/docs.github.com\/en\/actions\/writing-workflows\/using-contexts#runner-context<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/writing-workflows\/using-contexts#github-context\">https:\/\/docs.github.com\/en\/actions\/writing-workflows\/using-contexts#github-context<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Use relative paths from the repository root",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Set a custom working directory for each job",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Use runner environment variables for paths",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Build paths from matrix variables",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "54",
+        "questionId": "",
+        "query": "Maya at Northwind Robotics configured a GitHub Actions workflow to upload build artifacts from a job named &quot;package_app&quot;. When she wants to retrieve those artifacts through the GitHub interface, where should she navigate?",
+        "answer": "<p>The correct answer is <b>from the Artifacts area of the corresponding Actions workflow run<\/b>.<\/p><p>When a workflow uploads build outputs, the run summary page for that specific execution shows a dedicated section with download links. You open that run and get the files directly from there which keeps the files tied to the exact run that produced them.<\/p><p><i>from the Packages section of the repository<\/i> is incorrect because the Packages area is for container images and other registry packages and it does not list workflow build outputs.<\/p><p><i>from the pull request page linked to the workflow run<\/i> is incorrect because the pull request shows check results and links to runs yet it does not host the artifact downloads.<\/p><p><i>from the job details view for the package_app job<\/i> is incorrect because the job view focuses on steps and logs and the downloads are provided on the run summary instead.<\/p><p><b>Exam Tip<\/b><\/p><p>Map artifact downloads to the <i>Actions run summary<\/i> page in your mind. If an option sends you to <i>Packages<\/i> or the <i>pull request<\/i> page it is probably a distractor.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-workflows\/storing-workflow-data-as-artifacts\">https:\/\/docs.github.com\/en\/actions\/using-workflows\/storing-workflow-data-as-artifacts<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/monitoring-and-troubleshooting-workflows\/using-workflow-run-logs-and-artifacts\">https:\/\/docs.github.com\/en\/actions\/monitoring-and-troubleshooting-workflows\/using-workflow-run-logs-and-artifacts<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/monitoring-and-troubleshooting-workflows\/viewing-workflow-run-history\">https:\/\/docs.github.com\/en\/actions\/monitoring-and-troubleshooting-workflows\/viewing-workflow-run-history<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "from the Packages section of the repository",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "from the pull request page linked to the workflow run",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "from the Artifacts area of the corresponding Actions workflow run",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "from the job details view for the package_app job",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "57s",
+        "questionId": "",
+        "query": "In GitHub Actions caching, what is the purpose of the restore-keys setting when the primary cache key is not found?",
+        "answer": "<p>The correct option is <b>Provide fallback key prefixes tried in order<\/b>.<\/p><p>When the primary cache key does not match, this setting supplies a list of prefixes that the cache action checks one by one. For each prefix it looks for an existing cache whose key begins with that prefix and restores the most recently created match. This provides a graceful fallback to a close match so jobs can reuse a partially relevant cache instead of starting from scratch.<\/p><p><i>Allow cross-OS cache reuse<\/i> is incorrect because caches are scoped to the runner environment which includes the operating system. This setting does not enable sharing caches across different operating systems.<\/p><p><i>Set fail-on-cache-miss behavior<\/i> is incorrect because whether a miss should fail the step is controlled by a separate input on the cache action. The restore key setting does not change failure behavior.<\/p><p><b>Exam Tip<\/b><\/p><p>When you see <i>restore-keys<\/i> think ordered prefix matching. Read the keys from most specific to least specific and confirm that they would still provide a useful cache if the <i>primary key<\/i> misses.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-workflows\/caching-dependencies-to-speed-up-workflows#matching-a-cache-key\">https:\/\/docs.github.com\/en\/actions\/using-workflows\/caching-dependencies-to-speed-up-workflows#matching-a-cache-key<\/a><\/li><li><a href=\"https:\/\/github.com\/actions\/cache#cache-matching\">https:\/\/github.com\/actions\/cache#cache-matching<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Allow cross-OS cache reuse",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Provide fallback key prefixes tried in order",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Set fail-on-cache-miss behavior",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "51s",
+        "questionId": "",
+        "query": "How can you limit repository access to specific self-hosted runner pools while maintaining isolation between departments?",
+        "answer": "<p>The correct option is <b>Create runner groups with repository access controls<\/b>.<\/p><p><b>Runner groups<\/b> let you place self hosted runners into a defined group at the organization or enterprise level and then you grant explicit repository access to that group. Only the repositories you allow can target those runners, which enforces departmental isolation and prevents unintended repositories from using the same compute. These access controls are the built in mechanism for scoping runner pools to chosen repositories, which is exactly what the question asks for.<\/p><p><i>Add labels to self-hosted runners and reference those labels in runs-on<\/i> is not correct because <i>labels<\/i> only help a job select among runners that the repository can already use. They do not restrict which repositories can access a runner pool, so they cannot enforce isolation across departments.<\/p><p><i>Required workflows<\/i> are policy workflows that ensure certain checks or configurations are present across repositories. They do not control which repositories can target specific self hosted runners, so <i>Required workflows<\/i> will not isolate runner pools.<\/p><p><i>GitHub Environments with required reviewers<\/i> protect deployments by requiring approvals and by controlling secrets. They do not gate which repositories can run jobs on a particular set of self hosted runners, so <i>GitHub Environments with required reviewers<\/i> does not solve repository scoped runner access.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question asks about restricting which repositories can use a runner pool, look for controls that change <i>repository access<\/i> to runners such as <i>runner groups<\/i>. If an option only influences job selection like <i>labels<\/i> or gates deployments like environments, it will not provide repository level isolation.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/actions\/hosting-your-own-runners\/managing-self-hosted-runners\/using-groups-to-manage-access-to-self-hosted-runners\">https:\/\/docs.github.com\/en\/actions\/hosting-your-own-runners\/managing-self-hosted-runners\/using-groups-to-manage-access-to-self-hosted-runners<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/hosting-your-own-runners\/about-self-hosted-runners\">https:\/\/docs.github.com\/en\/actions\/hosting-your-own-runners\/about-self-hosted-runners<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-workflows\/workflow-syntax-for-github-actions#jobsjob_idruns-on\">https:\/\/docs.github.com\/en\/actions\/using-workflows\/workflow-syntax-for-github-actions#jobsjob_idruns-on<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-workflows\/required-workflows\">https:\/\/docs.github.com\/en\/actions\/using-workflows\/required-workflows<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/deployment\/targeting-different-environments\/using-environments-for-deployment\">https:\/\/docs.github.com\/en\/actions\/deployment\/targeting-different-environments\/using-environments-for-deployment<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Add labels to self-hosted runners and reference those labels in runs-on",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Create runner groups with repository access controls",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Required workflows",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "GitHub Environments with required reviewers",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "44",
+        "questionId": "",
+        "query": "Your team at Orchard Analytics uses GitHub Actions to run workflows on GitHub-hosted runners. When a job starts, which pieces of information are shown in the &quot;Set up job&quot; section of the job logs?",
+        "answer": "<p>The correct options are <b>Runner image<\/b>, <b>Operating system<\/b>, and <b>GITHUB_TOKEN permissions<\/b>.<\/p><p><b>Runner image<\/b> is displayed at the beginning of each job so you can confirm which virtual environment image the hosted runner is using. This helps you verify the base software stack and that the job ran on the expected image label.<\/p><p><b>Operating system<\/b> is also shown during setup. This confirms the OS that backs the runner instance so you can validate compatibility with your tools and scripts.<\/p><p><b>GITHUB_TOKEN permissions<\/b> are printed in the setup logs for each job. This gives visibility into the exact permissions granted to the token for that run and it reflects any configuration you set with the permissions key, which is important for least privilege and troubleshooting access issues.<\/p><p><i>Cloud Build<\/i> is not part of GitHub Actions job setup since it is a separate Google Cloud service and its details do not appear in GitHub-hosted runner logs.<\/p><p><i>Code scanning results<\/i> are not shown in the Set up job section because they come from code scanning analyses and appear in their own checks and alerts rather than in the initial job setup information.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question asks what appears in the <i>Set up job<\/i> logs, think about environment confirmation and access details. Look for the runner image, the operating system, and the <i>GITHUB_TOKEN<\/i> permissions rather than results from later analysis steps.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/actions\/using-github-hosted-runners\/about-github-hosted-runners\">https:\/\/docs.github.com\/actions\/using-github-hosted-runners\/about-github-hosted-runners<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/actions\/security-guides\/automatic-token-authentication\">https:\/\/docs.github.com\/actions\/security-guides\/automatic-token-authentication<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/actions\/monitoring-and-troubleshooting-workflows\/viewing-workflow-run-history\">https:\/\/docs.github.com\/actions\/monitoring-and-troubleshooting-workflows\/viewing-workflow-run-history<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/actions\/using-workflows\/workflow-syntax-for-github-actions#permissions\">https:\/\/docs.github.com\/actions\/using-workflows\/workflow-syntax-for-github-actions#permissions<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Cloud Build",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Runner image",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Code scanning results",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Operating system",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "GITHUB_TOKEN permissions",
+                "correct": true,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "43s",
+        "questionId": "",
+        "query": "When selecting the operating system for a GitHub Actions runner to execute workflows, which factor should primarily guide the choice?",
+        "answer": "<p>The correct option is <b>OS compatibility with required tooling and dependencies<\/b>.<\/p><p>You should choose the runner operating system that matches the software stack your workflow needs. Actions and scripts must run where the language runtimes, package managers, native libraries and system services they require are available and supported. This ensures reliable builds and tests with fewer environment related failures. For example if your workflow needs Xcode you use macOS. If it requires a Windows only build tool you use Windows. If it installs packages with apt or runs Linux containers then Ubuntu is a natural fit.<\/p><p><i>Team OS familiarity<\/i> is not a primary driver because workflows run in isolated runners that do not depend on the developer workstation. Familiarity may help productivity or troubleshooting but it does not determine whether the job can execute successfully.<\/p><p><i>Workflow minutes cost<\/i> should not be the primary factor because the job must first run on an operating system that supports its tools and dependencies. Cost can be a secondary consideration only when multiple operating systems meet the requirements.<\/p><p><b>Exam Tip<\/b><\/p><p>Anchor your choice to the workflow <i>requirements<\/i> by listing tools and <i>dependencies<\/i> first, then pick the runner OS that provides native <i>compatibility<\/i>. Treat cost or preferences as <i>tie breakers<\/i> only.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/actions\/writing-workflows\/workflow-syntax-for-github-actions#jobsjob_idruns-on\">Workflow syntax for GitHub Actions: runs-on<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/actions\/using-github-hosted-runners\/about-github-hosted-runners\">About GitHub-hosted runners<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/actions\/using-github-hosted-runners\/specifications-for-github-hosted-runners\">Specifications for GitHub-hosted runners<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Team OS familiarity",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "OS compatibility with required tooling and dependencies",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Workflow minutes cost",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "68",
+        "questionId": "",
+        "query": "Marstone Digital plans to standardize its GitHub Actions pipelines by publishing organization-level reusable workflow templates that teams can apply across many repositories. Which results should they expect when these templates are adopted across the company?",
+        "answer": "<p>The correct options are <b>Reduces setup time for new workflows<\/b>, <b>Encourages best practices in workflow design<\/b>, and <b>Increases consistency in pipeline structure across repositories<\/b>.<\/p><p>Organization level templates let teams start from working examples that already include triggers, jobs, permissions, and conventions. This avoids repeating boilerplate and shortens the time it takes to get a pipeline running, particularly for new repositories and new teams.<\/p><p>Central templates embed recommended patterns so teams inherit strong defaults without needing to rediscover them. Curated examples can set least privilege permissions, caching, matrix strategies, concurrency controls, and reliable checkout and setup steps which encourages best practices across the organization.<\/p><p>When every repository begins from the same template and invokes the same reusable workflows, structures align across projects. This makes pipelines easier to understand, audit, and maintain because job naming, event triggers, and folder locations follow the same patterns.<\/p><p><i>Automatically migrates legacy Jenkins or CircleCI jobs to GitHub Actions<\/i> is incorrect. Templates do not convert external pipelines for you. Migration from other CI systems requires a deliberate process and tools such as GitHub Actions Importer can assist, yet adoption of templates alone does not perform an automatic migration.<\/p><p><b>Exam Tip<\/b><\/p><p>Look for outcomes tied to standardization such as faster onboarding, enforced patterns, and cross repository consistency, and be cautious when an option promises <i>automatic migration<\/i> from other CI systems since that usually requires separate planning and tools.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/actions\/using-workflows\/reusing-workflows\">https:\/\/docs.github.com\/actions\/using-workflows\/reusing-workflows<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/actions\/using-workflows\/creating-starter-workflows-for-your-organization\">https:\/\/docs.github.com\/actions\/using-workflows\/creating-starter-workflows-for-your-organization<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/actions\/using-workflows\/using-starter-workflows\">https:\/\/docs.github.com\/actions\/using-workflows\/using-starter-workflows<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/actions\/migrating-to-github-actions\/about-github-actions-importer\">https:\/\/docs.github.com\/actions\/migrating-to-github-actions\/about-github-actions-importer<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Reduces setup time for new workflows",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Encourages best practices in workflow design",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Automatically migrates legacy Jenkins or CircleCI jobs to GitHub Actions",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Increases consistency in pipeline structure across repositories",
+                "correct": true,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "65",
+        "questionId": "",
+        "query": "At scrumtuous.com your team is reviewing a GitHub Actions workflow file and a reviewer warns about tab characters used for indentation in the YAML. Which statement best reflects the rules for indentation and line breaks in YAML for GitHub Actions workflows?",
+        "answer": "<p>The correct option is <b>YAML treats indentation and newlines as significant and it forbids literal tab characters for indentation and it is a superset of JSON<\/b>.<\/p><p>This is correct because YAML uses indentation to express structure and nesting, and newlines separate items and delimit scalars. The YAML 1.2 specification forbids literal tab characters for indentation, which means tabs will cause parsing errors. YAML is defined as a superset of JSON, so any valid JSON document is also valid YAML.<\/p><p><i>GitHub Actions workflow files must obey strict JSON formatting which means only spaces are allowed and line breaks have no syntactic meaning<\/i> is incorrect because workflows use YAML rather than JSON. In YAML both indentation and newlines are significant and form part of the syntax.<\/p><p><i>GitHub Actions runners normalize tabs to spaces so tabs can safely be used for indentation<\/i> is incorrect because there is no such normalization and the YAML parser rejects tabs used for indentation. Using tabs will lead to a workflow syntax error.<\/p><p><i>YAML syntax for GitHub Actions is identical to Python including the acceptance of literal tab characters for indentation<\/i> is incorrect because YAML is a different language and it forbids tabs for indentation. GitHub Actions uses YAML syntax, not Python.<\/p><p><b>Exam Tip<\/b><\/p><p>When options compare YAML and JSON, remember YAML is a <i>superset of JSON<\/i>. For GitHub Actions workflows think in YAML terms where indentation and newlines are <i>significant<\/i> and always use <i>spaces<\/i> for indentation.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/actions\/using-workflows\/workflow-syntax-for-github-actions\">https:\/\/docs.github.com\/actions\/using-workflows\/workflow-syntax-for-github-actions<\/a><\/li><li><a href=\"https:\/\/yaml.org\/spec\/1.2.2\/\">https:\/\/yaml.org\/spec\/1.2.2\/<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "GitHub Actions workflow files must obey strict JSON formatting which means only spaces are allowed and line breaks have no syntactic meaning",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "GitHub Actions runners normalize tabs to spaces so tabs can safely be used for indentation",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "YAML treats indentation and newlines as significant and it forbids literal tab characters for indentation and it is a superset of JSON",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "YAML syntax for GitHub Actions is identical to Python including the acceptance of literal tab characters for indentation",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "58",
+        "questionId": "",
+        "query": "At Cobalt Metrics you run a GitHub Actions workflow that uses a Docker container action. The job fails when the container tries to execute entrypoint.sh and the logs show &quot;permission denied&quot;. What is the simplest change you should make so the script runs successfully in the workflow?",
+        "answer": "<p>The correct option is <b>Grant executable permissions to the entrypoint.sh script with the chmod command before the Docker container action runs<\/b>.<\/p><p>A permission denied error when executing an entrypoint script in a Linux container almost always means the file is not marked as executable. Adding a small step to run <b>chmod +x<\/b> on entrypoint.sh or ensuring the execute bit is set during the image build allows the container to start and invoke the script correctly. This change is minimal and directly resolves the root cause.<\/p><p><i>Change the workflow to reference a different startup script as the container entry point<\/i> is not addressing the underlying file permission problem and the action entry point is defined by the image or action configuration. Switching to another script would still fail if the execute bit is missing.<\/p><p><i>Build and run the action using Cloud Build<\/i> is unrelated to the runtime permission issue in GitHub Actions and it adds unnecessary complexity without fixing the missing execute permission on the script.<\/p><p><i>Update Artifact Registry IAM so the runner has write access<\/i> does not relate to executing a script inside the container. The error occurs when the container tries to run the entrypoint and not when pushing to or pulling from a registry.<\/p><p><b>Exam Tip<\/b><\/p><p>When you see <i>permission denied<\/i> on a container entrypoint script, think file mode first and set the <i>execute bit<\/i> with chmod in a step before the action runs.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/actions\/creating-actions\/creating-a-docker-container-action\">https:\/\/docs.github.com\/en\/actions\/creating-actions\/creating-a-docker-container-action<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-workflows\/workflow-syntax-for-github-actions#jobsjob_idstepsrun\">https:\/\/docs.github.com\/en\/actions\/using-workflows\/workflow-syntax-for-github-actions#jobsjob_idstepsrun<\/a><\/li><li><a href=\"https:\/\/docs.docker.com\/reference\/dockerfile\/#entrypoint\">https:\/\/docs.docker.com\/reference\/dockerfile\/#entrypoint<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Change the workflow to reference a different startup script as the container entry point",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Grant executable permissions to the entrypoint.sh script with the chmod command before the Docker container action runs",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Build and run the action using Cloud Build",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Update Artifact Registry IAM so the runner has write access",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "52",
+        "questionId": "",
+        "query": "At RedOak Robotics you manage several self-hosted GitHub Actions runners that use custom labels such as linux and gpu. If a workflow job lists two custom labels in the runs-on field how do those labels affect whether a given runner can be selected to execute the job?",
+        "answer": "<p>The correct option is <b>The labels act as an AND filter and the runner is eligible only when it has every label named by the job<\/b>. If a job lists linux and gpu in runs-on then only a runner that has both labels can be selected.<\/p><p>GitHub evaluates all listed labels together for self-hosted runners. Custom labels such as linux and gpu must be present on the same runner or the job will remain queued until a suitable runner becomes available.<\/p><p><i>Labels are automatically assigned from the runner&apos;s OS and hardware and do not need manual setup<\/i> is incorrect because while GitHub adds default labels like self-hosted the operating system and the architecture, any custom labels require intentional configuration when you register the runner or by updating its settings.<\/p><p><i>Any single matching label makes the runner eligible for the job since labels are checked independently<\/i> is incorrect because matching uses AND logic for self-hosted runners and a single label match is not sufficient.<\/p><p><i>Job routing is determined by Google Cloud Build integrations rather than GitHub Actions labels<\/i> is incorrect because job selection is handled by GitHub Actions based on runs-on labels and runner configuration, and it is not controlled by external services like Google Cloud Build.<\/p><p><b>Exam Tip<\/b><\/p><p>When a job lists multiple runs-on labels for a self-hosted runner think in terms of <i>intersection<\/i> and verify the runner has <i>every<\/i> label required.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/actions\/hosting-your-own-runners\/using-self-hosted-runners-in-a-workflow#using-labels-to-route-jobs\">https:\/\/docs.github.com\/en\/actions\/hosting-your-own-runners\/using-self-hosted-runners-in-a-workflow#using-labels-to-route-jobs<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-jobs\/choosing-the-runner-for-a-job\">https:\/\/docs.github.com\/en\/actions\/using-jobs\/choosing-the-runner-for-a-job<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/hosting-your-own-runners\/about-self-hosted-runners\">https:\/\/docs.github.com\/en\/actions\/hosting-your-own-runners\/about-self-hosted-runners<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Labels are automatically assigned from the runner&apos;s OS and hardware and do not need manual setup",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Any single matching label makes the runner eligible for the job since labels are checked independently",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "The labels act as an AND filter and the runner is eligible only when it has every label named by the job",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Job routing is determined by Google Cloud Build integrations rather than GitHub Actions labels",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "59",
+        "questionId": "",
+        "query": "An operations team at scrumtuous.com is configuring GitHub Actions for their repositories and needs to know the default retention policy for compliance planning. If they do not change any repository settings, for how long does GitHub keep workflow run logs and uploaded artifacts before removing them automatically?",
+        "answer": "<p>The correct option is <b>Ninety days by default<\/b>.<\/p><p>GitHub keeps workflow run logs and uploaded artifacts for this period if you do not change any repository or organization settings. After this time GitHub automatically deletes the data. You can configure different retention limits at the enterprise, organization, and repository levels, and you can also override artifact retention in a workflow, but when nothing is changed the default applies to both logs and artifacts.<\/p><p><i>Indefinitely<\/i> is incorrect because GitHub removes logs and artifacts automatically after the default retention period to manage storage and compliance.<\/p><p><i>1 year<\/i> is incorrect because the default is shorter and your data will be deleted well before a full year unless you configure a longer retention.<\/p><p><i>48 hours<\/i> is incorrect because the default retention is much longer and data is not removed after only two days unless you explicitly set such a short policy.<\/p><p><b>Exam Tip<\/b><\/p><p>Watch for the phrase <i>by default<\/i> and link it to the platform\u0019s standard behavior. If a question mentions both <i>logs and artifacts<\/i> and no settings changes then assume the same default applies to both.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-workflows\/storing-workflow-data-as-artifacts\">https:\/\/docs.github.com\/en\/actions\/using-workflows\/storing-workflow-data-as-artifacts<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/monitoring-and-troubleshooting-workflows\/managing-log-retention-in-github-actions\">https:\/\/docs.github.com\/en\/actions\/monitoring-and-troubleshooting-workflows\/managing-log-retention-in-github-actions<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Indefinitely",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Ninety days by default",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "1 year",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "48 hours",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "69s",
+        "questionId": "",
+        "query": "In GitHub Actions, which event configuration triggers a workflow on any push to branches whose names start with feature?",
+        "answer": "<p>The correct option is <b>on: push: branches: [ &apos;feature\/*&apos; ]<\/b>.<\/p><p>This configuration listens to the push event and uses a branches filter with the glob pattern feature\/*. That pattern matches any branch whose name begins with feature followed by a slash and any characters. This means a push to feature\/add-login or feature\/123 will trigger the workflow while a push to main or bugfix\/foo will not.<\/p><p><i>on: pull_request: branches: [ &apos;feature\/*&apos; ]<\/i> targets pull request events and the branch filter applies to the target branch of the pull request. It would not run for a direct push to feature branches unless a pull request is opened or updated against a feature branch, which does not meet the requirement of running on any push to those branches.<\/p><p><i>on: push: branches-ignore: [ &apos;feature\/*&apos; ]<\/i> excludes branches that match feature\/* from triggering on push. This is the opposite of what is needed since it would prevent pushes to feature branches from starting the workflow.<\/p><p><b>Exam Tip<\/b><\/p><p>Scan for the required event first and match it to the correct filter. Use <i>push<\/i> with a <i>branches<\/i> pattern when you want to include only certain branches. Use <i>branches-ignore<\/i> when you want to exclude them, and remember that <i>pull_request<\/i> filters apply to the target branch of the pull request.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/actions\/using-workflows\/events-that-trigger-workflows#push\">https:\/\/docs.github.com\/actions\/using-workflows\/events-that-trigger-workflows#push<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/actions\/using-workflows\/workflow-syntax-for-github-actions#onpushbranches\">https:\/\/docs.github.com\/actions\/using-workflows\/workflow-syntax-for-github-actions#onpushbranches<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/actions\/using-workflows\/workflow-syntax-for-github-actions#onpushbranches-ignore\">https:\/\/docs.github.com\/actions\/using-workflows\/workflow-syntax-for-github-actions#onpushbranches-ignore<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/actions\/using-workflows\/workflow-syntax-for-github-actions#filter-pattern-cheat-sheet\">https:\/\/docs.github.com\/actions\/using-workflows\/workflow-syntax-for-github-actions#filter-pattern-cheat-sheet<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "on: pull_request: branches: [ &apos;feature\/*&apos; ]",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "on: push: branches: [ &apos;feature\/*&apos; ]",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "on: push: branches-ignore: [ &apos;feature\/*&apos; ]",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "63s",
+        "questionId": "",
+        "query": "How can a team prevent containerized self-hosted ephemeral runners from updating while jobs are running and maintain control over when the runner image is upgraded?",
+        "answer": "<p>The correct option is <b>Disable runner self update and pin the runner version in the container image<\/b>.<\/p><p>This approach keeps the runner binary immutable during job execution which avoids unexpected restarts or behavior changes while a workflow is running. You control upgrades by rebuilding the container image with a known runner release and then rolling out that new image on your schedule. This is a common best practice for ephemeral containerized runners because each job starts from a clean image that already contains the vetted runner version.<\/p><p><i>GitHub-hosted runners<\/i> are fully managed by GitHub and do not let you control the runner image or update cadence, and the question targets self-hosted ephemeral containers where you manage the image yourself.<\/p><p><i>Enable automatic runner updates<\/i> would allow the runner to update itself during execution which removes your control over when the update happens and can interrupt or change the environment mid job.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question stresses keeping control over upgrades for self hosted or <i>ephemeral<\/i> containers look for answers that say to <i>disable self update<\/i> and to <i>pin<\/i> a specific runner version in the image.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/actions\/hosting-your-own-runners\/about-self-hosted-runners#automatic-updates\">https:\/\/docs.github.com\/en\/actions\/hosting-your-own-runners\/about-self-hosted-runners#automatic-updates<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/hosting-your-own-runners\/using-self-hosted-runners-in-a-container\">https:\/\/docs.github.com\/en\/actions\/hosting-your-own-runners\/using-self-hosted-runners-in-a-container<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/hosting-your-own-runners\/using-ephemeral-self-hosted-runners\">https:\/\/docs.github.com\/en\/actions\/hosting-your-own-runners\/using-ephemeral-self-hosted-runners<\/a><\/li><li><a href=\"https:\/\/github.com\/actions\/runner\">https:\/\/github.com\/actions\/runner<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "GitHub-hosted runners",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Disable runner self update and pin the runner version in the container image",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Enable automatic runner updates",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "38",
+        "questionId": "",
+        "query": "At Riverton Labs your GitHub Actions workflow uses an environment that requires reviewers before a deployment can proceed. A deployment job enters a Waiting state while it is pending approval. If nobody approves the job within 30 days, what will happen to the job?",
+        "answer": "<p>The correct option is <b>The job is automatically marked as failed after 30 days without approval<\/b>.<\/p><p>Environments in GitHub Actions can require reviewers, which causes a deployment job to pause in a waiting state until someone approves it. If no one approves within 30 days, GitHub automatically fails the job so the workflow does not wait indefinitely and the run clearly reflects that the deployment did not proceed.<\/p><p><i>The job will continue in the Waiting state until someone approves it<\/i> is incorrect because there is a 30 day limit on how long a job can wait for approval.<\/p><p><i>The job is canceled and removed from the workflow run after the approval window passes<\/i> is incorrect because the job is not removed and the outcome is recorded as a failure rather than a removal.<\/p><p><i>The job will automatically start even if no one approves it<\/i> is incorrect because required reviewers block the deployment and the job cannot proceed without approval.<\/p><p><b>Exam Tip<\/b><\/p><p>When a scenario mentions environment approvals, look for time limits such as <i>30 days<\/i>. Keywords like <i>Waiting<\/i> and <i>required reviewers<\/i> indicate that the job will not proceed without approval and you should recall what happens when the window expires.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/actions\/deployment\/targeting-different-environments\/using-environments-for-deployment\">https:\/\/docs.github.com\/en\/actions\/deployment\/targeting-different-environments\/using-environments-for-deployment<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/deployment\/targeting-different-environments\/using-environments-for-deployment#required-reviewers\">https:\/\/docs.github.com\/en\/actions\/deployment\/targeting-different-environments\/using-environments-for-deployment#required-reviewers<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/deployment\/targeting-different-environments\/about-environments\">https:\/\/docs.github.com\/en\/actions\/deployment\/targeting-different-environments\/about-environments<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "The job will continue in the Waiting state until someone approves it",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "The job is canceled and removed from the workflow run after the approval window passes",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "The job is automatically marked as failed after 30 days without approval",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "The job will automatically start even if no one approves it",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "60",
+        "questionId": "",
+        "query": "At mcnz.com a team maintains a GitHub Actions workflow named color_pipeline that can be triggered manually. The workflow defines an environment variable named favorite_color with the value orange at the workflow level. The first job named hue_one runs on Ubuntu Latest and sets favorite_color to blue at the job scope. In its first step it sets a step level favorite_color to green and writes my_color with the current favorite_color value into the GITHUB_ENV file. In its next step it prints two lines that read &quot;\uD83C\uDF89 My color is ${{ env.my_color }}&quot; and &quot;\uD83C\uDF89 My favorite color is ${{ env.favorite_color }}&quot;. A second job named hue_two also runs on Ubuntu Latest and prints the same two lines but it does not define any environment variables in that job. Which four messages appear in order across the two jobs?",
+        "answer": "<p>The correct option is <b>\uD83C\uDF89 My color is green \uD83C\uDF89 My favorite color is blue \uD83C\uDF89 My color is  \uD83C\uDF89 My favorite color is orange<\/b>.<\/p><p>In the first job the first step sets favorite_color to green at the step scope and writes my_color to the environment file. Because step scope overrides job scope within that step the value written is green and it becomes available to later steps in the same job.<\/p><p>In the next step of that job env.my_color resolves to green and env.favorite_color resolves to the job level blue because there is no step override in that step. This produces the first two lines of the correct sequence.<\/p><p>The second job defines no environment variables. Values written with the environment file only persist for subsequent steps in the same job so env.my_color is unset in the second job and renders as an empty value. The workflow level favorite_color remains orange for that job which yields the final two lines.<\/p><p><i>\uD83C\uDF89 My color is green \uD83C\uDF89 My favorite color is blue \uD83C\uDF89 My color is green \uD83C\uDF89 My favorite color is green<\/i> is wrong because my_color does not carry over to a different job and the second job would not inherit a step scoped green value. The second job would also use the workflow level favorite_color which is orange rather than green.<\/p><p><i>\uD83C\uDF89 My color is green \uD83C\uDF89 My favorite color is orange \uD83C\uDF89 My color is green \uD83C\uDF89 My favorite color is orange<\/i> is wrong because in the first job the second step uses the job scoped favorite_color which is blue rather than orange. It also incorrectly assumes my_color persists into the second job.<\/p><p><i>\uD83C\uDF89 My color is green \uD83C\uDF89 My favorite color is blue \uD83C\uDF89 My color is green \uD83C\uDF89 My favorite color is orange<\/i> is wrong because my_color was set via the environment file in the first job only and does not exist in the second job where it would be empty.<\/p><p><b>Exam Tip<\/b><\/p><p>Trace variable scope from <i>step<\/i> to <i>job<\/i> to <i>workflow<\/i> and remember that values written with <i>GITHUB_ENV<\/i> only affect <i>subsequent steps<\/i> in the same job.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-workflows\/workflow-syntax-for-github-actions#env\">https:\/\/docs.github.com\/en\/actions\/using-workflows\/workflow-syntax-for-github-actions#env<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-workflows\/workflow-syntax-for-github-actions#jobsjob_idenv\">https:\/\/docs.github.com\/en\/actions\/using-workflows\/workflow-syntax-for-github-actions#jobsjob_idenv<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-workflows\/workflow-syntax-for-github-actions#jobsjob_idstepsenv\">https:\/\/docs.github.com\/en\/actions\/using-workflows\/workflow-syntax-for-github-actions#jobsjob_idstepsenv<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-workflows\/workflow-commands-for-github-actions#environment-files\">https:\/\/docs.github.com\/en\/actions\/using-workflows\/workflow-commands-for-github-actions#environment-files<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/learn-github-actions\/contexts#env-context\">https:\/\/docs.github.com\/en\/actions\/learn-github-actions\/contexts#env-context<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "\uD83C\uDF89 My color is green \uD83C\uDF89 My favorite color is blue \uD83C\uDF89 My color is green \uD83C\uDF89 My favorite color is green",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "\uD83C\uDF89 My color is green \uD83C\uDF89 My favorite color is orange \uD83C\uDF89 My color is green \uD83C\uDF89 My favorite color is orange",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "\uD83C\uDF89 My color is green \uD83C\uDF89 My favorite color is blue \uD83C\uDF89 My color is  \uD83C\uDF89 My favorite color is orange",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "\uD83C\uDF89 My color is green \uD83C\uDF89 My favorite color is blue \uD83C\uDF89 My color is green \uD83C\uDF89 My favorite color is orange",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "48",
+        "questionId": "",
+        "query": "An engineer at Pinecrest Analytics maintains GitHub Actions workflows that deploy to Google Cloud Run and they want every run to use the exact same third party actions for consistent results. What is a risk of pinning actions by tag in the workflow file and what should they reference instead to guarantee immutability?",
+        "answer": "<p>The correct option is <b>Tags can be deleted or moved which breaks reproducibility and they should pin the action to the full forty character commit SHA<\/b>.<\/p><p>Tags are human managed references that can be retargeted or removed during regular maintenance which means a workflow that uses a tag might pull different code at a later time. Pinning an action to a specific commit ensures the workflow always pulls the same immutable object in the repository which provides reproducible and secure runs.<\/p><p>Using the full forty character commit identifier lets the platform verify that the fetched action code exactly matches the expected commit. This avoids risk from retagging or branch changes and it prevents ambiguity that could arise when shortened identifiers are used.<\/p><p><i>Tags are immutable across the repository so it is safer to reference a branch name for versioning<\/i> is incorrect because both tags and branches can move or be deleted and a branch name changes frequently as new commits are added which does not guarantee immutability.<\/p><p><i>Tags might be pruned or renamed during maintenance so it is better to pin using an abbreviated commit SHA<\/i> is incorrect because shortened identifiers are not guaranteed to be unique and do not provide the strict verification that a full length commit identifier gives.<\/p><p><i>Pin the Docker image in Artifact Registry by digest since that ensures the deployed container is fixed<\/i> is incorrect because digest pinning controls the deployed container image and does not pin the third party action code that the workflow executes. You still need to pin the action to a specific commit to keep the workflow itself reproducible.<\/p><p><b>Exam Tip<\/b><\/p><p>When you see questions about <i>immutability<\/i> or <i>reproducibility<\/i> for GitHub Actions look for answers that pin third party actions to the <i>full commit SHA<\/i> rather than tags or branches.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/actions\/security-guides\/security-hardening-for-github-actions#using-third-party-actions\">https:\/\/docs.github.com\/en\/actions\/security-guides\/security-hardening-for-github-actions#using-third-party-actions<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-workflows\/workflow-syntax-for-github-actions#jobsjob_idstepsuses\">https:\/\/docs.github.com\/en\/actions\/using-workflows\/workflow-syntax-for-github-actions#jobsjob_idstepsuses<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Tags are immutable across the repository so it is safer to reference a branch name for versioning",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Tags might be pruned or renamed during maintenance so it is better to pin using an abbreviated commit SHA",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Tags can be deleted or moved which breaks reproducibility and they should pin the action to the full forty character commit SHA",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Pin the Docker image in Artifact Registry by digest since that ensures the deployed container is fixed",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "62",
+        "questionId": "",
+        "query": "Rina manages a GitHub Actions workflow for Alpine Retail and she needs a step that makes the directory \/opt\/cli available on the PATH for subsequent steps when the job runs on an Ubuntu runner, which configuration should she use?",
+        "answer": "<p>The correct option is <b>Use a run step that echoes \"\/opt\/cli\" and appends it to $GITHUB_PATH<\/b>. This uses the dedicated file <b>$GITHUB_PATH<\/b> to append a directory to PATH so later steps on the Ubuntu runner can locate the CLI.<\/p><p>Writing the directory path to <b>$GITHUB_PATH<\/b> updates the PATH for all subsequent steps in the job. This is the supported mechanism in GitHub Actions and it works across shells on Ubuntu hosted runners.<\/p><p><i>Use a run step that echoes \"\/opt\/cli\" and appends it to $GITHUB_ENV<\/i> is incorrect because that file defines environment variables for later steps rather than registering entries on PATH. It would not reliably append the directory to PATH in the supported way.<\/p><p><i>Use a run step that echoes \"\/opt\/cli\" and appends it to $GITHUB_OUTPUT<\/i> is incorrect because that file is used to pass outputs from one step to another and it does not modify PATH.<\/p><p><i>Use a run step that echoes \"\/opt\/cli\" and appends it to $GITHUB_STEP_SUMMARY<\/i> is incorrect because that file produces a human readable job summary and it does not affect the execution environment or PATH.<\/p><p><b>Exam Tip<\/b><\/p><p>Match the file to the intent. <i>$GITHUB_PATH<\/i> adds directories to PATH, <i>$GITHUB_ENV<\/i> sets environment variables, <i>$GITHUB_OUTPUT<\/i> passes data between steps, and <i>$GITHUB_STEP_SUMMARY<\/i> writes a summary. When the question asks to expose a directory on PATH choose the PATH file.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/actions\/using-workflows\/workflow-commands-for-github-actions#adding-a-system-path\">https:\/\/docs.github.com\/actions\/using-workflows\/workflow-commands-for-github-actions#adding-a-system-path<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/actions\/using-workflows\/workflow-commands-for-github-actions#setting-an-environment-variable\">https:\/\/docs.github.com\/actions\/using-workflows\/workflow-commands-for-github-actions#setting-an-environment-variable<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/actions\/using-workflows\/workflow-commands-for-github-actions#setting-an-output-parameter\">https:\/\/docs.github.com\/actions\/using-workflows\/workflow-commands-for-github-actions#setting-an-output-parameter<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/actions\/using-workflows\/workflow-commands-for-github-actions#adding-a-job-summary\">https:\/\/docs.github.com\/actions\/using-workflows\/workflow-commands-for-github-actions#adding-a-job-summary<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Use a run step that echoes &quot;\/opt\/cli&quot; and appends it to $GITHUB_ENV",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Use a run step that echoes &quot;\/opt\/cli&quot; and appends it to $GITHUB_OUTPUT",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Use a run step that echoes &quot;\/opt\/cli&quot; and appends it to $GITHUB_PATH",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Use a run step that echoes &quot;\/opt\/cli&quot; and appends it to $GITHUB_STEP_SUMMARY",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "53",
+        "questionId": "",
+        "query": "An engineering team at scrumtuous.com maintains many repositories that use shared GitHub Actions workflows. They want predictable pipelines while still allowing updates to be adopted safely. What is the recommended way for developers to reference third party actions in their workflow files?",
+        "answer": "<p>The correct option is <b>Pin to a major version tag and narrow to a minor or patch tag or a commit only if problems occur<\/b>.<\/p><p>This approach provides predictable pipelines because a major version tag is intended to include only backward compatible updates. You get stability by default and you still allow safe adoption of fixes and improvements as the action author publishes new minor or patch releases under the same major tag. If an update introduces a regression then you can narrow to a more specific version or a particular commit to restore stability.<\/p><p>It also aligns with GitHub guidance to avoid floating references and to use immutable or well managed version identifiers. Starting with a major tag balances security and maintainability across many repositories that share workflows.<\/p><p><i>Cloud Build<\/i> is a Google service and it is unrelated to how you should version third party GitHub Actions, so it does not address the question.<\/p><p><i>Reference the action by its default branch so that the latest code is always used<\/i> is risky because a branch can change at any time which undermines repeatability and can introduce breaking or even malicious changes. This does not provide the predictability the team needs.<\/p><p><i>Target the latest commit SHA of the action to ensure compatibility<\/i> is not a stable practice because chasing the latest commit is the opposite of predictable. While pinning to a specific commit SHA is deterministic, picking the latest commit does not ensure compatibility and it removes the controlled update path that a major version tag provides.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question emphasizes <i>predictable<\/i> pipelines with safe <i>updates<\/i>, prefer versioned references such as a major tag and avoid floating branches or anything described as latest.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/actions\/security-guides\/security-hardening-for-github-actions#using-third-party-actions\">https:\/\/docs.github.com\/actions\/security-guides\/security-hardening-for-github-actions#using-third-party-actions<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/actions\/creating-actions\/about-actions#using-tags-for-release-management\">https:\/\/docs.github.com\/actions\/creating-actions\/about-actions#using-tags-for-release-management<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/actions\/using-workflows\/workflow-syntax-for-github-actions#jobsjob_idstepsuses\">https:\/\/docs.github.com\/actions\/using-workflows\/workflow-syntax-for-github-actions#jobsjob_idstepsuses<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Cloud Build",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Reference the action by its default branch so that the latest code is always used",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Pin to a major version tag and narrow to a minor or patch tag or a commit only if problems occur",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Target the latest commit SHA of the action to ensure compatibility",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "39s",
+        "questionId": "",
+        "query": "What should you do to prevent a GitHub Actions workflow from running until an external API is healthy again?",
+        "answer": "<p>The correct option is <b>Disable the workflow so it does not run until the API is healthy again<\/b>. This stops all triggers from starting new runs until you enable it again.<\/p><p>Disabling a workflow is the clean and reversible way to pause automation when an external dependency is down. It prevents any scheduled, event driven, or manual runs from starting, which saves minutes and avoids noisy failures. When the API is healthy again you can reenable the workflow and resume normal operation without code changes.<\/p><p><i>Delete the workflow file from the repository<\/i> is wrong because it is a destructive change that removes the workflow definition and history. This does not simply pause runs and it requires a commit to restore it later.<\/p><p><i>Set continue-on-error on the API call step<\/i> is wrong because it allows the run to proceed after a failure rather than stopping the workflow from running. The workflow would still execute and this can mask real issues.<\/p><p><i>Edit the workflow to skip the API step until the service is back online<\/i> is wrong because the workflow would still run and you would need another change to reenable the step later. Other steps that depend on the API could still fail.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question says to stop runs entirely favor answers that <i>disable<\/i> or <i>pause<\/i> the workflow. If an option only lets failures pass or skips a step then the workflow still runs and that is not what the question asks.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-workflows\/disabling-and-enabling-a-workflow\">https:\/\/docs.github.com\/en\/actions\/using-workflows\/disabling-and-enabling-a-workflow<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-workflows\/workflow-syntax-for-github-actions#jobsjob_idstepscontinue-on-error\">https:\/\/docs.github.com\/en\/actions\/using-workflows\/workflow-syntax-for-github-actions#jobsjob_idstepscontinue-on-error<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/managing-workflow-runs\/skipping-workflow-runs\">https:\/\/docs.github.com\/en\/actions\/managing-workflow-runs\/skipping-workflow-runs<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Delete the workflow file from the repository",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Set continue-on-error on the API call step",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Disable the workflow so it does not run until the API is healthy again",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Edit the workflow to skip the API step until the service is back online",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "61s",
+        "questionId": "",
+        "query": "Which syntax is required for a GitHub Actions action metadata file?",
+        "answer": "<p>The correct option is <b>YAML<\/b>. GitHub Actions action metadata files must be written in this format.<\/p><p>GitHub requires the action metadata file to be named action.yml or action.yaml and it defines fields such as name, description, inputs, outputs, and how the action runs. This is the only supported syntax for metadata files and GitHub parses it to configure your action.<\/p><p><i>JavaScript<\/i> is incorrect because the metadata is not written in that language. An action implementation can be written in <i>JavaScript<\/i> but the metadata must be in <b>YAML<\/b>.<\/p><p><i>TOML<\/i> is incorrect because GitHub Actions does not support it for action metadata files.<\/p><p><i>JSON<\/i> is incorrect because GitHub Actions does not use it for action metadata files and the accepted format is <b>YAML<\/b>.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question mentions the action metadata file look for the filenames <i>action.yml<\/i> or <i>action.yaml<\/i> since they signal the required syntax is <i>YAML<\/i>.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/actions\/creating-actions\/metadata-syntax-for-github-actions\">https:\/\/docs.github.com\/en\/actions\/creating-actions\/metadata-syntax-for-github-actions<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/creating-actions\/about-custom-actions\">https:\/\/docs.github.com\/en\/actions\/creating-actions\/about-custom-actions<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "JavaScript",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "YAML",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "TOML",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "JSON",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "46s",
+        "questionId": "",
+        "query": "What is the minimum supported cron schedule interval for GitHub Actions workflows?",
+        "answer": "<p>The correct option is <b>Five minute interval<\/b>.<\/p><p>GitHub Actions supports scheduled workflows with cron expressions and enforces a minimum time between runs of five minutes. Even if a cron expression specifies a shorter cadence the workflow will not run more frequently than that minimum.<\/p><p><i>Every fifteen minutes<\/i> is not the shortest interval because the platform allows schedules to run more frequently than fifteen minutes. Therefore it cannot be the correct choice for the shortest supported interval.<\/p><p><i>Every one minute<\/i> is not supported because GitHub Actions does not allow schedules to run more often than every five minutes. Any attempt to schedule at one minute intervals will not execute at that frequency.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question asks for the shortest or maximum interval focus on documented <i>limits<\/i> rather than what cron can express. Verify the platform <i>enforcement<\/i> rules in the vendor docs.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-workflows\/events-that-trigger-workflows#schedule\">https:\/\/docs.github.com\/en\/actions\/using-workflows\/events-that-trigger-workflows#schedule<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-workflows\/workflow-syntax-for-github-actions#onschedule\">https:\/\/docs.github.com\/en\/actions\/using-workflows\/workflow-syntax-for-github-actions#onschedule<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Every fifteen minutes",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Five minute interval",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Every one minute",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "66s",
+        "questionId": "",
+        "query": "In GitHub Actions, what is the primary purpose of committing pinned dependencies only on release tags and triggering builds only during the release event?",
+        "answer": "<p>The correct option is <b>Improve supply chain security by pinning at tag and building on release<\/b>.<\/p><p>This approach reduces the risk of unexpected dependency changes because the exact versions are captured at the moment you create a release. It also helps ensure reproducible builds since the workflow runs when a release is cut and uses the pinned dependencies to produce artifacts that match what consumers will download. Limiting privileged build steps to the release event narrows exposure to secrets and provenance issues and aligns the final artifact with verifiable and consistent inputs.<\/p><p><i>Run builds on all branches<\/i> is incorrect because building everywhere prioritizes coverage and speed rather than the security goal of producing artifacts only from a controlled release process with pinned inputs.<\/p><p><i>Discourage use of tags or SHAs by consumers<\/i> is incorrect because security guidance encourages the opposite. Consumers should pin to trusted tags or commit SHAs to avoid supply chain drift and tampering.<\/p><p><i>Commit lockfiles to the main branch for faster feedback<\/i> is incorrect because the practice in question is to commit pinned dependencies on release tags so that the versions used for the published artifact are captured at release time rather than optimized for day to day feedback speed.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question mentions <i>pinning<\/i> and building only on <i>release<\/i> events, think <i>supply chain security<\/i> and <i>reproducibility<\/i> rather than speed or branch coverage.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/actions\/security-guides\/security-hardening-for-github-actions\">https:\/\/docs.github.com\/actions\/security-guides\/security-hardening-for-github-actions<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/actions\/using-workflows\/events-that-trigger-workflows#release\">https:\/\/docs.github.com\/actions\/using-workflows\/events-that-trigger-workflows#release<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/repositories\/releasing-projects-on-github\/about-releases\">https:\/\/docs.github.com\/repositories\/releasing-projects-on-github\/about-releases<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/actions\/security-guides\/using-artifact-attestations-to-establish-provenance\">https:\/\/docs.github.com\/actions\/security-guides\/using-artifact-attestations-to-establish-provenance<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Run builds on all branches",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Improve supply chain security by pinning at tag and building on release",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Discourage use of tags or SHAs by consumers",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Commit lockfiles to the main branch for faster feedback",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "70",
+        "questionId": "",
+        "query": "A creative agency named Silver Harbor Studios runs most of its workloads on Windows and plans to adopt Docker for build and test pipelines in GitHub Actions as it refactors its core services. Before they can execute Docker container actions in their workflows, what prerequisite must be in place?",
+        "answer": "<p>The correct option is <b>Run workflows on Linux runners and ensure Docker is installed<\/b>.<\/p><p>GitHub Actions supports Docker container actions only on Linux based runners. GitHub hosted Ubuntu images already include Docker which means container actions can run without extra setup. If you use a self hosted Linux runner then you must install Docker so the actions can build and run containers.<\/p><p><i>Run workflows on macOS runners and install Docker<\/i> is incorrect because container actions are not supported on macOS runners and GitHub Actions only supports them on Linux.<\/p><p><i>Use Windows Server runners and install Docker Desktop<\/i> is incorrect because container actions are not supported on Windows runners and installing Docker Desktop would not enable those actions to run.<\/p><p><i>Switch all workflow jobs to Windows images<\/i> is incorrect because changing images does not satisfy the requirement since container actions require Linux and Docker.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question mentions <i>container actions<\/i> or <i>jobs that run in a container<\/i> choose <i>Linux runners with Docker<\/i> because macOS and Windows runners cannot run container actions.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/actions\/creating-actions\/creating-a-docker-container-action\">https:\/\/docs.github.com\/en\/actions\/creating-actions\/creating-a-docker-container-action<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-jobs\/running-jobs-in-a-container\">https:\/\/docs.github.com\/en\/actions\/using-jobs\/running-jobs-in-a-container<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-github-hosted-runners\/about-github-hosted-runners\">https:\/\/docs.github.com\/en\/actions\/using-github-hosted-runners\/about-github-hosted-runners<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/creating-actions\/about-actions#types-of-actions\">https:\/\/docs.github.com\/en\/actions\/creating-actions\/about-actions#types-of-actions<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Run workflows on macOS runners and install Docker",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Use Windows Server runners and install Docker Desktop",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Run workflows on Linux runners and ensure Docker is installed",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Switch all workflow jobs to Windows images",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    }
+]

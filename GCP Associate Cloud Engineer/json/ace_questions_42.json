@@ -1,0 +1,195 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "IkBsLfviq2No06pUPPI7",
+        "unix_timestamp": 1740744840,
+        "timestamp": "2025-02-28 13:14:00",
+        "topic": "1",
+        "question_text": "You are developing an application that will be deployed on Google Cloud. The application will use a service account to retrieve data from BigQuery. Before you deploy your application, you want to test the permissions of this service account from your local machine to ensure there will be no authentication issues. You want to ensure that you use the most secure method while following Google-recommended practices. What should you do?",
+        "answer_images": [],
+        "question_id": 206,
+        "answers_community": [
+          "C (100%)"
+        ],
+        "answer_ET": "C",
+        "choices": {
+          "C": "Configure the gcloud CLI to use service account impersonation. Issue a relevant BigQuery request through the gcloud CLI to test the access.",
+          "A": "Generate a service account key, and configure the gcloud CLI to use this key. Issue a relevant BigQuery request through the gdoud CLI to test the access.",
+          "B": "Grant the service account the BigQuery Administrator IAM role to ensure the service account has all required access.",
+          "D": "Configure the gcloud CLI with Application Default Credentials using your user account. Issue a relevant BigQuery request through the gcloud CLI to test the access."
+        },
+        "answer": "C",
+        "question_images": [],
+        "answer_description": "",
+        "exam_id": 1,
+        "isMC": true,
+        "discussion": [
+          {
+            "poster": "Mika_Ro",
+            "timestamp": "1741005720.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nC is the best way to securely test the permissions of the service account from your local machine",
+            "comment_id": "1364401"
+          },
+          {
+            "content": "Selected Answer: C\nGoogle-recommended practices advise against distributing or storing long-lived service account keys because they can be a security risk. Instead, service account impersonation allows you to use your own credentials to \"borrow\" the identity of the service account without needing to download a key file. This method is more secure.",
+            "comment_id": "1362992",
+            "timestamp": "1740744840.0",
+            "poster": "Esteban08",
+            "upvote_count": "1"
+          }
+        ],
+        "url": "https://www.examtopics.com/discussions/google/view/157270-exam-associate-cloud-engineer-topic-1-question-284/"
+      },
+      {
+        "id": "k7f2pzHZRUI2pvQiRL7Z",
+        "unix_timestamp": 1747568040,
+        "timestamp": "2025-05-18 13:34:00",
+        "topic": "1",
+        "question_text": "Your organization is migrating to Google Cloud. You want only users with company-issued Google accounts to access your Google Cloud environment. You must ensure that users of the same department can only access resources within their own department. You want to minimize operational costs while following Google-recommended practices. What should you do?",
+        "answer_images": [],
+        "question_id": 207,
+        "answers_community": [
+          "B (100%)"
+        ],
+        "answer_ET": "B",
+        "choices": {
+          "B": "Assign users to the relevant Google Groups, and provide access to cloud resources through Identity and Access Management (IAM) roles. Use organization policies to block non-company issued emails.",
+          "D": "Create a folder for each department in Resource Manager. Grant all company users the Folder Admin role on the organization level.",
+          "C": "Create a folder for each department in Resource Manager. Grant the users of each department the Folder Admin role on the folder of their department.",
+          "A": "Assign users to the relevant Google Groups, and provide access to cloud resources through Identity and Access Management (IAM) roles. Periodically identify and remove non-company issued Google accounts."
+        },
+        "answer": "B",
+        "question_images": [],
+        "answer_description": "",
+        "exam_id": 1,
+        "discussion": [
+          {
+            "comment_id": "1569806",
+            "content": "Selected Answer: B\nWhy B is the best answer:\na) Using Google Groups and IAM roles:\n\nGoogle Groups provides efficient management of user permissions\nIAM roles allow granular control over resource access\nThis is a Google-recommended practice for managing permissions at scale\nb) Organization policies to block non-company emails:\n\nOrganization policies provide a centralized way to enforce security controls\nCan specifically block non-company email domains\nPrevents unauthorized access attempts at the organization level\nAutomated enforcement reduces operational overhead",
+            "upvote_count": "1",
+            "timestamp": "1747568040.0",
+            "poster": "MohannadSamir"
+          }
+        ],
+        "isMC": true,
+        "url": "https://www.examtopics.com/discussions/google/view/303698-exam-associate-cloud-engineer-topic-1-question-285/"
+      },
+      {
+        "id": "satkoqLwfLzX8r1LDaMP",
+        "topic": "1",
+        "question_text": "You are deploying an application to Cloud Run. Your application requires the use of an API that runs on Google Kubernetes Engine (GKE). You need to ensure that your Cloud Run service can privately reach the API on GKE, and you want to follow Google-recommended practices. What should you do?",
+        "timestamp": "2025-05-18 13:37:00",
+        "answers_community": [
+          "D (100%)"
+        ],
+        "question_id": 208,
+        "answer_images": [],
+        "unix_timestamp": 1747568220,
+        "exam_id": 1,
+        "answer_description": "",
+        "url": "https://www.examtopics.com/discussions/google/view/303699-exam-associate-cloud-engineer-topic-1-question-286/",
+        "discussion": [
+          {
+            "comment_id": "1569809",
+            "content": "Selected Answer: D\nwhy this D is the best solution:\n\nSecurity Best Practices:\nThis solution maintains private connectivity without exposing the API to the internet\nIt follows the principle of least privilege\nIt uses internal networking rather than public IP addresses\nComponents and their roles:\nInternal Application Load Balancer: Exposes the GKE API internally within the VPC\nCloud DNS: Provides DNS resolution for the internal service\nServerless VPC Access connector: Enables Cloud Run to access VPC resources",
+            "upvote_count": "2",
+            "timestamp": "1747568220.0",
+            "poster": "MohannadSamir"
+          }
+        ],
+        "isMC": true,
+        "choices": {
+          "A": "Deploy an ingress resource on the GKE cluster to expose the API to the internet. Use Cloud Armor to filter for IP addresses that can connect to the API. On the Cloud Run service, configure the application to fetch its public IP address and update the Cloud Armor policy on startup to allow this IP address to call the API on ports 80 and 443.",
+          "C": "Create an egress firewall rule on the VPC to allow connections to 0.0.0.0/ on ports 80 and 443.",
+          "D": "Deploy an internal Application Load Balancer to expose the API on GKE to the VPC. Configure Cloud DNS with the IP address of the internal Application Load Balancer. Deploy a Serverless VPC Access connector to allow the Cloud Run service to call the API through the FQDN on Cloud DNS.",
+          "B": "Create an ingress firewall rule on the VPC to allow connections from 0.0.0.0/0 on ports 80 and 443."
+        },
+        "answer_ET": "D",
+        "question_images": [],
+        "answer": "D"
+      },
+      {
+        "id": "0gBdAO8kc4lje7syXCky",
+        "unix_timestamp": 1747568280,
+        "answer_images": [],
+        "question_id": 209,
+        "answers_community": [
+          "B (100%)"
+        ],
+        "timestamp": "2025-05-18 13:38:00",
+        "topic": "1",
+        "question_text": "Your company uses a multi-cloud strategy that includes Google Cloud. You want to centralize application logs in a third-party software-as-a-service (SaaS) tool from all environments. You need to integrate logs originating from Cloud Logging, and you want to ensure the export occurs with the least amount of delay possible. What should you do?",
+        "answer": "B",
+        "question_images": [],
+        "answer_ET": "B",
+        "choices": {
+          "B": "Create a Cloud Logging sink and configure Pub/Sub as the destination. Configure the SaaS tool to subscribe to the Pub/Sub topic to retrieve the logs.",
+          "D": "Use a Cloud Scheduler cron job to trigger a Cloud Function that queries Cloud Logging and sends the logs to the SaaS tool.",
+          "C": "Create a Cloud Logging sink and configure Cloud Storage as the destination. Configure the SaaS tool to read the Cloud Storage bucket to retrieve the logs.",
+          "A": "Create a Cloud Logging sink and configure BigQuery as the destination. Configure the SaaS tool to query BigQuery to retrieve the logs."
+        },
+        "discussion": [
+          {
+            "comment_id": "1569810",
+            "content": "Selected Answer: B\nThe correct answer is B: Create a Cloud Logging sink and configure Pub/Sub as the destination. Configure the SaaS tool to subscribe to the Pub/Sub topic to retrieve the logs.\n\nHere's why:\n\nRequirement for minimal delay:\nPub/Sub provides near real-time messaging capabilities\nMessages are delivered as soon as they are published\nSupports push and pull subscription models\nIntegration capabilities:\nPub/Sub is designed for event-driven architectures and real-time data streaming\nMany SaaS tools have built-in support for Pub/Sub integration\nProvides reliable message delivery with at-least-once semantics",
+            "upvote_count": "1",
+            "poster": "MohannadSamir",
+            "timestamp": "1747568280.0"
+          }
+        ],
+        "isMC": true,
+        "url": "https://www.examtopics.com/discussions/google/view/303700-exam-associate-cloud-engineer-topic-1-question-287/",
+        "answer_description": "",
+        "exam_id": 1
+      },
+      {
+        "id": "XhKLkg2FWICzwUFip3e4",
+        "choices": {
+          "B": "Run your database as a single Pod. Run the resize command when you notice changes in the demands of your workloads.",
+          "D": "Run your database as a Deployment. Configure cluster autoscaling to handle changes in the demands of your workloads.",
+          "C": "Run your database as a DaemonSet. Run the resize command when you notice changes in the demands of your workloads.",
+          "A": "Run your database as a StatefulSet. Configure cluster autoscaling to handle changes in the demands of your workloads."
+        },
+        "answer_ET": "A",
+        "question_images": [],
+        "answer": "A",
+        "exam_id": 1,
+        "answer_description": "",
+        "url": "https://www.examtopics.com/discussions/google/view/303701-exam-associate-cloud-engineer-topic-1-question-288/",
+        "discussion": [
+          {
+            "upvote_count": "1",
+            "timestamp": "1747568520.0",
+            "poster": "MohannadSamir",
+            "comment_id": "1569812",
+            "content": "Selected Answer: A\nPrevent data loss --> StatefulSet"
+          }
+        ],
+        "isMC": true,
+        "unix_timestamp": 1747568520,
+        "topic": "1",
+        "question_text": "You are planning to migrate a database and a backend application to a Standard Google Kubernetes Engine (GKE) cluster. You need to prevent data loss and make sure there are enough nodes available for your backend application based on the demands of your workloads. You want to follow Google-recommended practices and minimize the amount of manual work required. What should you do?",
+        "timestamp": "2025-05-18 13:42:00",
+        "answers_community": [
+          "A (100%)"
+        ],
+        "question_id": 210,
+        "answer_images": []
+      }
+    ],
+    "exam": {
+      "lastUpdated": "05 Aug 2025",
+      "numberOfQuestions": 302,
+      "isImplemented": true,
+      "isMCOnly": true,
+      "isBeta": false,
+      "name": "Associate Cloud Engineer",
+      "provider": "Google",
+      "id": 1
+    },
+    "currentPage": 42
+  },
+  "__N_SSP": true
+}

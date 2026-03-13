@@ -1,0 +1,580 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "DxO0UTJ0i2epO2ovm7Qp",
+        "isMC": true,
+        "question_images": [],
+        "timestamp": "2023-06-23 21:08:00",
+        "discussion": [
+          {
+            "poster": "scanner2",
+            "timestamp": "1725411900.0",
+            "upvote_count": "7",
+            "content": "Selected Answer: C\nCloud Storage is not a supported service for Private Service Access. Hence, A cannot be the answer.\nhttps://cloud.google.com/vpc/docs/private-services-access#private-services-supported-services\n\nVM instances that only have internal IP addresses (no external IP addresses) can use Private Google Access. They can reach the external IP addresses of Google APIs and services. If you disable Private Google Access, the VM instances can no longer reach Google APIs and services; they can only send traffic within the VPC network.\nhttps://cloud.google.com/vpc/docs/private-google-access",
+            "comment_id": "998063"
+          },
+          {
+            "comment_id": "1003125",
+            "upvote_count": "5",
+            "content": "Selected Answer: C\nC is the correct Answer as Private Google Access allows you to the connect on the internal networks, A is incorrect becuause Cloud Storage bucket dont have such services to connect to Private Acesss`",
+            "timestamp": "1725880740.0",
+            "poster": "Captain1212"
+          },
+          {
+            "comment_id": "971624",
+            "upvote_count": "5",
+            "content": "Selected Answer: C\nPrivate Google Access lets you connect VM instances to GCP services without external IP addresses and only internal. A is wrong because even though Private Services Access lets you also access GCP and other services through internal IPs, it also allows the VMs to have external IPs. \nhttps://cloud.google.com/vpc/docs/private-google-access",
+            "timestamp": "1722738540.0",
+            "poster": "juliorevk"
+          },
+          {
+            "comment_id": "944390",
+            "content": "Selected Answer: C\nPrivate Google Access is a VPC feature",
+            "upvote_count": "4",
+            "timestamp": "1720248360.0",
+            "poster": "FJ82"
+          },
+          {
+            "content": "Selected Answer: C\nC allows access to Google services & API's",
+            "upvote_count": "1",
+            "comment_id": "940270",
+            "poster": "TomFoot",
+            "timestamp": "1719858540.0"
+          },
+          {
+            "timestamp": "1719169680.0",
+            "poster": "georgesouzafarias",
+            "comment_id": "931889",
+            "upvote_count": "3",
+            "content": "Selected Answer: C\nRight answer."
+          }
+        ],
+        "answer_images": [],
+        "question_text": "You have an application that runs on Compute Engine VM instances in a custom Virtual Private Cloud (VPC). Your company’s security policies only allow the use of internal IP addresses on VM instances and do not let VM instances connect to the internet. You need to ensure that the application can access a file hosted in a Cloud Storage bucket within your project. What should you do?",
+        "exam_id": 1,
+        "answer": "C",
+        "question_id": 116,
+        "answer_ET": "C",
+        "unix_timestamp": 1687547280,
+        "choices": {
+          "A": "Enable Private Service Access on the Cloud Storage Bucket.",
+          "C": "Enable Private Google Access on the subnet within the custom VPC.",
+          "D": "Deploy a Cloud NAT instance and route the traffic to the dedicated IP address of the Cloud Storage bucket.",
+          "B": "Add storage.googleapis.com to the list of restricted services in a VPC Service Controls perimeter and add your project to the list of protected projects."
+        },
+        "answers_community": [
+          "C (100%)"
+        ],
+        "answer_description": "",
+        "url": "https://www.examtopics.com/discussions/google/view/113134-exam-associate-cloud-engineer-topic-1-question-202/",
+        "topic": "1"
+      },
+      {
+        "id": "Hd6t1kIDiEsaGpkXC4Xl",
+        "answer": "A",
+        "exam_id": 1,
+        "answer_images": [],
+        "question_text": "Your company completed the acquisition of a startup and is now merging the IT systems of both companies. The startup had a production Google Cloud project in their organization. You need to move this project into your organization and ensure that the project is billed to your organization. You want to accomplish this task with minimal effort. What should you do?",
+        "question_images": [],
+        "timestamp": "2023-06-23 18:20:00",
+        "isMC": true,
+        "discussion": [
+          {
+            "poster": "MrJkr",
+            "timestamp": "1719318600.0",
+            "content": "Selected Answer: A\nOption A is correct as it suggests using the \"projects.move\" method provided by Google Cloud to move the project from the startup's organization to your organization. This method allows you to transfer the ownership and control of a project to another organization. By moving the project, you can ensure that it is under your organization's management.\nWhile the other options contain elements that may be relevant in certain scenarios, they do not directly address the requirement of moving the project and ensuring billing to your organization.",
+            "upvote_count": "13",
+            "comment_id": "933569"
+          },
+          {
+            "upvote_count": "1",
+            "content": "I vote for D. Why is that? \nOption A says project.move method - This is complicated, it requires you to have specific IAM permissions set up correctly in both organizations (like Project Mover role), and you must also ensure that any dependencies or policies are managed properly. \n\nThe new command is much easier \ngcloud beta projects move PROJECT_ID --organization=ORGANIZATION_ID or --folder=FOLDER_ID\n\nbut option A doesn't say to use \ngcloud beta project move\n\nSo for me, the answer is D - IaC/Terraform can accomplish this task with minimal effort (compared to the \"projects.move\" method)",
+            "comment_id": "1327325",
+            "poster": "halifax",
+            "timestamp": "1734351600.0"
+          },
+          {
+            "poster": "0verK0alafied",
+            "timestamp": "1731023700.0",
+            "content": "Selected Answer: A\ngcloud beta project move is the command with the flag of --organization= or --folder= with the IDs.",
+            "upvote_count": "4",
+            "comment_id": "1065232"
+          },
+          {
+            "timestamp": "1730569380.0",
+            "poster": "VijKall",
+            "comment_id": "1060734",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nOption A. \nHere is the command - gcloud beta projects move"
+          },
+          {
+            "content": "Selected Answer: A\nA is correct Answer you can use the project move method to move the project to your organization",
+            "upvote_count": "1",
+            "comment_id": "1003126",
+            "poster": "Captain1212",
+            "timestamp": "1725880800.0"
+          },
+          {
+            "comment_id": "998067",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nHere, A is the only choice because neither B nor C nor D be the answer.\nYou can move a project within an organization. But you need to migrate a project across organizations.\nhttps://cloud.google.com/resource-manager/docs/project-migration\nhttps://medium.com/google-cloud/migrating-a-project-from-one-organization-to-another-gcp-4b37a86dd9e6",
+            "timestamp": "1725412620.0",
+            "poster": "scanner2"
+          },
+          {
+            "upvote_count": "4",
+            "content": "Selected Answer: A\nDon't overthink it.\n\nhttps://cloud.google.com/resource-manager/docs/project-migration-checklist",
+            "comment_id": "931759",
+            "poster": "georgesouzafarias",
+            "timestamp": "1719159600.0"
+          }
+        ],
+        "answer_description": "",
+        "topic": "1",
+        "url": "https://www.examtopics.com/discussions/google/view/113112-exam-associate-cloud-engineer-topic-1-question-203/",
+        "question_id": 117,
+        "answers_community": [
+          "A (100%)"
+        ],
+        "choices": {
+          "D": "Create an infrastructure-as-code template for all resources in the project by using Terraform, and deploy that template to a new project in your organization. Delete the project from the startup’s Google Cloud organization.",
+          "B": "Ensure that you have an Organization Administrator Identity and Access Management (IAM) role assigned to you in both organizations. Navigate to the Resource Manager in the startup’s Google Cloud organization, and drag the project to your company's organization.",
+          "A": "Use the projects.move method to move the project to your organization. Update the billing account of the project to that of your organization.",
+          "C": "Create a Private Catalog for the Google Cloud Marketplace, and upload the resources of the startup's production project to the Catalog. Share the Catalog with your organization, and deploy the resources in your company’s project."
+        },
+        "unix_timestamp": 1687537200,
+        "answer_ET": "A"
+      },
+      {
+        "id": "QOJMsqvJDfBRgYx9HP3B",
+        "discussion": [
+          {
+            "poster": "Vovtchick",
+            "timestamp": "1699545180.0",
+            "upvote_count": "7",
+            "content": "Answer A\nAn organization policy configures a single constraint that restricts one or more Google Cloud services. The organization policy is set on an organization, folder, or project resource to enforce the constraint on that resource and any child resources.\nhttps://cloud.google.com/resource-manager/docs/organization-policy/overview",
+            "comment_id": "1066515"
+          },
+          {
+            "upvote_count": "5",
+            "content": "Selected Answer: A\nit's A : IAM is about WHO does WHAT\nOrganization policy is only about WHAT",
+            "comment_id": "1052893",
+            "poster": "ezzar",
+            "timestamp": "1698155160.0"
+          },
+          {
+            "content": "Selected Answer: A\nB. Create an organization and IAM policy: IAM policies control permissions but do not enforce resource location restrictions. Organization policies are required for location constraints.\nC. IAM policy to restrict resources in US regions: IAM policies cannot enforce location-based restrictions.\nD. IAM policy applied to dev roles: Similar to C, IAM policies control access permissions, not resource locations. so the answer is A",
+            "upvote_count": "2",
+            "comment_id": "1336553",
+            "poster": "kamee15",
+            "timestamp": "1736027640.0"
+          },
+          {
+            "content": "Selected Answer: A\nYou can limit the physical location of a new resource with the Organization Policy Service resource locations constraint.\nhttps://cloud.google.com/resource-manager/docs/organization-policy/defining-locations",
+            "upvote_count": "1",
+            "comment_id": "1298205",
+            "poster": "denno22",
+            "timestamp": "1728992340.0"
+          },
+          {
+            "comment_id": "1013732",
+            "content": "Selected Answer: A\nIts A.\n\n\"Organization Policy\" does not indicate that it will be ONLY applied to a organization, it can be applied to any resource within a organization to restrict and add conditions. This policy focus on WHAT and not WHO (IAM). So, since in this case we want to restrict to VMs in US, its clearly the option A.\n\nLink: https://cloud.google.com/resource-manager/docs/organization-policy/overview\n\"Identity and Access Management focuses on who, and lets the administrator authorize who can take action on specific resources based on permissions.\"\n\n\"Organization Policy focuses on what, and lets the administrator set restrictions on specific resources to determine how they can be configured.\"",
+            "upvote_count": "4",
+            "timestamp": "1695366180.0",
+            "poster": "joao_01"
+          },
+          {
+            "comment_id": "1006320",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nhttps://cloud.google.com/resource-manager/docs/organization-policy/defining-locations?hl=fr#gcloud",
+            "timestamp": "1694589420.0",
+            "poster": "ExamsFR"
+          },
+          {
+            "timestamp": "1694258640.0",
+            "poster": "Captain1212",
+            "comment_id": "1003129",
+            "content": "Selected Answer: A\nA is the correct answer as you can just add the projects to the same folder and just apply the Organization policy",
+            "upvote_count": "1"
+          },
+          {
+            "content": "The organization policy is set on an organization, folder, or project resource to enforce the constraint on that resource and any child resources. An organization policy contains one or more rules that specify how, and whether, to enforce the constraint.\n\nA",
+            "upvote_count": "1",
+            "comment_id": "1003063",
+            "poster": "DocOck",
+            "timestamp": "1694250960.0"
+          },
+          {
+            "comments": [
+              {
+                "timestamp": "1693791780.0",
+                "poster": "scanner2",
+                "comment_id": "998077",
+                "content": "Option A is mentioning to create a folder that contains all dev projects.",
+                "upvote_count": "1"
+              }
+            ],
+            "timestamp": "1693791660.0",
+            "poster": "scanner2",
+            "comment_id": "998075",
+            "content": "Selected Answer: A\nRestricting resources creation in specific locations can be achieved by Organization policy. The Organization Policy Service gives you centralized and programmatic control over your organization's cloud resources.\nYou can use \"Google Cloud Platform - Resource Location Restriction\" Organization policy constraint for the solution asked in the question.\nhttps://cloud.google.com/resource-manager/docs/organization-policy/overview\nhttps://cloud.google.com/resource-manager/docs/organization-policy/org-policy-constraints",
+            "upvote_count": "3"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nhttps://cloud.google.com/resource-manager/docs/access-control-folders\nA is wrong, The documentation says it needs a folder admin role to apply folder's IAM policy to limit resources access. A said organization level policies.",
+            "comment_id": "990627",
+            "poster": "LONGBOW_RA",
+            "timestamp": "1693043640.0",
+            "comments": [
+              {
+                "timestamp": "1693045620.0",
+                "poster": "LONGBOW_RA",
+                "comment_id": "990648",
+                "upvote_count": "2",
+                "content": "OK, I changed my mind. A folder contains projects. Then mange the folder's IAM policies maybe can be considered as \"organization level\" .\n\nWTF, I feel I am getting an English certification."
+              }
+            ]
+          },
+          {
+            "timestamp": "1692270720.0",
+            "poster": "Jerica_",
+            "comment_id": "983540",
+            "content": "Selected Answer: C\nc as it cannot be A as it will apply to all folders",
+            "upvote_count": "3"
+          },
+          {
+            "timestamp": "1692093180.0",
+            "poster": "3arle",
+            "comment_id": "981499",
+            "content": "Selected Answer: A\nOrganization policies are made up of constraints that allow you to:\n Limit resource sharing based on domain.\n Limit the usage of Identity and Access Management service accounts.\n Restrict the physical location of newly created resources!!!!!!!!!\nhttps://cloud.google.com/resource-manager/docs/organization-policy/overview",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "2",
+            "content": "Selected Answer: C\nC is the correct Answer,\nIt CANNOT be A as setting an organization policy will restrict every single project in the organization and not only the dev projects in the folder.\nIt CANNOT be B either, because projects can only even be created if an organization already exists.",
+            "comment_id": "975761",
+            "poster": "lululala007",
+            "timestamp": "1691505060.0"
+          },
+          {
+            "content": "Selected Answer: A\nOption A",
+            "upvote_count": "1",
+            "comment_id": "960487",
+            "poster": "shreykul",
+            "timestamp": "1690121160.0"
+          },
+          {
+            "comment_id": "933556",
+            "upvote_count": "3",
+            "content": "Selected Answer: A\nOption A is the most suitable answer among the provided choices. \nBy creating a folder to contain all the dev projects, you can organize them in a logical structure within your organization. Then, you can apply an organization policy to limit the resources in US locations. This policy can be configured to restrict the creation of cloud resources outside the United States. It provides a centralized approach to enforce the restriction across all the dev projects within the folder.",
+            "timestamp": "1687696020.0",
+            "poster": "MrJkr"
+          },
+          {
+            "comment_id": "931768",
+            "content": "Selected Answer: A\nYou need to use \"Google Cloud Platform - Resource Location Restriction\" organization policy.\n\nhttps://cloud.google.com/resource-manager/docs/organization-policy/org-policy-constraints",
+            "upvote_count": "2",
+            "timestamp": "1687537500.0",
+            "poster": "georgesouzafarias"
+          }
+        ],
+        "isMC": true,
+        "question_images": [],
+        "timestamp": "2023-06-23 18:25:00",
+        "answer_images": [],
+        "question_text": "All development (dev) teams in your organization are located in the United States. Each dev team has its own Google Cloud project. You want to restrict access so that each dev team can only create cloud resources in the United States (US). What should you do?",
+        "exam_id": 1,
+        "answer": "A",
+        "answer_ET": "A",
+        "unix_timestamp": 1687537500,
+        "choices": {
+          "D": "Create an Identity and Access Management (IAM) policy to restrict the resources locations in all dev projects. Apply the policy to all dev roles.",
+          "B": "Create an organization to contain all the dev projects. Create an Identity and Access Management (IAM) policy to limit the resources in US regions.",
+          "A": "Create a folder to contain all the dev projects. Create an organization policy to limit resources in US locations.",
+          "C": "Create an Identity and Access Management (IAM) policy to restrict the resources locations in the US. Apply the policy to all dev projects."
+        },
+        "answers_community": [
+          "A (81%)",
+          "C (19%)"
+        ],
+        "question_id": 118,
+        "url": "https://www.examtopics.com/discussions/google/view/113114-exam-associate-cloud-engineer-topic-1-question-204/",
+        "topic": "1",
+        "answer_description": ""
+      },
+      {
+        "id": "I8NSp8kn7Dg2LEoMVQfj",
+        "answer_images": [],
+        "question_text": "You are configuring Cloud DNS. You want to create DNS records to point home.mydomain.com, mydomain.com, and www.mydomain.com to the IP address of your Google Cloud load balancer. What should you do?",
+        "exam_id": 1,
+        "answer": "C",
+        "question_images": [],
+        "timestamp": "2023-06-23 18:32:00",
+        "isMC": true,
+        "discussion": [
+          {
+            "content": "Selected Answer: C\nRecord name | Type | Value\nmydomain.com | A | load balancer IP\nwww.mydomain.com | CNAME | mydomain.com\nhome.mydomain.com | CNAME | mydomain.com\nhttps://cloud.google.com/dns/docs/records-overview#supported_dns_record_types",
+            "upvote_count": "11",
+            "comment_id": "998085",
+            "poster": "scanner2",
+            "timestamp": "1693792500.0"
+          },
+          {
+            "timestamp": "1687695840.0",
+            "poster": "MrJkr",
+            "comment_id": "933554",
+            "upvote_count": "5",
+            "content": "Selected Answer: C\nOption A suggests creating one CNAME record to point mydomain.com to the load balancer, which is incorrect because CNAME records cannot coexist with other record types on the same domain/subdomain. In this case, you need to use an A record instead.\n\nOption B suggests creating two AAAA records, which are used for IPv6 addresses. Unless you specifically have an IPv6 address for your load balancer, using AAAA records would not be appropriate.\n\nOption D suggests creating two NS records, which are used for specifying the authoritative name servers for a domain. NS records are not used to point subdomains to IP addresses or load balancers.\n\nTherefore, option C is the correct answer, as it correctly suggests creating one A record to point mydomain.com to the load balancer, and two CNAME records to point WWW and HOME to mydomain.com respectively."
+          },
+          {
+            "content": "Selected Answer: C\nSimply, you can't create cname for thr root domain (mydomain.com). When you refe to other GCP services, it is a best practice to use cname/alais for the other records",
+            "upvote_count": "1",
+            "comment_id": "1256669",
+            "poster": "yehia2221",
+            "timestamp": "1722158160.0"
+          },
+          {
+            "timestamp": "1709403360.0",
+            "poster": "PiperMe",
+            "comment_id": "1164312",
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nOption C strikes the right balance between direct mapping with an A record for the root domain and using CNAME aliases for subdomains. This aligns with DNS best practices and simplifies management."
+          },
+          {
+            "timestamp": "1694258760.0",
+            "poster": "Captain1212",
+            "comment_id": "1003130",
+            "upvote_count": "3",
+            "content": "Selected Answer: C\nC is the correct answer, as for this you need to create One A record and two CNAME records"
+          },
+          {
+            "timestamp": "1691237520.0",
+            "poster": "3arle",
+            "comment_id": "972991",
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nA record is always for load balancer IP, then CNAME"
+          },
+          {
+            "timestamp": "1691116740.0",
+            "poster": "juliorevk",
+            "comment_id": "971628",
+            "content": "Selected Answer: C\nC because the A record which points a domain name to an IPv4 address is used for the main domain (mydomain.com), the other two for www and home are aliases (CNAME) that can be pointed to the main domain of mydomain.com.",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1687537920.0",
+            "poster": "georgesouzafarias",
+            "comment_id": "931776",
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nYou can only associate A(IP) record to a domain.\n\nhttps://cloud.google.com/dns/docs/set-up-dns-records-domain-name#create_a_record_to_point_the_domain_to_an_external_ip_address"
+          }
+        ],
+        "answer_description": "",
+        "url": "https://www.examtopics.com/discussions/google/view/113116-exam-associate-cloud-engineer-topic-1-question-205/",
+        "topic": "1",
+        "question_id": 119,
+        "choices": {
+          "D": "Create one A record to point mydomain.com to the load balancer, and create two NS records to point WWW and HOME to mydomain.com respectively.",
+          "B": "Create one CNAME record to point mydomain.com to the load balancer, and create two AAAA records to point WWW and HOME to mydomain.com respectively.",
+          "A": "Create one CNAME record to point mydomain.com to the load balancer, and create two A records to point WWW and HOME to mydomain.com respectively.",
+          "C": "Create one A record to point mydomain.com to the load balancer, and create two CNAME records to point WWW and HOME to mydomain.com respectively."
+        },
+        "answers_community": [
+          "C (100%)"
+        ],
+        "answer_ET": "C",
+        "unix_timestamp": 1687537920
+      },
+      {
+        "id": "y2CCsepQk9NPs6A2wmFC",
+        "discussion": [
+          {
+            "poster": "scanner2",
+            "timestamp": "1693796040.0",
+            "content": "Selected Answer: A\nBoth service accounts and network tags can be used for creating a Cloud Firewall rule. The prime word is \"to allow network traffic from app server to database server\" which is achievable by inbound/ingress rule and not egress rule.\nhttps://cloud.google.com/firewall/docs/firewalls#rule_assignment",
+            "upvote_count": "7",
+            "comment_id": "998132"
+          },
+          {
+            "poster": "Captain1212",
+            "timestamp": "1694258880.0",
+            "upvote_count": "5",
+            "content": "Selected Answer: A\nAnswer A is correct as question demands traffic to application to database which can be only be achieved by the ingreess rule",
+            "comment_id": "1003132"
+          },
+          {
+            "poster": "peterwheat",
+            "timestamp": "1748433000.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nwhy not B? Due to you are not able to specify network tags as source filter for egress rules.",
+            "comment_id": "1572968"
+          },
+          {
+            "timestamp": "1727267520.0",
+            "poster": "Enamfrancis",
+            "comment_id": "1288982",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nA IS CORRECT"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nBy specifying the source and target tags in the firewall rule, you can ensure that only traffic from instances with the app-server tag can reach instances with the db-server tag.",
+            "comment_id": "1285872",
+            "poster": "Ciupaz",
+            "timestamp": "1726673760.0"
+          },
+          {
+            "comment_id": "1098799",
+            "content": "Selected Answer: A\nthe answer is A",
+            "upvote_count": "2",
+            "timestamp": "1702808940.0",
+            "poster": "MariaDoss"
+          },
+          {
+            "timestamp": "1700554140.0",
+            "comments": [
+              {
+                "poster": "GP123123",
+                "timestamp": "1700554140.0",
+                "content": "Answer is A",
+                "upvote_count": "2",
+                "comment_id": "1076105"
+              }
+            ],
+            "poster": "GP123123",
+            "comment_id": "1076104",
+            "content": "for \"allow\" rules, restrict them to only allow specific virtual machines by specifying the virtual machine's service account\n\nRefer to https://cloud.google.com/firewall/docs/firewalls",
+            "upvote_count": "3"
+          },
+          {
+            "timestamp": "1700103660.0",
+            "comments": [
+              {
+                "comment_id": "1072107",
+                "content": "Although what was previously stated is correct, I must correct it. The correct answer would be option A. Creating an ingress firewall rule on the subnet where your database servers are located is the appropriate approach. This rule would control incoming traffic to the database servers, ensuring that only traffic from the specified application servers (identified by network tags or service accounts) is allowed.",
+                "upvote_count": "2",
+                "timestamp": "1700104380.0",
+                "poster": "carlalap"
+              }
+            ],
+            "poster": "carlalap",
+            "comment_id": "1072101",
+            "content": "Answer is B.\nNetwork tags can be simpler to manage, especially if the access control is based on broader categories (like application servers and database servers) rather than individual instances.\nIf you need fine-grained control and identity-based access, go with service accounts. If you prefer simplicity and broader categorization, network tags may be a suitable choice.",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1692270240.0",
+            "poster": "tatyavinchu",
+            "comment_id": "983538",
+            "upvote_count": "1",
+            "content": "Correct Answer is A"
+          },
+          {
+            "poster": "3arle",
+            "timestamp": "1691319180.0",
+            "content": "Selected Answer: A\nFrom the TomFoot link\n'for example, allow my “application x” servers to access my “database y.”'",
+            "upvote_count": "1",
+            "comment_id": "973743"
+          },
+          {
+            "comment_id": "971634",
+            "upvote_count": "3",
+            "content": "Selected Answer: B\nEven though you could use service accounts for firewall rules, why is B wrong? It seems to do what the question requests and is the standard method.",
+            "comments": [
+              {
+                "upvote_count": "4",
+                "content": "Because we need an ingress firewall.",
+                "comment_id": "986639",
+                "poster": "Ahmed_Y",
+                "timestamp": "1692630540.0"
+              }
+            ],
+            "timestamp": "1691117940.0",
+            "poster": "juliorevk"
+          },
+          {
+            "timestamp": "1688200140.0",
+            "poster": "_F4LLEN_",
+            "comment_id": "939749",
+            "content": "Selected Answer: A\nService accs can be used for firewall management.",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1688154120.0",
+            "poster": "TomFoot",
+            "comment_id": "939354",
+            "content": "Selected Answer: A\nYou can use service for firewall rules.\n\nhttps://cloud.google.com/blog/products/gcp/simplify-cloud-vpc-firewall-management-with-service-accounts",
+            "upvote_count": "2"
+          },
+          {
+            "content": "Selected Answer: A\nA seems to be the most appropriate: https://cloud.google.com/firewall/docs/firewalls",
+            "upvote_count": "2",
+            "comment_id": "939319",
+            "poster": "gpais",
+            "timestamp": "1688149440.0"
+          },
+          {
+            "upvote_count": "2",
+            "content": "A seems to be the most appropriate: https://cloud.google.com/firewall/docs/firewalls",
+            "comment_id": "939312",
+            "poster": "gpais",
+            "timestamp": "1688148840.0"
+          },
+          {
+            "comment_id": "931782",
+            "upvote_count": "3",
+            "content": "Selected Answer: B\nService account? It doesn't make any sense. \nIt's clearly a firewall solution.",
+            "timestamp": "1687538280.0",
+            "comments": [
+              {
+                "poster": "TomFoot",
+                "timestamp": "1688154180.0",
+                "upvote_count": "2",
+                "content": "You can use service for firewall rules.\n\nhttps://cloud.google.com/blog/products/gcp/simplify-cloud-vpc-firewall-management-with-service-accounts",
+                "comment_id": "939355"
+              }
+            ],
+            "poster": "georgesouzafarias"
+          }
+        ],
+        "question_images": [],
+        "timestamp": "2023-06-23 18:38:00",
+        "isMC": true,
+        "answer_images": [],
+        "question_text": "You have two subnets (subnet-a and subnet-b) in the default VPC. Your database servers are running in subnet-a. Your application servers and web servers are running in subnet-b. You want to configure a firewall rule that only allows database traffic from the application servers to the database servers. What should you do?",
+        "answer": "A",
+        "exam_id": 1,
+        "choices": {
+          "D": "• Create a network tag app-server and service account sa-db.\n• Add the tag to the application servers and associate the service account with the database servers.\n• Create an egress firewall rule to allow network traffic from source network tag app-server to target service account sa-db.",
+          "B": "• Create network tags app-server and db-server.\n• Add the app-server tag to the application servers and the db-server tag to the database servers.\n• Create an egress firewall rule to allow network traffic from source network tag app-server to target network tag db-server.",
+          "A": "• Create service accounts sa-app and sa-db.\n• Associate service account sa-app with the application servers and the service account sa-db with the database servers.\n• Create an ingress firewall rule to allow network traffic from source service account sa-app to target service account sa-db.",
+          "C": "• Create a service account sa-app and a network tag db-server.\n• Associate the service account sa-app with the application servers and the network tag db-server with the database servers.\n• Create an ingress firewall rule to allow network traffic from source VPC IP addresses and target the subnet-a IP addresses."
+        },
+        "answers_community": [
+          "A (76%)",
+          "B (24%)"
+        ],
+        "answer_ET": "A",
+        "unix_timestamp": 1687538280,
+        "question_id": 120,
+        "topic": "1",
+        "url": "https://www.examtopics.com/discussions/google/view/113117-exam-associate-cloud-engineer-topic-1-question-206/",
+        "answer_description": ""
+      }
+    ],
+    "exam": {
+      "provider": "Google",
+      "isMCOnly": true,
+      "numberOfQuestions": 302,
+      "lastUpdated": "05 Aug 2025",
+      "name": "Associate Cloud Engineer",
+      "isImplemented": true,
+      "id": 1,
+      "isBeta": false
+    },
+    "currentPage": 24
+  },
+  "__N_SSP": true
+}

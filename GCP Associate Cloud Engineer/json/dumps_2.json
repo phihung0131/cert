@@ -1,0 +1,687 @@
+[
+    {
+        "qid": "34",
+        "questionId": "",
+        "query": "scrumtuous.com is building a new analytics platform on Google Cloud. The team must process about 3 million clickstream events each hour and also ingest nightly partner files of roughly 200 GB, then store the data durably and support large scale SQL analytics with minimal operations overhead. Which approach should they implement?",
+        "answer": "<p>The correct choice is <b>Use BigQuery as the analytical store and build Dataflow pipelines for both streaming ingestion and batch loads<\/b>. This pairing is serverless, scales comfortably to millions of events per hour and large nightly batches, and provides durable storage with standard SQL while keeping operations minimal.<\/p><p><b>BigQuery<\/b> is a fully managed analytical warehouse that offers durable storage and high performance SQL at petabyte scale. It removes the need to manage infrastructure and it supports partitioned and clustered tables that help control cost and improve performance for large analytical workloads.<\/p><p><b>Dataflow<\/b> unifies streaming and batch processing, which fits the two ingestion patterns in the scenario. A streaming pipeline can read clickstream events from Pub or Sub and write to <b>BigQuery<\/b> using the Storage Write API for low latency inserts, while a batch pipeline can load the nightly 200 GB partner files from Cloud Storage into <b>BigQuery<\/b>. Both pipelines autoscale and are fully managed, which keeps operational overhead low.<\/p><p><i>Configure Cloud SQL as the central warehouse for analytics and ingestion workloads<\/i> is not appropriate because Cloud SQL is designed for transactional workloads rather than large scale analytics. It has limits on storage and concurrency compared to a columnar MPP warehouse and would create unnecessary operational and performance constraints for this volume and query profile.<\/p><p><i>Deploy Dataproc with Spark and use Cloud Storage for data at rest and Spark Structured Streaming for event ingestion<\/i> increases operational burden because you must size and manage clusters, handle scaling and apply patches. While it can process data, it does not provide a serverless analytical warehouse and would require additional components to match the ease and performance of <b>BigQuery<\/b> for large scale SQL analytics.<\/p><p><i>Make Cloud Storage the processing layer and connect Pub\/Sub for ingesting data<\/i> is incorrect because Cloud Storage is durable object storage and not a processing engine or SQL warehouse. Pub or Sub can ingest events, but you still need a processing service and an analytical store to execute large scale SQL.<\/p><p><b>Exam Tip<\/b><\/p><p>Map each requirement to a managed service. For <i>large scale SQL<\/i> with <i>minimal operations<\/i> think <i>serverless<\/i> analytics like BigQuery, and for both <i>streaming<\/i> and <i>batch<\/i> ingestion think Dataflow. If an option makes you manage clusters or use transactional databases for analytics, it is likely not the best fit.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/bigquery\/docs\/introduction\">https:\/\/cloud.google.com\/bigquery\/docs\/introduction<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/dataflow\/docs\/concepts\/overview\">https:\/\/cloud.google.com\/dataflow\/docs\/concepts\/overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/bigquery\/docs\/write-api\">https:\/\/cloud.google.com\/bigquery\/docs\/write-api<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/bigquery\/docs\/loading-data-cloud-storage\">https:\/\/cloud.google.com\/bigquery\/docs\/loading-data-cloud-storage<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/pubsub\/docs\/overview\">https:\/\/cloud.google.com\/pubsub\/docs\/overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/sql\/docs\/introduction\">https:\/\/cloud.google.com\/sql\/docs\/introduction<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/dataproc\/docs\/concepts\/overview\">https:\/\/cloud.google.com\/dataproc\/docs\/concepts\/overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/overview\">https:\/\/cloud.google.com\/storage\/docs\/overview<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Configure Cloud SQL as the central warehouse for analytics and ingestion workloads",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Use BigQuery as the analytical store and build Dataflow pipelines for both streaming ingestion and batch loads",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Deploy Dataproc with Spark and use Cloud Storage for data at rest and Spark Structured Streaming for event ingestion",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Make Cloud Storage the processing layer and connect Pub\/Sub for ingesting data",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "27",
+        "questionId": "",
+        "query": "CedarPeak Analytics runs a mission critical transactional database in Google Cloud and is planning disaster recovery between a primary deployment in us-central1 and a warm standby in asia-southeast2. They need data to remain consistent so the standby can assume traffic rapidly if the primary region goes offline. Which Google Cloud service best provides synchronous replication and regional failover for the database layer?",
+        "answer": "<p>The correct option is <b>Cloud Spanner<\/b>.<\/p><p>This service provides synchronous replication with strong consistency across regions when you use a multi-region configuration. It maintains quorum replicas and can automatically fail over without losing committed transactions. This meets the requirement for a mission critical transactional workload that needs rapid regional failover with consistent data.<\/p><p><i>Schedule Compute Engine VM snapshots and copy them to the secondary region<\/i> is a backup strategy rather than synchronous replication. Snapshots are point in time and recovery requires restore steps, which risks data loss and longer recovery times.<\/p><p><i>Use Cloud Storage Multi-Regional buckets to store and replicate data<\/i> is object storage and not a relational or transactional database service. It does not provide database transaction semantics or coordinated regional failover for a database layer.<\/p><p><i>Set up cross region replicas in Cloud SQL<\/i> creates asynchronous read replicas. Promotion after a regional outage can result in replication lag and potential data loss. Cloud SQL high availability uses synchronous replication only within a single region, which does not satisfy the cross region synchronous requirement.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question emphasizes <i>synchronous replication<\/i> and <i>zero RPO<\/i> across regions for a transactional database, look for fully managed distributed databases that offer strong consistency and automatic regional failover rather than backups or asynchronous replicas.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/spanner\/docs\/replication\">https:\/\/cloud.google.com\/spanner\/docs\/replication<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/spanner\/docs\/high-availability\">https:\/\/cloud.google.com\/spanner\/docs\/high-availability<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/sql\/docs\/mysql\/replication\/replicate-between-regions\">https:\/\/cloud.google.com\/sql\/docs\/mysql\/replication\/replicate-between-regions<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/sql\/docs\/mysql\/high-availability\">https:\/\/cloud.google.com\/sql\/docs\/mysql\/high-availability<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/disks\/snapshots\">https:\/\/cloud.google.com\/compute\/docs\/disks\/snapshots<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/locations#location-dr\">https:\/\/cloud.google.com\/storage\/docs\/locations#location-dr<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Schedule Compute Engine VM snapshots and copy them to the secondary region",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Cloud Spanner",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Use Cloud Storage Multi-Regional buckets to store and replicate data",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Set up cross region replicas in Cloud SQL",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "11s",
+        "questionId": "",
+        "query": "Which Google Cloud compute option provides the lowest cost for fault tolerant batch jobs scheduled to run during a five hour nightly window?",
+        "answer": "<p>The correct option is <b>Managed instance group on Spot VMs<\/b> because Spot capacity provides the steepest discount and the managed group automatically recreates interrupted instances, which suits a five hour nightly window for fault tolerant batch processing.<\/p><p>A <b>managed instance group<\/b> gives autoscaling, health checks, and automatic replacement of preempted instances so your batch workload can make progress even when interruptions occur. Using <b>Spot VMs<\/b> delivers significant cost savings compared to on demand pricing, and the group can spread across multiple zones to improve the chance of capacity. You can start the job on schedule with Cloud Scheduler or a workflow, let the <b>managed instance group<\/b> scale during the window, and design the batch tasks to checkpoint or retry when a <b>Spot VM<\/b> is reclaimed.<\/p><p><i>Compute Engine scheduled start and stop<\/i> only controls when standard instances run. It does not use discounted capacity and you still pay full on demand prices while the job runs, so it is not the lowest cost choice for a fault tolerant batch workload.<\/p><p><i>Cloud Batch on standard VMs<\/i> provides convenient orchestration for batch, yet standard VMs are billed at on demand rates, which costs more than using discounted Spot capacity. Cloud Batch can target Spot capacity, but this option explicitly uses standard VMs and therefore is not the lowest cost.<\/p><p><b>Exam Tip<\/b><\/p><p>Watch for keywords like <i>lowest cost<\/i>, <i>fault tolerant<\/i>, and a fixed <i>window<\/i>. Map these to <i>Spot VMs<\/i> with a resilient controller such as a managed instance group or a batch service configured to use Spot, rather than standard VMs or pure scheduling features.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/instances\/spot\">https:\/\/cloud.google.com\/compute\/docs\/instances\/spot<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/instance-groups\/managed-instance-groups\">https:\/\/cloud.google.com\/compute\/docs\/instance-groups\/managed-instance-groups<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/instances\/schedule-instance-start-stop\">https:\/\/cloud.google.com\/compute\/docs\/instances\/schedule-instance-start-stop<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/batch\/docs\/overview\">https:\/\/cloud.google.com\/batch\/docs\/overview<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Compute Engine scheduled start and stop",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Managed instance group on Spot VMs",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Cloud Batch on standard VMs",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "17s",
+        "questionId": "",
+        "query": "In Google Kubernetes Engine, a frontend needs a stable in cluster endpoint to connect to backend pods that scale from 6 to 24 replicas even as pods are rescheduled or restarted. What should you configure?",
+        "answer": "<p>The correct option is <b>ClusterIP Service<\/b>.<\/p><p>A <b>ClusterIP Service<\/b> provides a stable virtual IP and DNS name that are only reachable inside the cluster. Kubernetes continuously updates the endpoints behind the service as pods are added, removed, or restarted, so the address stays the same while traffic is load balanced across all ready replicas. This exactly matches the need for a single in cluster endpoint while the backend scales from 6 to 24 pods.<\/p><p><i>GKE Ingress<\/i> is designed to manage external HTTP and HTTPS traffic and relies on an underlying Service to route to pods. It does not by itself offer a stable in cluster virtual IP for direct service to service communication.<\/p><p><i>NodePort Service<\/i> is primarily for external access by opening a port on each node. It is unnecessary for purely internal communication and introduces external exposure that the scenario does not require.<\/p><p><i>Headless Service<\/i> does not allocate a cluster IP and instead returns individual pod IPs through DNS. It does not provide a single stable virtual IP, so the client would need to handle discovery and balancing on its own.<\/p><p><b>Exam Tip<\/b><\/p><p>Match keywords in the question to the right service type. If you see <i>stable<\/i> and <i>in cluster<\/i> endpoint, think ClusterIP. If you see <i>external<\/i> access or HTTP routing, consider options that expose services outside the cluster.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/service\">https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/service<\/a><\/li><li><a href=\"https:\/\/kubernetes.io\/docs\/concepts\/services-networking\/service\/\">https:\/\/kubernetes.io\/docs\/concepts\/services-networking\/service\/<\/a><\/li><li><a href=\"https:\/\/kubernetes.io\/docs\/concepts\/services-networking\/ingress\/\">https:\/\/kubernetes.io\/docs\/concepts\/services-networking\/ingress\/<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "GKE Ingress",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "ClusterIP Service",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "NodePort Service",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Headless Service",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "32",
+        "questionId": "",
+        "query": "A streaming media startup has moved its reporting workloads to BigQuery. The data insights team needs to run queries against BigQuery datasets to refine ad spend for customer growth, and contractors rotate on and off the team about every 90 days. Following Google recommended practices for identity and access management, how should you provide this access while keeping administration simple and permissions minimal?",
+        "answer": "<p>The correct choice is <b>Place the analysts in a Google Group and grant BigQuery Data Viewer on the required datasets<\/b>.<\/p><p>This approach follows least privilege while keeping administration simple. Using a Google Group lets you add and remove rotating contractors in one place which reduces the chance of configuration drift. Granting BigQuery Data Viewer at the dataset level provides read access to only the datasets they need which limits blast radius and aligns with recommended scoping of permissions.<\/p><p><i>Create a Cloud Identity account for each analyst and grant BigQuery Data Viewer to each account<\/i> is not ideal because assigning roles to individual users increases administrative overhead and is harder to manage as contractors rotate. Google recommends using groups to manage access for teams.<\/p><p><i>Create a Google Group for the analysts and grant BigQuery Data Owner to that group<\/i> is excessive because Data Owner allows modifying and deleting data. This violates the principle of least privilege for a read only reporting use case.<\/p><p><i>Place the analysts in a Google Group and grant BigQuery Job User at the project level<\/i> is insufficient because Job User allows running jobs but does not grant read access to datasets. It also uses broader project level scope than necessary for data access.<\/p><p><b>Exam Tip<\/b><\/p><p>Favor <i>Google Groups<\/i> for rotating teams and apply <i>least privilege<\/i> at the narrowest scope that satisfies the task. For BigQuery read needs think dataset level <i>Data Viewer<\/i> and avoid broad project level roles unless the question explicitly requires them.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/iam\/docs\/using-iam-securely#use-groups\">https:\/\/cloud.google.com\/iam\/docs\/using-iam-securely#use-groups<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/bigquery\/docs\/access-control\">https:\/\/cloud.google.com\/bigquery\/docs\/access-control<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/bigquery\/docs\/access-control-iam\">https:\/\/cloud.google.com\/bigquery\/docs\/access-control-iam<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Create a Cloud Identity account for each analyst and grant BigQuery Data Viewer to each account",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Create a Google Group for the analysts and grant BigQuery Data Owner to that group",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Place the analysts in a Google Group and grant BigQuery Job User at the project level",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Place the analysts in a Google Group and grant BigQuery Data Viewer on the required datasets",
+                "correct": true,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "19s",
+        "questionId": "",
+        "query": "Which Google Cloud service provides a fully managed cron scheduler to run jobs every 45 minutes and at 01:00 UTC each day?",
+        "answer": "<p>The correct option is <b>Cloud Scheduler<\/b> because it is the fully managed cron service that can run jobs every 45 minutes and at 01:00 UTC each day.<\/p><p>With this service you define standard cron schedules and it reliably triggers HTTP endpoints or publishes messages to Pub or Sub. You can set one job to run every 45 minutes and another to run daily at the specified time which meets the requirement. It also lets you choose time zones and configure retries for robust automation.<\/p><p><i>Cloud Tasks<\/i> is a managed task queue that delivers asynchronous tasks to workers and it does not provide a cron style scheduler to initiate runs at fixed times.<\/p><p><i>Workflows<\/i> orchestrates steps across services and APIs but it does not include a built in scheduler and it typically relies on an external trigger.<\/p><p><i>Cloud Functions<\/i> provides event driven compute to run code and it is not a scheduling service and instead is commonly triggered by a scheduler when you need timed execution.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question mentions a need for <i>cron<\/i> or specific run times, map that to the managed <i>scheduling<\/i> service. Distinguish between <i>queuing<\/i> and <i>orchestration<\/i> so you can eliminate services that are not responsible for time based triggers.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/scheduler\/docs\">https:\/\/cloud.google.com\/scheduler\/docs<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/scheduler\/docs\/configuring\/cron-job-schedules\">https:\/\/cloud.google.com\/scheduler\/docs\/configuring\/cron-job-schedules<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/tasks\/docs\">https:\/\/cloud.google.com\/tasks\/docs<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/workflows\/docs\">https:\/\/cloud.google.com\/workflows\/docs<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/functions\/docs\/concepts\">https:\/\/cloud.google.com\/functions\/docs\/concepts<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Cloud Tasks",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Cloud Scheduler",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Workflows",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Cloud Functions",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "23",
+        "questionId": "",
+        "query": "A team at Orchard Analytics wants to run a web tier on Compute Engine that can grow and shrink automatically based on load. They plan to rely on an instance template for the instances. In what order should they perform the tasks to build an autoscaled managed instance group that uses this template?",
+        "answer": "<p>The correct option is <b>First create an instance template, then create a managed instance group from it, and finally configure autoscaling on the group<\/b>.<\/p><p>This sequence is correct because the instance template defines the VM configuration that the group will use. You must have the template ready before you create the managed instance group. Autoscaling is configured on the managed instance group since the autoscaler evaluates metrics and adjusts the size of the group rather than modifying the template.<\/p><p><i>Create an instance template and enable autoscaling on the template, then create a managed instance group from that template<\/i> is incorrect because autoscaling is not configured on an instance template. The autoscaler attaches to a managed instance group.<\/p><p><i>Create the managed instance group first, then build an instance template and attach it to the existing group and turn on autoscaling<\/i> is incorrect because a managed instance group requires a template at creation. You can update the template later, but you cannot create the group without one.<\/p><p><i>Use an unmanaged instance group created with Deployment Manager and attach an autoscaler to control scaling<\/i> is incorrect because unmanaged instance groups do not support autoscaling. The autoscaler works with managed instance groups.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question asks for build order, anchor on where configurations live. An <i>instance template<\/i> defines VM settings, the <i>managed instance group<\/i> uses that template, and <i>autoscaling<\/i> is applied to the group. Unmanaged groups do not autoscale.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/instance-templates\/overview\">https:\/\/cloud.google.com\/compute\/docs\/instance-templates\/overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/instance-groups\/creating-groups-of-managed-instances\">https:\/\/cloud.google.com\/compute\/docs\/instance-groups\/creating-groups-of-managed-instances<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/instance-groups\/\">https:\/\/cloud.google.com\/compute\/docs\/instance-groups\/<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/autoscaler\/managed-instance-groups\">https:\/\/cloud.google.com\/compute\/docs\/autoscaler\/managed-instance-groups<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Create an instance template and enable autoscaling on the template, then create a managed instance group from that template",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "First create an instance template, then create a managed instance group from it, and finally configure autoscaling on the group",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Create the managed instance group first, then build an instance template and attach it to the existing group and turn on autoscaling",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Use an unmanaged instance group created with Deployment Manager and attach an autoscaler to control scaling",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "16",
+        "questionId": "",
+        "query": "Aurora Booksellers stores application artifacts in Cloud Storage where files are uploaded once and later processed. These objects are read frequently for the first 45 days after creation and are only rarely accessed during the remainder of the first year. Compliance requires that you retain these objects for three years. You want to configure Object Lifecycle Management on the bucket to minimize storage cost while meeting these access and retention needs. What should you configure?",
+        "answer": "<p>The correct option is <b>Create lifecycle rules to keep objects in Standard for 45 days then transition to Coldline until the object age reaches one year and finally move them to Archive for the next two years<\/b>.<\/p><p>This configuration matches the access pattern and cost profile. Standard is optimized for frequent access so keeping objects there for the first 45 days avoids retrieval fees and provides low latency. During the remainder of the first year the access is only occasional which aligns with Coldline where storage costs are low and retrieval is still practical when needed. After one year access is even rarer and Archive offers the lowest storage price. This progression also respects minimum storage durations across classes and reduces retrieval charges compared with moving directly to Archive. To enforce the three year retention requirement you would typically pair these lifecycle transitions with a bucket retention policy.<\/p><p><i>Create lifecycle rules to keep objects in Nearline for 45 days and then transition them to Archive for three years<\/i> is not appropriate because Nearline is intended for data accessed less than once per month while the first 45 days involve frequent reads which would add retrieval costs. Moving to Archive immediately afterward would place months two through twelve in a class designed for access less than once per year which would make any required reads unnecessarily expensive.<\/p><p><i>Create lifecycle rules to keep objects in Standard for 45 days then move them to Archive for three years<\/i> skips the Coldline stage that fits occasional access during the remainder of the first year. Placing those months in Archive increases retrieval costs and is not aligned with the stated access pattern.<\/p><p><i>Create lifecycle rules to keep objects in Nearline for 45 days then transition to Coldline until one year from creation and finally move them to Archive for two additional years<\/i> starts with Nearline during a period of frequent reads which would add retrieval charges and is not recommended for performance and cost.<\/p><p><b>Exam Tip<\/b><\/p><p>Map the described <i>access frequency over time<\/i> to storage classes. Use Standard for frequent access then Coldline for occasional access then Archive for almost never. Always check <i>minimum storage durations<\/i> and <i>retrieval charges<\/i> because they often determine the best transition sequence.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/storage-classes\">https:\/\/cloud.google.com\/storage\/docs\/storage-classes<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/lifecycle\">https:\/\/cloud.google.com\/storage\/docs\/lifecycle<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/retention-policy\">https:\/\/cloud.google.com\/storage\/docs\/retention-policy<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/storage\/pricing\">https:\/\/cloud.google.com\/storage\/pricing<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Create lifecycle rules to keep objects in Nearline for 45 days and then transition them to Archive for three years",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Create lifecycle rules to keep objects in Standard for 45 days then move them to Archive for three years",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Create lifecycle rules to keep objects in Standard for 45 days then transition to Coldline until the object age reaches one year and finally move them to Archive for the next two years",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Create lifecycle rules to keep objects in Nearline for 45 days then transition to Coldline until one year from creation and finally move them to Archive for two additional years",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "33",
+        "questionId": "",
+        "query": "Riverbend Retail operates an internal order tracking web app in a private colocation rack and company policy forbids public IPs and any direct internet access for servers, yet the app must download objects from a Cloud Storage bucket in Google Cloud, so what should you do to enable private access from on premises while following Google recommended practices?",
+        "answer": "<p>The correct option is <b>Establish Cloud VPN or Cloud Interconnect to a VPC, use Cloud Router to advertise 199.36.153.4\/30 to on premises, and configure on premises DNS so *.googleapis.com resolves to restricted.googleapis.com<\/b>.<\/p><p>This approach implements Private Google Access for on premises hosts. Your on premises clients reach Google APIs over private connectivity through VPN or Interconnect, and Cloud Router advertises the 199.36.153.4\/30 restricted VIP range so traffic stays on the private path and does not require public IPs or direct internet egress. Mapping *.googleapis.com to restricted.googleapis.com ensures services like Cloud Storage that use storage.googleapis.com resolve to the restricted endpoint. This design follows Google guidance and provides centralized routing and DNS control without adding proxy infrastructure.<\/p><p><i>Create a Cloud VPN to a custom VPC and deploy a Compute Engine VM with Squid, then configure the on premises servers to use that proxy for Cloud Storage access<\/i> is not recommended because it introduces a proxy VM that becomes a single point of failure and an operational burden. It also typically depends on public egress or NAT from the VPC to reach Google APIs which conflicts with the requirement to avoid direct internet access. Private Google Access for on premises is the supported and simpler pattern for this need.<\/p><p><i>Create Private Service Connect for Google APIs in your VPC and direct on premises traffic to the endpoint without setting up Cloud VPN or Cloud Interconnect<\/i> is not viable because the on premises network still needs private connectivity to reach the VPC endpoint. Private Service Connect for Google APIs can work when on premises is connected to the VPC, yet this option explicitly omits VPN or Interconnect and therefore provides no path.<\/p><p><i>Query storage.googleapis.com with nslookup and ask security to allow egress from the servers to that IP address on the internet<\/i> violates the restriction against public internet access and is unreliable because Google API IPs are anycast and can change. Pinning a single public address will not provide consistent or compliant access.<\/p><p><b>Exam Tip<\/b><\/p><p>When on premises systems must reach Google APIs without public internet, look for <i>VPN or Interconnect<\/i> plus <i>Cloud Router<\/i> advertising the <i>199.36.153.4\/30<\/i> range and split horizon <i>DNS<\/i> mapping to <i>restricted.googleapis.com<\/i>. If an option uses a proxy VM or public allowlists, it is usually not the recommended design.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/vpc\/docs\/private-google-access-on-premises\">https:\/\/cloud.google.com\/vpc\/docs\/private-google-access-on-premises<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/vpc\/docs\/private-access-options#restricted\">https:\/\/cloud.google.com\/vpc\/docs\/private-access-options#restricted<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/vpc\/docs\/configure-private-service-connect-apis\">https:\/\/cloud.google.com\/vpc\/docs\/configure-private-service-connect-apis<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/request-endpoints\">https:\/\/cloud.google.com\/storage\/docs\/request-endpoints<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Create a Cloud VPN to a custom VPC and deploy a Compute Engine VM with Squid, then configure the on premises servers to use that proxy for Cloud Storage access",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Establish Cloud VPN or Cloud Interconnect to a VPC, use Cloud Router to advertise 199.36.153.4\/30 to on premises, and configure on premises DNS so *.googleapis.com resolves to restricted.googleapis.com",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Create Private Service Connect for Google APIs in your VPC and direct on premises traffic to the endpoint without setting up Cloud VPN or Cloud Interconnect",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Query storage.googleapis.com with nslookup and ask security to allow egress from the servers to that IP address on the internet",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "24s",
+        "questionId": "",
+        "query": "Your Compute Engine VMs must upload logs to the foo-logs-archive bucket with permission only to create objects. Which IAM configuration provides the least privilege?",
+        "answer": "<p>The correct option is <b>Create a dedicated service account for the instance group and grant it Storage Object Creator on the foo-logs-archive bucket then attach that service account to the VMs<\/b>.<\/p><p>This setup follows least privilege because the Storage Object Creator role allows writing new objects and does not allow reading, listing, overwriting, or deleting existing objects. Granting the role at the bucket level limits the permission to only the foo-logs-archive bucket. Using a dedicated service account and attaching it to the VMs ensures the instances use only the identity and permissions intended for log upload.<\/p><p><i>Use the default Compute Engine service account with the full storage access scope on the VMs<\/i> is not least privilege because access scopes are coarse and do not restrict actions like object deletion or listing, and the default service account can carry broader permissions than needed. This approach does not tightly constrain access to only creating objects in the specific bucket.<\/p><p><i>Grant the instance service account the Storage Admin role on the project<\/i> is excessive because it enables full administrative control over all Cloud Storage resources in the project, which goes far beyond simply creating objects in one bucket.<\/p><p><i>Grant the instance service account the Storage Object Admin role on the foo-logs-archive bucket<\/i> is also too broad because Object Admin includes permissions to read, overwrite, and delete objects, which violates the requirement to only create objects.<\/p><p><b>Exam Tip<\/b><\/p><p>When a requirement says only create objects think of the <i>Storage Object Creator<\/i> role at the <i>bucket level<\/i>. Pair it with a dedicated service account attached to the VMs to satisfy <i>least privilege<\/i>.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/access-control\/iam-roles#standard-roles\">https:\/\/cloud.google.com\/storage\/docs\/access-control\/iam-roles#standard-roles<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/access\/service-accounts\">https:\/\/cloud.google.com\/compute\/docs\/access\/service-accounts<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/access\/service-accounts#attach-service-account\">https:\/\/cloud.google.com\/compute\/docs\/access\/service-accounts#attach-service-account<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/access\/service-accounts#access_scopes\">https:\/\/cloud.google.com\/compute\/docs\/access\/service-accounts#access_scopes<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Use the default Compute Engine service account with the full storage access scope on the VMs",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Create a dedicated service account for the instance group and grant it Storage Object Creator on the foo-logs-archive bucket then attach that service account to the VMs",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Grant the instance service account the Storage Admin role on the project",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Grant the instance service account the Storage Object Admin role on the foo-logs-archive bucket",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "22",
+        "questionId": "",
+        "query": "An insurance startup needs to store sensitive claim PDFs in Google Cloud with strong security while keeping them readily accessible when necessary. The files are read often during the first 45 days after they are uploaded and are seldom accessed afterward. When older files are requested the team expects low latency access. Which approach provides the best cost efficiency while meeting these needs?",
+        "answer": "<p>The correct option is <b>Store files in the Standard storage class and set an Object Lifecycle Management rule to transition them to Nearline after 45 days<\/b>.<\/p><p>This choice aligns with the described access pattern. Standard fits the frequent reads during the first 45 days and avoids retrieval charges. A lifecycle rule then automatically transitions the objects to Nearline which lowers storage cost while keeping data online with millisecond access when older files are requested. Strong security is supported through Cloud Storage IAM and customer managed encryption keys across all classes so you can meet protection requirements without affecting availability.<\/p><p><i>Enable Autoclass on a dual-region Cloud Storage bucket so objects move between Standard, Nearline and colder tiers automatically<\/i> is less appropriate because the pattern is already known and you want a predictable 45 day transition. It may move objects to colder classes that increase retrieval costs and make spend less predictable. A dual-region location also adds cost that is not required by the scenario.<\/p><p><i>Keep objects in a Regional storage bucket and have an administrator change them to Nearline after 45 days<\/i> depends on manual action which is error prone and hard to scale. Lifecycle rules provide consistent automation and better cost control.<\/p><p><i>Use Multi-Region storage for new files and automatically transition them to Archive after 45 days<\/i> is a poor fit because Multi-Region is more expensive and Archive targets data that is rarely accessed for long periods. Although Archive has low access latency it carries higher retrieval costs and a long minimum storage duration which would make occasional reads after 45 days more expensive than necessary.<\/p><p><b>Exam Tip<\/b><\/p><p>When the access pattern is <i>known<\/i> schedule transitions with Object Lifecycle Management. For occasional access that still needs <i>low latency<\/i> favor Nearline over Archive and decide the location type separately from the storage class.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/storage-classes\">https:\/\/cloud.google.com\/storage\/docs\/storage-classes<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/lifecycle\">https:\/\/cloud.google.com\/storage\/docs\/lifecycle<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/nearline\">https:\/\/cloud.google.com\/storage\/docs\/nearline<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/archive\">https:\/\/cloud.google.com\/storage\/docs\/archive<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/autoclass\">https:\/\/cloud.google.com\/storage\/docs\/autoclass<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/locations\">https:\/\/cloud.google.com\/storage\/docs\/locations<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Enable Autoclass on a dual-region Cloud Storage bucket so objects move between Standard, Nearline and colder tiers automatically",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Keep objects in a Regional storage bucket and have an administrator change them to Nearline after 45 days",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Store files in the Standard storage class and set an Object Lifecycle Management rule to transition them to Nearline after 45 days",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Use Multi-Region storage for new files and automatically transition them to Archive after 45 days",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "21s",
+        "questionId": "",
+        "query": "An organization needs an automated cost summary that runs every 10 days, groups costs by project, and produces a report that can be shared. What should they implement?",
+        "answer": "<p>The correct option is <b>Export Cloud Billing to BigQuery then schedule aggregations and use Looker Studio auto refresh<\/b>. It supports an automated cost summary every 10 days grouped by project and it produces a shareable report.<\/p><p>Exporting billing data to BigQuery gives you detailed cost records with project identifiers, which makes grouping by project straightforward with SQL. You can create a scheduled query to aggregate spend every 10 days and write the results to a reporting table. A Looker Studio report connected to that table can automatically refresh and can be shared with links or scheduled emails.<\/p><p><i>Cloud Monitoring dashboards<\/i> focus on infrastructure and application metrics and logs rather than detailed billing line items. They do not run scheduled SQL aggregations and they are not the right tool for a periodic cost report.<\/p><p><i>Cloud Billing budget with Pub\/Sub and Cloud Functions to BigQuery<\/i> is built for threshold based alerts and notifications rather than time based summaries. This design adds unnecessary complexity and still does not give a reliable 10 day aggregation by project from the full billing dataset.<\/p><p><i>Cloud Billing reports in the console<\/i> provide ad hoc visualizations inside the console and they are not built for automated delivery on a 10 day cadence or for broad sharing outside the console. They also lack the flexible transformation that SQL in BigQuery provides.<\/p><p><b>Exam Tip<\/b><\/p><p>When you see a need for <i>periodic<\/i> cost aggregation and a <i>shareable<\/i> report, map the solution to Billing export to BigQuery with scheduled queries plus a BI report. Budgets signal thresholds and Monitoring is for metrics.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/billing\/docs\/how-to\/export-data-bigquery\">https:\/\/cloud.google.com\/billing\/docs\/how-to\/export-data-bigquery<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/bigquery\/docs\/scheduling-queries\">https:\/\/cloud.google.com\/bigquery\/docs\/scheduling-queries<\/a><\/li><li><a href=\"https:\/\/support.google.com\/looker-studio\/answer\/7020039?hl=en\">https:\/\/support.google.com\/looker-studio\/answer\/7020039?hl=en<\/a><\/li><li><a href=\"https:\/\/support.google.com\/looker-studio\/answer\/7644585?hl=en\">https:\/\/support.google.com\/looker-studio\/answer\/7644585?hl=en<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/monitoring\/dashboards\">https:\/\/cloud.google.com\/monitoring\/dashboards<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/billing\/docs\/how-to\/budgets-programmatic-notifications\">https:\/\/cloud.google.com\/billing\/docs\/how-to\/budgets-programmatic-notifications<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/billing\/docs\/how-to\/reports\">https:\/\/cloud.google.com\/billing\/docs\/how-to\/reports<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Cloud Monitoring dashboards",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Cloud Billing budget with Pub\/Sub and Cloud Functions to BigQuery",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Export Cloud Billing to BigQuery then schedule aggregations and use Looker Studio auto refresh",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Cloud Billing reports in the console",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "18",
+        "questionId": "",
+        "query": "Your team at mcnz.com needs to reach a Compute Engine VM that runs Ubuntu 22.04 LTS, and no one has any preexisting SSH keys on the instance. Which methods allow you to connect to this VM?",
+        "answer": "<p>The correct options are <b>Open an SSH session from the Cloud Console<\/b> and <b>Run gcloud compute ssh to connect<\/b>.<\/p><p>Using the console SSH opens a browser based terminal and Google Cloud generates a temporary SSH key and adds it to the instance or project metadata so no preexisting keys are required. This works for Ubuntu 22.04 LTS and for other Linux images as well.<\/p><p>The command line method automatically creates an SSH key pair on first use and uploads the public key to metadata or uses OS Login if it is enabled and then establishes the SSH connection. It therefore does not require any existing keys on the VM.<\/p><p><i>Use Cloud Load Balancing<\/i> is not a remote access method to a VM. This service distributes client traffic to backends and it does not provide interactive shell access or inject SSH keys to an instance.<\/p><p><i>Connect with RDP<\/i> targets Windows hosts. The VM in this scenario runs Ubuntu so this protocol is not the standard or supported way to log in by default.<\/p><p><b>Exam Tip<\/b><\/p><p>If the instance runs <i>Linux<\/i> and no keys exist, prefer the Console SSH button or the CLI SSH since both create and install keys automatically. Reserve <i>RDP<\/i> for Windows VMs and remember Load Balancing is for traffic distribution not for remote login.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/connect\/ssh-in-browser\">https:\/\/cloud.google.com\/compute\/docs\/connect\/ssh-in-browser<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/connect\/standard-ssh\">https:\/\/cloud.google.com\/compute\/docs\/connect\/standard-ssh<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/oslogin\">https:\/\/cloud.google.com\/compute\/docs\/oslogin<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/load-balancing\/docs\/load-balancing-overview\">https:\/\/cloud.google.com\/load-balancing\/docs\/load-balancing-overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/instances\/connecting-to-windows\">https:\/\/cloud.google.com\/compute\/docs\/instances\/connecting-to-windows<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Use Cloud Load Balancing",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Open an SSH session from the Cloud Console",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Connect with RDP",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Run gcloud compute ssh to connect",
+                "correct": true,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "15s",
+        "questionId": "",
+        "query": "Which native Google Cloud feature can automatically scale Cloud Spanner capacity based on CPU utilization?",
+        "answer": "<p>The correct option is <b>Cloud Monitoring alert with Cloud Run webhook to adjust Spanner processing units<\/b>.<\/p><p>This approach is native because it uses Monitoring to watch Cloud Spanner CPU utilization metrics and fires an alert when thresholds are crossed. The alert invokes a Cloud Run endpoint through a webhook and that service can call the Cloud Spanner Admin API to update the instance processing units. This creates a feedback loop that reacts to actual load and changes capacity automatically.<\/p><p><i>Cloud Scheduler script to set Spanner capacity on a fixed schedule<\/i> is not based on real time utilization. A calendar driven change cannot respond to sudden spikes or dips in CPU load and therefore does not provide true automatic scaling based on workload.<\/p><p><i>Enable Compute Engine autoscaler on the Spanner instance<\/i> is not applicable because the Compute Engine autoscaler works with managed instance groups and virtual machine instances while Cloud Spanner is a fully managed service that is scaled through its own API and not through the Compute Engine autoscaler.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question asks about automatic scaling for a managed service look for a <i>metrics driven<\/i> workflow. Monitoring alerts plus a webhook to a serverless action that calls the service API is a common native pattern. Be wary of fixed schedules and features that only apply to virtual machine instance groups.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/monitoring\/support\/notification-options#webhooks\">https:\/\/cloud.google.com\/monitoring\/support\/notification-options#webhooks<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/monitoring\/api\/metrics_gcp#gcp-spanner\">https:\/\/cloud.google.com\/monitoring\/api\/metrics_gcp#gcp-spanner<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/spanner\/docs\/instances\">https:\/\/cloud.google.com\/spanner\/docs\/instances<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/spanner\/docs\/reference\/rest\/v1\/projects.instances\/patch\">https:\/\/cloud.google.com\/spanner\/docs\/reference\/rest\/v1\/projects.instances\/patch<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/autoscaler\">https:\/\/cloud.google.com\/compute\/docs\/autoscaler<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Cloud Scheduler script to set Spanner capacity on a fixed schedule",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Cloud Monitoring alert with Cloud Run webhook to adjust Spanner processing units",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Enable Compute Engine autoscaler on the Spanner instance",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "29",
+        "questionId": "",
+        "query": "An online art portfolio service run by Blue Skies Studio lets members upload photos of their work. After each upload you must convert the file to a proprietary optimized binary format and persist the output. You want a highly efficient and low cost design that scales to about 90000 images per day with minimal operations effort. What should you implement?",
+        "answer": "<p>The correct option is <b>Upload images to a Cloud Storage bucket and trigger a Cloud Function on object finalize to transform the file and write the result to Cloud Storage<\/b>.<\/p><p>This solution is event driven and serverless which keeps operations effort minimal and cost aligned with usage. Each upload emits a finalize event so the function runs only when a new image arrives then performs the conversion and writes the optimized output back to the bucket. It scales automatically to handle the daily volume and you can use separate prefixes or buckets for inputs and outputs to simplify organization and lifecycle policies.<\/p><p><i>Store uploaded files on Filestore and have a Cloud Function watch the share to convert each image and then save the optimized file back to Filestore<\/i> is not suitable. There is no native event trigger from a network file share to Cloud Functions and you would need to provision and mount an instance which increases cost and operational work for a workload that fits object storage and serverless processing.<\/p><p><i>Put uploaded images into Firestore and trigger a Cloud Function on document creation to convert and store the binary in Firestore<\/i> is not appropriate. Firestore has a document size limit and is intended for structured data and metadata while large binary files should reside in Cloud Storage to be cost effective and performant.<\/p><p><i>Write images into Cloud Bigtable as binary cells and run a Cloud Function to detect new rows and store back the processed version in Bigtable<\/i> does not fit the service. Bigtable is designed for low latency wide column workloads rather than storing large binary objects and there is no direct trigger from row changes to Cloud Functions which would require a more complex and costly pipeline.<\/p><p><b>Exam Tip<\/b><\/p><p>When a workload involves file uploads followed by processing, look for an <i>event driven<\/i> pattern that uses Cloud Storage notifications with serverless compute and avoid putting large binaries into databases which are better for metadata.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/functions\/docs\/calling\/storage\">https:\/\/cloud.google.com\/functions\/docs\/calling\/storage<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/overview\">https:\/\/cloud.google.com\/storage\/docs\/overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/firestore\/docs\/best-practices#storage\">https:\/\/cloud.google.com\/firestore\/docs\/best-practices#storage<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/firestore\/quotas\">https:\/\/cloud.google.com\/firestore\/quotas<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/bigtable\/docs\/overview#when_to_use\">https:\/\/cloud.google.com\/bigtable\/docs\/overview#when_to_use<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/filestore\/docs\/overview\">https:\/\/cloud.google.com\/filestore\/docs\/overview<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Store uploaded files on Filestore and have a Cloud Function watch the share to convert each image and then save the optimized file back to Filestore",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Upload images to a Cloud Storage bucket and trigger a Cloud Function on object finalize to transform the file and write the result to Cloud Storage",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Put uploaded images into Firestore and trigger a Cloud Function on document creation to convert and store the binary in Firestore",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Write images into Cloud Bigtable as binary cells and run a Cloud Function to detect new rows and store back the processed version in Bigtable",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "26s",
+        "questionId": "",
+        "query": "How can you prevent the accidental deletion of a specific Compute Engine virtual machine?",
+        "answer": "<p>The correct option is <b>Enable VM deletion protection<\/b>. This sets a flag on the instance that blocks delete operations until it is explicitly cleared, which directly prevents accidental deletion of that specific VM.<\/p><p>This control is enforced by the Compute Engine API and the console, and it applies only to the selected instance. You can enable it when creating the VM or by updating an existing instance, and delete operations will fail until protection is turned off.<\/p><p><i>Add to a managed instance group with autohealing<\/i> is not correct because autohealing restores unhealthy instances but it does not prevent intentional or accidental deletion. A group can also delete and recreate instances as part of scaling or repairs, so it does not provide per\u2011instance protection against deletion.<\/p><p><i>Create a custom IAM role without compute.instances.delete<\/i> is not correct because removing the permission from one role does not guarantee protection. Other users or service accounts may still hold roles that include the delete permission, and this approach is not tied to a single VM the way <b>Enable VM deletion protection<\/b> is.<\/p><p><i>Set a project IAM deny for compute.instances.delete<\/i> is not correct because a project-level deny would block deletion across the entire project and can disrupt operations. It is not targeted to one VM, and the simpler and recommended control for a single instance is <b>deletion protection<\/b>.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question focuses on protecting a <i>single VM<\/i>, favor instance-level features like <i>deletion protection<\/i> rather than broad IAM changes that affect many resources.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/instances\/deleting-instance\">https:\/\/cloud.google.com\/compute\/docs\/instances\/deleting-instance<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/sdk\/gcloud\/reference\/compute\/instances\/update\">https:\/\/cloud.google.com\/sdk\/gcloud\/reference\/compute\/instances\/update<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/instance-groups\/autohealing-instances-in-migs\">https:\/\/cloud.google.com\/compute\/docs\/instance-groups\/autohealing-instances-in-migs<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/iam\/docs\/creating-custom-roles\">https:\/\/cloud.google.com\/iam\/docs\/creating-custom-roles<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/iam\/docs\/deny-overview\">https:\/\/cloud.google.com\/iam\/docs\/deny-overview<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Add to a managed instance group with autohealing",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Enable VM deletion protection",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Create a custom IAM role without compute.instances.delete",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Set a project IAM deny for compute.instances.delete",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "25",
+        "questionId": "",
+        "query": "Your team at mcnz.com tries to launch a new Compute Engine instance in an existing custom subnetwork and you receive the message &quot;No free IP addresses remain in this subnetwork&quot;. You want to resolve the address exhaustion with the least disruption to the current setup and then create the instance. What should you do?",
+        "answer": "<p>The correct option is <b>Increase the primary CIDR range of the existing subnetwork using subnet expansion then create the instance again<\/b>.<\/p><p>Subnet expansion lets you enlarge the primary IPv4 range of a subnetwork while keeping it in place and without disrupting running resources. You select a larger CIDR that contains the current range and that does not overlap with any other subnet in the region. After the range is expanded there are new free primary addresses and you can create the instance in the same subnetwork.<\/p><p><i>Add a secondary IP range to the subnetwork and attach the instance using alias IPs<\/i> is incorrect because a VM still needs a primary internal IP from the primary range before it can use alias IPs. Secondary ranges are for additional addresses on a NIC and for workloads such as containers and they do not resolve exhaustion of the primary range.<\/p><p><i>Create a new subnetwork in the same VPC and place the new instance in that subnetwork<\/i> does not fix the shortage in the existing subnetwork and adds unnecessary changes. It may introduce extra planning and does not meet the requirement for the least disruption when the goal is to keep using the current subnet.<\/p><p><i>Delete unused instances from the subnetwork to free addresses and then create the new instance<\/i> is disruptive and risky. It relies on manual cleanup and can break dependencies while subnet expansion provides a safe and scalable solution.<\/p><p><b>Exam Tip<\/b><\/p><p>When you see IP exhaustion in a subnetwork first consider <i>subnet expansion<\/i> of the <i>primary CIDR range<\/i> because it adds addresses without moving resources. Remember that <i>secondary ranges<\/i> support <i>alias IPs<\/i> and do not give a VM its primary address.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/vpc\/docs\/subnets\">https:\/\/cloud.google.com\/vpc\/docs\/subnets<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/vpc\/docs\/subnets#expand-subnet\">https:\/\/cloud.google.com\/vpc\/docs\/subnets#expand-subnet<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/vpc\/docs\/alias-ip\">https:\/\/cloud.google.com\/vpc\/docs\/alias-ip<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Add a secondary IP range to the subnetwork and attach the instance using alias IPs",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Create a new subnetwork in the same VPC and place the new instance in that subnetwork",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Increase the primary CIDR range of the existing subnetwork using subnet expansion then create the instance again",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Delete unused instances from the subnetwork to free addresses and then create the new instance",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "14",
+        "questionId": "",
+        "query": "A team at example.com runs a stateful service on Google Kubernetes Engine that must retain data through pod restarts and rescheduling across nodes. You want a resilient approach that aligns with Google&apos;s recommendations and can scale from one to five replicas. What should you implement?",
+        "answer": "<p>The correct option is <b>Deploy a StatefulSet with a PersistentVolumeClaim template backed by Compute Engine Persistent Disk<\/b>. This approach gives each replica its own durable volume and preserves data through restarts and node rescheduling, and it follows recommended patterns for stateful workloads while scaling cleanly from one to five replicas.<\/p><p>A StatefulSet provides stable identities and ordered deployment which is essential for stateful services. By using a volume claim template, Kubernetes dynamically provisions one PersistentVolume per replica, typically using a GKE StorageClass that maps to Compute Engine Persistent Disk. This ensures durable storage with controlled performance and reliability for each pod.<\/p><p>Independent volumes per replica prevent write contention and simplify recovery. When a pod is rescheduled to another node, its PersistentVolume detaches and reattaches while keeping the data intact. This design meets the resilience requirement and aligns with how GKE recommends running stateful applications at small to moderate scale.<\/p><p><i>Use local SSDs on each node and mount them into the pods<\/i> is incorrect because local SSD is ephemeral and tied to the node. Data is lost if the node fails or is recreated and the storage cannot follow a pod to a different node.<\/p><p><i>Rely on in memory caching within the container to hold application data<\/i> is incorrect because memory is cleared on restart or eviction and it cannot meet persistence requirements for stateful data.<\/p><p><i>Attach one Persistent Disk to several nodes and share it among pods<\/i> is incorrect because sharing a single disk across nodes is generally unsupported for typical write workloads and is not the recommended pattern for stateful scaling. Even where limited multi writer capabilities exist, a single shared disk introduces contention and risks data consistency, whereas per replica volumes are the established best practice.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question mentions <i>stateful<\/i> workloads, <i>pod rescheduling<\/i>, and <i>scaling replicas<\/i> prefer a StatefulSet with a <i>PersistentVolumeClaim<\/i> template backed by a managed disk and avoid options that rely on <i>local<\/i> or <i>in memory<\/i> storage.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/persistent-volumes\">https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/persistent-volumes<\/a><\/li><li><a href=\"https:\/\/kubernetes.io\/docs\/concepts\/workloads\/controllers\/statefulset\/\">https:\/\/kubernetes.io\/docs\/concepts\/workloads\/controllers\/statefulset\/<\/a><\/li><li><a href=\"https:\/\/kubernetes.io\/docs\/concepts\/workloads\/controllers\/statefulset\/#stable-storage\">https:\/\/kubernetes.io\/docs\/concepts\/workloads\/controllers\/statefulset\/#stable-storage<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/kubernetes-engine\/docs\/how-to\/persistent-volumes\/gce-pd-csi-driver\">https:\/\/cloud.google.com\/kubernetes-engine\/docs\/how-to\/persistent-volumes\/gce-pd-csi-driver<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/disks\/local-ssd\">https:\/\/cloud.google.com\/compute\/docs\/disks\/local-ssd<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/disks\/sharing-disks-between-vms\">https:\/\/cloud.google.com\/compute\/docs\/disks\/sharing-disks-between-vms<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Use local SSDs on each node and mount them into the pods",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Rely on in memory caching within the container to hold application data",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Deploy a StatefulSet with a PersistentVolumeClaim template backed by Compute Engine Persistent Disk",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Attach one Persistent Disk to several nodes and share it among pods",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "20",
+        "questionId": "",
+        "query": "Pinecrest Publishing stores regulatory files in Cloud Storage and needs a simple automated setup that keeps every object for at least 4 years, moves anything older than 4 years but younger than 9 years to an archive tier, and permanently removes data once it is older than 9 years. What should they do?",
+        "answer": "<p>The correct option is <b>Configure Cloud Storage Object Lifecycle Management rules to retain objects for at least 4 years then transition older ones to Archive Storage and delete those beyond 9 years<\/b>.<\/p><p>With <b>Object Lifecycle Management<\/b> you can define age based conditions that automatically transition objects to the Archive storage class after four years and you can add a rule that deletes objects once they are older than nine years. The evaluation is handled by the service and requires no custom code or scheduling which meets the requirement for a simple automated setup. If you must enforce immutability you can optionally pair lifecycle with a bucket retention policy while leaving the tiering and end of life cleanup to <b>Object Lifecycle Management<\/b>.<\/p><p><i>Set up a Cloud Function that is invoked by Pub\/Sub object change notifications to move objects between storage classes and delete them according to age<\/i> is unnecessary and adds custom code and operational overhead. The built in lifecycle engine already provides reliable policy driven transitions and deletions.<\/p><p><i>Enable Bucket Lock with a 4 year retention period and handle archiving and deletion through periodic manual processes<\/i> enforces WORM retention which can help with immutability but it does not automate storage class transitions or time based deletion. Relying on manual processes is not simple or fully automated.<\/p><p><i>Create a daily job scheduled with Cloud Scheduler that runs a script to inspect object metadata and perform archival or deletion actions<\/i> builds a custom solution that duplicates native capabilities. It increases maintenance effort and risk without providing benefits over lifecycle rules.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question asks for simple automated retention and tiering in Cloud Storage prefer the native policies such as <i>Object Lifecycle Management<\/i> or a retention policy. Custom jobs and functions are often distractors unless the requirement explicitly rules out built in features.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/lifecycle\">https:\/\/cloud.google.com\/storage\/docs\/lifecycle<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/storage-classes#archive\">https:\/\/cloud.google.com\/storage\/docs\/storage-classes#archive<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/retention-policy\">https:\/\/cloud.google.com\/storage\/docs\/retention-policy<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/bucket-lock\">https:\/\/cloud.google.com\/storage\/docs\/bucket-lock<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/pubsub-notifications\">https:\/\/cloud.google.com\/storage\/docs\/pubsub-notifications<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Set up a Cloud Function that is invoked by Pub\/Sub object change notifications to move objects between storage classes and delete them according to age",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Enable Bucket Lock with a 4 year retention period and handle archiving and deletion through periodic manual processes",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Configure Cloud Storage Object Lifecycle Management rules to retain objects for at least 4 years then transition older ones to Archive Storage and delete those beyond 9 years",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Create a daily job scheduled with Cloud Scheduler that runs a script to inspect object metadata and perform archival or deletion actions",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "12",
+        "questionId": "",
+        "query": "Marigold Threads is rolling out a three tier web application on Google Cloud. The frontend is public and the application layer connects to a managed database. You must ensure the database is not reachable from the public internet and is protected while it remains accessible to the application servers. What should you implement?",
+        "answer": "<p>The correct option is <b>Create a VPC with a private subnet for the data tier and assign only internal IP addresses to the database resources<\/b>.<\/p><p>This approach keeps the database off the public internet because it has no external IP and lives only on an internal subnet. The application servers can still reach it over the VPC using internal routing and firewall rules that allow only the required database ports from the application tier. For managed databases such as Cloud SQL you can use a private IP configuration so the service attaches to your VPC and is reachable only over internal addresses.<\/p><p><i>Use Cloud Armor to protect the database from distributed denial of service traffic<\/i> is incorrect because Cloud Armor protects services fronted by supported Google Cloud load balancers and does not make a database on an internal subnet reachable or unreachable. It does not provide private network isolation for database endpoints.<\/p><p><i>Apply restrictive IAM roles to the database service account to block the public from connecting<\/i> is incorrect because IAM governs permissions to call APIs and manage resources while it does not control raw network reachability. You must remove external IP exposure and rely on VPC topology and firewall rules for network isolation.<\/p><p><i>Enable Cloud NAT so the database hosts can make outbound connections without being directly reachable from the internet<\/i> is incorrect because Cloud NAT only enables outbound internet access for resources without external IPs. It does not prevent inbound exposure if a resource has a public address and it does not itself provide private-only inbound access for databases.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question asks to keep a database off the public internet, look for answers that remove the <i>public IP<\/i> and place the resource on an <i>internal<\/i> subnet, then allow access with firewall rules from only the application tier or use a managed database <i>private IP<\/i> feature.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/vpc\/docs\/using-vpc\">https:\/\/cloud.google.com\/vpc\/docs\/using-vpc<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/ip-addresses#internaladdresses\">https:\/\/cloud.google.com\/compute\/docs\/ip-addresses#internaladdresses<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/ip-addresses#externaladdresses\">https:\/\/cloud.google.com\/compute\/docs\/ip-addresses#externaladdresses<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/vpc\/docs\/firewalls\">https:\/\/cloud.google.com\/vpc\/docs\/firewalls<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/sql\/docs\/mysql\/configure-private-ip\">https:\/\/cloud.google.com\/sql\/docs\/mysql\/configure-private-ip<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/armor\/docs\/overview\">https:\/\/cloud.google.com\/armor\/docs\/overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/nat\/docs\/overview\">https:\/\/cloud.google.com\/nat\/docs\/overview<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Use Cloud Armor to protect the database from distributed denial of service traffic",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Create a VPC with a private subnet for the data tier and assign only internal IP addresses to the database resources",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Apply restrictive IAM roles to the database service account to block the public from connecting",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Enable Cloud NAT so the database hosts can make outbound connections without being directly reachable from the internet",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "13s",
+        "questionId": "",
+        "query": "What is the correct way to migrate an existing App Engine application to a region closer to your users to reduce latency?",
+        "answer": "<p>The correct option is <b>Create a new project, initialize App Engine in us-central1, then redeploy<\/b>. This is the only way to change the location of an App Engine application because the region is set when the app is first created and it cannot be changed afterward.<\/p><p>App Engine ties the application location to the project at creation time. The region is immutable and each project can contain only one App Engine application. To move closer to users you must create a fresh project in the desired region, initialize App Engine there, and redeploy your services and data. You can then update DNS or routing to point traffic to the new deployment.<\/p><p><i>Submit a request to Google Cloud Support<\/i> is incorrect because support cannot migrate or change an App Engine application\u2019s region. The location is a permanent property and Google Support does not override that constraint.<\/p><p><i>Create a new App Engine app in the same project in us-central1<\/i> is incorrect because a project can have only one App Engine application and its region cannot be changed or recreated within the same project.<\/p><p><b>Exam Tip<\/b><\/p><p>When you see App Engine and regions, remember the region is <i>immutable<\/i> once set and there is <i>one App Engine app per project<\/i>. If the question asks how to move regions, look for an answer that creates a new project and redeploys.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/appengine\/docs\/locations\">https:\/\/cloud.google.com\/appengine\/docs\/locations<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/appengine\/docs\/standard\">https:\/\/cloud.google.com\/appengine\/docs\/standard<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Submit a request to Google Cloud Support",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Create a new project, initialize App Engine in us-central1, then redeploy",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Create a new App Engine app in the same project in us-central1",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "30",
+        "questionId": "",
+        "query": "A post production studio needs to archive a 48 GB security video that is saved as one large file into a Cloud Storage Nearline bucket. You have a dedicated 900 Mbps WAN link reserved for this transfer. You want to push the upload as fast as possible from your workstation to Cloud Storage without changing the storage class. What should you do?",
+        "answer": "<p>The correct option is <b>Use gsutil and enable parallel composite uploads so the file is transferred in multiple chunks at once<\/b>. This approach splits the large object into multiple component objects that are uploaded concurrently which helps you fully use the 900 Mbps link without changing the Nearline storage class.<\/p><p>With <b>gsutil<\/b> you can enable <b>parallel composite uploads<\/b> so the file is divided into parts that upload in parallel and are then composed server side into a single object. This increases throughput over a single stream and is exactly suited to pushing a single large file as fast as possible from a workstation.<\/p><p><i>Change the bucket to Standard storage in a single region to improve performance<\/i> is not appropriate because storage class choice does not meaningfully raise upload throughput for a single object and it would also violate the requirement to avoid changing the storage class.<\/p><p><i>Use Storage Transfer Service with an on premises agent to handle the upload<\/i> is intended for scheduled or large scale transfers and adds extra components and overhead. For a one time upload from a workstation it will not outperform client side parallelism with gsutil.<\/p><p><i>Reduce the TCP window size on the client before starting the transfer<\/i> would usually lower throughput on a high bandwidth path. Large transfers benefit from adequate window sizing or parallel streams rather than a smaller window.<\/p><p><b>Exam Tip<\/b><\/p><p>When a scenario asks for the fastest way to move a single large file from a client, look for <i>parallel<\/i> client side methods such as <i>parallel composite uploads<\/i> with <i>gsutil<\/i> and confirm there is no requirement to change the <i>storage class<\/i>.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/parallel-composite-uploads\">https:\/\/cloud.google.com\/storage\/docs\/parallel-composite-uploads<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/best-practices-performance\">https:\/\/cloud.google.com\/storage\/docs\/best-practices-performance<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/storage-transfer\/docs\/overview\">https:\/\/cloud.google.com\/storage-transfer\/docs\/overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/storage-classes\">https:\/\/cloud.google.com\/storage\/docs\/storage-classes<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Change the bucket to Standard storage in a single region to improve performance",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Use Storage Transfer Service with an on premises agent to handle the upload",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Use gsutil and enable parallel composite uploads so the file is transferred in multiple chunks at once",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Reduce the TCP window size on the client before starting the transfer",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "28",
+        "questionId": "",
+        "query": "An engineering team at North Coast Analytics plans to deploy a loosely coupled service on Google Kubernetes Engine that must deliver very high IOPS for latency sensitive batch jobs and they will rely on disk snapshots for disaster recovery. You have already used the Google Cloud Pricing Calculator and entered details for the cluster such as 8 nodes, about 24 days of use each month, and roughly 10 hours per day. What should you do next to complete a precise cost estimate?",
+        "answer": "<p>The correct option is <b>Specify how many Local SSDs will be attached and fill in Persistent Disk and snapshot storage amounts<\/b>.<\/p><p>This scenario calls for very high IOPS and low latency which maps to <b>Local SSDs<\/b> on the GKE nodes. The Google Cloud Pricing Calculator requires the count of <b>Local SSDs<\/b> per node to price that performance tier. Because disaster recovery will rely on <b>Persistent Disk<\/b> <b>snapshot<\/b> storage you must also enter the expected <b>Persistent Disk<\/b> capacity and the monthly <b>snapshot<\/b> storage. Local SSDs provide the performance for the batch jobs while snapshots of persistent disks provide the recovery mechanism so including both storage inputs completes the precise estimate.<\/p><p><i>Choose Filestore Enterprise and configure backup storage<\/i> is not appropriate because Filestore is a managed NFS service and its backup model does not align with the requirement to rely on compute <i>Persistent Disk<\/i> snapshots. It also does not address node attached <i>Local SSD<\/i> performance needs for latency sensitive workloads.<\/p><p><i>Enable GPUs and include the GKE cluster management cost<\/i> is unrelated to the requirement because GPUs do not improve disk IOPS and the missing cost drivers here are storage and snapshot sizes. Adding GPUs would distort the estimate and does not solve the storage performance or disaster recovery needs.<\/p><p><i>Ask Cloud Sales for a formal quotation<\/i> is unnecessary at this stage because the calculator can produce a precise estimate once you provide the storage configuration including <b>Local SSDs<\/b>, <b>Persistent Disk<\/b> capacity, and <b>snapshot<\/b> storage.<\/p><p><b>Exam Tip<\/b><\/p><p>When you see <i>high IOPS<\/i> and GKE, think <i>Local SSDs<\/i> for performance and use <i>Persistent Disk snapshots<\/i> for disaster recovery. In the calculator always add storage quantities for both the fast working storage and the <i>snapshot<\/i> storage to avoid underestimating costs.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/products\/calculator\">https:\/\/cloud.google.com\/products\/calculator<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/disks\/local-ssd\">https:\/\/cloud.google.com\/compute\/docs\/disks\/local-ssd<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/disks\/create-snapshots\">https:\/\/cloud.google.com\/compute\/docs\/disks\/create-snapshots<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/disks\/performance\">https:\/\/cloud.google.com\/compute\/docs\/disks\/performance<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/kubernetes-engine\/pricing\">https:\/\/cloud.google.com\/kubernetes-engine\/pricing<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/filestore\/docs\">https:\/\/cloud.google.com\/filestore\/docs<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Choose Filestore Enterprise and configure backup storage",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Specify how many Local SSDs will be attached and fill in Persistent Disk and snapshot storage amounts",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Enable GPUs and include the GKE cluster management cost",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Ask Cloud Sales for a formal quotation",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "31",
+        "questionId": "",
+        "query": "BlueKite Furnishings plans to move its on-prem data center workloads into Google Cloud and they expect seasonal traffic to surge to eight times normal demand while keeping spend efficient and maintaining resilience. Which approach should they choose to best achieve these goals?",
+        "answer": "<p>The correct choice is <b>Build with serverless services such as Cloud Run and Cloud Functions to get automatic scale and pay per use<\/b>.<\/p><p>This serverless approach reacts quickly to sudden surges because the platform automatically provisions instances in response to incoming requests. You only pay when requests are being processed which keeps spend efficient during normal periods and during peaks. The services are managed and provide built in health management and zone level redundancy within a region which helps maintain resilience without heavy operational overhead. You can also deploy to multiple regions if business requirements demand it, while still benefiting from automatic scaling and granular billing.<\/p><p><i>Use regional managed instance groups with autoscaling and Cloud Load Balancing<\/i> can scale, yet you still manage virtual machines and pay for baseline capacity and instance overhead even when demand is low. Instance startup times and scaling cooldowns make it less responsive to sudden eight times spikes compared to serverless, and the operational burden is higher.<\/p><p><i>Containerize the applications and run them on Google Kubernetes Engine<\/i> provides strong control and portability, but you must size and manage node pools and rely on pod and cluster autoscaling. You typically pay for nodes even when idle and scale up can be slower for abrupt spikes, which is not as cost efficient or simple as serverless for highly variable workloads.<\/p><p><i>Deploy the full stack in multiple regions for redundancy<\/i> improves resilience, but it does not address cost efficiency or rapid elastic scaling by itself. It usually increases cost and complexity since you duplicate infrastructure, and you still need an underlying platform with automatic scale and pay per use to meet the stated goals.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question emphasizes <i>unpredictable spikes<\/i> and <i>cost efficiency<\/i>, prioritize serverless choices that offer automatic scaling and pay per use. Confirm resilience by checking for zonal redundancy and add multi region only if the scenario explicitly requires it.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/run\/docs\/about-automated-scaling\">https:\/\/cloud.google.com\/run\/docs\/about-automated-scaling<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/run\/pricing\">https:\/\/cloud.google.com\/run\/pricing<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/functions\/docs\/concepts\/exec#scalability\">https:\/\/cloud.google.com\/functions\/docs\/concepts\/exec#scalability<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/autoscaler\">https:\/\/cloud.google.com\/compute\/docs\/autoscaler<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/cluster-autoscaler\">https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/cluster-autoscaler<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Use regional managed instance groups with autoscaling and Cloud Load Balancing",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Build with serverless services such as Cloud Run and Cloud Functions to get automatic scale and pay per use",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Containerize the applications and run them on Google Kubernetes Engine",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Deploy the full stack in multiple regions for redundancy",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "35",
+        "questionId": "",
+        "query": "Orchid Metrics is moving a backend service from a private server room to Google App Engine. You updated the application to publish and consume messages with Cloud Pub\/Sub using a dedicated service account that already has the required publish and subscribe permissions. You realize the Cloud Pub\/Sub API is still disabled in the target Google Cloud project. What should you do?",
+        "answer": "<p>The correct option is <b>Open APIs and Services in Google Cloud Console and enable the Cloud Pub\/Sub API<\/b>. The API must be enabled at the project level before App Engine code can publish or subscribe and this is independent of the permissions already granted to the service account.<\/p><p>Enabling the API activates the service within the project so that calls from your application can reach Pub\/Sub. IAM roles allow access to a service yet they do not turn that service on. Once Pub\/Sub is enabled the existing service account that already has publish and subscribe permissions can use it without any code changes.<\/p><p><i>Configure App Engine to run with the service account and depend on first use to turn on the Cloud Pub\/Sub API<\/i> is incorrect because Google Cloud does not auto enable APIs on first use. Attaching a service account addresses identity but the API remains disabled until you explicitly enable it.<\/p><p><i>Grant the service account the Pub\/Sub Admin role and modify the code to enable the API before sending or receiving messages<\/i> is incorrect because broader roles do not enable services and application code should not attempt to enable APIs at runtime. Enabling services is a project level administrative action.<\/p><p><i>Use Deployment Manager to deploy App Engine with the service account and rely on first request auto enablement for Cloud Pub\/Sub<\/i> is incorrect because there is no automatic enablement on first request and Deployment Manager does not enable Pub\/Sub unless you explicitly add a resource to do so.<\/p><p><b>Exam Tip<\/b><\/p><p>When a prompt states that an API is disabled, separate <i>API enablement<\/i> from <i>IAM permissions<\/i> and select the step that explicitly enables the API using the console or gcloud rather than changing roles or code.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/apis\/docs\/getting-started#enabling_apis\">https:\/\/cloud.google.com\/apis\/docs\/getting-started#enabling_apis<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/service-usage\/docs\/enable-disable\">https:\/\/cloud.google.com\/service-usage\/docs\/enable-disable<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/pubsub\/docs\/quickstart-console\">https:\/\/cloud.google.com\/pubsub\/docs\/quickstart-console<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Configure App Engine to run with the service account and depend on first use to turn on the Cloud Pub\/Sub API",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Open APIs and Services in Google Cloud Console and enable the Cloud Pub\/Sub API",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Grant the service account the Pub\/Sub Admin role and modify the code to enable the API before sending or receiving messages",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Use Deployment Manager to deploy App Engine with the service account and rely on first request auto enablement for Cloud Pub\/Sub",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    }
+]

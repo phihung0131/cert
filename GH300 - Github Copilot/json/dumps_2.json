@@ -1,0 +1,794 @@
+
+
+
+[
+    
+    
+    {
+      "qid": "31",
+      "questionId": "",
+      "query":
+                          "At scrumtuous.com a developer is using GitHub Copilot in IntelliJ IDEA Ultimate 2024.2 on a codebase that uses multiple languages. Suggestions appear for Kotlin and TypeScript but no completions show up when editing Java files. What is the most effective troubleshooting step to address this problem?"
+        ,
+      "answer":
+                  "<p>The correct option is <b>Confirm that Copilot is turned on for Java in the .copilot configuration for this project and update the language filters if needed<\/b>.<\/p><p>Kotlin and TypeScript suggestions working while Java shows none strongly suggests a language filter is excluding Java. Copilot allows language specific enablement at the repository level through a configuration file and in the JetBrains plugin per language settings. Verifying that Java is allowed in the repository configuration and that Java is enabled in the IDE ensures the model will generate completions for Java files in this project.<\/p><p><i>Clear the GitHub Copilot plugin cache directory then restart IntelliJ IDEA to force a clean reload<\/i> is unlikely to address a problem isolated to a single language because cache corruption would typically affect broader functionality. Correcting the language filter is a more direct and reliable fix.<\/p><p><i>Install the Cloud Code plugin for JetBrains<\/i> is unrelated to Copilot completions. That plugin targets cloud development workflows and it will not enable Copilot suggestions for Java.<\/p><p><i>Enable verbose logging in the Copilot settings and file a support ticket with the log bundle<\/i> can help with deep diagnostics but it is not the most effective first step when suggestions work for other languages. Checking and adjusting the language configuration is faster and usually resolves the issue.<\/p><p><b>Exam Tip<\/b><\/p><p>When completions fail for <i>only one language<\/i> in a mixed codebase, check <i>per language<\/i> settings and any repository level <i>filters<\/i> before trying advanced troubleshooting.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/copilot\/getting-started-with-github-copilot\/configuring-github-copilot-in-your-environment\">https:\/\/docs.github.com\/en\/copilot\/getting-started-with-github-copilot\/configuring-github-copilot-in-your-environment<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/copilot\/troubleshooting-github-copilot\/troubleshooting-github-copilot\">https:\/\/docs.github.com\/en\/copilot\/troubleshooting-github-copilot\/troubleshooting-github-copilot<\/a><\/li><li><a href=\"https:\/\/www.jetbrains.com\/help\/idea\/github-copilot.html\">https:\/\/www.jetbrains.com\/help\/idea\/github-copilot.html<\/a><\/li><\/ul>"
+        ,
+      "options": [
+                              {
+              "text": "Clear the GitHub Copilot plugin cache directory then restart IntelliJ IDEA to force a clean reload",
+              "correct": false,
+              "selected": false
+            },                      {
+              "text": "Install the Cloud Code plugin for JetBrains",
+              "correct": false,
+              "selected": false
+            },                      {
+              "text": "Confirm that Copilot is turned on for Java in the .copilot configuration for this project and update the language filters if needed",
+              "correct": true,
+              "selected": false
+            },                      {
+              "text": "Enable verbose logging in the Copilot settings and file a support ticket with the log bundle",
+              "correct": false,
+              "selected": false
+            }                        ]
+    },  
+    
+    {
+      "qid": "30",
+      "questionId": "",
+      "query":
+                          "You are a platform engineer at a logistics software company that uses GitHub Copilot Business across many repositories, and the risk team now requires traceability for actions that could affect production and proof of who updates Copilot settings during quarterly reviews. What built in capability in GitHub Copilot Business enables your organization to monitor Copilot usage and record configuration changes for compliance reporting?"
+        ,
+      "answer":
+                  "<p>The correct option is <b>Use the organization audit log to capture Copilot usage events and settings changes<\/b>. This capability records Copilot activity and configuration updates at the organization level so you can identify who made a change and when it happened and you can filter and export results for compliance reporting.<\/p><p>The audit log includes events for Copilot usage and for administrative actions such as assigning seats and enabling or disabling features. You can search by the copilot category and by actor to produce a clear record of actions that could affect production. This gives your risk team traceability and clear attribution without needing extra systems.<\/p><p><i>Offer a real time dashboard that streams all Copilot suggestions as they happen<\/i> is incorrect because GitHub does not expose a live feed of individual suggestions. Copilot Business provides aggregate metrics and audited events rather than a stream of raw suggestion content.<\/p><p><i>Configure Audit Log streaming to BigQuery for organization events<\/i> is incorrect because streaming is an optional integration for where audit data is delivered. The monitoring and recording of Copilot usage and settings changes is provided by the audit log itself, and streaming does not add new Copilot events.<\/p><p><i>Provide a per user log of every suggestion that was accepted or dismissed<\/i> is incorrect because GitHub does not provide per suggestion logs at that level of granularity. Organizations rely on aggregate metrics and audit events for oversight rather than detailed per user suggestion histories.<\/p><p><b>Exam Tip<\/b><\/p><p>Look for keywords like <i>who<\/i>, <i>when<\/i>, and <i>traceability<\/i> and prefer the <i>audit log<\/i> when the question asks for built in monitoring of changes and usage. Treat export or streaming options as optional delivery paths rather than the core capability.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/enterprise-cloud@latest\/organizations\/keeping-your-organization-secure\/reviewing-the-audit-log-for-your-organization\">https:\/\/docs.github.com\/en\/enterprise-cloud@latest\/organizations\/keeping-your-organization-secure\/reviewing-the-audit-log-for-your-organization<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/enterprise-cloud@latest\/copilot\/using-github-copilot\/auditing-copilot-in-your-enterprise\">https:\/\/docs.github.com\/en\/enterprise-cloud@latest\/copilot\/using-github-copilot\/auditing-copilot-in-your-enterprise<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/enterprise-cloud@latest\/organizations\/keeping-your-organization-secure\/streaming-the-audit-log-for-your-organization\">https:\/\/docs.github.com\/en\/enterprise-cloud@latest\/organizations\/keeping-your-organization-secure\/streaming-the-audit-log-for-your-organization<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/enterprise-cloud@latest\/copilot\/using-github-copilot\/exploring-github-copilot-business-metrics\">https:\/\/docs.github.com\/en\/enterprise-cloud@latest\/copilot\/using-github-copilot\/exploring-github-copilot-business-metrics<\/a><\/li><\/ul>"
+        ,
+      "options": [
+                              {
+              "text": "Offer a real time dashboard that streams all Copilot suggestions as they happen",
+              "correct": false,
+              "selected": false
+            },                      {
+              "text": "Configure Audit Log streaming to BigQuery for organization events",
+              "correct": false,
+              "selected": false
+            },                      {
+              "text": "Use the organization audit log to capture Copilot usage events and settings changes",
+              "correct": true,
+              "selected": false
+            },                      {
+              "text": "Provide a per user log of every suggestion that was accepted or dismissed",
+              "correct": false,
+              "selected": false
+            }                        ]
+    },  
+    
+    {
+      "qid": "35",
+      "questionId": "",
+      "query":
+                          "Within JetBrains IntelliJ IDEA and other popular editors, which capability distinguishes GitHub Copilot Chat when helping with code understanding and troubleshooting?"
+        ,
+      "answer":
+                  "<p>The correct option is <b>Supports conversational natural language to clarify code and help troubleshoot issues<\/b>.<\/p><p>Inside JetBrains IntelliJ IDEA and other supported editors, the chat enables you to ask questions about your code in plain language and get context aware explanations. It can reference your open files and error messages, propose fixes, and guide you through debugging steps using an interactive conversation. This is what distinguishes it for code understanding and troubleshooting within the IDE.<\/p><p><i>Downloads and installs libraries directly from GitHub repositories<\/i> is not a capability of the chat because it does not manage dependencies or perform installations. Package managers and IDE build tools handle downloading and installing libraries while the chat can only suggest commands or steps.<\/p><p><i>Cloud Build<\/i> is a Google Cloud continuous integration service that is unrelated to in editor assistance. It does not provide conversational code understanding or troubleshooting inside JetBrains IDEs.<\/p><p><i>Automatically generates open source licenses for repositories<\/i> is not something the chat does. You can choose license templates in GitHub repositories and the chat may help draft text on request yet it does not automatically create or assign licenses for you.<\/p><p><b>Exam Tip<\/b><\/p><p>When options mix IDE assistance with platform or infrastructure features, focus on the capability that uses <i>natural language<\/i> to explain and troubleshoot code. Eliminate choices that sound like <i>package management<\/i>, <i>unrelated cloud services<\/i>, or repository <i>administration<\/i>.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/copilot\/github-copilot-chat\/about-github-copilot-chat\">https:\/\/docs.github.com\/en\/copilot\/github-copilot-chat\/about-github-copilot-chat<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/copilot\/github-copilot-chat\/using-github-copilot-chat-in-your-ide\">https:\/\/docs.github.com\/en\/copilot\/github-copilot-chat\/using-github-copilot-chat-in-your-ide<\/a><\/li><li><a href=\"https:\/\/www.jetbrains.com\/help\/idea\/github-copilot.html\">https:\/\/www.jetbrains.com\/help\/idea\/github-copilot.html<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/build\">https:\/\/cloud.google.com\/build<\/a><\/li><\/ul>"
+        ,
+      "options": [
+                              {
+              "text": "Downloads and installs libraries directly from GitHub repositories",
+              "correct": false,
+              "selected": false
+            },                      {
+              "text": "Supports conversational natural language to clarify code and help troubleshoot issues",
+              "correct": true,
+              "selected": false
+            },                      {
+              "text": "Cloud Build",
+              "correct": false,
+              "selected": false
+            },                      {
+              "text": "Automatically generates open source licenses for repositories",
+              "correct": false,
+              "selected": false
+            }                        ]
+    },  
+    
+    {
+      "qid": "28",
+      "questionId": "",
+      "query":
+                          "You maintain a Python data helper for a small analytics task at example.com and you want GitHub Copilot to generate a function that opens a CSV file and computes the average for a chosen column. Your initial prompt was &quot;Write a function that reads a CSV and calculates the average for a column&quot; but the suggestions are vague or inaccurate. Which rewritten prompt would most likely lead to accurate results?"
+        ,
+      "answer":
+                  "<p>The correct option is <b>Create a Python function that reads a CSV by file path, computes the average for a given column name, and includes handling for missing values and file read errors<\/b>.<\/p><p>This choice gives Copilot clear inputs and expectations. It states that the function takes a file path and that the column is identified by name, which removes ambiguity about how data is selected. It also asks for handling of missing values and file read errors, which guides Copilot to produce robust and realistic code rather than a simplistic sketch.<\/p><p><i>Write a Python function for CSV reading and averaging<\/i> is too vague and does not specify how the file is provided, how the column should be chosen, or how to handle bad data or failures. A prompt that broad often leads to inconsistent or inaccurate suggestions.<\/p><p><i>Create a Python function that calculates the mean of one CSV column<\/i> still omits important details about reading from a specific path, selecting the column by name, and dealing with missing values or file errors. Without these constraints Copilot may make assumptions that do not match your needs.<\/p><p><i>Write a Python function that loads a CSV from Google Cloud Storage and returns the average of a column<\/i> introduces an unnecessary platform requirement that is unrelated to the scenario and adds complexity. Bringing in cloud storage can distract from the core local file task and reduce the likelihood of an accurate result.<\/p><p><b>Exam Tip<\/b><\/p><p>Choose the prompt that specifies the <i>language<\/i>, the <i>data source<\/i>, the <i>inputs<\/i> and <i>outputs<\/i>, and how to handle <i>errors<\/i>. More precision gives the model fewer chances to guess.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/copilot\">https:\/\/docs.github.com\/en\/copilot<\/a><\/li><li><a href=\"https:\/\/github.com\/features\/copilot\">https:\/\/github.com\/features\/copilot<\/a><\/li><li><a href=\"https:\/\/docs.python.org\/3\/library\/csv.html\">https:\/\/docs.python.org\/3\/library\/csv.html<\/a><\/li><\/ul>"
+        ,
+      "options": [
+                              {
+              "text": "Write a Python function for CSV reading and averaging",
+              "correct": false,
+              "selected": false
+            },                      {
+              "text": "Create a Python function that calculates the mean of one CSV column",
+              "correct": false,
+              "selected": false
+            },                      {
+              "text": "Create a Python function that reads a CSV by file path, computes the average for a given column name, and includes handling for missing values and file read errors",
+              "correct": true,
+              "selected": false
+            },                      {
+              "text": "Write a Python function that loads a CSV from Google Cloud Storage and returns the average of a column",
+              "correct": false,
+              "selected": false
+            }                        ]
+    },  
+    
+    {
+      "qid": "13s",
+      "questionId": "",
+      "query":
+                          "In Visual Studio Code when using GitHub Copilot, which feature lets you ask for an explanation of a function and view context about the surrounding code without leaving the editor?"
+        ,
+      "answer":
+                  "<p>The correct answer is <b>Copilot Chat in VS Code<\/b>.<\/p><p>This feature provides a conversational panel inside Visual Studio Code. You can ask it to explain a function and it automatically pulls context from the code that is open or selected and even the wider workspace so you get an explanation without switching tools.<\/p><p>Because the chat is code aware it can cite files and lines and provide step by step reasoning that is grounded in your project. This matches the scenario of getting an explanation with surrounding code context without leaving the editor.<\/p><p><i>GitHub Copilot CLI<\/i> runs in a terminal and focuses on shell and Git workflows and it does not provide an in editor chat that explains functions with surrounding code context.<\/p><p><i>GitHub Copilot Inline Suggestions<\/i> offers inline code completions as you type and it does not answer questions about code or show a contextual chat view.<\/p><p><i>GitHub Copilot Edits<\/i> helps apply changes to code using natural language prompts and it is aimed at editing rather than explaining and it does not provide a chat that analyzes surrounding context.<\/p><p><b>Exam Tip<\/b><\/p><p>When a prompt mentions asking for an explanation and using project context from open files think of the IDE <i>chat<\/i> feature rather than <i>inline suggestions<\/i> or <i>CLI<\/i> tools.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/code.visualstudio.com\/docs\/copilot\/copilot-chat\">https:\/\/code.visualstudio.com\/docs\/copilot\/copilot-chat<\/a><\/li><li><a href=\"https:\/\/code.visualstudio.com\/docs\/copilot\/overview\">https:\/\/code.visualstudio.com\/docs\/copilot\/overview<\/a><\/li><\/ul>"
+        ,
+      "options": [
+                              {
+              "text": "GitHub Copilot CLI",
+              "correct": false,
+              "selected": false
+            },                      {
+              "text": "Copilot Chat in VS Code",
+              "correct": true,
+              "selected": false
+            },                      {
+              "text": "GitHub Copilot Inline Suggestions",
+              "correct": false,
+              "selected": false
+            },                      {
+              "text": "GitHub Copilot Edits",
+              "correct": false,
+              "selected": false
+            }                        ]
+    },  
+    
+    {
+      "qid": "12",
+      "questionId": "",
+      "query":
+                          "You are the compliance lead at Riverpoint Systems and you must verify how GitHub Copilot treats editor snippets so confidential source code is not exposed and proprietary content is not retained. Which statement best describes Copilot&apos;s handling of code snippets for security and privacy?"
+        ,
+      "answer":
+                  "<p>The correct option is <b>GitHub Copilot sends minimal context from the editor to its service to generate a suggestion in real time and it does not keep the snippet after the response<\/b>.<\/p><p>This description matches how Copilot works because the extension sends only the necessary surrounding code to the Copilot service to compute a completion and responses are generated on demand. For business and enterprise offerings GitHub states that customer prompts and suggestions are not retained for training and controls are provided to limit or disable telemetry so proprietary content is not persisted beyond transient processing.<\/p><p><i>GitHub Copilot encrypts every snippet in transit and at rest and it stores the code permanently so the model can learn from it later<\/i> is incorrect because while encryption is used, Copilot does not permanently store customer snippets and it does not train foundation models on customer prompts or suggestions for business and enterprise plans.<\/p><p><i>GitHub Copilot runs entirely within the IDE so no portion of the code ever leaves the developer workstation<\/i> is incorrect because Copilot is a cloud service that generates suggestions by sending prompt context from the editor to remote services.<\/p><p><i>GitHub Copilot forwards snippets to Vertex AI for processing on Google Cloud and keeps anonymized prompts in BigQuery logs for 45 days<\/i> is incorrect because Copilot is powered through services hosted by GitHub and Microsoft Azure OpenAI rather than Google Cloud and it does not use Vertex AI or BigQuery for processing or logging.<\/p><p><b>Exam Tip<\/b><\/p><p>When you see privacy questions, key on <i>where<\/i> the model runs, <i>what<\/i> leaves the workstation, and <i>how long<\/i> prompts are retained or used for <i>training<\/i>. Vendor names are strong clues because Copilot aligns with Azure OpenAI rather than other cloud providers.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/copilot\/overview-of-github-copilot\/about-github-copilot-privacy\">https:\/\/docs.github.com\/en\/copilot\/overview-of-github-copilot\/about-github-copilot-privacy<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/copilot\/about-github-copilot-for-business\/privacy-for-github-copilot-business\">https:\/\/docs.github.com\/en\/copilot\/about-github-copilot-for-business\/privacy-for-github-copilot-business<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/copilot\/about-github-copilot-for-business\/about-github-copilot-for-business\">https:\/\/docs.github.com\/en\/copilot\/about-github-copilot-for-business\/about-github-copilot-for-business<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/copilot\/overview-of-github-copilot\/about-github-copilot\">https:\/\/docs.github.com\/en\/copilot\/overview-of-github-copilot\/about-github-copilot<\/a><\/li><li><a href=\"https:\/\/learn.microsoft.com\/azure\/ai-services\/openai\/overview\">https:\/\/learn.microsoft.com\/azure\/ai-services\/openai\/overview<\/a><\/li><\/ul>"
+        ,
+      "options": [
+                              {
+              "text": "GitHub Copilot encrypts every snippet in transit and at rest and it stores the code permanently so the model can learn from it later",
+              "correct": false,
+              "selected": false
+            },                      {
+              "text": "GitHub Copilot sends minimal context from the editor to its service to generate a suggestion in real time and it does not keep the snippet after the response",
+              "correct": true,
+              "selected": false
+            },                      {
+              "text": "GitHub Copilot runs entirely within the IDE so no portion of the code ever leaves the developer workstation",
+              "correct": false,
+              "selected": false
+            },                      {
+              "text": "GitHub Copilot forwards snippets to Vertex AI for processing on Google Cloud and keeps anonymized prompts in BigQuery logs for 45 days",
+              "correct": false,
+              "selected": false
+            }                        ]
+    },  
+    
+    {
+      "qid": "29",
+      "questionId": "",
+      "query":
+                          "At scrumtuous.com a developer uses GitHub Copilot in JetBrains WebStorm to write a TypeScript service. When they begin typing a fetch call the tool proposes a complete async function with error handling and JSON parsing. How does GitHub Copilot produce that suggestion?"
+        ,
+      "answer":
+                  "<p>The correct option is <b>It uses OpenAI&apos;s Codex model and related large models trained on vast public source code to predict the next code based on learned patterns<\/b>.<\/p><p>GitHub Copilot generates code by using large OpenAI models that were trained on extensive public code corpora and natural language. In the editor it reads the surrounding context and predicts the next tokens, which can surface as a full async function with error handling and JSON parsing when that matches the learned patterns. Earlier versions used Codex and newer releases use successor GPT models, yet the mechanism remains predictive generation from learned patterns rather than retrieval from a repository. Codex has been deprecated as a standalone API, so newer exams may name GPT based models instead, although the conceptual behavior is the same.<\/p><p><i>It indexes only your repository and ranks snippets by the most used patterns in your private project<\/i> is incorrect because Copilot is not a local snippet ranker and it does not rely solely on your private project. It uses a generative model trained on broad public code and the immediate context to predict code.<\/p><p><i>It leverages Vertex AI Codey hosted on Google Cloud to assemble the completion<\/i> is incorrect because Copilot uses OpenAI models rather than Google Vertex AI Codey.<\/p><p><i>It queries private GitHub repositories across organizations to copy the most relevant snippet into your editor<\/i> is incorrect because Copilot does not fetch code from other private repositories. Suggestions are synthesized by models and enterprise offerings include privacy safeguards that prevent use of your code for training or cross organization access.<\/p><p><b>Exam Tip<\/b><\/p><p>Look for signals that the tool is <i>predicting<\/i> code from models trained on <i>public code<\/i> and your editor context rather than <i>retrieving<\/i> snippets from private sources. If an option names the wrong vendor or implies cross organization access, it is likely a distractor.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/copilot\/overview-of-github-copilot\/about-github-copilot\">https:\/\/docs.github.com\/en\/copilot\/overview-of-github-copilot\/about-github-copilot<\/a><\/li><li><a href=\"https:\/\/github.blog\/2022-06-21-github-copilot-is-generally-available-to-all-developers\/\">https:\/\/github.blog\/2022-06-21-github-copilot-is-generally-available-to-all-developers<\/a><\/li><li><a href=\"https:\/\/openai.com\/blog\/openai-codex\">https:\/\/openai.com\/blog\/openai-codex<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/site-policy\/privacy-policies\/github-copilot-privacy-statement\">https:\/\/docs.github.com\/en\/site-policy\/privacy-policies\/github-copilot-privacy-statement<\/a><\/li><\/ul>"
+        ,
+      "options": [
+                              {
+              "text": "It indexes only your repository and ranks snippets by the most used patterns in your private project",
+              "correct": false,
+              "selected": false
+            },                      {
+              "text": "It leverages Vertex AI Codey hosted on Google Cloud to assemble the completion",
+              "correct": false,
+              "selected": false
+            },                      {
+              "text": "It uses OpenAI&apos;s Codex model and related large models trained on vast public source code to predict the next code based on learned patterns",
+              "correct": true,
+              "selected": false
+            },                      {
+              "text": "It queries private GitHub repositories across organizations to copy the most relevant snippet into your editor",
+              "correct": false,
+              "selected": false
+            }                        ]
+    },  
+    
+    {
+      "qid": "25",
+      "questionId": "",
+      "query":
+                          "A European software company named BrambleWorks plans to roll out GitHub Copilot to its engineering teams and wants confidence that its proprietary code remains protected under GDPR. You are asked to describe how Copilot handles prompts and completions and whether private repositories influence model training. Which statement best reflects Copilot&apos;s data processing and privacy posture?"
+        ,
+      "answer":
+                  "<p>The correct options are <b>Copilot may generate suggestions that resemble patterns found in public repositories and occasionally the output can be similar to existing public code<\/b> and <b>The models are trained on publicly available code and they are not updated using a customer&apos;s private repositories<\/b>.<\/p><p>Copilot is trained on large amounts of public code and natural language so it can produce suggestions that reflect common idioms and patterns. This means some suggestions can be similar to well known public snippets. Organizations can enable the matching public code filter to reduce the chance of suggestions that are too close to publicly available code and this supports safer adoption under internal compliance standards.<\/p><p>For business and enterprise customers GitHub states that private repositories, prompts, and completions are not used to train the underlying models. Prompts and related data are processed to operate and secure the service and retention is governed by documented privacy commitments and enterprise controls which supports GDPR compliance when combined with the GitHub Data Protection Agreement and standard contractual safeguards.<\/p><p><i>Copilot always encrypts your source code on the local device and also in transit to block any unauthorized viewing<\/i> is incorrect because Copilot does not introduce special local encryption of your files and your code remains stored as you normally manage it. Network communications use industry standard encryption and GitHub encrypts data at rest in its systems, yet the absolute claim about always encrypting your local source code is not how Copilot functions.<\/p><p><i>Cloud DLP<\/i> is incorrect because it is a Google Cloud service and it is not part of GitHub Copilot or its data processing approach.<\/p><p><b>Exam Tip<\/b><\/p><p>Watch for absolute words like <i>always<\/i> or vendor names that do not match the product in question. Confirm what training data the vendor declares and whether customer content is excluded from model training.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/site-policy\/privacy-policies\/github-copilot-privacy-statement\">https:\/\/docs.github.com\/en\/site-policy\/privacy-policies\/github-copilot-privacy-statement<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/enterprise-cloud@latest\/copilot\/getting-started-with-github-copilot\/about-github-copilot-for-business\">https:\/\/docs.github.com\/en\/enterprise-cloud@latest\/copilot\/getting-started-with-github-copilot\/about-github-copilot-for-business<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/copilot\/keeping-your-code-secure\/configuring-github-copilot-settings-on-githubcom\">https:\/\/docs.github.com\/en\/copilot\/keeping-your-code-secure\/configuring-github-copilot-settings-on-githubcom<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/copilot\/using-github-copilot\/limitations-of-github-copilot\">https:\/\/docs.github.com\/en\/copilot\/using-github-copilot\/limitations-of-github-copilot<\/a><\/li><li><a href=\"https:\/\/resources.github.com\/security\/copilot-trust-center\/\">https:\/\/resources.github.com\/security\/copilot-trust-center\/<\/a><\/li><\/ul>"
+        ,
+      "options": [
+                              {
+              "text": "Copilot always encrypts your source code on the local device and also in transit to block any unauthorized viewing",
+              "correct": false,
+              "selected": false
+            },                      {
+              "text": "Copilot may generate suggestions that resemble patterns found in public repositories and occasionally the output can be similar to existing public code",
+              "correct": true,
+              "selected": false
+            },                      {
+              "text": "The models are trained on publicly available code and they are not updated using a customer&apos;s private repositories",
+              "correct": true,
+              "selected": false
+            },                      {
+              "text": "Cloud DLP",
+              "correct": false,
+              "selected": false
+            }                        ]
+    },  
+    
+    {
+      "qid": "20",
+      "questionId": "",
+      "query":
+                          "You are the platform owner at a media analytics startup that deployed GitHub Copilot for Business. Engineers are concerned that Copilot could surface snippets from confidential repositories and leadership wants to ensure private code never contributes to training. You intend to update the Copilot editor configuration so both suggestions and training exclude private code. Which configuration should you apply?"
+        ,
+      "answer":
+                  "<p>The correct configuration is <b>Configure the &quot;excludePatterns&quot; rule in the Copilot editor config to ignore selected private repositories or directories during completions<\/b>.<\/p><p>This configuration ensures that the editor does not surface completions from specified private paths which addresses the engineers\u2019 concern about suggestions. With Copilot for Business, prompts and code snippets from your private repositories are not used for training by default, so when you apply this editor rule for suggestions you also meet the leadership requirement about training because the plan\u2019s privacy guarantees cover that aspect.<\/p><p><i>Cloud DLP<\/i> is unrelated to GitHub or Copilot editor behavior because it is a Google Cloud data protection service and it cannot configure Copilot suggestions or training.<\/p><p><i>Enable &quot;useBusinessRules&quot; to true so organization privacy controls filter out internal code in suggestions<\/i> is not a real Copilot editor setting and organization privacy is managed through documented Copilot settings such as content exclusions rather than a key with that name.<\/p><p><i>Turn on &quot;corporateDataProtection&quot; so proprietary code is safeguarded by enterprise privacy settings<\/i> is not a valid Copilot configuration and it does not exist in the editor or organization settings.<\/p><p><i>Set &quot;trainingData&quot; to false in the Copilot editor configuration so private code is not used for model learning<\/i> is incorrect because there is no such editor key. Copilot for Business already prevents your private code and prompts from being used to train the model, and training policies are not controlled from the editor.<\/p><p><b>Exam Tip<\/b><\/p><p>Trace where the control must live. If the prompt mentions <i>editor configuration<\/i> then look for settings that affect completions in the IDE, and if the goal is about <i>training<\/i> then confirm whether the plan\u2019s privacy policy already covers it rather than expecting an editor switch.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/enterprise-cloud@latest\/copilot\/overview\/about-github-copilot-for-business\">https:\/\/docs.github.com\/en\/enterprise-cloud@latest\/copilot\/overview\/about-github-copilot-for-business<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/enterprise-cloud@latest\/copilot\/enterprise-administration\/configuring-github-copilot-in-your-enterprise\/managing-content-exclusions-for-github-copilot\">https:\/\/docs.github.com\/en\/enterprise-cloud@latest\/copilot\/enterprise-administration\/configuring-github-copilot-in-your-enterprise\/managing-content-exclusions-for-github-copilot<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/site-policy\/privacy-policies\/github-copilot-privacy-statement\">https:\/\/docs.github.com\/en\/site-policy\/privacy-policies\/github-copilot-privacy-statement<\/a><\/li><li><a href=\"https:\/\/code.visualstudio.com\/docs\/copilot\/overview\">https:\/\/code.visualstudio.com\/docs\/copilot\/overview<\/a><\/li><\/ul>"
+        ,
+      "options": [
+                              {
+              "text": "Cloud DLP",
+              "correct": false,
+              "selected": false
+            },                      {
+              "text": "Enable &quot;useBusinessRules&quot; to true so organization privacy controls filter out internal code in suggestions",
+              "correct": false,
+              "selected": false
+            },                      {
+              "text": "Configure the &quot;excludePatterns&quot; rule in the Copilot editor config to ignore selected private repositories or directories during completions",
+              "correct": true,
+              "selected": false
+            },                      {
+              "text": "Turn on &quot;corporateDataProtection&quot; so proprietary code is safeguarded by enterprise privacy settings",
+              "correct": false,
+              "selected": false
+            },                      {
+              "text": "Set &quot;trainingData&quot; to false in the Copilot editor configuration so private code is not used for model learning",
+              "correct": false,
+              "selected": false
+            }                        ]
+    },  
+    
+    {
+      "qid": "19s",
+      "questionId": "",
+      "query":
+                          "Which prompt should you use to instruct the assistant to follow your three example snippets and complete a PyTorch training function?"
+        ,
+      "answer":
+                  "<p>The correct option is <b>Implement a PyTorch training function and follow the three example snippets below for data loading and model setup<\/b>.<\/p><p>This choice tells the assistant exactly what to produce and it anchors the implementation to the three example snippets for data loading and model setup. By directing the assistant to follow the provided examples, the prompt ensures consistency with the expected patterns and avoids ambiguity in the training loop structure, data handling, and model initialization. It keeps the solution in plain PyTorch as requested and ensures the assistant immediately uses the given context.<\/p><p><i>Create a function that uses PyTorch to train a neural network<\/i> is too generic because it does not instruct the assistant to follow the three example snippets, so it risks ignoring the provided patterns for data loading and model setup.<\/p><p><i>Use Azure Machine Learning to build and train the model instead of writing PyTorch code<\/i> changes the required tooling and does not meet the goal of writing a PyTorch training function that follows the given examples.<\/p><p><i>Write PyTorch training code and I will provide examples later<\/i> defers the examples rather than using the three snippets that are already available, which undermines clarity and may lead to mismatched assumptions.<\/p><p><b>Exam Tip<\/b><\/p><p>Prefer prompts that <i>explicitly<\/i> align with the given context and examples. When a question provides snippets or constraints, choose the option that uses them <i>now<\/i> rather than deferring or switching tools.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/pytorch.org\/tutorials\/beginner\/blitz\/cifar10_tutorial.html\">https:\/\/pytorch.org\/tutorials\/beginner\/blitz\/cifar10_tutorial.html<\/a><\/li><li><a href=\"https:\/\/pytorch.org\/docs\/stable\/optim.html\">https:\/\/pytorch.org\/docs\/stable\/optim.html<\/a><\/li><li><a href=\"https:\/\/platform.openai.com\/docs\/guides\/prompt-engineering\">https:\/\/platform.openai.com\/docs\/guides\/prompt-engineering<\/a><\/li><\/ul>"
+        ,
+      "options": [
+                              {
+              "text": "Create a function that uses PyTorch to train a neural network",
+              "correct": false,
+              "selected": false
+            },                      {
+              "text": "Use Azure Machine Learning to build and train the model instead of writing PyTorch code",
+              "correct": false,
+              "selected": false
+            },                      {
+              "text": "Implement a PyTorch training function and follow the three example snippets below for data loading and model setup",
+              "correct": true,
+              "selected": false
+            },                      {
+              "text": "Write PyTorch training code and I will provide examples later",
+              "correct": false,
+              "selected": false
+            }                        ]
+    },  
+    
+    {
+      "qid": "23",
+      "questionId": "",
+      "query":
+                                      "As the platform engineering lead at Riverstone Credit Bank you are evaluati... (Register for <b>FREE!!!</b> to see the complete question.)"
+                  ,
+      "answer":
+                  "Register for <b>FREE</b> to unlock all of the exam features. It'll only take you a second!"
+        ,
+      "options": [
+                  {
+            "text": "<span style='filter: blur(3px);'>Lorem ipsum dolor sit amet.</span>",
+            "correct": true,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Sed ut perspiciatis unde omnis iste natus error!.</span>",
+            "correct": false,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Excepteur sint occaecat cupidatat non proident...</span>",
+            "correct": true,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Quis autem vel eum iure reprehenderit qui?</span>",
+            "correct": false,
+            "selected": false
+          }
+              ]
+    },  
+    
+    {
+      "qid": "27",
+      "questionId": "",
+      "query":
+                                      "A design firm named Riverstone Studios purchased 180 GitHub Copilot Busines... (Register for <b>FREE!!!</b> to see the complete question.)"
+                  ,
+      "answer":
+                  "Register for <b>FREE</b> to unlock all of the exam features. It'll only take you a second!"
+        ,
+      "options": [
+                  {
+            "text": "<span style='filter: blur(3px);'>Lorem ipsum dolor sit amet.</span>",
+            "correct": true,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Sed ut perspiciatis unde omnis iste natus error!.</span>",
+            "correct": false,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Excepteur sint occaecat cupidatat non proident...</span>",
+            "correct": true,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Quis autem vel eum iure reprehenderit qui?</span>",
+            "correct": false,
+            "selected": false
+          }
+              ]
+    },  
+    
+    {
+      "qid": "34",
+      "questionId": "",
+      "query":
+                                      "A team at mcnz.com is assessing an AI coding helper that runs inside their ... (Register for <b>FREE!!!</b> to see the complete question.)"
+                  ,
+      "answer":
+                  "Register for <b>FREE</b> to unlock all of the exam features. It'll only take you a second!"
+        ,
+      "options": [
+                  {
+            "text": "<span style='filter: blur(3px);'>Lorem ipsum dolor sit amet.</span>",
+            "correct": true,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Sed ut perspiciatis unde omnis iste natus error!.</span>",
+            "correct": false,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Excepteur sint occaecat cupidatat non proident...</span>",
+            "correct": true,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Quis autem vel eum iure reprehenderit qui?</span>",
+            "correct": false,
+            "selected": false
+          }
+              ]
+    },  
+    
+    {
+      "qid": "32",
+      "questionId": "",
+      "query":
+                                      "At NorthPeak Digital leadership plans to migrate from GitHub Copilot for In... (Register for <b>FREE!!!</b> to see the complete question.)"
+                  ,
+      "answer":
+                  "Register for <b>FREE</b> to unlock all of the exam features. It'll only take you a second!"
+        ,
+      "options": [
+                  {
+            "text": "<span style='filter: blur(3px);'>Lorem ipsum dolor sit amet.</span>",
+            "correct": true,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Sed ut perspiciatis unde omnis iste natus error!.</span>",
+            "correct": false,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Excepteur sint occaecat cupidatat non proident...</span>",
+            "correct": true,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Quis autem vel eum iure reprehenderit qui?</span>",
+            "correct": false,
+            "selected": false
+          }
+              ]
+    },  
+    
+    {
+      "qid": "11s",
+      "questionId": "",
+      "query":
+                                      "In a supported IDE, does GitHub Copilot Individual display inline completio... (Register for <b>FREE!!!</b> to see the complete question.)"
+                  ,
+      "answer":
+                  "Register for <b>FREE</b> to unlock all of the exam features. It'll only take you a second!"
+        ,
+      "options": [
+                  {
+            "text": "<span style='filter: blur(3px);'>Lorem ipsum dolor sit amet.</span>",
+            "correct": true,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Sed ut perspiciatis unde omnis iste natus error!.</span>",
+            "correct": false,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Excepteur sint occaecat cupidatat non proident...</span>",
+            "correct": true,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Quis autem vel eum iure reprehenderit qui?</span>",
+            "correct": false,
+            "selected": false
+          }
+              ]
+    },  
+    
+    {
+      "qid": "17s",
+      "questionId": "",
+      "query":
+                                      "How should you prompt GitHub Copilot to improve a naive recursive Fibonacci... (Register for <b>FREE!!!</b> to see the complete question.)"
+                  ,
+      "answer":
+                  "Register for <b>FREE</b> to unlock all of the exam features. It'll only take you a second!"
+        ,
+      "options": [
+                  {
+            "text": "<span style='filter: blur(3px);'>Lorem ipsum dolor sit amet.</span>",
+            "correct": true,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Sed ut perspiciatis unde omnis iste natus error!.</span>",
+            "correct": false,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Excepteur sint occaecat cupidatat non proident...</span>",
+            "correct": true,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Quis autem vel eum iure reprehenderit qui?</span>",
+            "correct": false,
+            "selected": false
+          }
+              ]
+    },  
+    
+    {
+      "qid": "26s",
+      "questionId": "",
+      "query":
+                                      "When adopting an AI coding assistant across 18 microservices, what key risk... (Register for <b>FREE!!!</b> to see the complete question.)"
+                  ,
+      "answer":
+                  "Register for <b>FREE</b> to unlock all of the exam features. It'll only take you a second!"
+        ,
+      "options": [
+                  {
+            "text": "<span style='filter: blur(3px);'>Lorem ipsum dolor sit amet.</span>",
+            "correct": true,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Sed ut perspiciatis unde omnis iste natus error!.</span>",
+            "correct": false,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Excepteur sint occaecat cupidatat non proident...</span>",
+            "correct": true,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Quis autem vel eum iure reprehenderit qui?</span>",
+            "correct": false,
+            "selected": false
+          }
+              ]
+    },  
+    
+    {
+      "qid": "14",
+      "questionId": "",
+      "query":
+                                      "At mcnz.com a developer is using GitHub Copilot to draft a Python function ... (Register for <b>FREE!!!</b> to see the complete question.)"
+                  ,
+      "answer":
+                  "Register for <b>FREE</b> to unlock all of the exam features. It'll only take you a second!"
+        ,
+      "options": [
+                  {
+            "text": "<span style='filter: blur(3px);'>Lorem ipsum dolor sit amet.</span>",
+            "correct": true,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Sed ut perspiciatis unde omnis iste natus error!.</span>",
+            "correct": false,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Excepteur sint occaecat cupidatat non proident...</span>",
+            "correct": true,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Quis autem vel eum iure reprehenderit qui?</span>",
+            "correct": false,
+            "selected": false
+          }
+              ]
+    },  
+    
+    {
+      "qid": "24s",
+      "questionId": "",
+      "query":
+                                      "Which GitHub Copilot subscription integrates with Visual Studio Code, provi... (Register for <b>FREE!!!</b> to see the complete question.)"
+                  ,
+      "answer":
+                  "Register for <b>FREE</b> to unlock all of the exam features. It'll only take you a second!"
+        ,
+      "options": [
+                  {
+            "text": "<span style='filter: blur(3px);'>Lorem ipsum dolor sit amet.</span>",
+            "correct": true,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Sed ut perspiciatis unde omnis iste natus error!.</span>",
+            "correct": false,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Excepteur sint occaecat cupidatat non proident...</span>",
+            "correct": true,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Quis autem vel eum iure reprehenderit qui?</span>",
+            "correct": false,
+            "selected": false
+          }
+              ]
+    },  
+    
+    {
+      "qid": "16",
+      "questionId": "",
+      "query":
+                                      "At scrumtuous.com you are developing a TypeScript service in Visual Studio ... (Register for <b>FREE!!!</b> to see the complete question.)"
+                  ,
+      "answer":
+                  "Register for <b>FREE</b> to unlock all of the exam features. It'll only take you a second!"
+        ,
+      "options": [
+                  {
+            "text": "<span style='filter: blur(3px);'>Lorem ipsum dolor sit amet.</span>",
+            "correct": true,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Sed ut perspiciatis unde omnis iste natus error!.</span>",
+            "correct": false,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Excepteur sint occaecat cupidatat non proident...</span>",
+            "correct": true,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Quis autem vel eum iure reprehenderit qui?</span>",
+            "correct": false,
+            "selected": false
+          }
+              ]
+    },  
+    
+    {
+      "qid": "18",
+      "questionId": "",
+      "query":
+                                      "As the engineering lead at Northbridge Labs you must choose a GitHub Copilo... (Register for <b>FREE!!!</b> to see the complete question.)"
+                  ,
+      "answer":
+                  "Register for <b>FREE</b> to unlock all of the exam features. It'll only take you a second!"
+        ,
+      "options": [
+                  {
+            "text": "<span style='filter: blur(3px);'>Lorem ipsum dolor sit amet.</span>",
+            "correct": true,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Sed ut perspiciatis unde omnis iste natus error!.</span>",
+            "correct": false,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Excepteur sint occaecat cupidatat non proident...</span>",
+            "correct": true,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Quis autem vel eum iure reprehenderit qui?</span>",
+            "correct": false,
+            "selected": false
+          }
+              ]
+    },  
+    
+    {
+      "qid": "33",
+      "questionId": "",
+      "query":
+                                      "A product engineering group at scrumtuous.com is piloting GitHub Copilot Ch... (Register for <b>FREE!!!</b> to see the complete question.)"
+                  ,
+      "answer":
+                  "Register for <b>FREE</b> to unlock all of the exam features. It'll only take you a second!"
+        ,
+      "options": [
+                  {
+            "text": "<span style='filter: blur(3px);'>Lorem ipsum dolor sit amet.</span>",
+            "correct": true,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Sed ut perspiciatis unde omnis iste natus error!.</span>",
+            "correct": false,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Excepteur sint occaecat cupidatat non proident...</span>",
+            "correct": true,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Quis autem vel eum iure reprehenderit qui?</span>",
+            "correct": false,
+            "selected": false
+          }
+              ]
+    },  
+    
+    {
+      "qid": "15s",
+      "questionId": "",
+      "query":
+                                      "A development team wants to standardize the use of GitHub Copilot across al... (Register for <b>FREE!!!</b> to see the complete question.)"
+                  ,
+      "answer":
+                  "Register for <b>FREE</b> to unlock all of the exam features. It'll only take you a second!"
+        ,
+      "options": [
+                  {
+            "text": "<span style='filter: blur(3px);'>Lorem ipsum dolor sit amet.</span>",
+            "correct": true,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Sed ut perspiciatis unde omnis iste natus error!.</span>",
+            "correct": false,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Excepteur sint occaecat cupidatat non proident...</span>",
+            "correct": true,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Quis autem vel eum iure reprehenderit qui?</span>",
+            "correct": false,
+            "selected": false
+          }
+              ]
+    },  
+    
+    {
+      "qid": "22",
+      "questionId": "",
+      "query":
+                                      "Clearline Systems is launching a GitHub Copilot Enterprise Knowledge Base t... (Register for <b>FREE!!!</b> to see the complete question.)"
+                  ,
+      "answer":
+                  "Register for <b>FREE</b> to unlock all of the exam features. It'll only take you a second!"
+        ,
+      "options": [
+                  {
+            "text": "<span style='filter: blur(3px);'>Lorem ipsum dolor sit amet.</span>",
+            "correct": true,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Sed ut perspiciatis unde omnis iste natus error!.</span>",
+            "correct": false,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Excepteur sint occaecat cupidatat non proident...</span>",
+            "correct": true,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Quis autem vel eum iure reprehenderit qui?</span>",
+            "correct": false,
+            "selected": false
+          }
+              ]
+    },  
+    
+    {
+      "qid": "21s",
+      "questionId": "",
+      "query":
+                                      "Which GitHub Copilot plan includes organization management features and pri... (Register for <b>FREE!!!</b> to see the complete question.)"
+                  ,
+      "answer":
+                  "Register for <b>FREE</b> to unlock all of the exam features. It'll only take you a second!"
+        ,
+      "options": [
+                  {
+            "text": "<span style='filter: blur(3px);'>Lorem ipsum dolor sit amet.</span>",
+            "correct": true,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Sed ut perspiciatis unde omnis iste natus error!.</span>",
+            "correct": false,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Excepteur sint occaecat cupidatat non proident...</span>",
+            "correct": true,
+            "selected": false
+          },
+          {
+            "text": "<span style='filter: blur(3px);'>Quis autem vel eum iure reprehenderit qui?</span>",
+            "correct": false,
+            "selected": false
+          }
+              ]
+    }  ]

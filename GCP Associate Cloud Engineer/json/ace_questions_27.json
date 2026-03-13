@@ -1,0 +1,989 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "b3FytTVJP4R6JRHSSL58",
+        "answer_ET": "B",
+        "choices": {
+          "D": "In the Google Cloud console, go to Cloud Storage. Upload the relevant images to the appropriate bucket.",
+          "B": "Create a script that uses the gcloud storage command to synchronize the on-premises storage with Cloud Storage, Schedule the script as a cron job.",
+          "A": "Create a Pub/Sub topic, and enable a Cloud Storage trigger for the Pub/Sub topic. Create an application that sends all medical images to the Pub/Sub topic.",
+          "C": "Create a Pub/Sub topic, and create a Cloud Function connected to the topic that writes data to Cloud Storage. Create an application that sends all medical images to the Pub/Sub topic."
+        },
+        "answer": "B",
+        "question_images": [],
+        "answer_description": "",
+        "exam_id": 1,
+        "url": "https://www.examtopics.com/discussions/google/view/116247-exam-associate-cloud-engineer-topic-1-question-216/",
+        "discussion": [
+          {
+            "content": "Selected Answer: C\nOption C is more robust and utilises the GCP functionalities correctly.",
+            "comment_id": "961011",
+            "poster": "shreykul",
+            "timestamp": "1706065860.0",
+            "upvote_count": "7",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "timestamp": "1738110000.0",
+                "poster": "peddyua",
+                "comment_id": "1348252",
+                "content": "Nothing saysaboutarealtime, it'sarchival solution,makes sense to upload once at night in batches, sync will work"
+              },
+              {
+                "comment_id": "973272",
+                "content": "You can not send images to a Pub/Sub topic.",
+                "upvote_count": "4",
+                "timestamp": "1707163440.0",
+                "poster": "qannik"
+              }
+            ]
+          },
+          {
+            "content": "Same as No.168.",
+            "comment_id": "1122474",
+            "poster": "sinh",
+            "timestamp": "1720947360.0",
+            "upvote_count": "7"
+          },
+          {
+            "content": "Selected Answer: B\nsimple automation with least efforts, and cheap",
+            "comment_id": "1348253",
+            "poster": "peddyua",
+            "timestamp": "1738110120.0",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "halifax",
+            "timestamp": "1734471540.0",
+            "comment_id": "1328176",
+            "content": "Selected Answer: B\nYou can use 'gsutil' or 'gcloud storage' to upload to Cloud Storage \n'gcloud storage' command is more advanced, it has more automation\nwhile 'gcloud storage' offers enhanced performance and usability features, it does not completely replace 'gsutil'. Users should choose based on their specific needs and the complexity of their tasks."
+          },
+          {
+            "comment_id": "1164339",
+            "content": "Selected Answer: B\nB makes the most sense. Using the gcloud storage command to synchronize offers a straightforward way to mirror the on-premises data with Cloud Storage. Cron jobs are a well-established mechanism for scheduling recurring tasks, ensuring the synchronization process runs according to the hospital's needs. This approach is relatively easy to set up and maintain, especially for on-premises systems where installing additional software might be restricted.",
+            "upvote_count": "5",
+            "poster": "PiperMe",
+            "timestamp": "1725297060.0"
+          },
+          {
+            "content": "Selected Answer: B\nA. Pub/Sub topic with a Cloud Storage trigger:\n• Google Cloud Pub/Sub is a messaging service for exchanging event data among applications and services. However, creating a Cloud Storage trigger for a Pub/Sub topic isn't feasible as triggers usually work the other way around (Cloud Storage events triggering Pub/Sub messages).\n• This option would not provide a direct or automated way to upload images from on-premises storage to Cloud Storage.",
+            "comment_id": "1112070",
+            "timestamp": "1719931620.0",
+            "poster": "Cynthia2023",
+            "comments": [
+              {
+                "comments": [
+                  {
+                    "comments": [
+                      {
+                        "content": "I still go with B, because it's the closest answer.",
+                        "comment_id": "1112077",
+                        "timestamp": "1719931980.0",
+                        "poster": "Cynthia2023",
+                        "upvote_count": "4"
+                      }
+                    ],
+                    "upvote_count": "3",
+                    "timestamp": "1719931920.0",
+                    "poster": "Cynthia2023",
+                    "comment_id": "1112075",
+                    "content": "gcloud storage Command: there is no gcloud storage command in the Google Cloud SDK. The gcloud tool does not directly provide a functionality for synchronizing files to Google Cloud Storage.\n\nCorrect Tool - gsutil: The correct tool to use for synchronizing files with Google Cloud Storage is gsutil, specifically the gsutil rsync command. gsutil is indeed part of the Google Cloud SDK, but it's a separate tool from gcloud."
+                  }
+                ],
+                "upvote_count": "3",
+                "timestamp": "1719931620.0",
+                "poster": "Cynthia2023",
+                "comment_id": "1112072",
+                "content": ". Script using gcloud storage command and cron job:\n• This approach involves writing a script that synchronizes the on-premises storage with Cloud Storage using the gcloud storage command.\n• Scheduling this script as a cron job would automate the process, allowing for regular uploads of new images without manual intervention.\n• This is a straightforward approach and aligns well with the requirement of automated archival storage."
+              }
+            ],
+            "upvote_count": "3"
+          },
+          {
+            "timestamp": "1719762420.0",
+            "poster": "KelvinToo",
+            "comments": [
+              {
+                "comment_id": "1164336",
+                "content": "You can't use ChatGCP with Google questions! Gemini all the way ;)\n\nThat being said, B is the best solution. It provides a reliable, scheduled, and easy-to-manage solution that aligns perfectly with the hospital's need to automate archival storage of medical images in Cloud Storage. Introducing Pub/Sub and an additional application adds complexity. While Pub/Sub can be useful for event-driven architectures, it's overkill for this basic synchronization.",
+                "upvote_count": "1",
+                "comments": [
+                  {
+                    "comment_id": "1164337",
+                    "content": "ChatGPT... I've been writing GCP too many times today lol",
+                    "upvote_count": "1",
+                    "timestamp": "1725296880.0",
+                    "poster": "PiperMe"
+                  }
+                ],
+                "poster": "PiperMe",
+                "timestamp": "1725296880.0"
+              }
+            ],
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nPer ChatGPT, \nOption A is the most appropriate solution for the hospital's requirement as it provides an automated, scalable, and event-driven approach for uploading new medical images from the on-premises data room to Cloud Storage.",
+            "comment_id": "1110759"
+          },
+          {
+            "poster": "ogerber",
+            "timestamp": "1718012940.0",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nIts B, replicated question.",
+            "comment_id": "1092469"
+          },
+          {
+            "upvote_count": "4",
+            "timestamp": "1717661340.0",
+            "poster": "hylee",
+            "comment_id": "1089182",
+            "content": "Selected Answer: B\nHello, guys. the exact same question was Question. 91. \nand the answer was : \n- Create a script that uses the gsutil command line interface to synchronize the on-premises storage with Cloud Storage. Schedule the script as a cron job.\n\nSo I would vote for B"
+          },
+          {
+            "content": "The answer is C. The hint is \"The hospital wants an automated process to upload any new medical images to Cloud Storage\". By creating a Cloud Function connected to the topic, you can write a serverless function that automatically executes when a new message is published to the topic. The Cloud Function can then write the data to Cloud Storage, which is a durable and cost-effective storage service for archival purposes.",
+            "comment_id": "1072127",
+            "poster": "carlalap",
+            "timestamp": "1715825160.0",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Selected Answer: B\nThis question already appear before. But before the B option was with \"gsutil\" command, now is with the \"gcloud\" storage command. Despite this difference i believe the answer is still B cause this new command is more or less the same as the \"gsutil\". Look at these link:\nhttps://cloud.google.com/blog/products/storage-data-transfer/new-gcloud-storage-cli-for-your-data-transfers",
+            "comment_id": "1006671",
+            "poster": "joao_01",
+            "timestamp": "1710344040.0",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "comments": [
+              {
+                "comment_id": "982844",
+                "content": "I believe that you could use \"gcloud storage cp\" command as alternative to gsutil \n# https://cloud.google.com/sdk/gcloud/reference/storage/cp\n# https://cloud.google.com/blog/products/storage-data-transfer/new-gcloud-storage-cli-for-your-data-transfers",
+                "upvote_count": "1",
+                "poster": "markoniz",
+                "timestamp": "1708113960.0"
+              }
+            ],
+            "poster": "kavi444",
+            "timestamp": "1708002060.0",
+            "comment_id": "981561",
+            "content": "B is not correct , as it states using gcloud command. One must use gsutil instead.\nIMO, C is correct."
+          },
+          {
+            "content": "Selected Answer: B\nRepeated question",
+            "comment_id": "973823",
+            "poster": "3arle",
+            "timestamp": "1707229860.0",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "970160",
+            "content": "Selected Answer: B\nTHIS IS B",
+            "upvote_count": "4",
+            "poster": "happydays",
+            "timestamp": "1706884500.0"
+          },
+          {
+            "timestamp": "1706823060.0",
+            "poster": "gpais",
+            "upvote_count": "3",
+            "content": "Selected Answer: B\nWe are dealing with image files so google cloud storage seems more appropriate",
+            "comment_id": "969333"
+          }
+        ],
+        "isMC": true,
+        "unix_timestamp": 1690161060,
+        "timestamp": "2023-07-24 03:11:00",
+        "topic": "1",
+        "question_text": "You are working for a hospital that stores its medical images in an on-premises data room. The hospital wants to use Cloud Storage for archival storage of these images. The hospital wants an automated process to upload any new medical images to Cloud Storage. You need to design and implement a solution. What should you do?",
+        "answer_images": [],
+        "answers_community": [
+          "B (77%)",
+          "C (20%)",
+          "3%"
+        ],
+        "question_id": 131
+      },
+      {
+        "id": "WJnWWv6leUVvDWDAXxiB",
+        "discussion": [
+          {
+            "content": "Another duplicate question",
+            "comment_id": "1162015",
+            "poster": "shmoeee",
+            "timestamp": "1709156040.0",
+            "upvote_count": "6"
+          },
+          {
+            "timestamp": "1700754060.0",
+            "poster": "Rahaf99",
+            "upvote_count": "5",
+            "content": "Selected Answer: C\nCloud SQL is very similar to postgreSQL",
+            "comment_id": "1078539"
+          },
+          {
+            "timestamp": "1731178740.0",
+            "poster": "FormacionCloud314",
+            "upvote_count": "1",
+            "content": "as already answered in question 188, the answer is CLoud SQL.",
+            "comment_id": "1309174"
+          },
+          {
+            "content": "Cloud SQL (supports PostgreSQL), so it should require minimal code changes.\nAnswer:\nC. Cloud SQL",
+            "comment_id": "1065285",
+            "poster": "carlalap",
+            "timestamp": "1699408800.0",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "1009029",
+            "content": "So what about this another question?\n\nYour company has an internal application for managing transactional orders. The application is used exclusively by employees in a single physical location. The application requires strong consistency, fast queries, and ACID guarantees for multi-table transactional updates. The first version of the application is implemented in PostgreSQL, and you want to deploy it to the cloud with minimal code changes. Which database is most appropriate for this application?\nA. BigQuery\nB. Cloud SQL\nC. Cloud Spanner\nD. Cloud Datastore\n\nIt should be Cloud Spanner or Cloud SQL ?",
+            "comments": [
+              {
+                "timestamp": "1695373800.0",
+                "poster": "joao_01",
+                "upvote_count": "4",
+                "content": "Cloud SQL",
+                "comment_id": "1013898"
+              }
+            ],
+            "upvote_count": "2",
+            "timestamp": "1694854080.0",
+            "poster": "xhilmi"
+          },
+          {
+            "comments": [
+              {
+                "comment_id": "1017915",
+                "content": "You missed the main \"postgres\" part but yeah",
+                "upvote_count": "1",
+                "timestamp": "1695741720.0",
+                "poster": "rahulrauki"
+              }
+            ],
+            "upvote_count": "2",
+            "timestamp": "1691331060.0",
+            "poster": "3arle",
+            "comment_id": "973906",
+            "content": "Selected Answer: C\nACID and strong consistency are in C or D, but Firestore is for documents and in question we have \"multi-table updates\" so there left C"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "pritampanda1988",
+            "timestamp": "1690979820.0",
+            "comment_id": "970163",
+            "content": "Selected Answer: C\nCloud SQL is the most appropriate choice for deploying the application with the required characteristics while minimizing code changes and maintaining strong consistency, fast queries, and ACID guarantees for multi-table transactional updates."
+          }
+        ],
+        "isMC": true,
+        "url": "https://www.examtopics.com/discussions/google/view/117116-exam-associate-cloud-engineer-topic-1-question-217/",
+        "answer_description": "",
+        "exam_id": 1,
+        "answer": "C",
+        "question_images": [],
+        "answer_ET": "C",
+        "choices": {
+          "B": "BigQuery",
+          "D": "Firestore",
+          "C": "Cloud SQL",
+          "A": "Bigtable"
+        },
+        "answer_images": [],
+        "question_id": 132,
+        "answers_community": [
+          "C (100%)"
+        ],
+        "timestamp": "2023-08-02 14:37:00",
+        "topic": "1",
+        "question_text": "Your company has an internal application for managing transactional orders. The application is used exclusively by employees in a single physical location. The application requires strong consistency, fast queries, and ACID guarantees for multi-table transactional updates. The first version of the application is implemented in PostgreSQL, and you want to deploy it to the cloud with minimal code changes. Which database is most appropriate for this application?",
+        "unix_timestamp": 1690979820
+      },
+      {
+        "id": "a5T5Z8O28cQIWRS9nyGk",
+        "unix_timestamp": 1690161180,
+        "topic": "1",
+        "question_text": "Your company runs one batch process in an on-premises server that takes around 30 hours to complete. The task runs monthly, can be performed offline, and must be restarted if interrupted. You want to migrate this workload to the cloud while minimizing cost. What should you do?",
+        "timestamp": "2023-07-24 03:13:00",
+        "answers_community": [
+          "B (60%)",
+          "D (24%)",
+          "A (17%)"
+        ],
+        "question_id": 133,
+        "answer_images": [],
+        "choices": {
+          "C": "Migrate the workload to a Google Kubernetes Engine cluster with Spot nodes.",
+          "A": "Create an Instance Template with Spot VMs On. Create a Managed Instance Group from the template and adjust Target CPU Utilization. Migrate the workload.",
+          "B": "Migrate the workload to a Compute Engine VM. Start and stop the instance as needed.",
+          "D": "Migrate the workload to a Compute Engine Spot VM."
+        },
+        "answer_ET": "B",
+        "question_images": [],
+        "answer": "B",
+        "exam_id": 1,
+        "answer_description": "",
+        "url": "https://www.examtopics.com/discussions/google/view/116249-exam-associate-cloud-engineer-topic-1-question-218/",
+        "isMC": true,
+        "discussion": [
+          {
+            "comment_id": "961014",
+            "content": "Selected Answer: B\nB. Migrating the workload to a Compute Engine VM and starting and stopping the instance as needed allows you to control when the task runs. This approach provides flexibility in terms of when to initiate the batch process, and it can be easily scheduled to run monthly. By stopping the instance when the task is not running, you can save on compute costs.",
+            "upvote_count": "11",
+            "timestamp": "1690161180.0",
+            "poster": "shreykul"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "longph8",
+            "timestamp": "1742716080.0",
+            "comment_id": "1402159",
+            "content": "Selected Answer: D\nSpot VMs (Option D) provide the lowest cost and fit the batch process's needs perfectly.\nRegular VMs (Option B) are flexible but cost significantly more without adding value for this use case."
+          },
+          {
+            "content": "Selected Answer: D\nkey work 'performed offline' and runs '30 hours' nobody will be sitting and watching this for 30 hours, during night.",
+            "comment_id": "1348261",
+            "poster": "peddyua",
+            "timestamp": "1738111200.0",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1734232980.0",
+            "poster": "wota",
+            "comment_id": "1326678",
+            "content": "Gemini recommands \"Spot VMs\", So Answer is D"
+          },
+          {
+            "timestamp": "1727270640.0",
+            "poster": "Enamfrancis",
+            "upvote_count": "2",
+            "content": "Selected Answer: D\nD is correct",
+            "comment_id": "1289012"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "Timfdklfajlksdjlakf",
+            "timestamp": "1724669040.0",
+            "comment_id": "1272632",
+            "content": "Selected Answer: B\nB. is correct. shreykul provided you the correct answer, take it or leave it."
+          },
+          {
+            "upvote_count": "2",
+            "poster": "BuenaCloudDE",
+            "timestamp": "1721241840.0",
+            "comment_id": "1249911",
+            "content": "Selected Answer: A\nIt seems to me that answer is A.\nScale to zero - After completed batch processes, minimize cost.\nSpot VM - minimize cost.\nfailure resistant - do not need restart instance.\nYou already have a template - delete and deploy your Compute instances once a month easily and fast. \n\nCan you explain me unless I understand some thing."
+          },
+          {
+            "timestamp": "1713275400.0",
+            "poster": "noopy",
+            "comments": [
+              {
+                "comment_id": "1214267",
+                "content": "\"runs one batch process\"\n\nSo, why would you like a instange group? it is only one batch process. And if it is interrupted, it has to be restarted...for me it is B.",
+                "comments": [],
+                "upvote_count": "2",
+                "timestamp": "1716199020.0",
+                "poster": "ccpmad"
+              }
+            ],
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nA is the most robust and cost-effective for your scenario. This setup leverages the cost savings of Spot VMs while also providing the ability to handle interruptions through a Managed Instance Group, ensuring the process is completed even if individual instances are preempted. Additionally, the automatic scaling based on CPU utilization helps manage resources efficiently, further reducing costs.\n\nThus, A not only minimizes costs by using Spot VMs but also enhances reliability and scalability through a Managed Instance Group, making it the most suitable choice for migrating your batch process to the cloud.",
+            "comment_id": "1196623"
+          },
+          {
+            "poster": "omunoz",
+            "timestamp": "1713056940.0",
+            "upvote_count": "1",
+            "comments": [
+              {
+                "content": "But will this 30hour job have to restart every time spot VM is replaced since they can preempt with 30 sec notice.",
+                "comment_id": "1294593",
+                "timestamp": "1728368100.0",
+                "poster": "yomi95",
+                "upvote_count": "1"
+              }
+            ],
+            "content": "I don´t like this kind of questions... but I think is A..\nAn Instance Template with Spot VMs (not preemptible)...",
+            "comment_id": "1195185"
+          },
+          {
+            "content": "Selected Answer: B\nSame as 136",
+            "comment_id": "1169241",
+            "poster": "pumajd",
+            "timestamp": "1709954700.0",
+            "upvote_count": "2",
+            "comments": [
+              {
+                "comment_id": "1243435",
+                "content": "no, this question has different answer choices with the inclusion of spot vms",
+                "comments": [
+                  {
+                    "comments": [
+                      {
+                        "timestamp": "1743363960.0",
+                        "poster": "85c887f",
+                        "upvote_count": "1",
+                        "content": "In 136 we had preemptible VMs, that are limited to 24 h, and this is not a case with a Spot VMS. So answers would not be the same.",
+                        "comment_id": "1413815"
+                      }
+                    ],
+                    "upvote_count": "1",
+                    "timestamp": "1742629500.0",
+                    "poster": "Phat",
+                    "comment_id": "1401796",
+                    "content": "Google renamed it to spot to align with industry terminilogy."
+                  }
+                ],
+                "upvote_count": "3",
+                "timestamp": "1720281900.0",
+                "poster": "aviiciii"
+              }
+            ]
+          },
+          {
+            "upvote_count": "3",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "timestamp": "1711698420.0",
+                "poster": "rkurupt",
+                "comment_id": "1185283",
+                "content": "wonderfully said."
+              }
+            ],
+            "poster": "PiperMe",
+            "timestamp": "1709414460.0",
+            "comment_id": "1164371",
+            "content": "Selected Answer: B\nI don't believe Spot VMs are the best solution here since they can be preempted by Google at any time. Option B prioritizes predictable execution and cost optimization for this scheduled batch process. It balances cost-savings with the need for guaranteed completion, aligning well with the provided scenario."
+          },
+          {
+            "content": "Selected Answer: D\nSpot VM best practices",
+            "comment_id": "1152764",
+            "timestamp": "1708195500.0",
+            "poster": "2167f48",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1708195440.0",
+            "poster": "2167f48",
+            "upvote_count": "1",
+            "content": "Spot VM best practices",
+            "comment_id": "1152762"
+          },
+          {
+            "content": "Selected Answer: D\nSpot VM best practices",
+            "comment_id": "1122294",
+            "poster": "sinh",
+            "timestamp": "1705212900.0",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1704214980.0",
+            "poster": "Cynthia2023",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "poster": "ccpmad",
+                "timestamp": "1716199140.0",
+                "comment_id": "1214268",
+                "content": "ok, but the questions says that the process can NOT be interruputed, if does, you must restarted from the begining..."
+              }
+            ],
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nAn Instance Template with Spot VMs in a Managed Instance Group (MIG) has no 24-hour limitation, can restart via the MIG if interrupted, and offers low costs, making it a perfect match.",
+            "comment_id": "1112086"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "KelvinToo",
+            "timestamp": "1704044880.0",
+            "comment_id": "1110761",
+            "content": "Selected Answer: A\nPer ChatGPT,\nOption A is the most appropriate solution as it leverages the cost benefits of Spot VMs, provides scalability through Managed Instance Groups, and aligns with the characteristics of the workload, resulting in minimized cost for running the batch process in the cloud."
+          },
+          {
+            "timestamp": "1702756440.0",
+            "poster": "karthik0328",
+            "comments": [
+              {
+                "poster": "blackBeard33",
+                "timestamp": "1708190700.0",
+                "upvote_count": "3",
+                "content": "Read the link you shared, it says: \"Spot VMs are virtual machine (VM) instances with the spot provisioning model. Spot VMs are available at a 60-91% discount compared to the price of standard VMs. However, Compute Engine might reclaim the resources by preempting Spot VMs at any time. Spot VMs are recommended only for fault-tolerant applications that can withstand VM preemption.\"\n\nThe last part literally says that Spot VMs are recommended for fault-tolerant appliactions, by the questions, this application is not fault tolerant at all mate.",
+                "comment_id": "1152721"
+              }
+            ],
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nhttps://cloud.google.com/compute/docs/instances/create-use-spot#best-practices\n\nSpot VM best practices create an instance template and Spot VM does not have a minimum or maximum runtime to there is no 24 hour limit as suggested by some.",
+            "comment_id": "1098470"
+          },
+          {
+            "content": "Selected Answer: D\nD\n\nhttps://cloud.google.com/compute/docs/instances/spot#limitations\nSpot VMs are unlike Preemptible VMs (https://cloud.google.com/compute/docs/instances/preemptible#limitations) , which do not stop after 24 hours. And we can re-start the batch job in case if it gets stopped in between as per the question. So D is the best cost optimal solution.",
+            "comment_id": "1078608",
+            "timestamp": "1700761680.0",
+            "poster": "thewalker",
+            "upvote_count": "3"
+          },
+          {
+            "poster": "carlalap",
+            "timestamp": "1699581000.0",
+            "upvote_count": "3",
+            "comments": [
+              {
+                "content": "Spot VM runs until it is stopped (by google), Unlike preemptible, which has a lifetime 24 hr",
+                "comment_id": "1085181",
+                "timestamp": "1701431700.0",
+                "poster": "lukkat",
+                "upvote_count": "3"
+              }
+            ],
+            "content": "Answer B. Spot VMs are not suitable for batch processes that take an extended period of time to complete, such as a 30-hour batch process. Spot VMs typically have a maximum runtime of 24 hours.",
+            "comment_id": "1066875"
+          },
+          {
+            "comment_id": "1065171",
+            "content": "Selected Answer: B\nI had this question in my exam. There was Spot VM option available, but I still picked manual starting/stopping as job is not fault tolerant.",
+            "upvote_count": "4",
+            "timestamp": "1699390860.0",
+            "poster": "VijKall"
+          },
+          {
+            "content": "another repeated question.",
+            "comment_id": "1041843",
+            "timestamp": "1697122080.0",
+            "poster": "Ell89",
+            "upvote_count": "4"
+          },
+          {
+            "content": "Selected Answer: B\nMust be B. Stop instances are cost-effective yes and are for batch jobs. HOWEVER, after 24h teh instances will be change and, thus, the job will restart again and again after 24h. The only option that dont use Stop instances are the B. So, my answer is B.",
+            "comment_id": "1006688",
+            "timestamp": "1694613120.0",
+            "poster": "joao_01",
+            "comments": [
+              {
+                "comment_id": "1017930",
+                "content": "Only preemptive VMs have that 24h time limit, the newer version Spot VMs don't have the time limit. But answer is still B because, they are not fault tolerant",
+                "upvote_count": "3",
+                "timestamp": "1695742620.0",
+                "poster": "rahulrauki"
+              }
+            ],
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "971145",
+            "content": "Selected Answer: B\nB is answer",
+            "upvote_count": "1",
+            "timestamp": "1691069580.0",
+            "poster": "happydays"
+          },
+          {
+            "upvote_count": "2",
+            "comments": [
+              {
+                "content": "Spot VMs are highly affordable compute instances suitable for batch jobs and fault-tolerant workloads.\nIn the case from question jobs need to be restarted and last 30 hours, so it's not fault-tolerant.",
+                "comment_id": "999239",
+                "timestamp": "1693900740.0",
+                "poster": "Gregwaw",
+                "upvote_count": "1"
+              }
+            ],
+            "poster": "fdelacortina",
+            "timestamp": "1691041560.0",
+            "comment_id": "970774",
+            "content": "Why don't to use Spot? Is the most cost-effective option here due they said \"minimizing the cost\""
+          },
+          {
+            "content": "Selected Answer: B\nB is correct",
+            "comment_id": "966791",
+            "timestamp": "1690683780.0",
+            "poster": "ChungLe",
+            "upvote_count": "1"
+          }
+        ]
+      },
+      {
+        "id": "r5kdjzVkuFGHbvah4fSL",
+        "answer_ET": "B",
+        "choices": {
+          "C": "Migrate from MySQL to Cloud Spanner, from Kafka to Memorystore, and from Cloud SQL for PostgreSQL to Cloud SQL.",
+          "A": "Migrate from MySQL to Cloud SQL, from Kafka to Pub/Sub, and from Cloud SQL for PostgreSQL to BigQuery.",
+          "B": "Migrate from MySQL to Cloud Spanner, from Kafka to Pub/Sub, and from Cloud SQL for PostgreSQL to BigQuery.",
+          "D": "Migrate from MySQL to Cloud SQL, from Kafka to Memorystore, and from Cloud SQL for PostgreSQL to Cloud SQL."
+        },
+        "answer": "B",
+        "question_images": [],
+        "answer_description": "",
+        "exam_id": 1,
+        "url": "https://www.examtopics.com/discussions/google/view/116899-exam-associate-cloud-engineer-topic-1-question-219/",
+        "isMC": true,
+        "discussion": [
+          {
+            "timestamp": "1714677900.0",
+            "poster": "VijKall",
+            "upvote_count": "14",
+            "content": "Selected Answer: B\nNeeds Global scalability ---- Spanner is in, CloudSQL is out.\nKafka --> Pub/Sub & not memory store.\nPostgres --> BigQuery as it needs scalability and for analytics.",
+            "comment_id": "1060923"
+          },
+          {
+            "content": "B is correct, even M$ copilot chose it :D",
+            "comment_id": "1220669",
+            "poster": "kacper07",
+            "timestamp": "1732857120.0",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Selected Answer: B\nB is the correct answer.",
+            "comment_id": "1012216",
+            "timestamp": "1710938400.0",
+            "poster": "ExamsFR",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "1006716",
+            "content": "Selected Answer: B\nIts B, makes sense",
+            "upvote_count": "2",
+            "poster": "joao_01",
+            "timestamp": "1710347760.0"
+          },
+          {
+            "timestamp": "1709991660.0",
+            "poster": "Captain1212",
+            "upvote_count": "3",
+            "content": "B is the correrct answer as question demands global scalibity for it cloud spanner , for PostgreSQL to BIG query",
+            "comment_id": "1003146"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1709698080.0",
+            "poster": "scanner2",
+            "comment_id": "1000091",
+            "content": "Selected Answer: B\nFor event streaming -> Cloud Pub/Sub is a good choice.\nhttps://cloud.google.com/pubsub/docs/overview\n\nDatabase for analytics and reporting -> BigQuery is a good choice.\nhttps://cloud.google.com/bigquery/docs/introduction\n\nFor MySQL, we have two options Cloud SQL or Cloud Spanner. Cloud SQL has MySQL flavored database, while Cloud Spanner provide Google Standard SQL (aka GoogleSQL) which supports standard SQL queries. In addition, the question is asking about \"global scalability and require minimal operational and infrastructure management\", where Cloud Spanner wins a score.\nHence, B is the correct answer.\nhttps://cloud.google.com/spanner\nhttps://cloud.google.com/spanner/docs/create-query-database-console#create-instance\nhttps://cloud.google.com/spanner/docs/create-query-database-console#create-database"
+          },
+          {
+            "content": "Selected Answer: B\nagree B",
+            "comment_id": "973912",
+            "timestamp": "1707236160.0",
+            "poster": "3arle",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1706804460.0",
+            "poster": "Speridian",
+            "upvote_count": "1",
+            "content": "B should be the answer. Cloud Spanner - Global support.",
+            "comment_id": "969137"
+          },
+          {
+            "comment_id": "968105",
+            "content": "B should be the answer as cloud spanner provides scalability",
+            "upvote_count": "4",
+            "poster": "ankitb4u",
+            "timestamp": "1706711820.0"
+          }
+        ],
+        "unix_timestamp": 1690807020,
+        "timestamp": "2023-07-31 14:37:00",
+        "topic": "1",
+        "question_text": "You are planning to migrate the following on-premises data management solutions to Google Cloud:\n\n• One MySQL cluster for your main database\n• Apache Kafka for your event streaming platform\n• One Cloud SQL for PostgreSQL database for your analytical and reporting needs\n\nYou want to implement Google-recommended solutions for the migration. You need to ensure that the new solutions provide global scalability and require minimal operational and infrastructure management. What should you do?",
+        "answer_images": [],
+        "answers_community": [
+          "B (100%)"
+        ],
+        "question_id": 134
+      },
+      {
+        "id": "H3gO1cdVHwHaIrAhb234",
+        "question_images": [],
+        "answer": "D",
+        "choices": {
+          "C": "Execute the Deployment Manager template against a separate project with the same configuration, and monitor for failures.",
+          "A": "Use granular logging statements within a Deployment Manager template authored in Python.",
+          "B": "Monitor activity of the Deployment Manager execution on the Stackdriver Logging page of the GCP Console.",
+          "D": "Execute the Deployment Manager template using the ג€\"-preview option in the same project, and observe the state of interdependent resources."
+        },
+        "answer_ET": "D",
+        "url": "https://www.examtopics.com/discussions/google/view/19550-exam-associate-cloud-engineer-topic-1-question-22-discussion/",
+        "discussion": [
+          {
+            "poster": "YashBindlish",
+            "timestamp": "1620099900.0",
+            "upvote_count": "47",
+            "content": "Correct answer is D as Deployment Manager provides the preview feature to check on what resources would be created",
+            "comment_id": "83385"
+          },
+          {
+            "content": "Selected Answer: D\nAnswer D is the most appropriate choice for getting rapid feedback on changes to a Deployment Manager template.\n\nThe preview command in Deployment Manager creates a preview deployment of the resources defined in the configuration, without actually creating or modifying any resources. This allows you to quickly test and validate changes to the template before committing them to the project. During the preview, you can observe the state of interdependent resources and ensure that their dependencies are properly met. This provides rapid feedback on your changes, without actually creating any resources or incurring any costs.",
+            "comment_id": "813685",
+            "timestamp": "1708312500.0",
+            "poster": "Buruguduystunstugudunstuy",
+            "upvote_count": "14"
+          },
+          {
+            "content": "Selected Answer: D\nOption D. Rapid feedback is the keywords",
+            "comment_id": "1582161",
+            "timestamp": "1751383620.0",
+            "poster": "Shybi",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1733213580.0",
+            "poster": "tmpcs",
+            "comment_id": "1086682",
+            "content": "D is right based on this part of doc: https://cloud.google.com/deployment-manager/docs/deployments/updating-deployments#optional_preview_an_updated_configuration"
+          },
+          {
+            "content": "The correct answer is D.",
+            "comment_id": "1063334",
+            "poster": "BAofBK",
+            "timestamp": "1730844780.0",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1727445600.0",
+            "poster": "YourCloudGuru",
+            "upvote_count": "2",
+            "content": "Selected Answer: D\nThe correct option is D\n\nThe `--preview` option will preview the changes that will be made to the deployment without actually making them. This allows you to see how the changes will affect the deployment and to identify any potential problems.\n\nThe other options are not as good:\n\n* Option A is not as good, because it requires you to add logging statements to your Deployment Manager template. This can be time-consuming and error-prone.\n* Option B is not as good, because it requires you to monitor the Stackdriver Logging page of the GCP Console. This can be difficult to do, especially for complex deployments.\n* Option C is not as good, because it requires you to create a separate project with the same configuration. This can be time-consuming and expensive.",
+            "comment_id": "1018859"
+          },
+          {
+            "content": "D is the right answer aas deployment manager provides the preview option to check the templates",
+            "comment_id": "996200",
+            "poster": "Captain1212",
+            "timestamp": "1725205740.0",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1721473020.0",
+            "poster": "ExamsFR",
+            "comment_id": "957417",
+            "content": "Selected Answer: D\nD is right"
+          },
+          {
+            "comment_id": "956101",
+            "content": "D is correct. Execute the Deployment Manager template using the ג€\"-preview option in the same project, and observe the state of interdependent resources.",
+            "upvote_count": "1",
+            "timestamp": "1721354460.0",
+            "poster": "Neha_Pallavi"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "Partha117",
+            "timestamp": "1711110420.0",
+            "comment_id": "847043",
+            "content": "Selected Answer: D\nD as it gives preview option to check"
+          },
+          {
+            "timestamp": "1701344640.0",
+            "poster": "ChristN",
+            "upvote_count": "3",
+            "content": "Selected Answer: D\nFrom: https://cloud.google.com/deployment-manager/docs/deployments/updating-deployments#optional_preview_an_updated_configuration\n\nPreview an updated configuration\nYou can preview the update you want to make before committing any changes, with the Google Cloud CLI or the API. The Deployment Manager service previews the configuration by expanding the full configuration and creating \"shell\" resources.\n\nDeployment Manager does not instantiate any actual resources when you preview a configuration, giving you the opportunity to see the deployment before committing to it.\n\ngcloud\nAPI\nWith the Google Cloud CLI, make an update request with the --preview parameter:\n\n\ngcloud deployment-manager deployments update example-deployment \\\n --config configuration-file.yaml \\\n --preview",
+            "comment_id": "731417"
+          },
+          {
+            "content": "Selected Answer: D\ndeployment Manager provides the preview feature",
+            "comment_id": "711950",
+            "timestamp": "1699209120.0",
+            "poster": "Kopy",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1698052560.0",
+            "poster": "leogor",
+            "upvote_count": "1",
+            "content": "D Preview mode",
+            "comment_id": "702034"
+          },
+          {
+            "comment_id": "625964",
+            "content": "Answer is D",
+            "upvote_count": "1",
+            "timestamp": "1688276580.0",
+            "poster": "RanjithK"
+          },
+          {
+            "content": "D is right.. Preview mode is best to verification",
+            "comment_id": "620620",
+            "poster": "AzureDP900",
+            "timestamp": "1687466460.0",
+            "upvote_count": "2"
+          },
+          {
+            "content": "Selected Answer: D\nD FOR SURE",
+            "comment_id": "618393",
+            "poster": "jagopi9381",
+            "timestamp": "1687113420.0",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Go for D",
+            "comment_id": "605679",
+            "poster": "haroldbenites",
+            "timestamp": "1684780260.0",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1676120520.0",
+            "poster": "tigerbaer",
+            "comment_id": "545316",
+            "content": "Selected Answer: D\nPreview feature is available"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "vishnukumartr",
+            "timestamp": "1668838320.0",
+            "comment_id": "481386",
+            "content": "D. Execute the Deployment Manager template using the ג€\"-preview option in the same project, and observe the state of interdependent resources."
+          },
+          {
+            "content": "D is correct",
+            "comment_id": "481143",
+            "poster": "Jaira1256",
+            "timestamp": "1668809040.0",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "beginnercloud",
+            "timestamp": "1662017520.0",
+            "upvote_count": "1",
+            "content": "D is correct",
+            "comment_id": "436933"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "blan_ak",
+            "timestamp": "1660309440.0",
+            "comment_id": "423634",
+            "content": "D is correct."
+          },
+          {
+            "content": "yes D is the correct answer",
+            "comment_id": "378710",
+            "timestamp": "1654835040.0",
+            "poster": "vmart",
+            "upvote_count": "2"
+          },
+          {
+            "content": "D correct option",
+            "comment_id": "354317",
+            "poster": "mcaromit",
+            "timestamp": "1652245020.0",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1646494980.0",
+            "poster": "EABDAJA",
+            "upvote_count": "1",
+            "content": "D is correct",
+            "comment_id": "304255"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "GCP_Student1",
+            "timestamp": "1645193880.0",
+            "comment_id": "293436",
+            "content": "D. Execute the Deployment Manager template using the \"\"-preview option in the same project, and observe the state of interdependent resources."
+          },
+          {
+            "timestamp": "1643425200.0",
+            "poster": "DucSiu",
+            "upvote_count": "1",
+            "content": "ANSWER IS D",
+            "comment_id": "278971"
+          },
+          {
+            "upvote_count": "3",
+            "poster": "INASR",
+            "timestamp": "1643158500.0",
+            "comment_id": "276458",
+            "content": "D \n(Optional) Preview an updated configuration\nYou can preview the update you want to make before committing any changes, with the gcloud command-line tool or the API. The Deployment Manager service previews the configuration by expanding the full configuration and creating \"shell\" resources."
+          },
+          {
+            "comment_id": "271075",
+            "content": "D - Execute the Deployment Manager template using the \"\"-preview option in the same project, and observe the state of interdependent resources.",
+            "upvote_count": "2",
+            "timestamp": "1642585740.0",
+            "poster": "victory108"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1636816260.0",
+            "poster": "swatititame",
+            "comment_id": "218571",
+            "content": "• D. Execute the Deployment Manager template using the \"\"-preview option in the same project, and observe the state of interdependent resources."
+          },
+          {
+            "poster": "glam",
+            "timestamp": "1633598460.0",
+            "upvote_count": "3",
+            "content": "D. Execute the Deployment Manager template using the \"\"-preview option in the same project, and observe the state of interdependent resources.",
+            "comment_id": "195058"
+          },
+          {
+            "poster": "prasanu",
+            "timestamp": "1633520220.0",
+            "upvote_count": "1",
+            "content": "ANSWER IS D",
+            "comment_id": "194270"
+          },
+          {
+            "comment_id": "193800",
+            "content": "D. \nhttps://cloud.google.com/deployment-manager/docs/deployments/updating-deployments#optional_preview_an_updated_configuration",
+            "upvote_count": "1",
+            "timestamp": "1633472580.0",
+            "poster": "JJ_ME"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "SSPC",
+            "timestamp": "1629881220.0",
+            "comment_id": "165838",
+            "content": "D is correct"
+          },
+          {
+            "poster": "professor",
+            "timestamp": "1624652700.0",
+            "upvote_count": "1",
+            "content": "https://cloud.google.com/deployment-manager/docs/configuration/preview-configuration-file",
+            "comment_id": "119819"
+          },
+          {
+            "poster": "professor",
+            "timestamp": "1624652040.0",
+            "upvote_count": "2",
+            "content": "Ans is D",
+            "comment_id": "119813"
+          }
+        ],
+        "isMC": true,
+        "exam_id": 1,
+        "answer_description": "",
+        "unix_timestamp": 1588563900,
+        "answers_community": [
+          "D (100%)"
+        ],
+        "question_id": 135,
+        "answer_images": [],
+        "topic": "1",
+        "question_text": "You significantly changed a complex Deployment Manager template and want to confirm that the dependencies of all defined resources are properly met before committing it to the project. You want the most rapid feedback on your changes. What should you do?",
+        "timestamp": "2020-05-04 05:45:00"
+      }
+    ],
+    "exam": {
+      "name": "Associate Cloud Engineer",
+      "provider": "Google",
+      "id": 1,
+      "lastUpdated": "05 Aug 2025",
+      "numberOfQuestions": 302,
+      "isImplemented": true,
+      "isBeta": false,
+      "isMCOnly": true
+    },
+    "currentPage": 27
+  },
+  "__N_SSP": true
+}

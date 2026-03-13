@@ -1,0 +1,1472 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "yDqzuWKtKpXpMBbTDoSt",
+        "question_text": "Your application stores files on Cloud Storage by using the Standard Storage class. The application only requires access to files created in the last 30 days. You want to automatically save costs on files that are no longer accessed by the application. What should you do?",
+        "topic": "1",
+        "timestamp": "2023-12-30 06:52:00",
+        "question_id": 166,
+        "answers_community": [
+          "A (63%)",
+          "B (38%)"
+        ],
+        "answer_images": [],
+        "unix_timestamp": 1703915520,
+        "exam_id": 1,
+        "answer_description": "",
+        "discussion": [
+          {
+            "comment_id": "1410217",
+            "content": "Selected Answer: A\nIt seems we need to select ones with cheapest cost instead of deleting them.",
+            "upvote_count": "1",
+            "timestamp": "1742951400.0",
+            "poster": "Phat"
+          },
+          {
+            "timestamp": "1736593620.0",
+            "poster": "kapara",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nThe question is badly worded - because they didn't tell us what they intend to do with the files afterwards. \nI choose A anyway, because with lifecycle management you can delete files after 30 days, and using other services in this situation is really unnecessary..",
+            "comment_id": "1339126"
+          },
+          {
+            "content": "Selected Answer: B\nIt is cheaper to delete the files as there is no requirement to keep them.",
+            "comment_id": "1292789",
+            "timestamp": "1727959680.0",
+            "poster": "denno22",
+            "upvote_count": "2"
+          },
+          {
+            "poster": "louisaok",
+            "timestamp": "1727763000.0",
+            "upvote_count": "3",
+            "content": "Selected Answer: A\nThis is the same logic as Microsoft:\nwhen you have 2 options: one needs to pay and the other is free, choose the one with fee.\nThat is the right answer.",
+            "comment_id": "1291822"
+          },
+          {
+            "timestamp": "1726187580.0",
+            "poster": "master9",
+            "upvote_count": "3",
+            "content": "Selected Answer: A\nCloud Storage lifecycle management, you can automatically transition objects between storage classes based on certain conditions, such as age. Since your application only requires access to files created in the last 30 days, you can set a lifecycle rule to move files that are older than 30 days to Archive Storage, which offers the lowest storage costs but is designed for infrequent access.",
+            "comment_id": "1282904"
+          },
+          {
+            "timestamp": "1725517620.0",
+            "poster": "klayhung",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nThis option utilizes Cloud Storage's built-in object lifecycle management feature, which can automatically transition files older than 30 days to Archive Storage, thereby saving storage costs without requiring manual management. In comparison, option B is feasible but more complex and does not align with best practices.",
+            "comment_id": "1278730"
+          },
+          {
+            "timestamp": "1724379060.0",
+            "poster": "caminosdk",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nB is correct",
+            "comment_id": "1271011"
+          },
+          {
+            "content": "A\nA is Correct because it suggests changing the storage class to Archive Storage for objects with an age of over 30 days through a lifecycle rule on the storage bucket. This is a cost-effective solution because Google Cloud Storage offers different storage classes with varying costs. The \"Archive Storage\" class is designed for infrequently accessed data and comes at a lower cost compared to the standard storage class. Using a lifecycle rule to transition objects older than 30 days to the Archive Storage class helps save costs by utilizing a more cost-efficient storage class for older data.",
+            "comment_id": "1267904",
+            "poster": "rajeevpt",
+            "timestamp": "1723945500.0",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Selected Answer: A\nAnother classic annoyingly vague question, but I would have to go with A because 'normally' you would keep files for longer than 30 days. If it is ok to delete, then B",
+            "comment_id": "1253729",
+            "timestamp": "1721746260.0",
+            "poster": "flummoxed_individual",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1721328240.0",
+            "poster": "unprogram",
+            "upvote_count": "4",
+            "content": "I would say A even though it doesn't mention that the files are still needed. As keeping archived version/ backups is best practise in IT generally. If the question explicitly mentioned that backups were taken using some other method or that old versions were no longer required then B would be the correct answer.",
+            "comment_id": "1250625"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "BuenaCloudDE",
+            "timestamp": "1721326380.0",
+            "comment_id": "1250617",
+            "content": "Selected Answer: B\nAt question not to talk about any analytics or critical data for audit and so on. You need only save cost, so B is answer."
+          },
+          {
+            "comment_id": "1250615",
+            "content": "Ridiculous question.",
+            "upvote_count": "2",
+            "poster": "BuenaCloudDE",
+            "timestamp": "1721326080.0"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "BuenaCloudDE",
+            "timestamp": "1721253960.0",
+            "comment_id": "1250010",
+            "content": "Selected Answer: B\nB- Deleting the files means you no longer have to pay for storing them"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1712323680.0",
+            "poster": "Alscoran",
+            "comment_id": "1189939",
+            "content": "Selected Answer: B\nThere is no requirement listed to keep the files. Deletion is the best option."
+          },
+          {
+            "content": "Selected Answer: B\nB or D are correct in my opinion as A does not delete unused files (archive storage is not as cheap as deleting). C only sets a retention policy (https://cloud.google.com/storage/docs/bucket-lock) which means you can only delete files over 30 days but it does not enable automatic deletion of old files. Object Versioning preserves deleted objects as versioned, noncurrent objects that remain accessible in your bucket until explicitly removed (https://cloud.google.com/storage/docs/object-versioning).",
+            "comment_id": "1183199",
+            "timestamp": "1711448340.0",
+            "poster": "ezzap90",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "TanTran04",
+            "timestamp": "1711165800.0",
+            "comment_id": "1180519",
+            "content": "Selected Answer: A\nBest choice is A"
+          },
+          {
+            "comments": [
+              {
+                "timestamp": "1716127140.0",
+                "poster": "ccpmad",
+                "upvote_count": "3",
+                "content": "A is not cost-effective solution, so no longer accessed files persist instead of eliminate them",
+                "comment_id": "1213825"
+              }
+            ],
+            "upvote_count": "1",
+            "timestamp": "1710927300.0",
+            "poster": "mshamia",
+            "comment_id": "1178102",
+            "content": "Selected Answer: A\nYour application stores files on Cloud Storage by using the Standard Storage class. The application only requires access to files created in the last 30 days. You want to automatically save costs on files that are no longer accessed by the application. What should you do?\n\nA. Create an object lifecycle on the storage bucket to change the storage class to Archive Storage for objects with an age over 30 days.\nB. Create a cron job in Cloud Scheduler to call a Cloud Functions instance every day to delete files older than 30 days.\nC. Create a retention policy on the storage bucket of 30 days, and lock the bucket by using a retention policy lock.\nD. Enable object versioning on the storage bucket and add lifecycle rules to expire non-current versions after 30 days.\n\nA provides a simple, automated, and cost-effective solution for your scenario."
+          },
+          {
+            "poster": "sinh",
+            "timestamp": "1705313400.0",
+            "upvote_count": "4",
+            "comments": [
+              {
+                "comments": [
+                  {
+                    "poster": "kuracpalac",
+                    "timestamp": "1709539860.0",
+                    "upvote_count": "2",
+                    "content": "I don't know the answer TBH, but the Q doesn't say anything about retaining files. It does ask to lower cost as much as possible, so deleting them would be cheaper, right?",
+                    "comment_id": "1165418"
+                  }
+                ],
+                "upvote_count": "2",
+                "timestamp": "1707389040.0",
+                "poster": "kaustubh19",
+                "comment_id": "1144362",
+                "content": "Options B and C involve deleting files, which may not be suitable if you need to retain the files for compliance or historical purposes."
+              }
+            ],
+            "content": "Shouldn't we delete files that are over 30 days old because they are unnecessary?",
+            "comment_id": "1123236"
+          },
+          {
+            "timestamp": "1705255680.0",
+            "poster": "JB28",
+            "comments": [
+              {
+                "comment_id": "1213824",
+                "content": "save costs on files that are no longer accessed by the application; DELETION",
+                "upvote_count": "2",
+                "timestamp": "1716127080.0",
+                "poster": "ccpmad"
+              }
+            ],
+            "upvote_count": "1",
+            "content": "Option A, use of object lifecycle",
+            "comment_id": "1122745"
+          },
+          {
+            "comment_id": "1114454",
+            "content": "A thaan da correct",
+            "upvote_count": "1",
+            "timestamp": "1704454320.0",
+            "poster": "Gocool28"
+          },
+          {
+            "content": "Selected Answer: A\nChatGPT says option A.\ncreating an object lifecycle policy to transition objects older than 30 days to the Archive Storage class is the recommended solution for automatically managing costs and storage of files in Cloud Storage.",
+            "comment_id": "1110764",
+            "poster": "KelvinToo",
+            "timestamp": "1704045240.0",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "shiowbah",
+            "timestamp": "1703915520.0",
+            "comment_id": "1109445",
+            "content": "A. Create an object lifecycle on the storage bucket to change the storage class to Archive Storage for objects with an age over 30 days."
+          }
+        ],
+        "isMC": true,
+        "url": "https://www.examtopics.com/discussions/google/view/129835-exam-associate-cloud-engineer-topic-1-question-248/",
+        "choices": {
+          "C": "Create a retention policy on the storage bucket of 30 days, and lock the bucket by using a retention policy lock.",
+          "A": "Create an object lifecycle on the storage bucket to change the storage class to Archive Storage for objects with an age over 30 days.",
+          "B": "Create a cron job in Cloud Scheduler to call a Cloud Functions instance every day to delete files older than 30 days.",
+          "D": "Enable object versioning on the storage bucket and add lifecycle rules to expire non-current versions after 30 days."
+        },
+        "answer_ET": "A",
+        "question_images": [],
+        "answer": "A"
+      },
+      {
+        "id": "BDzJLCHeZQc042Ae514k",
+        "discussion": [
+          {
+            "content": "Selected Answer: B\nHorizontal Pod Autoscaler (HPA): It automatically scales the number of pods in a deployment, replica set, or stateful set based on observed CPU utilization (or, with custom metrics support, on some other application-provided metrics). This helps maintain availability by ensuring that your application has the necessary number of pods to handle the workload.\n\nVertical Pod Autoscaler (VPA): It automatically adjusts the CPU and memory reservations for your pods to help \"right size\" your applications. This is particularly useful when you're unsure of the resource requirements. VPA makes recommendations for the appropriate CPU and memory settings based on usage patterns, which can be very effective for cost optimization.\n\nThis combination ensures that your workload is both horizontally scalable (to handle changes in demand) and vertically optimized (to use resources efficiently), following Google-recommended practices for Kubernetes workloads.",
+            "comment_id": "1119081",
+            "poster": "Urbanvzla",
+            "timestamp": "1720641480.0",
+            "upvote_count": "8"
+          },
+          {
+            "content": "Selected Answer: B\nI believe B is the best choice: HPA ensures availability by scaling the number of pods based on metrics (like CPU utilization). The VPA analyzes resource utilization and provides recommendations for CPU and memory requests and limits. This is key for right-sizing your pods for optimal cost efficiency.",
+            "comment_id": "1165173",
+            "timestamp": "1725401520.0",
+            "poster": "PiperMe",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "1115708",
+            "content": "Selected Answer: D\nD is the correct answer",
+            "upvote_count": "1",
+            "comments": [
+              {
+                "comment_id": "1165446",
+                "content": "VPA is not recommended as per Google requirements, so that answer must be wrong.",
+                "upvote_count": "1",
+                "poster": "kuracpalac",
+                "timestamp": "1725431100.0"
+              }
+            ],
+            "poster": "Lakshvenkat",
+            "timestamp": "1720339920.0"
+          },
+          {
+            "comment_id": "1112360",
+            "content": "Selected Answer: B\nHorizontal Pod Autoscaler (HPA): HPA automatically adjusts the number of pods in a deployment based on observed CPU utilization (or other select metrics). This is crucial for maintaining the availability of your workload, especially if the workload experiences varying levels of traffic or load. HPA ensures that there are enough pods to handle the load, scaling out (adding more pods) when demand is high and scaling in (removing pods) when demand is low.\n\n\nVertical Pod Autoscaler (VPA) Recommendations: VPA automatically adjusts the CPU and memory reservations for pods in a deployment. It can operate in a mode where it only provides recommendations (without automatically applying them), which is useful for understanding the resource needs of your workload. VPA recommendations can guide you in setting appropriate CPU and memory limits based on the observed usage of your workload.",
+            "comments": [
+              {
+                "timestamp": "1719957360.0",
+                "poster": "Cynthia2023",
+                "upvote_count": "1",
+                "content": "A. Cluster Autoscaler for Suggestions: While the Cluster Autoscaler is useful for scaling the number of nodes in the cluster, it doesn’t provide recommendations on the CPU and memory requirements for individual pods.\n\nC. VPA for Availability, Cluster Autoscaler for Suggestions: VPA can automatically adjust pod sizes, but using it for ensuring availability might lead to frequent and potentially disruptive pod restarts. The Cluster Autoscaler is again more about node-level scaling rather than providing pod resource recommendations.\n\nD. VPA for Availability, HPA for Suggestions: This configuration isn't ideal as VPA's primary function isn't about maintaining high availability but rather about optimizing resource allocation. HPA, on the other hand, is specifically designed for scaling the number of pods based on load, which is directly related to availability.",
+                "comment_id": "1112361"
+              }
+            ],
+            "upvote_count": "3",
+            "timestamp": "1719957300.0",
+            "poster": "Cynthia2023"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1719870240.0",
+            "poster": "kaby1987",
+            "comment_id": "1111501",
+            "content": "Selected Answer: B\nAns is B\nB. Configure the Horizontal Pod Autoscaler for availability, and configure the Vertical Pod Autoscaler recommendations for suggestions.\n\nThis approach allows you to manage the number of pods based on the workload (HPA) and get optimal CPU and memory settings for each pod (VPA), which is in line with Google-recommended practices for managing Kubernetes workloads with uncertain resource requirements. This combination ensures that your workload can function consistently in varying situations by automatically adjusting both the quantity of pods and the resources each pod is allocated."
+          },
+          {
+            "timestamp": "1719762720.0",
+            "poster": "KelvinToo",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "timestamp": "1725401220.0",
+                "poster": "PiperMe",
+                "comment_id": "1165171",
+                "content": "Chat strikes again. Option B provides a more tailored and Google-recommended approach given the uncertainty about the workload's resource needs. It prioritizes establishing an efficient baseline with VPA before relying on HPA for scaling."
+              }
+            ],
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nChatGPT says option D,\nBy configuring VPA for resource recommendations based on actual usage patterns and HPA for scaling pod instances based on demand, you can ensure that your workload is both cost-effective and capable of adapting to varying resource requirements, all while following Google-recommended practices for Kubernetes workloads.",
+            "comment_id": "1110763"
+          }
+        ],
+        "isMC": true,
+        "url": "https://www.examtopics.com/discussions/google/view/130018-exam-associate-cloud-engineer-topic-1-question-249/",
+        "exam_id": 1,
+        "answer_description": "",
+        "question_images": [],
+        "answer": "B",
+        "choices": {
+          "A": "Configure the Horizontal Pod Autoscaler for availability, and configure the cluster autoscaler for suggestions.",
+          "C": "Configure the Vertical Pod Autoscaler recommendations for availability, and configure the Cluster autoscaler for suggestions.",
+          "D": "Configure the Vertical Pod Autoscaler recommendations for availability, and configure the Horizontal Pod Autoscaler for suggestions.",
+          "B": "Configure the Horizontal Pod Autoscaler for availability, and configure the Vertical Pod Autoscaler recommendations for suggestions."
+        },
+        "answer_ET": "B",
+        "question_id": 167,
+        "answers_community": [
+          "B (88%)",
+          "12%"
+        ],
+        "answer_images": [],
+        "question_text": "Your manager asks you to deploy a workload to a Kubernetes cluster. You are not sure of the workload's resource requirements or how the requirements might vary depending on usage patterns, external dependencies, or other factors. You need a solution that makes cost-effective recommendations regarding CPU and memory requirements, and allows the workload to function consistently in any situation. You want to follow Google-recommended practices. What should you do?",
+        "topic": "1",
+        "timestamp": "2023-12-31 18:52:00",
+        "unix_timestamp": 1704045120
+      },
+      {
+        "id": "b3law4nTidsMHRnCLdvw",
+        "choices": {
+          "A": "Add the auditors group to the 'logging.viewer' and 'bigQuery.dataViewer' predefined IAM roles.",
+          "C": "Add the auditor user accounts to the 'logging.viewer' and 'bigQuery.dataViewer' predefined IAM roles.",
+          "D": "Add the auditor user accounts to two new custom IAM roles.",
+          "B": "Add the auditors group to two new custom IAM roles."
+        },
+        "answer_ET": "A",
+        "question_images": [],
+        "answer": "A",
+        "exam_id": 1,
+        "answer_description": "",
+        "url": "https://www.examtopics.com/discussions/google/view/16694-exam-associate-cloud-engineer-topic-1-question-25-discussion/",
+        "isMC": true,
+        "discussion": [
+          {
+            "comment_id": "64442",
+            "content": "Correct is A.\nAs per google best practices it is recommended to use predefined roles and create groups to control access to multiple users with same responsibility",
+            "comments": [
+              {
+                "poster": "droogie",
+                "timestamp": "1593870900.0",
+                "upvote_count": "5",
+                "comments": [
+                  {
+                    "upvote_count": "14",
+                    "timestamp": "1606853220.0",
+                    "poster": "robor97",
+                    "comment_id": "232215",
+                    "content": "The question literally says - External Auditors"
+                  },
+                  {
+                    "timestamp": "1616577960.0",
+                    "poster": "adeice",
+                    "upvote_count": "2",
+                    "content": "I can create External group and Internal group Auditors",
+                    "comment_id": "318984"
+                  }
+                ],
+                "content": "You assume Auditors Group = External Auditors only. Auditors Group may contain both Internal and External Auditors.",
+                "comment_id": "126178"
+              }
+            ],
+            "upvote_count": "83",
+            "timestamp": "1584300000.0",
+            "poster": "coldpar"
+          },
+          {
+            "poster": "JavierCorrea",
+            "timestamp": "1595865540.0",
+            "upvote_count": "47",
+            "comments": [
+              {
+                "timestamp": "1697565180.0",
+                "poster": "ArtistS",
+                "upvote_count": "1",
+                "content": "very useful\n\nThe organization creates a Google group for these external auditors and adds the current auditor to the group. This group is monitored and is typically granted access to the dashboard application",
+                "comment_id": "1046250"
+              }
+            ],
+            "content": "Correct answer is A as per:\nhttps://cloud.google.com/iam/docs/job-functions/auditing#scenario_external_auditors",
+            "comment_id": "145115"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "tabnaz",
+            "timestamp": "1740896880.0",
+            "comment_id": "1363844",
+            "content": "Selected Answer: A\nCorrect is A."
+          },
+          {
+            "poster": "Cloudmoh",
+            "timestamp": "1739180940.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nBased on best practices, A group should be created, and both auditors should be added and predefined 'logging.viewer' and 'bigQuery.dataViewer roles will be granted.",
+            "comment_id": "1354383"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "Enamfrancis",
+            "timestamp": "1727022960.0",
+            "comment_id": "1287852",
+            "content": "Selected Answer: A\nI will go A"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "Seleth",
+            "timestamp": "1722388380.0",
+            "comment_id": "1258477",
+            "content": "Selected Answer: A\nThe organization creates a Google group for these external auditors and adds the current auditor to the group. This group is monitored and is typically granted access to the dashboard application.\nhttps://cloud.google.com/iam/docs/job-functions/auditing#scenario_external_auditors"
+          },
+          {
+            "comment_id": "1254325",
+            "content": "Correct Answer is A. you should add a role to the group of users instead of adding particular users in IAM",
+            "upvote_count": "1",
+            "poster": "garg.vnay",
+            "timestamp": "1721817240.0"
+          },
+          {
+            "comment_id": "1227848",
+            "content": "Selected Answer: A\ncorrect answer is A",
+            "upvote_count": "1",
+            "poster": "andreiboaghe95",
+            "timestamp": "1718021640.0"
+          },
+          {
+            "content": "Selected Answer: A\nauditors group",
+            "comment_id": "1124131",
+            "timestamp": "1705403760.0",
+            "poster": "sinh",
+            "upvote_count": "1"
+          },
+          {
+            "content": "https://cloud.google.com/iam/docs/job-functions/auditing?hl=ja#scenario_external_auditors",
+            "comment_id": "1104497",
+            "timestamp": "1703405820.0",
+            "poster": "sinh",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1700655660.0",
+            "poster": "thewalker",
+            "comment_id": "1077361",
+            "content": "Selected Answer: A\nA\nCreate a group with the auditors, grant 'logging.viewer' and 'bigQuery.dataViewer roles to the group on a table / view with the required data."
+          },
+          {
+            "upvote_count": "2",
+            "poster": "gsmasad",
+            "timestamp": "1698830580.0",
+            "comment_id": "1059493",
+            "content": "Selected Answer: A\nAS per Google best practices the roles should be assigned to a group & not to individual users"
+          },
+          {
+            "upvote_count": "4",
+            "timestamp": "1697565120.0",
+            "poster": "ArtistS",
+            "comment_id": "1046248",
+            "content": "A is correct. 1st you should know this is a exam. Google recommend xxx means you should choose group first."
+          },
+          {
+            "timestamp": "1695838980.0",
+            "poster": "YourCloudGuru",
+            "upvote_count": "5",
+            "content": "Selected Answer: A\nThe correct answer is A. \n\nThis option follows Google-recommended practices, because it allows you to grant auditors access to view audit logs without granting them access to other resources in your project.\n\nThe other options are not as good:\n\n* Option B is not as good, because it requires you to create two new custom IAM roles. This can be complex and time-consuming.\n* Option C is not as good, because it grants auditors access to all audit logs in your project, including audit logs for resources that they do not need access to.\n* Option D is not as good, because it grants auditors access to all data in your BigQuery datasets, including data that they do not need access to.",
+            "comment_id": "1019147"
+          },
+          {
+            "content": "Selected Answer: A\nGoogle Recommended Practice A is the correct Answer add the users in the group then grant them the access",
+            "comment_id": "996210",
+            "poster": "Captain1212",
+            "timestamp": "1693583700.0",
+            "upvote_count": "3"
+          },
+          {
+            "poster": "sthapit",
+            "timestamp": "1691590800.0",
+            "upvote_count": "1",
+            "content": "C\nOption A, which suggests adding the auditors group to predefined roles, might not be as appropriate as using individual auditor user accounts. It's generally a best practice to assign permissions to specific users rather than groups, as it provides better granularity and control over access.",
+            "comment_id": "976731"
+          },
+          {
+            "content": "Selected Answer: A\nCorrect answer is A",
+            "comment_id": "957426",
+            "poster": "ExamsFR",
+            "timestamp": "1689850920.0",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1689457380.0",
+            "poster": "vinodthakur49",
+            "comment_id": "952709",
+            "content": "Selected Answer: C\nThere is no group created already, so C is the right answer."
+          },
+          {
+            "comments": [
+              {
+                "upvote_count": "1",
+                "poster": "smanoj85",
+                "timestamp": "1679196420.0",
+                "comment_id": "843396",
+                "content": "Correct Answer is B\nOption A is incorrect because the logging.viewer and bigQuery.dataViewer roles only grant read access to logs and data in BigQuery, respectively. These roles do not provide audit logging capabilities.\n\nOption C is incorrect because it suggests adding individual user accounts to the roles, whereas the question specifically asks for adding an auditors group. In addition, adding individual user accounts can be difficult to manage and does not scale well as the number of auditors increases. It is generally recommended to use groups for managing access whenever possible. \nOption D suggests adding the auditor user accounts to two new custom IAM roles, which could work. However, the question specifically asks for following Google-recommended practices. The recommended practice is to use predefined roles over custom roles whenever possible. Therefore, option B, which suggests adding the auditors group to two new custom IAM roles, is not recommended."
+              }
+            ],
+            "upvote_count": "5",
+            "timestamp": "1679196300.0",
+            "poster": "smanoj85",
+            "comment_id": "843395",
+            "content": "Correct Answer is B\nBy creating a custom IAM role, you can specify the exact permissions that the auditors need, and avoid granting them unnecessary permissions that come with predefined IAM roles. In this case, you can create two custom IAM roles: one for 'logging.viewer' and one for 'bigQuery.dataViewer', and grant the corresponding permissions to each role. Then, you can add the auditors group to these custom roles to give them access to the required logs and data."
+          },
+          {
+            "comment_id": "842580",
+            "content": "Selected Answer: B\nB is correct. Is a best practice to prefer custom role, specially for external users.",
+            "upvote_count": "3",
+            "timestamp": "1679127840.0",
+            "poster": "red_panda"
+          },
+          {
+            "comment_id": "836258",
+            "content": "A is the most appropriate Answer",
+            "upvote_count": "1",
+            "poster": "asallo",
+            "timestamp": "1678551420.0"
+          },
+          {
+            "timestamp": "1676778600.0",
+            "poster": "Buruguduystunstugudunstuy",
+            "upvote_count": "3",
+            "content": "Selected Answer: B\nI would say that Answer A is not the correct answer. While it is true that adding the auditor's group to the 'logging.viewer' and 'bigQuery.dataViewer' roles would allow them to view the logs and data in BigQuery, it does not enable IAM access audit logging.\n\nThe correct answer is Answer B - Add the auditors group to two new custom IAM roles. You should create custom IAM roles with the necessary permissions to view IAM audit logs in BigQuery and assign those roles to the auditor's group. This follows the Google-recommended practice of using custom roles to grant least privilege access to resources.\n\nAnswer C is incorrect because you should not add users' accounts to predefined IAM roles like logging.viewer or bigQuery.dataViewer. Predefined roles are meant to provide a general set of permissions for common use cases, and adding users or groups to them may grant them unnecessary access.\n\nAnswer D is not the best practice as it is better to create separate custom IAM roles for each type of user rather than combining them.",
+            "comment_id": "813718"
+          },
+          {
+            "comments": [
+              {
+                "upvote_count": "2",
+                "poster": "skindar",
+                "timestamp": "1714161900.0",
+                "comment_id": "1202804",
+                "content": "Answer A https://cloud.google.com/iam/docs/job-functions/auditing#scenario_external_auditors"
+              }
+            ],
+            "upvote_count": "4",
+            "timestamp": "1676231460.0",
+            "poster": "Bobbybash",
+            "comment_id": "806754",
+            "content": "Selected Answer: B\nB.... The recommended practice for configuring IAM access audit logging in BigQuery is to create two custom IAM roles for auditors: one with the bigquery.datasets.get permission, and the other with the bigquery.tables.getData permission. You should then add the auditors group to these custom IAM roles. This will allow auditors to view metadata about datasets and access data within tables, while preventing them from performing other operations on the BigQuery resources. Therefore, option B is the correct answer."
+          },
+          {
+            "comments": [
+              {
+                "timestamp": "1674865860.0",
+                "poster": "jrisl1991",
+                "upvote_count": "1",
+                "content": "Honestly, I think some answers are \"wrong\" on purpose because if they all were right, the website could be taken as a \"cheat\" instead of help to study. \n\nCorrect answer is A.",
+                "comment_id": "790118"
+              }
+            ],
+            "upvote_count": "1",
+            "timestamp": "1672146180.0",
+            "poster": "processor",
+            "comment_id": "758515",
+            "content": "Selected Answer: A\nOnce again, the \"correct\" answer is wrong. (Regarding google best practices). How could you hope someone gives money to get wrong answers. A is the good one."
+          },
+          {
+            "upvote_count": "2",
+            "poster": "glanshima",
+            "timestamp": "1670860440.0",
+            "comment_id": "743002",
+            "content": "Correct A\nThe organization creates a Google group for these external auditors and adds the current auditor to the group. This group is monitored and is typically granted access to the dashboard application.\nsee: https://cloud.google.com/iam/docs/job-functions/auditing#scenario_external_auditors"
+          },
+          {
+            "poster": "vijay456",
+            "timestamp": "1667023860.0",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nhttps://cloud.google.com/iam/docs/job-functions/auditing",
+            "comment_id": "707009"
+          },
+          {
+            "poster": "vijay456",
+            "timestamp": "1667023620.0",
+            "upvote_count": "3",
+            "content": "Selected Answer: C\nthere is no group created and no option syas create group too, so provided option C is suitable best answer",
+            "comment_id": "707006"
+          },
+          {
+            "comment_id": "702095",
+            "content": "A, auditors group",
+            "upvote_count": "1",
+            "timestamp": "1666522320.0",
+            "poster": "leogor"
+          },
+          {
+            "poster": "PSS387",
+            "timestamp": "1666342380.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nGoogle recommends to group users to allow permissions",
+            "comment_id": "700682"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "PKookNN",
+            "timestamp": "1665438360.0",
+            "comment_id": "691527",
+            "content": "Selected Answer: A\nbest practices recommend going with group instead of individual users so A is more correct than C"
+          },
+          {
+            "comment_id": "677974",
+            "content": "had this question today",
+            "upvote_count": "1",
+            "timestamp": "1664036280.0",
+            "poster": "Cornholio_LMC"
+          },
+          {
+            "poster": "DjayTest21",
+            "timestamp": "1663833960.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nA is correct",
+            "comment_id": "675869"
+          },
+          {
+            "content": "Selected Answer: A\nA is Correct\nBecause if you directly add users to the IAM roles, then if any users left the organization then you have to remove the users from multiple places and need to revoke his/her access from multiple places.\nBut, if you put a user into a group then its very easy to manage these type of situations. Now, if any user left then you just need to remove the user from the group and all the access got revoked",
+            "comment_id": "667926",
+            "timestamp": "1663067820.0",
+            "poster": "iadarsh",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Selected Answer: A\nA is correct",
+            "comment_id": "643563",
+            "timestamp": "1659838800.0",
+            "poster": "12234",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "RanjithK",
+            "timestamp": "1656740820.0",
+            "comment_id": "625966",
+            "content": "Answer is A"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1655930160.0",
+            "poster": "AzureDP900",
+            "comment_id": "620617",
+            "content": "A is right.. don't fall on trap with C"
+          },
+          {
+            "content": "Go for A\n\nhttps://cloud.google.com/iam/docs/job-functions/auditing\n\nhttps://cloud.google.com/iam/docs/job-functions/auditing",
+            "comment_id": "605720",
+            "poster": "haroldbenites",
+            "timestamp": "1653255900.0",
+            "upvote_count": "1",
+            "comments": [
+              {
+                "poster": "haroldbenites",
+                "timestamp": "1653255960.0",
+                "upvote_count": "1",
+                "content": "Scenario: External auditors\n\nThe organization creates a Google group for these external auditors and adds the current auditor to the group. This group is monitored and is typically granted access to the dashboard application.\nDuring normal access, the auditors' Google group is only granted access to view the historic logs stored in BigQuery. If any anomalies are discovered, the group is granted permission to view the actual Cloud Logging Admin Activity logs via the dashboard's elevated access mode. At the end of each audit period, the group's access is then revoked.\n\nData is redacted using Cloud DLP before being made accessible for viewing via the dashboard application.\n\nThe table below explains IAM logging roles that an Organization Administrator can grant to the service account used by the dashboard, as well as the resource level at which the role is granted.",
+                "comment_id": "605722"
+              }
+            ]
+          },
+          {
+            "comment_id": "598410",
+            "content": "Selected Answer: A\nBest practice is to add to groups",
+            "upvote_count": "2",
+            "timestamp": "1651977120.0",
+            "poster": "YaaElon"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "jgnogueira",
+            "timestamp": "1650919380.0",
+            "comment_id": "591958",
+            "content": "Selected Answer: A\nThe main best practice in any attribution of permission is to create a group"
+          },
+          {
+            "poster": "theBestStudent",
+            "timestamp": "1650594540.0",
+            "upvote_count": "1",
+            "content": "Answer is A. Google recommended practices is to use PREDEFINED roles (As in this case we need granularity to give specific roles to the group). And also use groups",
+            "comment_id": "589686"
+          },
+          {
+            "content": "A for sure",
+            "comment_id": "584337",
+            "timestamp": "1649698140.0",
+            "poster": "Echo89",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Selected Answer: A\nA is right",
+            "comment_id": "575387",
+            "timestamp": "1648273440.0",
+            "poster": "kchandank",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1646525700.0",
+            "poster": "BAPII",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nGoogle recommends to create a group.",
+            "comment_id": "561710"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "Raz0r",
+            "timestamp": "1641923880.0",
+            "comment_id": "521680",
+            "content": "Selected Answer: A\nA is right no cap"
+          },
+          {
+            "timestamp": "1640907240.0",
+            "poster": "sasonian",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nA is the answer",
+            "comment_id": "513780"
+          },
+          {
+            "comment_id": "505373",
+            "content": "Selected Answer: A\nA is correct",
+            "upvote_count": "2",
+            "poster": "Sekierer",
+            "timestamp": "1639999620.0"
+          },
+          {
+            "comment_id": "503456",
+            "content": "Selected Answer: A\nA. Add the auditors group to the ג€˜logging.viewerג€™ and ג€˜bigQuery.dataViewerג€™ predefined IAM roles.\nCheck: https://cloud.google.com/iam/docs/job-functions/auditing#scenario_external_auditors",
+            "upvote_count": "3",
+            "timestamp": "1639727520.0",
+            "poster": "rafsrod"
+          },
+          {
+            "poster": "onyb",
+            "timestamp": "1639237500.0",
+            "upvote_count": "1",
+            "content": "Correct Answer is A, for the simple reason that controlling access via Groups is easier than managing them individually",
+            "comment_id": "499488"
+          },
+          {
+            "comment_id": "495808",
+            "content": "Selected Answer: A\nhttps://cloud.google.com/iam/docs/job-functions/auditing#scenario_external_auditors",
+            "upvote_count": "2",
+            "poster": "AndresBayona",
+            "timestamp": "1638868260.0"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "AndresBayona",
+            "timestamp": "1638868200.0",
+            "comment_id": "495804",
+            "content": "I gess the correct answer is A beacuse of this link\nhttps://cloud.google.com/iam/docs/job-functions/auditing#scenario_external_auditors"
+          },
+          {
+            "content": "The true evil is this question itself is so dumb, so American, so confusing.... two options A and C are both arguably correct on their own term. The big question is why this kind of vague, ambiguous questions show up in the exam to create confusion. It is not testing technical skill or knowledge, but it is starting a whole new philosophical debate! Another oddity is who has the golden key for all these questions? Who is showing you those \"Correct Answer\" when you click on the \"Reveal Answer\"? This nation is increasingly dumber and dumber!",
+            "comment_id": "483767",
+            "timestamp": "1637542380.0",
+            "poster": "Nikimiki",
+            "comments": [
+              {
+                "content": "they expect the best answer (efficient, low cost, best practice).",
+                "comment_id": "492188",
+                "poster": "GreenTick",
+                "timestamp": "1638427380.0",
+                "upvote_count": "1"
+              }
+            ],
+            "upvote_count": "4"
+          },
+          {
+            "timestamp": "1637360100.0",
+            "poster": "TenshiD",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nA is correct",
+            "comment_id": "482129"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1637325000.0",
+            "poster": "alaahakim",
+            "comment_id": "481631",
+            "content": "Correct is A"
+          },
+          {
+            "comment_id": "481471",
+            "content": "A. Add the auditors group to the ג€˜logging.viewerג€™ and ג€˜bigQuery.dataViewerג€™ predefined IAM roles.",
+            "upvote_count": "1",
+            "poster": "shawnkkk",
+            "timestamp": "1637308560.0"
+          },
+          {
+            "comment_id": "481390",
+            "content": "A. Add the auditors group to the ג€˜logging.viewerג€™ and ג€˜bigQuery.dataViewerג€™ predefined IAM roles.",
+            "upvote_count": "1",
+            "timestamp": "1637302740.0",
+            "poster": "vishnukumartr"
+          },
+          {
+            "content": "A is correct",
+            "comment_id": "481149",
+            "timestamp": "1637273520.0",
+            "poster": "Jaira1256",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Add user/group to role or add role to user/group?",
+            "comment_id": "451447",
+            "poster": "ankatsu2010",
+            "timestamp": "1632576600.0",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "Shruti_Pal",
+            "timestamp": "1629546600.0",
+            "upvote_count": "1",
+            "content": "A is correct",
+            "comment_id": "428652"
+          },
+          {
+            "poster": "Chotebhaisahab",
+            "timestamp": "1629196800.0",
+            "upvote_count": "1",
+            "content": "Yes I agree A is the correct one",
+            "comment_id": "426268"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1626310860.0",
+            "poster": "Student7",
+            "comment_id": "406581",
+            "content": "A. Add the auditors group to the \"˜logging.viewer' and \"˜bigQuery.dataViewer' predefined IAM roles."
+          },
+          {
+            "comment_id": "357558",
+            "content": "Answer has to be A, as per Google Best Practice and practically make sense. Would be useless to add individuals to roles one by one",
+            "upvote_count": "2",
+            "poster": "Agraved",
+            "timestamp": "1621049460.0"
+          },
+          {
+            "timestamp": "1620711240.0",
+            "poster": "mcaromit",
+            "upvote_count": "1",
+            "content": "A seems correct, though the question is not entirely clear to me",
+            "comment_id": "354337"
+          },
+          {
+            "comment_id": "346127",
+            "content": "is every 2 of 5 qstn in this forum is wrong .i have to check for every qstn that it is correct or not :(",
+            "upvote_count": "10",
+            "poster": "manish_109",
+            "timestamp": "1619782980.0"
+          },
+          {
+            "comment_id": "345636",
+            "content": "It's crazy to me how who ever answered these, answers them incorrectly and then puts a link up that directly contradicts themselves.\nThe correct answer is A. Google always recommends adding users to a group and then giving the group access. Additionally, Google recommends to use predefined roles since they have been well thought out when created, and are there to save companies the hassle of having to know what granular access every single person needs.",
+            "upvote_count": "9",
+            "poster": "here2help",
+            "timestamp": "1619725080.0"
+          },
+          {
+            "poster": "max94",
+            "timestamp": "1619603520.0",
+            "upvote_count": "1",
+            "content": "Correct is A. And here is explanation why its A and not B:\nPredefined roles are created and maintained by Google. Google automatically updates their permissions as necessary, such as when Google Cloud adds new features or services.\n\nCustom roles are user-defined, and allow you to bundle one or more supported permissions to meet your specific needs. Custom roles are not maintained by Google; when new permissions, features, or services are added to Google Cloud, your custom roles will not be updated automatically.\nhttps://cloud.google.com/iam/docs/understanding-custom-roles",
+            "comment_id": "344535"
+          },
+          {
+            "poster": "r1ck",
+            "timestamp": "1618288980.0",
+            "upvote_count": "2",
+            "content": "A : always use groups as possible",
+            "comment_id": "334410"
+          },
+          {
+            "timestamp": "1618096260.0",
+            "poster": "kopper2019",
+            "upvote_count": "1",
+            "content": "A, https://cloud.google.com/iam/docs/job-functions/auditing#scenario_external_auditors",
+            "comment_id": "332874"
+          },
+          {
+            "content": "A: Use groups when possible, and\nUse predefined roles when possible",
+            "comment_id": "319473",
+            "poster": "pca2b",
+            "timestamp": "1616612280.0",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Vote for C",
+            "comment_id": "311898",
+            "poster": "sumanshu",
+            "timestamp": "1615858140.0",
+            "upvote_count": "2",
+            "comments": [
+              {
+                "upvote_count": "2",
+                "timestamp": "1616334840.0",
+                "poster": "tavva_prudhvi",
+                "comment_id": "316374",
+                "content": "Refer to this article, it clearly mentioned option A, and the best-recommended practices are to give permissions to groups.\nhttps://cloud.google.com/iam/docs/job-functions/auditing#scenario_external_auditors"
+              }
+            ]
+          },
+          {
+            "timestamp": "1615639320.0",
+            "poster": "tarang3",
+            "comments": [
+              {
+                "poster": "tavva_prudhvi",
+                "timestamp": "1616334900.0",
+                "upvote_count": "1",
+                "content": "Refer to this article, it clearly mentioned option A, and the best-recommended practices are to give permissions to groups.\nhttps://cloud.google.com/iam/docs/job-functions/auditing#scenario_external_auditors",
+                "comment_id": "316375"
+              },
+              {
+                "content": "@tavva_prudhvi i agree upon checking the link provided by you that the answer is \"A\"",
+                "comment_id": "320591",
+                "poster": "tarang3",
+                "timestamp": "1616710800.0",
+                "upvote_count": "2"
+              }
+            ],
+            "upvote_count": "1",
+            "content": "Answer is C",
+            "comment_id": "309688"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "EABDAJA",
+            "timestamp": "1615359780.0",
+            "comment_id": "306977",
+            "content": "A is correct"
+          },
+          {
+            "comments": [
+              {
+                "poster": "pas77",
+                "timestamp": "1625603880.0",
+                "upvote_count": "2",
+                "content": "You really didn't read the link you've provided.\nIt clearly shows to add users to a group. Coinciding with option A.",
+                "comment_id": "400293"
+              }
+            ],
+            "upvote_count": "1",
+            "timestamp": "1614669180.0",
+            "poster": "Jacky_YO",
+            "comment_id": "301839",
+            "content": "My Answer : C\nhttps://cloud.google.com/iam/docs/job-functions/auditing#scenario_external_auditors\nScenario: External auditors\nRole: Logging.viewer , Resource : Organization , Member : Dashboard Service Account , Description :The logging.viewer role permits the service account to read the Admin Activity logs in Cloud Logging.\nex:\n{\n \"bindings\": [{\n \"role\": \"roles/logging.viewer\",\n \"members\": [\n \"serviceAccount:prod-project-dashboard@admin-resources.iam.gserviceaccount.com\"\n ]\n }]\n}"
+          },
+          {
+            "content": "Ans: A .",
+            "comment_id": "301724",
+            "poster": "ShakthiGCP",
+            "timestamp": "1614649980.0",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1614579300.0",
+            "poster": "Rimjith",
+            "comments": [
+              {
+                "content": "There is nothing called Audit groups... study about \"google groups\". Dont get confused.",
+                "comment_id": "301723",
+                "timestamp": "1614649920.0",
+                "poster": "ShakthiGCP",
+                "upvote_count": "1"
+              }
+            ],
+            "upvote_count": "1",
+            "content": "\"Audit group\" is not available by default and option A is not saying to create to one.\nSo I believe possible answer is Option C",
+            "comment_id": "301166"
+          },
+          {
+            "comment_id": "300044",
+            "content": "A is right: https://cloud.google.com/iam/docs/job-functions/auditing#scenario_external_auditors\nThe organization creates a Google group for these external auditors and adds the current auditor to the group. This group is monitored and is typically granted access to the dashboard application.",
+            "upvote_count": "1",
+            "timestamp": "1614393900.0",
+            "poster": "JackGlemins"
+          },
+          {
+            "content": "Correct is A.",
+            "comment_id": "298602",
+            "poster": "Vinod87",
+            "timestamp": "1614206880.0",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "Nickkk",
+            "timestamp": "1613614500.0",
+            "upvote_count": "1",
+            "content": "Answer : A\nSrouce : https://cloud.google.com/iam/docs/job-functions/auditing#scenario_external_auditors",
+            "comment_id": "293012"
+          },
+          {
+            "content": "Correct is A.\nScenario: External auditors (From Google Documents)\nIn this scenario, audit logs for an organization are aggregated and exported to a central sink location. A third-party auditor is granted access several times a year to review the organization's audit logs. The auditor is not authorized to view PII data in the Admin Activity logs. To comply with this requirement, a dashboard is available that provides access to the historic logs stored in BigQuery, and on request, to the Cloud Logging Admin Activity logs.\n\nThe organization creates a Google group for these external auditors and adds the current auditor to the group. This group is monitored and is typically granted access to the dashboard application.",
+            "comment_id": "276466",
+            "timestamp": "1611623340.0",
+            "poster": "INASR",
+            "upvote_count": "2"
+          },
+          {
+            "poster": "GCP_Student1",
+            "timestamp": "1611527880.0",
+            "upvote_count": "3",
+            "comments": [
+              {
+                "upvote_count": "2",
+                "comments": [
+                  {
+                    "content": "https://cloud.google.com/iam/docs/job-functions/auditing#scenario_external_auditors",
+                    "comment_id": "295412",
+                    "poster": "GCP_Student1",
+                    "timestamp": "1613859360.0",
+                    "upvote_count": "1"
+                  }
+                ],
+                "poster": "GCP_Student1",
+                "timestamp": "1613859300.0",
+                "comment_id": "295409",
+                "content": "I will take it back answer is A\nA. Add the auditors group to the \"˜logging.viewer' and \"˜bigQuery.dataViewer' predefined IAM roles."
+              },
+              {
+                "comment_id": "426258",
+                "content": "You nailed it",
+                "upvote_count": "1",
+                "poster": "jay1992",
+                "timestamp": "1629195120.0"
+              }
+            ],
+            "content": "C is the correct option;\nhttps://cloud.google.com/iam/docs/job-functions/auditing#scenario_external_auditors",
+            "comment_id": "275543"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "nherrerab",
+            "timestamp": "1610663280.0",
+            "comment_id": "267467",
+            "content": "A is correct."
+          },
+          {
+            "comment_id": "252369",
+            "content": "Correct Answer is A\nIt is always best practice to create a group, add team members to it and provide access to group. It is always easy to add/remove team members to group.",
+            "upvote_count": "1",
+            "poster": "krunals",
+            "timestamp": "1608943620.0"
+          },
+          {
+            "comment_id": "251998",
+            "content": "Correct Ans is A \nThe organization creates a Google group for these external auditors and adds the current auditor to the group. logging.viewer and bigQuery.dataViewer",
+            "upvote_count": "1",
+            "poster": "vara3dk",
+            "timestamp": "1608894480.0"
+          },
+          {
+            "poster": "JKRowlings",
+            "timestamp": "1607964420.0",
+            "upvote_count": "2",
+            "content": "Ans is A. Best practice for easier management of user account is to use group.",
+            "comment_id": "243748"
+          },
+          {
+            "timestamp": "1607170140.0",
+            "poster": "Bhagirathi",
+            "upvote_count": "2",
+            "content": "Dont confuse everyone - it should be A.",
+            "comment_id": "235699"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1605415200.0",
+            "poster": "swatititame",
+            "comment_id": "219495",
+            "content": "• A. Add the auditors group to the \"˜logging.viewer' and \"˜bigQuery.dataViewer' predefined IAM roles."
+          },
+          {
+            "poster": "hems4all",
+            "timestamp": "1604227740.0",
+            "upvote_count": "2",
+            "content": "Answer is A:\n\nGrant the auditors’ group roles/logging.viewer and roles/bigquery.dataViewer IAM roles. is the right answer.\n\nFor external auditors, Google recommends we grant logging.viewer and bigquery.dataViewer roles. Since auditing happens several times a year to review the organization's audit logs, it is recommended we create a group with these grants and assign the group to auditor user accounts during the time of the audit.\n\nRef: https://cloud.google.com/iam/docs/roles-audit-logging#scenario_external_auditors",
+            "comment_id": "210379"
+          },
+          {
+            "timestamp": "1603624860.0",
+            "poster": "nwk",
+            "upvote_count": "1",
+            "content": "Vote A, easier to manage with group",
+            "comment_id": "205575"
+          },
+          {
+            "timestamp": "1602784260.0",
+            "poster": "Ravihonnagiri",
+            "upvote_count": "2",
+            "content": "Answer is A\nThe organization creates a Google group for these external auditors and adds the current auditor to the group. This group is monitored and is typically granted access to the dashboard application.",
+            "comment_id": "200659"
+          },
+          {
+            "content": "I think A is the correct one",
+            "comment_id": "196746",
+            "timestamp": "1602248160.0",
+            "poster": "qafro",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1602062580.0",
+            "poster": "glam",
+            "comment_id": "195061",
+            "content": "A. Add the auditors group to the \"˜logging.viewer' and \"˜bigQuery.dataViewer' predefined IAM roles."
+          },
+          {
+            "content": "The correct answer is A. As you can see in this link for a scenario with external auditors\n\nhttps://cloud.google.com/iam/docs/job-functions/auditing#scenario_external_auditors",
+            "comment_id": "194926",
+            "timestamp": "1602053160.0",
+            "poster": "bayurzx",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1602044460.0",
+            "poster": "glam",
+            "comment_id": "194832",
+            "content": "A. Add the auditors group to the \"˜logging.viewer' and \"˜bigQuery.dataViewer' predefined IAM roles."
+          },
+          {
+            "poster": "glam",
+            "timestamp": "1601989200.0",
+            "upvote_count": "1",
+            "content": "A.......",
+            "comment_id": "194315"
+          },
+          {
+            "comment_id": "194278",
+            "content": "Ans is A, As google recommnds always create a group and add role into the group",
+            "upvote_count": "1",
+            "timestamp": "1601984880.0",
+            "poster": "prasanu"
+          },
+          {
+            "timestamp": "1598942220.0",
+            "poster": "AZahid",
+            "upvote_count": "1",
+            "content": "A * The organization creates a Google group for these external auditors\nhttps://cloud.google.com/iam/docs/job-functions/auditing",
+            "comment_id": "171218"
+          },
+          {
+            "comments": [
+              {
+                "comment_id": "164013",
+                "content": "https://cloud.google.com/bigquery/docs/access-control#bigquery\n\nhttps://cloud.google.com/iam/docs/job-functions/auditing#scenario_operational_monitoring",
+                "upvote_count": "1",
+                "poster": "ESP_SAP",
+                "timestamp": "1598144160.0"
+              }
+            ],
+            "upvote_count": "1",
+            "timestamp": "1597512780.0",
+            "poster": "ESP_SAP",
+            "comment_id": "158801",
+            "content": "Correct answer is A:\nBased on :\nDelegate responsibility with groups and service accounts\nWe recommend collecting users with the same responsibilities into groups and assigning IAM roles to the groups rather than to individual users. \n\nhttps://cloud.google.com/docs/enterprise/best-practices-for-enterprise-organizations"
+          },
+          {
+            "comments": [
+              {
+                "poster": "ESP_SAP",
+                "timestamp": "1598144280.0",
+                "upvote_count": "1",
+                "content": "https://cloud.google.com/bigquery/docs/access-control#bigquery\n\nhttps://cloud.google.com/iam/docs/job-functions/auditing#scenario_operational_monitoring",
+                "comment_id": "164014"
+              }
+            ],
+            "upvote_count": "3",
+            "timestamp": "1597512720.0",
+            "poster": "ESP_SAP",
+            "comment_id": "158799",
+            "content": "Correct asnwer is A:\nBased on :\nDelegate responsibility with groups and service accounts\nWe recommend collecting users with the same responsibilities into groups and assigning IAM roles to the groups rather than to individual users."
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1595420700.0",
+            "poster": "rambest",
+            "comment_id": "141129",
+            "content": "Correct Answer is A \nas per google recommended practice , assign role to group instead of user."
+          },
+          {
+            "content": "A is the correct one , as per google recommended\n practice , assign role to group instead of user",
+            "comment_id": "106639",
+            "timestamp": "1591780980.0",
+            "poster": "poogcp",
+            "upvote_count": "3"
+          },
+          {
+            "upvote_count": "3",
+            "poster": "mlantonis",
+            "timestamp": "1591449720.0",
+            "comment_id": "103788",
+            "content": "Correct is A as you use group and predefined roles."
+          },
+          {
+            "comment_id": "81542",
+            "content": "Option A is correct, see document, https://cloud.google.com/docs/enterprise/best-practices-for-enterprise-organizations",
+            "upvote_count": "3",
+            "timestamp": "1588228320.0",
+            "poster": "ankit89"
+          },
+          {
+            "poster": "leba",
+            "timestamp": "1588024080.0",
+            "upvote_count": "6",
+            "content": "Correct is C\nThe organization creates a temporary auditor account for each audit period. This account is monitored and is typically granted access to the dashboard application.",
+            "comment_id": "80498"
+          }
+        ],
+        "unix_timestamp": 1584300000,
+        "question_text": "You need to configure IAM access audit logging in BigQuery for external auditors. You want to follow Google-recommended practices. What should you do?",
+        "topic": "1",
+        "timestamp": "2020-03-15 20:20:00",
+        "answers_community": [
+          "A (77%)",
+          "B (17%)",
+          "7%"
+        ],
+        "question_id": 168,
+        "answer_images": []
+      },
+      {
+        "id": "gph5RW7c6DMLKxEFVfFF",
+        "isMC": true,
+        "discussion": [
+          {
+            "comment_id": "1112369",
+            "content": "Selected Answer: D\n- Object Versioning: Enabling object versioning on the Cloud Storage bucket allows you to store up to five revisions of the same invoice document. This satisfies the requirement for keeping multiple versions of each document for corrections.\n\n- Lifecycle Conditions: Google Cloud Storage allows you to define lifecycle conditions for objects within a bucket. These conditions can automatically change the storage class of objects when they meet certain criteria, such as age. After 365 days, you can automatically move documents to lower-cost storage classes like Nearline, Coldline, or Archive, which reduces storage costs while still retaining the data.\n\n- Version Management and Deletion: The lifecycle rules can also be configured to manage the number of object versions retained and to delete old versions or objects, ensuring compliance with the five-year retention requirement.",
+            "comments": [
+              {
+                "content": "Why B is not correct:\nLifecycle rules in Google Cloud Storage can be used to manage the deletion of old versions of objects. However, it's important to note that lifecycle rules alone do not set the number of versions to keep; they can only delete versions based on age or other criteria.\nLifecycle rules in Google Cloud Storage do not have a direct setting to limit the number of object versions (like keeping only the last five versions). Object versioning in Google Cloud Storage keeps all versions of an object until they are explicitly deleted (either manually or through lifecycle rules).",
+                "comment_id": "1112370",
+                "timestamp": "1719958260.0",
+                "poster": "Cynthia2023",
+                "upvote_count": "5"
+              }
+            ],
+            "upvote_count": "7",
+            "timestamp": "1719958200.0",
+            "poster": "Cynthia2023"
+          },
+          {
+            "content": "Selected Answer: D\nFollow D",
+            "comment_id": "1180524",
+            "poster": "TanTran04",
+            "timestamp": "1727056560.0",
+            "upvote_count": "1"
+          },
+          {
+            "comments": [
+              {
+                "content": "Upon further reading, it seems Retention Policies and Object Versioning are mutually exclusive, meaning B cannot cover the second requirement. https://cloud.google.com/storage/docs/object-versioning\n\nIt's not explicitly stated, but it is implied that Object Versioning can prevent total deletion (i.e. deleting a live version of an object moves it to a non-current version).\n\nI guess the answer will have to be D",
+                "comment_id": "1168465",
+                "timestamp": "1725748860.0",
+                "poster": "sukouto",
+                "upvote_count": "5"
+              }
+            ],
+            "upvote_count": "2",
+            "timestamp": "1725579960.0",
+            "poster": "sukouto",
+            "comment_id": "1166861",
+            "content": "Selected Answer: B\nI believe the answer is actually B, and D won't cut it.\n\nD does not address the need \"Documents must be kept for five years.\" A retention policy is required, otherwise someone can just delete a document.\n\nSomeone else suggested that you can't set object versioning with life cycle rules, but that's not quite true. https://cloud.google.com/storage/docs/lifecycle\n\nYou can, but it does require object versioning to be enabled... So none of these answers are ideal, but I think the omission of setting a retention policy explicitly misses the first requirement stated."
+          },
+          {
+            "upvote_count": "4",
+            "timestamp": "1720973700.0",
+            "poster": "JB28",
+            "comment_id": "1122748",
+            "content": "The correct answer is **D. Enable object versioning on the bucket, use lifecycle conditions to change the storage class of the objects, set the number of versions, and delete old files**.\n\nHere's why:\n- **Object versioning** allows you to keep up to five revisions of the same invoice document.\n- **Lifecycle conditions** can be used to automatically change the storage class of objects older than 365 days to a lower-cost storage tier.\n- You can also set the number of versions to keep and automatically delete old files, which helps to manage storage costs effectively. \n\nThis approach aligns with Google-recommended practices and helps to minimize operational and development costs."
+          },
+          {
+            "upvote_count": "1",
+            "comments": [
+              {
+                "timestamp": "1739032500.0",
+                "poster": "1826c27",
+                "upvote_count": "1",
+                "content": "why not B mr Obvious? \"Documents must be kept for five years.\" - how does D cover this requirement?",
+                "comment_id": "1353510"
+              }
+            ],
+            "poster": "Gocool28",
+            "timestamp": "1720173120.0",
+            "comment_id": "1114464",
+            "content": "Obvious answer is D"
+          },
+          {
+            "comments": [
+              {
+                "timestamp": "1739032440.0",
+                "poster": "1826c27",
+                "upvote_count": "1",
+                "content": "Per my grandma, Option A aligns with Google-recommended practices for managing objects in Cloud Storage, including versioning, lifecycle management, and cost optimization, making it the best choice for the given scenario.",
+                "comment_id": "1353508"
+              }
+            ],
+            "upvote_count": "1",
+            "timestamp": "1719762120.0",
+            "poster": "KelvinToo",
+            "comment_id": "1110755",
+            "content": "Selected Answer: D\nPer ChatGPT, Option D aligns with Google-recommended practices for managing objects in Cloud Storage, including versioning, lifecycle management, and cost optimization, making it the best choice for the given scenario."
+          },
+          {
+            "comment_id": "1109446",
+            "content": "D. Enable object versioning on the bucket, use lifecycle conditions to change the storage class of the objects, set the number of versions, and delete old files.",
+            "upvote_count": "1",
+            "timestamp": "1719719580.0",
+            "poster": "shiowbah"
+          }
+        ],
+        "url": "https://www.examtopics.com/discussions/google/view/129836-exam-associate-cloud-engineer-topic-1-question-250/",
+        "exam_id": 1,
+        "answer_description": "",
+        "question_images": [],
+        "answer": "D",
+        "choices": {
+          "C": "Enable object versioning on the bucket, and use Cloud Scheduler to invoke a Cloud Functions instance to move or delete your documents based on their metadata.",
+          "A": "Enable retention policies on the bucket, and use Cloud Scheduler to invoke a Cloud Function to move or delete your documents based on their metadata.",
+          "B": "Enable retention policies on the bucket, use lifecycle rules to change the storage classes of the objects, set the number of versions, and delete old files.",
+          "D": "Enable object versioning on the bucket, use lifecycle conditions to change the storage class of the objects, set the number of versions, and delete old files."
+        },
+        "answer_ET": "D",
+        "question_id": 169,
+        "answers_community": [
+          "D (82%)",
+          "B (18%)"
+        ],
+        "answer_images": [],
+        "topic": "1",
+        "question_text": "You need to migrate invoice documents stored on-premises to Cloud Storage. The documents have the following storage requirements:\n\n• Documents must be kept for five years.\n• Up to five revisions of the same invoice document must be stored, to allow for corrections.\n• Documents older than 365 days should be moved to lower cost storage tiers.\n\nYou want to follow Google-recommended practices to minimize your operational and development costs. What should you do?",
+        "timestamp": "2023-12-30 06:53:00",
+        "unix_timestamp": 1703915580
+      },
+      {
+        "id": "br7lnOOYl3F3OoegEZGF",
+        "unix_timestamp": 1703915580,
+        "topic": "1",
+        "question_text": "You installed the Google Cloud CLI on your workstation and set the proxy configuration. However, you are worried that your proxy credentials will be recorded in the gcloud CLI logs. You want to prevent your proxy credential from being logged. What should you do?",
+        "timestamp": "2023-12-30 06:53:00",
+        "question_id": 170,
+        "answers_community": [
+          "D (92%)",
+          "8%"
+        ],
+        "answer_images": [],
+        "choices": {
+          "A": "Configure username and password by using gcloud config set proxy/username and gcloud config set proxy/password commands.",
+          "C": "Provide values for CLOUDSDK_PROXY_USERNAME and CLOUDSDK_PROXY_PASSWORD in the gcloud CLI tool configuration file.",
+          "D": "Set the CLOUDSDK_PROXY_USERNAME and CLOUDSDK_PROXY_PASSWORD properties by using environment variables in your command line tool.",
+          "B": "Encode username and password in sha256 encoding, and save in to a text file. Use filename as a value in the gcloud config set core/custom_ca_certs_file command."
+        },
+        "answer_ET": "D",
+        "question_images": [],
+        "answer": "D",
+        "exam_id": 1,
+        "answer_description": "",
+        "discussion": [
+          {
+            "upvote_count": "5",
+            "poster": "ChemaKSado",
+            "timestamp": "1709132400.0",
+            "comment_id": "1161717",
+            "content": "Answer is D. See Google Docs: https://cloud.google.com/sdk/docs/proxy-settings\n\nAlternatively, to avoid having the proxy credentials recorded in any logs (such as shell history or gcloud CLI logs) or in the gcloud CLI configuration file, you can set the properties using environment variables.\n\nexport CLOUDSDK_PROXY_USERNAME [USERNAME]\n\nexport CLOUDSDK_PROXY_PASSWORD [PASSWORD]"
+          },
+          {
+            "comment_id": "1293084",
+            "content": "Selected Answer: D\nAlternatively, to avoid having the proxy credentials recorded in any logs (such as shell history or gcloud CLI logs) or in the gcloud CLI configuration file, you can set the properties using environment variables\n\nhttps://cloud.google.com/sdk/docs/proxy-settings",
+            "upvote_count": "3",
+            "comments": [
+              {
+                "comment_id": "1295931",
+                "content": "export CLOUDSDK_PROXY_USERNAME [USERNAME]\nexport CLOUDSDK_PROXY_PASSWORD [PASSWORD]",
+                "upvote_count": "2",
+                "poster": "denno22",
+                "timestamp": "1728636540.0"
+              }
+            ],
+            "poster": "denno22",
+            "timestamp": "1728034140.0"
+          },
+          {
+            "comment_id": "1165181",
+            "content": "Selected Answer: D\nOption D is the best answer.",
+            "upvote_count": "1",
+            "timestamp": "1709511900.0",
+            "poster": "PiperMe"
+          },
+          {
+            "content": "Selected Answer: D\nTo avoid shell CLI history, logs or conf. file. Google recommends to set it on env. variables related with no storing of those values. Option D.",
+            "comment_id": "1152682",
+            "poster": "leoalvarezh",
+            "timestamp": "1708186860.0",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Selected Answer: D\nhttps://cloud.google.com/sdk/docs/proxy-settings",
+            "comment_id": "1113619",
+            "timestamp": "1704367140.0",
+            "poster": "sinh",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "Cynthia2023",
+            "timestamp": "1704241020.0",
+            "upvote_count": "4",
+            "comments": [
+              {
+                "comment_id": "1112374",
+                "content": "A. Using gcloud config set for Username and Password: This approach directly enters the credentials into the gcloud CLI configuration, which could potentially be logged or exposed in the configuration file.\nB. Encoding Credentials and Custom CA Certs File: This option suggests a method that isn't directly related to setting proxy credentials. The core/custom_ca_certs_file is used for specifying a custom CA (Certificate Authority) certificate file, not for proxy credentials.\nC. Using the Configuration File: Modifying the configuration file to include proxy credentials might expose them in plain text within the file, which could be a security risk. It's generally safer to use environment variables for this purpose.",
+                "upvote_count": "2",
+                "timestamp": "1704241020.0",
+                "poster": "Cynthia2023"
+              }
+            ],
+            "content": "Selected Answer: D\n- Using Environment Variables: By setting the proxy credentials as environment variables (CLOUDSDK_PROXY_USERNAME and CLOUDSDK_PROXY_PASSWORD), you avoid having to enter them directly into the CLI tool where they might be logged. Environment variables are a common way to securely pass sensitive information like credentials.\n\n- No Logging of Credentials: The gcloud CLI typically does not log environment variables, so your credentials should be safe from being recorded in the CLI logs.\n\n- Ease of Use: Setting environment variables is straightforward and does not require modifying configuration files or encoding credentials.",
+            "comment_id": "1112373"
+          },
+          {
+            "content": "Selected Answer: D\nAns is D",
+            "comment_id": "1111499",
+            "poster": "kaby1987",
+            "timestamp": "1704152580.0",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "1110753",
+            "content": "Selected Answer: C\nPer ChatGPT, Option C is the most appropriate choice for securely providing proxy credentials to the gcloud CLI tool without risking exposure in logs or other outputs.",
+            "upvote_count": "1",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "poster": "PiperMe",
+                "timestamp": "1709511840.0",
+                "comment_id": "1165179",
+                "content": "I think this test may have rocked you due to ChatGPT. Storing credentials in the config file increases the risk of exposure if the file is compromised. It's the same problem as A. The answer is D."
+              }
+            ],
+            "poster": "KelvinToo",
+            "timestamp": "1704044460.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1703915580.0",
+            "poster": "shiowbah",
+            "comment_id": "1109447",
+            "content": "D. Set the CLOUDSDK_PROXY_USERNAME and CLOUDSDK_PROXY_PASSWORD properties by using environment variables in your command line tool."
+          }
+        ],
+        "isMC": true,
+        "url": "https://www.examtopics.com/discussions/google/view/129837-exam-associate-cloud-engineer-topic-1-question-251/"
+      }
+    ],
+    "exam": {
+      "isImplemented": true,
+      "isBeta": false,
+      "isMCOnly": true,
+      "numberOfQuestions": 302,
+      "lastUpdated": "05 Aug 2025",
+      "id": 1,
+      "provider": "Google",
+      "name": "Associate Cloud Engineer"
+    },
+    "currentPage": 34
+  },
+  "__N_SSP": true
+}

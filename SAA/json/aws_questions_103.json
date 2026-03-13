@@ -1,0 +1,1091 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "XXQXcZXJZDhMnQoZcrxA",
+        "unix_timestamp": 1686168720,
+        "discussion": [
+          {
+            "content": "Selected Answer: D\nIts D \nMulti-AZ DB clusters aren't available with the following engines:\nRDS for MariaDB\nRDS for Oracle\nRDS for SQL Server\n\nhttps://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.RDS_Fea_Regions_DB-eng.Feature.MultiAZDBClusters.html",
+            "upvote_count": "36",
+            "comment_id": "964953",
+            "poster": "mrsoa",
+            "timestamp": "1690480140.0"
+          },
+          {
+            "timestamp": "1686168720.0",
+            "comments": [
+              {
+                "timestamp": "1701285060.0",
+                "poster": "1rob",
+                "comment_id": "1083757",
+                "upvote_count": "6",
+                "content": "Multi-AZ DB clusters aren't available with the following engines:\nRDS for MariaDB\nRDS for Oracle\nRDS for SQL Server"
+              },
+              {
+                "content": "using RDS to build Aurora from an Oracle DB https://aws.amazon.com/tutorials/break-free-from-legacy-databases/migrate-oracle-to-amazon-aurora/",
+                "comment_id": "1072347",
+                "upvote_count": "3",
+                "poster": "bogobob",
+                "timestamp": "1700131320.0"
+              }
+            ],
+            "poster": "alexandercamachop",
+            "upvote_count": "13",
+            "content": "Selected Answer: C\nC. Use Amazon RDS deployed in a Multi-AZ cluster deployment to create an Oracle database. Direct the reporting functions to use the reader instance in the cluster deployment.\n\nA and B discarted. \nThe answer is between C and D\nD says use an Amazon RDS to build an Amazon Aurora, makes no sense.\nC is the correct one, high availability in multi az deployment.\nAlso point the reporting to the reader replica.",
+            "comment_id": "917582"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1323351",
+            "content": "Selected Answer: D\nIn the MOST operationally efficient way, D is better, and A is too much. HOWEVER, Aurora is not Oracle, so this would require migrating from Oracle to Aurora (potentially requiring significant changes to the application, schema, and queries). The question did not say anything about not wanting to migrate.\n\nB - 100% wrong. Single-AZ deployment does not meet the higher availability requirement.\nC - 100% wrong. There's no way to create an Oracle db using RDS.",
+            "timestamp": "1733630820.0",
+            "poster": "LeonSauveterre"
+          },
+          {
+            "comment_id": "1305057",
+            "content": "Unfortunately ALL ANSWERS ARE NOT CORRECT.\n\nA. Use AWS Database Migration Service (AWS DMS) to create an Amazon RDS DB instance in multiple AWS Regions.\nHow can I create RDS using DMS ?\n\nB. Single-Zone is not suitable for high available solution.\n\nC. RDS cluster deployment are not available for DBs: RDS for Db2, RDS for MariaDB, RDS for Oracle, RDS for SQL Server\nhttps://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.RDS_Fea_Regions_DB-eng.Feature.MultiAZDBClusters.html\n\nD. Use Amazon RDS deployed in a Multi-AZ instance deployment to create an Amazon Aurora database.\nAurora DOES NOT support Oracle DB. Only MySQL and PostgreSQL",
+            "upvote_count": "1",
+            "timestamp": "1730303580.0",
+            "poster": "chest_jd"
+          },
+          {
+            "upvote_count": "4",
+            "content": "Selected Answer: D\nMulti-AZ (Availability Zone) deployments are not available for the following Amazon RDS database engines:\n\n1. Amazon Aurora with MySQL compatibility\n2. Amazon Aurora with PostgreSQL compatibility\n3. Amazon RDS for SQL Server Express Edition\n4. Amazon RDS for Oracle Standard Edition One\n5. Amazon RDS for Oracle Standard Edition\n6. Amazon RDS for Oracle SE2 (Standard Edition 2)\n\nFor these database engines, Amazon RDS provides high availability using other mechanisms specific to each engine, such as Read Replicas or different standby configurations. However, Multi-AZ deployments, which automatically provision and maintain a synchronous standby replica in a different Availability Zone for failover support, are not supported for these engines.",
+            "comment_id": "1170533",
+            "poster": "Ravan",
+            "timestamp": "1710095100.0"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "1162816",
+            "content": "this link expalins why the answer is C and confirms that rds for oracle supports multi-AZ\nhttps://aws.amazon.com/blogs/aws/multi-az-option-for-amazon-rds-oracle/",
+            "poster": "noircesar25",
+            "timestamp": "1709225640.0"
+          },
+          {
+            "comment_id": "1153408",
+            "content": "Selected Answer: D\nrequiring high availability and performance.https://aws.amazon.com/rds/aurora/",
+            "upvote_count": "2",
+            "timestamp": "1708272300.0",
+            "poster": "osmk"
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "1119103",
+            "content": "Selected Answer: D\nBetween C&D, D is correct as C is not possible:\nhttps://aws.amazon.com/blogs/aws/multi-az-option-for-amazon-rds-oracle/",
+            "poster": "awsgeek75",
+            "timestamp": "1704925620.0"
+          },
+          {
+            "timestamp": "1704121140.0",
+            "comments": [
+              {
+                "timestamp": "1727551740.0",
+                "poster": "XXXXXlNN",
+                "content": "but Aurora doesnt support oracle db though",
+                "comment_id": "1290756",
+                "upvote_count": "1"
+              }
+            ],
+            "poster": "pentium75",
+            "comment_id": "1111281",
+            "upvote_count": "2",
+            "content": "Selected Answer: D\nNot A - Creating multiple instances and keeping them in sync in DMS is surely not \"operationally efficient\"\nNot B - \"replica in the same zone\" -> does not provide \"higher availability\"\nNot C - \"Multi-AZ cluster\" does not support Oracle engine\n\nThus D. Question does not mention that the app would use Oracle-specific features; we're also not asked to minimize application changes. Ideal solution from AWS point of view is to move from Oracle to Aurora."
+          },
+          {
+            "timestamp": "1702415760.0",
+            "comments": [
+              {
+                "comment_id": "1094971",
+                "content": "sorry this is the right link:\nhttps://aws.amazon.com/ar/blogs/aws/multi-az-option-for-amazon-rds-oracle/",
+                "upvote_count": "2",
+                "timestamp": "1702416000.0",
+                "poster": "aws94"
+              },
+              {
+                "upvote_count": "2",
+                "comment_id": "1111284",
+                "content": "\"Multi-AZ cluster (!)\" does not support Oracle. Multi-AZ instance would.",
+                "timestamp": "1704121260.0",
+                "poster": "pentium75"
+              }
+            ],
+            "poster": "aws94",
+            "comment_id": "1094969",
+            "upvote_count": "1",
+            "content": "Selected Answer: C\ni am sure just look here\nhttps://aws.amazon.com/ar/blogs/aws/amazon-rds-multi-az-db-cluster/"
+          },
+          {
+            "timestamp": "1699706220.0",
+            "comments": [
+              {
+                "timestamp": "1701285360.0",
+                "poster": "1rob",
+                "comment_id": "1083763",
+                "upvote_count": "1",
+                "content": "https://aws.amazon.com/rds/features/multi-az/ gives:Amazon RDS Multi-AZ is available for RDS for PostgreSQL, RDS for MySQL, RDS for MariaDB, RDS for SQL Server, RDS for Oracle, and RDS for Db2. Amazon RDS Multi-AZ with two readable standbys is available for RDS for PostgreSQL and RDS for MySQL. \nSo no reader instance."
+              }
+            ],
+            "poster": "EEK2k",
+            "comment_id": "1067826",
+            "upvote_count": "2",
+            "content": "Selected Answer: C\nIt should be C. Oracle DB is supported in RDS Multi-AZ with one standby for HA. https://aws.amazon.com/rds/features/multi-az/. Additionally, a reader instance/replica could be added to RDS Multi-AZ with one standby setup to offload the read requests. Aurora is only supported MySQL and Postgres compatible DB so \"D\" is out."
+          },
+          {
+            "poster": "potomac",
+            "timestamp": "1699281840.0",
+            "content": "Selected Answer: D\nMulti-AZ DB clusters are NOT available with the following engines:\nRDS for MariaDB\nRDS for Oracle\nRDS for SQL Server\n\nhttps://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.RDS_Fea_Regions_DB-eng.Feature.MultiAZDBClusters.html",
+            "comment_id": "1063941",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "content": "It is C. Aurora database doesn't support Oracle.",
+            "comment_id": "1056486",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "comment_id": "1316576",
+                "content": "as pentium75 had pointed out, the stem does not mention that the app would use Oracle-specific features; we're also not asked to minimize application changes. Ideal solution from AWS point of view is to move from Oracle to Aurora.",
+                "poster": "JA2018",
+                "timestamp": "1732340760.0"
+              },
+              {
+                "comment_id": "1056870",
+                "upvote_count": "3",
+                "content": "You can use Aurora instead of Oracle. There are tutorials how to migrate Oracle to Aurora. On top C is not supported. The is not Multi-AZ DB CLUSTER for Oracle.",
+                "timestamp": "1698589080.0",
+                "poster": "wsdasdasdqwdaw",
+                "comments": [
+                  {
+                    "timestamp": "1698589080.0",
+                    "poster": "wsdasdasdqwdaw",
+                    "upvote_count": "1",
+                    "content": "It is D",
+                    "comment_id": "1056871"
+                  }
+                ]
+              }
+            ],
+            "poster": "danielmakita",
+            "timestamp": "1698535260.0"
+          },
+          {
+            "comment_id": "1050086",
+            "upvote_count": "2",
+            "content": "None options seems valid. Not C because it is not supported. But not D as well. RDS is not Aurora. They are two separate services. Additionally, In multi AZ instance deployment, it only provides fault tolerance, not High avai.",
+            "poster": "thanhnv142",
+            "timestamp": "1697940780.0"
+          },
+          {
+            "poster": "Nikki013",
+            "timestamp": "1693425540.0",
+            "upvote_count": "2",
+            "comment_id": "994443",
+            "content": "Selected Answer: D\nMulti-AZ Cluster does not support Oracle as engine: \nhttps://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.RDS_Fea_Regions_DB-eng.Feature.MultiAZDBClusters.html"
+          },
+          {
+            "timestamp": "1693262400.0",
+            "poster": "Bennyboy789",
+            "comment_id": "992648",
+            "upvote_count": "3",
+            "content": "Selected Answer: D\nD is my choice.\nMulti-AZ DB cluster does not support Oracle DB."
+          },
+          {
+            "content": "Option C is correct one .\nAs there is no option for 'Aurora(Oracle Compatible)'.so this kick out D from race.",
+            "comment_id": "990650",
+            "upvote_count": "1",
+            "timestamp": "1693046280.0",
+            "poster": "rjbihari"
+          },
+          {
+            "timestamp": "1692643740.0",
+            "poster": "Guru4Cloud",
+            "comment_id": "986853",
+            "content": "Selected Answer: C\nUsing RDS Multi-AZ provides high availability and failover capabilities for the primary Oracle database.\n\nThe reader instance in the Multi-AZ cluster can be used for offloading reporting workloads from the primary instance. This improves performance.\n\nRDS Multi-AZ has automatic failover between AZs. DMS and Aurora migrations (A, D) would incur more effort and downtime.\n\nSingle-AZ with a read replica (B) does not provide the AZ failover capability that Multi-AZ does.",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1691660100.0",
+            "poster": "ukivanlamlpi",
+            "upvote_count": "4",
+            "content": "Selected Answer: D\nhttps://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html",
+            "comment_id": "977469"
+          },
+          {
+            "timestamp": "1691161560.0",
+            "poster": "darekw",
+            "upvote_count": "2",
+            "comment_id": "972268",
+            "content": "Amazon RDS supports Multi-AZ deployments for Oracle as a high-availability, failover solution.\nhttps://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Oracle.html"
+          },
+          {
+            "upvote_count": "4",
+            "content": "Selected Answer: C\nSo I just tried from the aws console and under engine type there is no option for 'Aurora(Oracle Compatible)'.\nThis leaves option C as the best answer.",
+            "comment_id": "963324",
+            "timestamp": "1690343460.0",
+            "poster": "TariqKipkemei"
+          },
+          {
+            "poster": "jaydesai8",
+            "timestamp": "1689091080.0",
+            "comment_id": "949114",
+            "upvote_count": "2",
+            "content": "Selected Answer: C\nUse Amazon RDS deployed in a Multi-AZ instance deployment to create an Amazon Aurora database - RDS with Amazon Aurora is a misleading"
+          },
+          {
+            "timestamp": "1688915820.0",
+            "poster": "tld2128",
+            "content": "I vote C, option D use RDS to create Aurora not make sense",
+            "comment_id": "947372",
+            "upvote_count": "1"
+          },
+          {
+            "content": "C\nhttps://aws.amazon.com/rds/oracle/faqs/?nc1=h_ls",
+            "comment_id": "946949",
+            "upvote_count": "1",
+            "timestamp": "1688887740.0",
+            "poster": "Mlytics_SOC"
+          },
+          {
+            "timestamp": "1688718420.0",
+            "poster": "VellaDevil",
+            "comments": [
+              {
+                "content": "Never mind its D.\nhttps://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/create-multi-az-db-cluster.html",
+                "comment_id": "945499",
+                "upvote_count": "1",
+                "poster": "VellaDevil",
+                "comments": [
+                  {
+                    "comment_id": "947764",
+                    "upvote_count": "1",
+                    "content": "pepega",
+                    "timestamp": "1688966880.0",
+                    "poster": "Caes12352"
+                  }
+                ],
+                "timestamp": "1688718540.0"
+              }
+            ],
+            "content": "Selected Answer: C\nMulti AZ RDS for Oracle \nhttps://aws.amazon.com/blogs/aws/multi-az-option-for-amazon-rds-oracle/",
+            "comment_id": "945496",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1688225520.0",
+            "poster": "nonameforyou",
+            "comment_id": "940113",
+            "content": "why not option A, it's not the best operational overhead choice but it's the only one that can makes sense as in option C, RDS mult-AZ cluster doesn't support oracle, and option D, aurora support only MySQL and postgreSQL?",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1687825740.0",
+            "poster": "haoAWS",
+            "content": "Selected Answer: D\nBetween C and D, multi-AZ DB cluster does not support Oracle, so only D is correct.",
+            "upvote_count": "2",
+            "comment_id": "934909"
+          },
+          {
+            "comment_id": "934140",
+            "upvote_count": "4",
+            "content": "Selected Answer: D\nMulti-AZ DB clusters are supported only for the MySQL and PostgreSQL DB engines.\n\nhttps://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/create-multi-az-db-cluster.html",
+            "poster": "live_reply_developers",
+            "timestamp": "1687762680.0"
+          },
+          {
+            "content": "C is the answer",
+            "upvote_count": "1",
+            "comment_id": "928897",
+            "timestamp": "1687306980.0",
+            "poster": "Qjb8m9h"
+          },
+          {
+            "timestamp": "1687283400.0",
+            "poster": "vrevkov",
+            "comments": [
+              {
+                "content": "Step to convert schema of oracle to aurora isnt mentioned.",
+                "comment_id": "935939",
+                "upvote_count": "3",
+                "poster": "manuh",
+                "comments": [
+                  {
+                    "poster": "JA2018",
+                    "timestamp": "1732340820.0",
+                    "upvote_count": "1",
+                    "content": "from pentium 75: \"Question does not mention that the app would use Oracle-specific features; we're also not asked to minimize application changes. Ideal solution from AWS point of view is to move from Oracle to Aurora.\"",
+                    "comment_id": "1316577"
+                  },
+                  {
+                    "content": "It's true but the restriction of changing the DB type isn't mentioned either and Multi-AZ DB clusters are supported only for the MySQL and PostgreSQL DB engines ¯\\_(ツ)_/¯",
+                    "upvote_count": "2",
+                    "comment_id": "951529",
+                    "timestamp": "1689338160.0",
+                    "poster": "vrevkov"
+                  }
+                ],
+                "timestamp": "1687913520.0"
+              }
+            ],
+            "upvote_count": "5",
+            "content": "Selected Answer: D\nIt's D.\nhttps://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.RDS_Fea_Regions_DB-eng.Feature.MultiAZDBClusters.html\nMulti-AZ DB clusters aren't available for Oracle and Aurora is more operationally efficient.",
+            "comment_id": "928658"
+          },
+          {
+            "poster": "jack79",
+            "timestamp": "1686740160.0",
+            "content": "Selected Answer: C\nRDS Oracle",
+            "comment_id": "922986",
+            "upvote_count": "3"
+          }
+        ],
+        "answers_community": [
+          "D (72%)",
+          "C (28%)"
+        ],
+        "question_id": 511,
+        "question_text": "A company has an on-premises server that uses an Oracle database to process and store customer information. The company wants to use an AWS database service to achieve higher availability and to improve application performance. The company also wants to offload reporting from its primary database system.\n\nWhich solution will meet these requirements in the MOST operationally efficient way?",
+        "exam_id": 32,
+        "isMC": true,
+        "url": "https://www.examtopics.com/discussions/amazon/view/111439-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_images": [],
+        "timestamp": "2023-06-07 22:12:00",
+        "answer_ET": "D",
+        "choices": {
+          "C": "Use Amazon RDS deployed in a Multi-AZ cluster deployment to create an Oracle database. Direct the reporting functions to use the reader instance in the cluster deployment.",
+          "B": "Use Amazon RDS in a Single-AZ deployment to create an Oracle database. Create a read replica in the same zone as the primary DB instance. Direct the reporting functions to the read replica.",
+          "D": "Use Amazon RDS deployed in a Multi-AZ instance deployment to create an Amazon Aurora database. Direct the reporting functions to the reader instances.",
+          "A": "Use AWS Database Migration Service (AWS DMS) to create an Amazon RDS DB instance in multiple AWS Regions. Point the reporting functions toward a separate DB instance from the primary DB instance."
+        },
+        "answer_description": "",
+        "answer_images": [],
+        "answer": "D",
+        "topic": "1"
+      },
+      {
+        "id": "4dvtUNFo8myOeyHmoP0j",
+        "discussion": [
+          {
+            "comment_id": "995330",
+            "upvote_count": "21",
+            "content": "If in doubt between E or F. S3 doesn't support server-side scripts, PHP is a server-side script.\nThe answer is ACE.\nhttps://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html",
+            "timestamp": "1693501740.0",
+            "poster": "manOfThePeople"
+          },
+          {
+            "comment_id": "933067",
+            "upvote_count": "11",
+            "content": "Selected Answer: ACE\nOption B (Amazon ECS) is not the best option since the website \"can be idle for a long time\", so Lambda (Option A) is a more cost-effective choice.\n\nOption D is incorrect because User pools are for authentication (identity verification) while Identity pools are for authorization (access control). \n\nOption F is wrong because S3 web hosting only supports static web files like HTML/CSS, and does not support PHP or JavaScript.",
+            "comments": [
+              {
+                "timestamp": "1687700280.0",
+                "poster": "0628atv",
+                "comment_id": "933649",
+                "content": "https://aws.amazon.com/getting-started/projects/build-serverless-web-app-lambda-apigateway-s3-dynamodb-cognito/module-1/?nc1=h_ls",
+                "upvote_count": "3"
+              }
+            ],
+            "poster": "msdnpro",
+            "timestamp": "1687654140.0"
+          },
+          {
+            "comment_id": "1236679",
+            "upvote_count": "2",
+            "content": "Selected Answer: ACE\nI will go for A C E",
+            "poster": "Gape4",
+            "timestamp": "1719285480.0"
+          },
+          {
+            "timestamp": "1704926220.0",
+            "poster": "awsgeek75",
+            "content": "Selected Answer: ACE\nA: App may be idle for long time so Lambda is perfect (charge per invocation)\nC: Cognito user pool for user auth\nE: Amplify is low code web dev tool\n\nB: Wrong, too much cost when idle\nD: Identity pool is session management/identification. Does not help with auth.\nF: S3 + PHP doesn't work also no security",
+            "comment_id": "1119107",
+            "upvote_count": "3"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "1089085",
+            "content": "Selected Answer: ACE\nhttps://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html\nS3 doesn't support server-side scripting",
+            "timestamp": "1701851700.0",
+            "poster": "rcptryk"
+          },
+          {
+            "comment_id": "1063948",
+            "upvote_count": "7",
+            "content": "Selected Answer: ACE\nUser Pool = authentication\nIdentity Pool = authorization",
+            "timestamp": "1699282140.0",
+            "poster": "potomac"
+          },
+          {
+            "comment_id": "1050120",
+            "upvote_count": "1",
+            "content": "A D F:\nA: for hosting the dynamic content of the app. Pay as execution\nD: for granting temporary privilege access to users who has paid a fee. \nF: for hosting the static content of the app",
+            "poster": "thanhnv142",
+            "comments": [
+              {
+                "poster": "awsgeek75",
+                "timestamp": "1705700160.0",
+                "comment_id": "1126981",
+                "upvote_count": "2",
+                "content": "There is no static content in this web application so F is wrong. You cannot host PHP on S3 also so it is just wrong."
+              }
+            ],
+            "timestamp": "1697941680.0"
+          },
+          {
+            "timestamp": "1694868900.0",
+            "poster": "kwang312",
+            "upvote_count": "3",
+            "comment_id": "1009126",
+            "content": "Selected Answer: ACE\nACE is correct answer"
+          },
+          {
+            "comment_id": "986849",
+            "upvote_count": "1",
+            "content": "Selected Answer: CEF\nC) Create an Amazon Cognito user pool to authenticate users.\n\nE) Use AWS Amplify to serve the frontend web content with HTML, CSS, and JS. Use an integrated CloudFront configuration.\n\nF) Use Amazon S3 static web hosting with PHP, CSS, and JS. Use Amazon CloudFront to serve the frontend web content.",
+            "comments": [],
+            "poster": "Guru4Cloud",
+            "timestamp": "1692643440.0"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "963333",
+            "content": "Selected Answer: ACE\nBuild a web application = AWS Amplify\nSign in users = Amazon Cognito user pool\nTraffic can be idle for a long time = AWS Lambda\n\nAmazon S3 does not support server-side scripting such as PHP, JSP, or ASP.NET.\nhttps://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html?icmpid=docs_amazons3_console#:~:text=website%20relies%20on-,server%2Dside,-processing%2C%20including%20server\nTraffic can be idle for a long time = AWS Lambda",
+            "poster": "TariqKipkemei",
+            "timestamp": "1690344840.0"
+          },
+          {
+            "upvote_count": "6",
+            "comment_id": "953244",
+            "content": "Selected Answer: ACE\nUse exclusion method: No need for Container (no need run all time), remove B. PHP cannot run with static Amazon S3, remove F.\nUse selection method: Idle for sometime, choose AWS Lambda, choose A. “Amazon Cognito is an identity platform for web and mobile apps.” (https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html ), choose C. Create an identity pool https://docs.aws.amazon.com/cognito/latest/developerguide/tutorial-create-identity-pool.html . AWS Amplify https://aws.amazon.com/amplify/ for build full-stack web-app in hours.",
+            "poster": "james2033",
+            "timestamp": "1689505500.0"
+          },
+          {
+            "timestamp": "1689269100.0",
+            "comments": [
+              {
+                "timestamp": "1698647880.0",
+                "poster": "unbendable",
+                "content": "did you actually read the link or just copy the first link from google here? the sdk is intended for usage in a php application. it does not say anything about php support in a s3 bucket",
+                "upvote_count": "2",
+                "comment_id": "1057400"
+              }
+            ],
+            "poster": "baba365",
+            "comment_id": "950897",
+            "upvote_count": "1",
+            "content": "Ans: ACF\n\nuse AWS SDK for PHP/JS with S3\n\nhttps://docs.aws.amazon.com/sdk-for-php/v3/developer-guide/php_s3_code_examples.html"
+          },
+          {
+            "content": "Selected Answer: ACE\nAnswer is ACE",
+            "upvote_count": "2",
+            "comment_id": "947383",
+            "timestamp": "1688916360.0",
+            "poster": "Zox42"
+          },
+          {
+            "comment_id": "946504",
+            "upvote_count": "3",
+            "content": "Selected Answer: ACE\nLambda =serverless\nUser Pool = For user authentication\nAmplify = hosting web/mobile apps",
+            "timestamp": "1688821860.0",
+            "poster": "jaydesai8"
+          },
+          {
+            "poster": "live_reply_developers",
+            "timestamp": "1687762800.0",
+            "upvote_count": "4",
+            "comment_id": "934143",
+            "content": "Selected Answer: ACE\nS3 doesn't support PHP as stated in answer F.\n\nhttps://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html"
+          },
+          {
+            "poster": "wRhlH",
+            "timestamp": "1687762620.0",
+            "upvote_count": "2",
+            "content": "Selected Answer: ACE\nI don't think S3 can handle anything dynamic such as PHP. So I go for ACE",
+            "comment_id": "934138"
+          },
+          {
+            "content": "Selected Answer: ACF\nACF no doubt. Check the difference between user pools and identity pools.",
+            "upvote_count": "2",
+            "comment_id": "930592",
+            "timestamp": "1687440660.0",
+            "poster": "antropaws"
+          },
+          {
+            "poster": "MrAWSAssociate",
+            "timestamp": "1687282500.0",
+            "comment_id": "928647",
+            "upvote_count": "2",
+            "content": "Selected Answer: ACE\nThese are the correct answers !"
+          },
+          {
+            "comment_id": "926109",
+            "upvote_count": "1",
+            "content": "Selected Answer: ADF\nA. serverless\nD. identity pools\nF. S3 to host static content with CloudFront distribution",
+            "comments": [
+              {
+                "upvote_count": "2",
+                "comment_id": "1119104",
+                "content": "Wrong.\nD: Identity pool is like a session token and does not differentiate between auth and non-auth users\nF: No restriction for unauthenticated users\nACE is correct",
+                "timestamp": "1704926040.0",
+                "poster": "awsgeek75"
+              }
+            ],
+            "poster": "bestedeki",
+            "timestamp": "1687018560.0"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: ADF\nA: long idle = server less \nD: authorisation with Identity Pool\nF: S3 for static web content with CloudFront distribution as well based on access patterns to data",
+            "comment_id": "923384",
+            "timestamp": "1686759540.0",
+            "poster": "oras2023",
+            "comments": [
+              {
+                "poster": "oras2023",
+                "timestamp": "1686841860.0",
+                "content": "ACF:\nhttps://repost.aws/knowledge-center/cognito-user-pools-identity-pools",
+                "upvote_count": "2",
+                "comment_id": "924308"
+              }
+            ]
+          },
+          {
+            "comments": [
+              {
+                "poster": "alexandercamachop",
+                "timestamp": "1686168960.0",
+                "content": "User pools are for authentication (identity verification). With a user pool, your app users can sign in through the user pool or federate through a third-party identity provider (IdP).\n\nIdentity pools are for authorization (access control). You can use identity pools to create unique identities for users and give them access to other AWS services.\n\nI would change the C for D actually.",
+                "upvote_count": "3",
+                "comment_id": "917585"
+              }
+            ],
+            "poster": "alexandercamachop",
+            "timestamp": "1686168840.0",
+            "comment_id": "917584",
+            "upvote_count": "3",
+            "content": "Selected Answer: ACF\nACF\nA = Lambda, we pay for our use only, if is idle it won't cost, ECS will always cost.\nC = Identity pool for users to sign in.\nF = It uses S3 to host website which is better cost related and with CloudFront to serve content."
+          }
+        ],
+        "unix_timestamp": 1686168840,
+        "answers_community": [
+          "ACE (86%)",
+          "9%"
+        ],
+        "exam_id": 32,
+        "question_text": "A company wants to build a web application on AWS. Client access requests to the website are not predictable and can be idle for a long time. Only customers who have paid a subscription fee can have the ability to sign in and use the web application.\n\nWhich combination of steps will meet these requirements MOST cost-effectively? (Choose three.)",
+        "question_id": 512,
+        "isMC": true,
+        "url": "https://www.examtopics.com/discussions/amazon/view/111440-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "timestamp": "2023-06-07 22:14:00",
+        "answer_ET": "ACE",
+        "question_images": [],
+        "choices": {
+          "F": "Use Amazon S3 static web hosting with PHP, CSS, and JS. Use Amazon CloudFront to serve the frontend web content.",
+          "E": "Use AWS Amplify to serve the frontend web content with HTML, CSS, and JS. Use an integrated Amazon CloudFront configuration.",
+          "C": "Create an Amazon Cognito user pool to authenticate users.",
+          "B": "Create an Amazon Elastic Container Service (Amazon ECS) service behind an Application Load Balancer to retrieve user information from Amazon RDS. Create an Amazon API Gateway endpoint to accept RESTful APIs. Send the API calls to the Lambda function.",
+          "D": "Create an Amazon Cognito identity pool to authenticate users.",
+          "A": "Create an AWS Lambda function to retrieve user information from Amazon DynamoDB. Create an Amazon API Gateway endpoint to accept RESTful APIs. Send the API calls to the Lambda function."
+        },
+        "answer_description": "",
+        "answer": "ACE",
+        "topic": "1",
+        "answer_images": []
+      },
+      {
+        "id": "VTOZkS3L3Q75wVhlP8Pt",
+        "topic": "1",
+        "answer": "B",
+        "answer_images": [],
+        "choices": {
+          "A": "Generate and provide S3 signed cookies to premium customers.",
+          "C": "Use origin access control (OAC) to limit the access of non-premium customers.",
+          "D": "Generate and activate field-level encryption to block non-premium customers.",
+          "B": "Generate and provide CloudFront signed URLs to premium customers."
+        },
+        "answer_description": "",
+        "answer_ET": "B",
+        "timestamp": "2023-06-07 22:19:00",
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/111441-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "isMC": true,
+        "question_id": 513,
+        "exam_id": 32,
+        "question_text": "A media company uses an Amazon CloudFront distribution to deliver content over the internet. The company wants only premium customers to have access to the media streams and file content. The company stores all content in an Amazon S3 bucket. The company also delivers content on demand to customers for a specific purpose, such as movie rentals or music downloads.\n\nWhich solution will meet these requirements?",
+        "answers_community": [
+          "B (100%)"
+        ],
+        "unix_timestamp": 1686169140,
+        "discussion": [
+          {
+            "poster": "NayeraB",
+            "timestamp": "1724165340.0",
+            "upvote_count": "8",
+            "comment_id": "1154849",
+            "content": "This question page is filled with premium customers I just can't"
+          },
+          {
+            "poster": "awsgeek75",
+            "timestamp": "1720644120.0",
+            "content": "Selected Answer: B\nCloudFront Signed URL with Custom Policy are exactly for this.\nA: Nope, cookies don't help as they don't restrict URL\nC: Wrong. OAC for non-premium customers, how is that even possible without any details here?\nD: Field encryption, while good idea, does not help restricting the content by customer",
+            "upvote_count": "3",
+            "comment_id": "1119113"
+          },
+          {
+            "content": "Selected Answer: B\nAuthentication is done by Cloudfront, thus B",
+            "comment_id": "1111296",
+            "upvote_count": "4",
+            "timestamp": "1719839400.0",
+            "poster": "pentium75"
+          },
+          {
+            "content": "Content on demand = CloudFront. B",
+            "upvote_count": "3",
+            "comment_id": "1109361",
+            "timestamp": "1719710220.0",
+            "poster": "ferdzcruz"
+          },
+          {
+            "poster": "Guru4Cloud",
+            "timestamp": "1708547520.0",
+            "comment_id": "986840",
+            "content": "Selected Answer: B\nGenerate and provide CloudFront signed URLs to premium customers.",
+            "upvote_count": "3"
+          },
+          {
+            "content": "Selected Answer: B\nUse CloudFront signed URLs or signed cookies to restrict access to documents, business data, media streams, or content that is intended for selected users, for example, users who have paid a fee. \n\nhttps://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html#:~:text=CloudFront%20signed%20URLs",
+            "upvote_count": "3",
+            "comment_id": "963341",
+            "poster": "TariqKipkemei",
+            "timestamp": "1706250300.0"
+          },
+          {
+            "poster": "james2033",
+            "timestamp": "1705412460.0",
+            "content": "Selected Answer: B\nSee https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-urls.html#private-content-how-signed-urls-work",
+            "comment_id": "953268",
+            "upvote_count": "2"
+          },
+          {
+            "poster": "haoAWS",
+            "timestamp": "1703645520.0",
+            "comment_id": "934924",
+            "upvote_count": "3",
+            "content": "Selected Answer: B\nhttps://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html\nNotice that A is not correct because it should be CloudFront signed URL, not S3."
+          },
+          {
+            "timestamp": "1703259360.0",
+            "poster": "antropaws",
+            "comments": [
+              {
+                "timestamp": "1719839340.0",
+                "poster": "pentium75",
+                "content": "OAC requires the consumers to have an IAM role with access to the S3 content, this is not what we're after here.",
+                "comment_id": "1111293",
+                "upvote_count": "2"
+              },
+              {
+                "comment_id": "930601",
+                "upvote_count": "2",
+                "content": "https://aws.amazon.com/blogs/networking-and-content-delivery/amazon-cloudfront-introduces-origin-access-control-oac/",
+                "poster": "antropaws",
+                "timestamp": "1703259360.0"
+              }
+            ],
+            "content": "Why not C?",
+            "comment_id": "930600",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1701987540.0",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "content": "Then why A is incorrect?",
+                "comment_id": "934923",
+                "poster": "haoAWS",
+                "comments": [],
+                "timestamp": "1703645460.0"
+              }
+            ],
+            "poster": "alexandercamachop",
+            "content": "Selected Answer: B\nSigned URLs\nhttps://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html",
+            "comment_id": "917586",
+            "upvote_count": "3"
+          }
+        ]
+      },
+      {
+        "id": "MGDsmI6eSMy2nwN83huj",
+        "answer_images": [],
+        "topic": "1",
+        "answer": "AD",
+        "answer_description": "",
+        "choices": {
+          "B": "From the AWS Account Management Console of the account that purchased the existing Savings Plan, turn on discount sharing from the billing preferences section. Include all accounts.",
+          "C": "From the AWS Organizations management account, use AWS Resource Access Manager (AWS RAM) to share the Savings Plan with other accounts.",
+          "D": "Create an organization in AWS Organizations in a new payer account. Invite the other AWS accounts to join the organization from the management account.",
+          "A": "From the AWS Account Management Console of the management account, turn on discount sharing from the billing preferences section.",
+          "E": "Create an organization in AWS Organizations in the existing AWS account with the existing EC2 instances and Savings Plan. Invite the other AWS accounts to join the organization from the management account."
+        },
+        "question_images": [],
+        "answer_ET": "AD",
+        "timestamp": "2023-06-07 22:21:00",
+        "url": "https://www.examtopics.com/discussions/amazon/view/111442-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "isMC": true,
+        "question_id": 514,
+        "question_text": "A company runs Amazon EC2 instances in multiple AWS accounts that are individually bled. The company recently purchased a Savings Pian. Because of changes in the company’s business requirements, the company has decommissioned a large number of EC2 instances. The company wants to use its Savings Plan discounts on its other AWS accounts.\n\nWhich combination of steps will meet these requirements? (Choose two.)",
+        "exam_id": 32,
+        "answers_community": [
+          "AD (50%)",
+          "AE (39%)",
+          "5%"
+        ],
+        "unix_timestamp": 1686169260,
+        "discussion": [
+          {
+            "poster": "Aigerim2010",
+            "timestamp": "1689026820.0",
+            "comment_id": "948405",
+            "upvote_count": "20",
+            "content": "i had this question today"
+          },
+          {
+            "content": "Selected Answer: AD\nIt is not recommended to have workload on the management account.",
+            "comment_id": "994451",
+            "upvote_count": "6",
+            "timestamp": "1693427820.0",
+            "poster": "Nikki013",
+            "comments": [
+              {
+                "timestamp": "1732372740.0",
+                "poster": "JA2018",
+                "comment_id": "1316693",
+                "content": "confirm will fail the AWS WAR process",
+                "upvote_count": "1"
+              }
+            ]
+          },
+          {
+            "content": "Selected Answer: AD\ngoogle 'aws how to share ec2 shaving plans among accounts of an organization'",
+            "comment_id": "1346338",
+            "upvote_count": "1",
+            "poster": "zdi561",
+            "timestamp": "1737783360.0"
+          },
+          {
+            "poster": "FlyingHawk",
+            "timestamp": "1737593100.0",
+            "upvote_count": "1",
+            "comment_id": "1345023",
+            "content": "Selected Answer: AE\nA E, firstly we create an organizatio in the existing AWS account with savings plan, so this account becomes a management account. Secondly, from the console of this account, turn on discount sharing."
+          },
+          {
+            "poster": "MaxMingxing",
+            "timestamp": "1735632300.0",
+            "comment_id": "1334687",
+            "upvote_count": "1",
+            "content": "Selected Answer: AE\nAnswer from ChatGPT"
+          },
+          {
+            "comment_id": "1326289",
+            "upvote_count": "1",
+            "content": "Selected Answer: AB\nIf the organization is already created, I am feeling A and B are the right one as \"To share an Reserved Instance or Savings Plans discount with an account, both accounts must have sharing activated.\" https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-turn-off.html. If no AWS organization was there, then you need to create an organization, then invite others join, D. then A and B.",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "content": "B is not correct, Discount sharing can only be enabled from the management account of an AWS Organization, not from the account where the Savings Plan was purchased.\nThe correct answer is A E. \nhttps://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-turn-off.html#ri-turn-on-process",
+                "comment_id": "1345017",
+                "poster": "FlyingHawk",
+                "timestamp": "1737592980.0"
+              }
+            ],
+            "poster": "FlyingHawk",
+            "timestamp": "1734137700.0"
+          },
+          {
+            "content": "Selected Answer: AD\nFor me, E makes no sense as the discount is with a new payer and cannot be transferred to an existing account unless customer service is involved.",
+            "comment_id": "1119115",
+            "upvote_count": "3",
+            "comments": [
+              {
+                "content": "Also, \"A company runs Amazon EC2 instances in multiple AWS accounts that are individually bled\"\n\nIt's not bled, it is \"billed\"",
+                "comment_id": "1119116",
+                "upvote_count": "6",
+                "comments": [
+                  {
+                    "timestamp": "1732372560.0",
+                    "poster": "JA2018",
+                    "upvote_count": "1",
+                    "comment_id": "1316692",
+                    "content": "ROTFL :P"
+                  }
+                ],
+                "poster": "awsgeek75",
+                "timestamp": "1704927060.0"
+              }
+            ],
+            "poster": "awsgeek75",
+            "timestamp": "1704927000.0"
+          },
+          {
+            "content": "Selected Answer: AD\nOrganization should be created by a new account that is reserved for management. Thus D, followed by A (discount sharing must be enabled in the management account).",
+            "comment_id": "1111310",
+            "upvote_count": "5",
+            "timestamp": "1704122700.0",
+            "poster": "pentium75"
+          },
+          {
+            "comment_id": "998750",
+            "upvote_count": "1",
+            "content": "AE\nhttps://repost.aws/questions/QUQoJuQLNOTDiyEuCLARlBFQ/transfer-savings-plan-across-organizations#:~:text=AWS%20Support%20can%20transfer%20Savings%20Plans%20from%20the%20management%20account%20to%20a%20member%20account%20or%20from%20a%20member%20account%20to%20the%20management%20account%20within%20a%20single%20Organization%20with%20an%20AWS%20Support%20Case.",
+            "poster": "ErnShm",
+            "timestamp": "1693850580.0"
+          },
+          {
+            "poster": "lemur88",
+            "timestamp": "1693057680.0",
+            "upvote_count": "4",
+            "comment_id": "990819",
+            "content": "Selected Answer: AD\nNot E - it mentions using an account with existing EC2s as the management account, which goes against the best practice for a management account\n\nhttps://docs.aws.amazon.com/organizations/latest/userguide/orgs_best-practices_mgmt-acct.html"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "986834",
+            "content": "Selected Answer: AE\nAE is best",
+            "poster": "Guru4Cloud",
+            "timestamp": "1692642420.0"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "963346",
+            "content": "Selected Answer: AE\nAE is best",
+            "poster": "TariqKipkemei",
+            "timestamp": "1690345800.0"
+          },
+          {
+            "upvote_count": "2",
+            "content": "Selected Answer: AE\n- B is not accepted, because \"include all accounts\", remove B.\n- D has \"Create an organization in AWS Organization in a new payer acocunt\", it is wrong, remove D.\n- at C: AWS Resource Access Manager (AWS RAM) https://aws.amazon.com/ram/ it is for security, not for billing. Remove C.\nHas A, E remain, and choosed.\n\nA. \"turn on discount sharing\" is ok. This case: Has discount for many EC2 instances in one account, then want to share with other user. At E, create Organization, then share.",
+            "comment_id": "953298",
+            "comments": [
+              {
+                "timestamp": "1704122460.0",
+                "poster": "pentium75",
+                "upvote_count": "2",
+                "content": "What is the problem with \"include all accounts\"?",
+                "comment_id": "1111309"
+              }
+            ],
+            "poster": "james2033",
+            "timestamp": "1689510240.0"
+          },
+          {
+            "timestamp": "1687441200.0",
+            "poster": "antropaws",
+            "content": "Selected Answer: AE\nI vote AE.",
+            "upvote_count": "2",
+            "comment_id": "930606"
+          },
+          {
+            "timestamp": "1687286700.0",
+            "poster": "MrAWSAssociate",
+            "content": "Selected Answer: AE\nAE are correct !",
+            "comment_id": "928700",
+            "upvote_count": "2"
+          },
+          {
+            "poster": "oras2023",
+            "comments": [
+              {
+                "comment_id": "923396",
+                "upvote_count": "4",
+                "content": "changed to AD",
+                "poster": "oras2023",
+                "timestamp": "1686760500.0"
+              }
+            ],
+            "timestamp": "1686760260.0",
+            "content": "Selected Answer: CD\nIt's not good practice to create a payer account with any workload so it must be D.\nBy the reason that we need Organizations for sharing, then we need to turn on its from our PAYER account. (all sub-accounts start share discounts)",
+            "comment_id": "923393",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1686573600.0",
+            "comments": [
+              {
+                "comment_id": "923400",
+                "upvote_count": "5",
+                "content": "You are right\nhttps://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-turn-off.html",
+                "timestamp": "1686760860.0",
+                "poster": "oras2023"
+              }
+            ],
+            "poster": "maver144",
+            "upvote_count": "5",
+            "content": "Selected Answer: AE\n@alexandercamachop it is AE. I believe its just typo. RAM is not needed anyhow.",
+            "comment_id": "921456"
+          },
+          {
+            "timestamp": "1686169260.0",
+            "poster": "alexandercamachop",
+            "content": "Selected Answer: CE\nC & E for sure.\nIn order to share savings plans, we need an organization.\nCreate that organization first and then invite everyone to it.\nFrom that console share it other accounts.",
+            "upvote_count": "2",
+            "comment_id": "917588"
+          }
+        ]
+      },
+      {
+        "id": "zV5x52GNBQdiJwT2737k",
+        "isMC": true,
+        "question_text": "A retail company uses a regional Amazon API Gateway API for its public REST APIs. The API Gateway endpoint is a custom domain name that points to an Amazon Route 53 alias record. A solutions architect needs to create a solution that has minimal effects on customers and minimal data loss to release the new version of APIs.\n\nWhich solution will meet these requirements?",
+        "exam_id": 32,
+        "question_id": 515,
+        "answers_community": [
+          "A (100%)"
+        ],
+        "discussion": [
+          {
+            "timestamp": "1691037540.0",
+            "poster": "AudreyNguyenHN",
+            "content": "We made it all the way here. Good luck everyone!",
+            "comment_id": "970741",
+            "upvote_count": "18"
+          },
+          {
+            "timestamp": "1689282000.0",
+            "poster": "dddddddddddww12",
+            "comments": [
+              {
+                "timestamp": "1723965240.0",
+                "poster": "MrAliMohsan",
+                "comment_id": "1267962",
+                "content": "August 2024 - 981 questions :'(",
+                "upvote_count": "3"
+              },
+              {
+                "comment_id": "1181647",
+                "upvote_count": "5",
+                "content": "March 2024 its 825 questions. Constantly adding. \nDoe ur question, ExamTopic always shows a few more question in listing compared to actual number",
+                "poster": "Faridtnx",
+                "timestamp": "1711288680.0"
+              },
+              {
+                "timestamp": "1708448460.0",
+                "poster": "NayeraB",
+                "comments": [
+                  {
+                    "upvote_count": "1",
+                    "comment_id": "1585929",
+                    "content": "It's 13th of July 2025, there is 1019 questions.",
+                    "timestamp": "1752371940.0",
+                    "poster": "DougZ"
+                  }
+                ],
+                "content": "It's 20th of Feb 2024, and it's 798 (it says 804 at the top I donno why tho)",
+                "comment_id": "1154853",
+                "upvote_count": "3"
+              }
+            ],
+            "comment_id": "950988",
+            "upvote_count": "8",
+            "content": "what are the total number of questions this package has as on 14 July 2023 , is it 544 or 551 ?"
+          },
+          {
+            "timestamp": "1733430780.0",
+            "poster": "rosanna",
+            "comment_id": "1322516",
+            "content": "Selected Answer: A\nwhere do you guys get to know the answer to these things? I study from Stephan's content but lots of topics are uncovered, where am I supposed to find all the exam content in one place?",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Selected Answer: A\nhttps://docs.aws.amazon.com/apigateway/latest/developerguide/canary-release.html",
+            "comment_id": "1119118",
+            "upvote_count": "4",
+            "timestamp": "1704927120.0",
+            "poster": "awsgeek75"
+          },
+          {
+            "content": "Selected Answer: A\nIn a canary release deployment, total API traffic is separated at random into a production release and a canary release with a pre-configured ratio. Typically, the canary release receives a small percentage of API traffic and the production release takes up the rest. The updated API features are only visible to API traffic through the canary. You can adjust the canary traffic percentage to optimize test coverage or performance.\n\nhttps://docs.aws.amazon.com/apigateway/latest/developerguide/canary-release.html",
+            "upvote_count": "7",
+            "comment_id": "1063967",
+            "poster": "potomac",
+            "timestamp": "1699283340.0"
+          },
+          {
+            "content": "Selected Answer: A\nUsing a canary release deployment allows incremental rollout of the new API version to a percentage of traffic. This minimizes impact on customers and potential data loss during the release.",
+            "comment_id": "986830",
+            "upvote_count": "3",
+            "poster": "Guru4Cloud",
+            "timestamp": "1692642120.0"
+          },
+          {
+            "content": "Selected Answer: A\nMinimal effects on customers and minimal data loss = Canary deployment",
+            "upvote_count": "5",
+            "comment_id": "963348",
+            "timestamp": "1690345980.0",
+            "poster": "TariqKipkemei"
+          },
+          {
+            "content": "Selected Answer: A\nKey word \"canary release\". See this term in See: https://www.jetbrains.com/teamcity/ci-cd-guide/concepts/canary-release/ and/or https://martinfowler.com/bliki/CanaryRelease.html",
+            "comment_id": "953309",
+            "upvote_count": "2",
+            "timestamp": "1689510720.0",
+            "poster": "james2033"
+          },
+          {
+            "timestamp": "1687068720.0",
+            "poster": "Abrar2022",
+            "content": "Selected Answer: A\nkeyword: \"latest versions on an api\"\n\nCanary release is a software development strategy in which a \"new version of an API\" (as well as other software) is deployed for testing purposes.",
+            "upvote_count": "4",
+            "comment_id": "926462"
+          },
+          {
+            "comment_id": "920809",
+            "content": "Selected Answer: A\nIt's A",
+            "upvote_count": "2",
+            "poster": "jkhan2405",
+            "timestamp": "1686496800.0"
+          },
+          {
+            "upvote_count": "4",
+            "comment_id": "917604",
+            "content": "Selected Answer: A\nA. Create a canary release deployment stage for API Gateway. Deploy the latest API version. Point an appropriate percentage of traffic to the canary stage. After API verification, promote the canary stage to the production stage.\n\nCanary release meaning only certain percentage of the users.",
+            "poster": "alexandercamachop",
+            "timestamp": "1686170760.0"
+          }
+        ],
+        "unix_timestamp": 1686170760,
+        "answer_images": [],
+        "topic": "1",
+        "answer": "A",
+        "answer_description": "",
+        "choices": {
+          "B": "Create a new API Gateway endpoint with a new version of the API in OpenAPI YAML file format. Use the import-to-update operation in merge mode into the API in API Gateway. Deploy the new version of the API to the production stage.",
+          "D": "Create a new API Gateway endpoint with new versions of the API definitions. Create a custom domain name for the new API Gateway API. Point the Route 53 alias record to the new API Gateway API custom domain name.",
+          "C": "Create a new API Gateway endpoint with a new version of the API in OpenAPI JSON file format. Use the import-to-update operation in overwrite mode into the API in API Gateway. Deploy the new version of the API to the production stage.",
+          "A": "Create a canary release deployment stage for API Gateway. Deploy the latest API version. Point an appropriate percentage of traffic to the canary stage. After API verification, promote the canary stage to the production stage."
+        },
+        "question_images": [],
+        "answer_ET": "A",
+        "timestamp": "2023-06-07 22:46:00",
+        "url": "https://www.examtopics.com/discussions/amazon/view/111450-exam-aws-certified-solutions-architect-associate-saa-c03/"
+      }
+    ],
+    "exam": {
+      "numberOfQuestions": 1019,
+      "id": 32,
+      "provider": "Amazon",
+      "isImplemented": true,
+      "isMCOnly": true,
+      "isBeta": false,
+      "lastUpdated": "06 Aug 2025",
+      "name": "AWS Certified Solutions Architect - Associate SAA-C03"
+    },
+    "currentPage": 103
+  },
+  "__N_SSP": true
+}

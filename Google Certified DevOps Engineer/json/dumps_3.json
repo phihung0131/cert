@@ -1,0 +1,972 @@
+[
+    {
+        "qid": "63s",
+        "questionId": "",
+        "query": "How can a service send custom error fields and messages to Error Reporting?",
+        "answer": "<p>The correct approach is <b>Use Error Reporting API with ReportedErrorEvent and structured logs<\/b>.<\/p><p>Using the API lets a service send custom error messages and fields directly. You submit a ReportedErrorEvent payload that can include a stack trace in the message along with service and version information in serviceContext and additional context like HTTP request details, user, and source location. Error Reporting ingests these details so you can see the custom fields and group errors accurately.<\/p><p>You can also write JSON structured logs that include the recognized keys such as serviceContext, message, context, and reportLocation. When these fields are present in structured logs, Error Reporting automatically extracts them and creates error events with your custom information.<\/p><p>The option <i>Install client library on App Engine flexible<\/i> is not sufficient to send custom error fields and messages. Client libraries can capture unhandled exceptions in some environments, yet custom fields require either the Error Reporting API or properly formatted structured logs.<\/p><p>The option <i>Configure Log Router labels<\/i> is incorrect because the Log Router controls routing and sinks for logs and its labels do not create Error Reporting events or carry custom error payloads. Error Reporting needs recognized error fields in the log entry or a direct API call.<\/p><p>The option <i>Send errors via Cloud Trace<\/i> is incorrect because Cloud Trace captures latency traces and spans. It does not feed Error Reporting with custom error events, which must come from the Error Reporting API or structured logs.<\/p><p><b>Exam Tip<\/b><\/p><p>When you see a question about <i>custom<\/i> error payloads, look for the Error Reporting API with <i>ReportedErrorEvent<\/i> or recognized fields in <i>structured logs<\/i> such as <i>serviceContext<\/i> and context keys.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/error-reporting\/docs\/creating-error-events\">https:\/\/cloud.google.com\/error-reporting\/docs\/creating-error-events<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/error-reporting\/docs\/formatting-error-messages\">https:\/\/cloud.google.com\/error-reporting\/docs\/formatting-error-messages<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/error-reporting\/docs\/reference\/rest\/v1beta1\/projects.events\/report\">https:\/\/cloud.google.com\/error-reporting\/docs\/reference\/rest\/v1beta1\/projects.events\/report<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/logging\/docs\/structured-logging\">https:\/\/cloud.google.com\/logging\/docs\/structured-logging<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Install client library on App Engine flexible",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Configure Log Router labels",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Use Error Reporting API with ReportedErrorEvent and structured logs",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Send errors via Cloud Trace",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "39s",
+        "questionId": "",
+        "query": "Which Cloud Monitoring approach provides a single, consistent view of metrics across GKE, Cloud Run, and Cloud SQL for performance and resource usage analysis?",
+        "answer": "<p>The correct option is <b>Consolidated Cloud Monitoring dashboard<\/b>.<\/p><p>A consolidated dashboard in Cloud Monitoring gives you a single and consistent place to visualize and correlate metrics from Google Kubernetes Engine, Cloud Run, and Cloud SQL. It natively ingests service metrics, lets you build unified charts and filters, and supports cross service analysis for performance and resource usage without extra data movement.<\/p><p><i>Stream metrics to Cloud Dataflow<\/i> is a data pipeline approach and not a monitoring view, so it does not provide an out of the box unified dashboard across these managed services.<\/p><p><i>Export metrics to BigQuery<\/i> supports long term retention and custom SQL analysis, yet it is not a real time monitoring view and requires you to build your own reports rather than offering a consistent Cloud Monitoring dashboard.<\/p><p><i>Alerting policies only in Cloud Monitoring<\/i> generate notifications when conditions are met, but they do not provide a consolidated visualization for ongoing performance and resource analysis.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question asks for a <i>single consistent view<\/i> across services, prefer Cloud Monitoring dashboards over exports or pipelines.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/monitoring\/dashboards\">https:\/\/cloud.google.com\/monitoring\/dashboards<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/monitoring\/kubernetes-monitoring\">https:\/\/cloud.google.com\/monitoring\/kubernetes-monitoring<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/run\/docs\/monitoring\">https:\/\/cloud.google.com\/run\/docs\/monitoring<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/sql\/docs\/mysql\/monitoring-concepts\">https:\/\/cloud.google.com\/sql\/docs\/mysql\/monitoring-concepts<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/monitoring\/exporting\">https:\/\/cloud.google.com\/monitoring\/exporting<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Stream metrics to Cloud Dataflow",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Consolidated Cloud Monitoring dashboard",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Export metrics to BigQuery",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Alerting policies only in Cloud Monitoring",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "62",
+        "questionId": "",
+        "query": "Your team runs microservices on Google Kubernetes Engine for a company called Meridian Pay and the workloads are deployed with Deployments and Services. One microservice consistently begins returning 403 responses after it has been running for about six hours. The developers estimate they will need six weeks to fix the bug, yet you must keep the service operating with minimal hands on effort while following Google recommended practices. What should you do?",
+        "answer": "<p>The correct answer is <b>Add an HTTP liveness probe to the microservice Deployment so the Pod is restarted when the probe fails with 403<\/b>.<\/p><p>With this configuration the kubelet automatically restarts the container when the health endpoint begins returning 403 which treats the process as unhealthy. This provides automatic remediation and keeps the service operating with minimal hands on effort while matching Kubernetes and Google Cloud recommended practices for self healing workloads. You can tune the probe thresholds to avoid flapping yet still recover quickly after the six hour failure pattern appears.<\/p><p><i>Configure a Cloud Monitoring alert on the service for surges in 403 response codes<\/i> is not sufficient because it only notifies you after the problem occurs and it does not fix anything. It increases operational toil and does not provide the automatic recovery that is required.<\/p><p><i>Create a Kubernetes CronJob that periodically deletes Pods for this service that have been running longer than six hours<\/i> is brittle and works around the symptom instead of detecting true health. It adds unnecessary complexity and can cause disruption if the timing is wrong and it does not align with recommended automated health recovery patterns.<\/p><p><i>Add an HTTP readiness probe that marks the Pod unready when it returns 403<\/i> only stops traffic from reaching the Pod. It does not restart the unhealthy process so the Pod would remain in a bad state until someone intervenes which defeats the goal of minimal effort.<\/p><p><b>Exam Tip<\/b><\/p><p>When you see failures that require automatic recovery think of <i>liveness probes<\/i> for restart and <i>readiness probes<\/i> for traffic gating. Prefer solutions that deliver <i>self healing<\/i> over alerts or ad hoc jobs when the question emphasizes minimal hands on effort.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/kubernetes.io\/docs\/tasks\/configure-pod-container\/configure-liveness-readiness-startup-probes\/\">https:\/\/kubernetes.io\/docs\/tasks\/configure-pod-container\/configure-liveness-readiness-startup-probes\/<\/a><\/li><li><a href=\"https:\/\/kubernetes.io\/docs\/concepts\/workloads\/pods\/pod-lifecycle\/#container-probes\">https:\/\/kubernetes.io\/docs\/concepts\/workloads\/pods\/pod-lifecycle\/#container-probes<\/a><\/li><li><a href=\"https:\/\/kubernetes.io\/docs\/concepts\/workloads\/controllers\/cron-jobs\/\">https:\/\/kubernetes.io\/docs\/concepts\/workloads\/controllers\/cron-jobs\/<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Configure a Cloud Monitoring alert on the service for surges in 403 response codes",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Add an HTTP liveness probe to the microservice Deployment so the Pod is restarted when the probe fails with 403",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Create a Kubernetes CronJob that periodically deletes Pods for this service that have been running longer than six hours",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Add an HTTP readiness probe that marks the Pod unready when it returns 403",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "69s",
+        "questionId": "",
+        "query": "Which Compute Engine approach scales VMs for traffic spikes and reduces cost during quiet periods while maintaining availability?",
+        "answer": "<p>The correct option is <b>Autoscaled managed instance group with autohealing and a load balancer<\/b>.<\/p><p>This choice automatically adds instances during traffic spikes and scales back during quiet periods which lowers cost while keeping a minimum number of instances to maintain availability. Autohealing replaces unhealthy virtual machines based on health checks and the load balancer distributes requests across healthy instances and zones to avoid single points of failure. Using a regional group further improves resilience because it can span multiple zones.<\/p><p><i>Unmanaged instance group with manual scaling<\/i> cannot react to sudden demand because scaling requires human action and it does not provide native autohealing. It also lacks the tight integration with health checks and managed rollout that a managed group provides which makes it less suitable for highly available autoscaled services.<\/p><p><i>Preemptible VMs only<\/i> can reduce cost but they can be terminated at any time and there is no availability guarantee which makes them unsafe for primary serving traffic. They can be used within a managed group as a portion of capacity but using them alone does not deliver consistent availability through spikes.<\/p><p><b>Exam Tip<\/b><\/p><p>Link the words <i>traffic spikes<\/i> and <i>cost reduction<\/i> with a <i>managed instance group<\/i> that has <i>autoscaling<\/i> <i>autohealing<\/i> and a <i>load balancer<\/i>. Avoid answers that rely on manual scaling or only preemptible or spot instances when the question requires steady availability.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/instance-groups\">https:\/\/cloud.google.com\/compute\/docs\/instance-groups<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/autoscaler\">https:\/\/cloud.google.com\/compute\/docs\/autoscaler<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/instance-groups\/autohealing-instances-in-migs\">https:\/\/cloud.google.com\/compute\/docs\/instance-groups\/autohealing-instances-in-migs<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/load-balancing\/docs\/load-balancing-overview\">https:\/\/cloud.google.com\/load-balancing\/docs\/load-balancing-overview<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Unmanaged instance group with manual scaling",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Autoscaled managed instance group with autohealing and a load balancer",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Preemptible VMs only",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "53",
+        "questionId": "",
+        "query": "You are defining latency Service Level Objectives for a global fitness tracking platform operated across multiple Google Cloud regions. Customers consistently report satisfaction with the site performance, and your telemetry over the last 30 days shows that the 90th percentile latency is 110 ms and the 95th percentile latency is 260 ms. Which latency SLO would you publish so that it reflects user expectations while preserving a practical error budget?",
+        "answer": "<p>The correct option is <b>90th percentile equals 140 ms and 95th percentile equals 290 ms<\/b>.<\/p><p>This choice is slightly more lenient than the recent observed performance of 110 ms at the 90th percentile and 260 ms at the 95th percentile. It reflects the experience that users already find acceptable while preserving a practical error budget. Setting the targets a bit above the current SLI gives room for normal variance and regional fluctuations without immediately consuming the error budget, yet it still holds the service to a standard close to what customers experience today.<\/p><p><i>90th percentile equals 110 ms and 95th percentile equals 260 ms<\/i> is too tight because it matches the current 30 day SLI and leaves little to no room for natural variability, deployments, or regional outliers. This would quickly deplete the error budget and drive unnecessary operational toil.<\/p><p><i>90th percentile equals 220 ms and 95th percentile equals 360 ms<\/i> is too loose compared with the current SLI, which means it would not accurately represent user expectations. Such wide thresholds risk masking real regressions and provide an error budget that is so large it loses value as a control mechanism.<\/p><p><i>90th percentile equals 90 ms and 95th percentile equals 220 ms<\/i> is even stricter than current performance, which would make the SLO unrealistic. It would likely be violated often and would force constant budget exhaustion despite users already being satisfied.<\/p><p><b>Exam Tip<\/b><\/p><p>When choosing latency SLOs, compare options to recent SLI data and pick targets that are slightly more lenient than what you currently achieve. This preserves an <i>error budget<\/i> while still reflecting real <i>user expectations<\/i>.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/sre.google\/sre-book\/service-level-objectives\/\">https:\/\/sre.google\/sre-book\/service-level-objectives\/<\/a><\/li><li><a href=\"https:\/\/sre.google\/workbook\/implementing-slos\/\">https:\/\/sre.google\/workbook\/implementing-slos\/<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/monitoring\/service-monitoring\/slo\">https:\/\/cloud.google.com\/monitoring\/service-monitoring\/slo<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/monitoring\/service-monitoring\/overview\">https:\/\/cloud.google.com\/monitoring\/service-monitoring\/overview<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "90th percentile equals 110 ms and 95th percentile equals 260 ms",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "90th percentile equals 220 ms and 95th percentile equals 360 ms",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "90th percentile equals 140 ms and 95th percentile equals 290 ms",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "90th percentile equals 90 ms and 95th percentile equals 220 ms",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "56",
+        "questionId": "",
+        "query": "At example.com a widespread outage interrupted service for four hours and affected all customers. You must deliver an incident summary to business and technical stakeholders in accordance with Site Reliability Engineering practices. What should you do first?",
+        "answer": "<p>The correct action is <b>Prepare and distribute a blameless postmortem that documents impact causes timeline and follow up actions<\/b>.<\/p><p>In SRE practice the <b>postmortem<\/b> is the standard artifact for communicating an incident to both business and technical audiences. It summarizes customer impact and duration, explains contributing factors and root causes, provides a clear timeline, and captures follow up actions with owners. Creating and sharing this <b>postmortem<\/b> first gives all stakeholders a single source of truth and encourages learning without blame.<\/p><p><i>Send the live incident log to every stakeholder<\/i> is not appropriate because raw logs are noisy and may contain sensitive information, and they do not tell a coherent story that ties impact to causes and actions.<\/p><p><i>Hold one on one conversations with each stakeholder to explain what happened<\/i> is inefficient and inconsistent for a broad outage and it fails to create a durable record that everyone can reference.<\/p><p><i>Configure a new Cloud Monitoring uptime check to confirm recovery and produce availability charts for leaders<\/i> may be useful for observability, but it does not deliver the incident summary stakeholders need and creating checks after the incident is not the first priority for communication.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question asks what to do <i>first<\/i> after an incident pick the action that yields a single shared artifact for all audiences. In SRE that is a <i>blameless<\/i> <i>postmortem<\/i> that captures impact causes timeline and actions.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/sre.google\/sre-book\/postmortem-culture\/\">https:\/\/sre.google\/sre-book\/postmortem-culture\/<\/a><\/li><li><a href=\"https:\/\/sre.google\/sre-book\/incident-response\/\">https:\/\/sre.google\/sre-book\/incident-response\/<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/blog\/products\/devops-sre\/how-to-write-a-postmortem\">https:\/\/cloud.google.com\/blog\/products\/devops-sre\/how-to-write-a-postmortem<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Send the live incident log to every stakeholder",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Hold one on one conversations with each stakeholder to explain what happened",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Prepare and distribute a blameless postmortem that documents impact causes timeline and follow up actions",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Configure a new Cloud Monitoring uptime check to confirm recovery and produce availability charts for leaders",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "70",
+        "questionId": "",
+        "query": "Your team runs a containerized commerce platform on Google Cloud for scrumtuous.com. Checkout latency has spiked and tracing shows a CPU hot path in the pricing microservice. The ninety ninth percentile latency increased from 350 milliseconds to 950 milliseconds during two hour peaks this week. You need to improve that service and assess user impact while keeping disruption minimal. What should you do?",
+        "answer": "<p>The correct option is <b>Use Cloud Profiler to locate hot code paths in the pricing service and refactor the code, then deploy the change with a rolling update<\/b>.<\/p><p>This solution directly addresses the CPU hot path that tracing has revealed. <b>Use Cloud Profiler to locate hot code paths in the pricing service and refactor the code, then deploy the change with a rolling update<\/b> lets you continuously profile production with low overhead so you can identify the precise functions that are consuming CPU. After you optimize the hot path, a gradual rollout minimizes user impact while you watch key metrics like ninety ninth percentile latency and error rates. If issues appear you can pause or roll back without a wide blast radius which keeps disruption minimal.<\/p><p><i>Enable horizontal autoscaling for the pricing service, set a hard cap on instances, and monitor Cloud Logging for errors<\/i> does not fix an inefficient CPU bound code path. Autoscaling adds replicas but each replica still runs the same slow code and a hard cap can worsen contention during peaks. Monitoring logs helps detect errors but it does not reduce latency.<\/p><p><i>Move the application to a region that has lower latency and use Cloud Load Balancing to spread traffic globally<\/i> targets network distance rather than the compute bottleneck. The trace points to CPU time within the service, so changing regions and adding global load balancing will not correct hot code paths and can add migration risk without meaningful latency gains.<\/p><p><i>Replace the pricing microservice with Cloud Functions and update other services to work with it<\/i> is a large rearchitecture that increases risk and effort. It does not address the hot path directly and can introduce cold starts and integration changes which conflicts with the requirement to keep disruption minimal.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question mentions a CPU hot path and high p99 latency, look for <i>profiling<\/i> to find the root cause and a safe rollout pattern like a <i>rolling update<\/i> or canary to limit impact and allow quick rollback.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/profiler\/docs\">https:\/\/cloud.google.com\/profiler\/docs<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/profiler\/docs\/concepts\/profiling-overview\">https:\/\/cloud.google.com\/profiler\/docs\/concepts\/profiling-overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/deployment\">https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/deployment<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/instance-groups\/rolling-out-updates-to-managed-instance-groups\">https:\/\/cloud.google.com\/compute\/docs\/instance-groups\/rolling-out-updates-to-managed-instance-groups<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/load-balancing\/docs\/load-balancing-overview\">https:\/\/cloud.google.com\/load-balancing\/docs\/load-balancing-overview<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Enable horizontal autoscaling for the pricing service, set a hard cap on instances, and monitor Cloud Logging for errors",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Move the application to a region that has lower latency and use Cloud Load Balancing to spread traffic globally",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Use Cloud Profiler to locate hot code paths in the pricing service and refactor the code, then deploy the change with a rolling update",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Replace the pricing microservice with Cloud Functions and update other services to work with it",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "67",
+        "questionId": "",
+        "query": "At BrightWave Retail you oversee Google Cloud logging for several projects. Compliance requires that application and audit logs be retained for 120 days and the SRE team needs to search and analyze logs in near real time in the Cloud Console. What is the most effective approach to configure log retention and ensure accessible real time log analysis in Google Cloud?",
+        "answer": "<p>The correct option is <b>Set retention on a Cloud Logging bucket, create a Pub\/Sub sink for real time streaming, and use Logs Explorer in the Cloud Console for search and analysis<\/b>.<\/p><p>This configuration directly meets the 120 day requirement by setting the <b>Cloud Logging bucket<\/b> retention to 120 days. The <b>Logs Explorer<\/b> provides near real time search and analysis in the Cloud Console so the SRE team can investigate issues as they occur. Adding a <b>Pub\/Sub sink<\/b> enables immediate streaming for downstream processors or alerting while logs remain retained in Cloud Logging for the required period.<\/p><p><i>Export logs to BigQuery for retention and query, stream entries with Pub\/Sub, and build a custom Cloud Monitoring dashboard for analysis<\/i> shifts analysis away from the native console log viewer and introduces export latency. It also complicates retention management when the requirement can be met natively by configuring the Logging bucket for 120 days.<\/p><p><i>Create logs based metrics, route logs to Cloud Storage for long term retention, and analyze with Metrics Explorer<\/i> does not satisfy the need for searching raw logs in the console. Metrics Explorer is for aggregated metrics rather than detailed log entry analysis and Cloud Storage is not a query service for logs.<\/p><p><i>Enable only Data Access audit logs, keep the default 30 day retention, and review activity using the Cloud Console Activity page<\/i> fails the 120 day retention requirement and omits application logs. The Activity page summarizes administrative events and is not a substitute for comprehensive log search and analysis.<\/p><p><b>Exam Tip<\/b><\/p><p>When you see a need for <i>real time<\/i> log search in the Cloud Console map that to the <i>Logs Explorer<\/i> and make sure the logging bucket <i>retention<\/i> is set to meet compliance. Prefer exports only when the question asks for external analytics or long term archive outside Cloud Logging.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/logging\/docs\/buckets#configure_retention\">https:\/\/cloud.google.com\/logging\/docs\/buckets#configure_retention<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/logging\/docs\/view\/overview\">https:\/\/cloud.google.com\/logging\/docs\/view\/overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/logging\/docs\/export\/configure_export_v2\">https:\/\/cloud.google.com\/logging\/docs\/export\/configure_export_v2<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/logging\/docs\/audit#retention\">https:\/\/cloud.google.com\/logging\/docs\/audit#retention<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Export logs to BigQuery for retention and query, stream entries with Pub\/Sub, and build a custom Cloud Monitoring dashboard for analysis",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Set retention on a Cloud Logging bucket, create a Pub\/Sub sink for real time streaming, and use Logs Explorer in the Cloud Console for search and analysis",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Create logs based metrics, route logs to Cloud Storage for long term retention, and analyze with Metrics Explorer",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Enable only Data Access audit logs, keep the default 30 day retention, and review activity using the Cloud Console Activity page",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "66s",
+        "questionId": "",
+        "query": "What is the best practice to introduce new Google Cloud organization policy constraints with minimal production risk?",
+        "answer": "<p>The correct option is <b>Use a separate nonproduction organization for policy testing<\/b>.<\/p><p>This approach fully isolates policy experiments from production and prevents unintended constraint inheritance or enforcement from impacting live workloads. You can mirror your resource hierarchy and representative workloads in a safe environment to validate constraints, test exceptions, and confirm expected behaviors. Once verified, you can promote the same configuration to production with much lower risk.<\/p><p><i>Create a staging folder inside the production organization<\/i> is not the best choice because a folder still lives under the same organization boundary. Organization-level policies and shared infrastructure can bleed into or be affected by changes in that folder, which means mistakes can still harm production resources.<\/p><p><i>Use IAM Policy Analyzer then enforce at the organization level<\/i> is incorrect because IAM Policy Analyzer evaluates identity and access policies rather than Organization Policy constraints. Enforcing directly at the organization level without staged testing increases blast radius and risk.<\/p><p><b>Exam Tip<\/b><\/p><p>When you see phrases like <i>minimal production risk<\/i> or <i>isolate changes<\/i> prefer options that create strong blast radius boundaries such as separate environments and only roll up to organization-wide enforcement after validation.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/resource-manager\/docs\/organization-policy\/overview\">https:\/\/cloud.google.com\/resource-manager\/docs\/organization-policy\/overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/resource-manager\/docs\/organization-policy\/using-constraints\">https:\/\/cloud.google.com\/resource-manager\/docs\/organization-policy\/using-constraints<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/resource-manager\/docs\/cloud-platform-resource-hierarchy\">https:\/\/cloud.google.com\/resource-manager\/docs\/cloud-platform-resource-hierarchy<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/iam\/docs\/analyze-policy\">https:\/\/cloud.google.com\/iam\/docs\/analyze-policy<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Create a staging folder inside the production organization",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Use a separate nonproduction organization for policy testing",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Use IAM Policy Analyzer then enforce at the organization level",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "42",
+        "questionId": "",
+        "query": "AuroraPix, a digital media startup, has expanded from 6 to 15 platform engineers over the last two months and is standardizing on Terraform to manage Google Cloud infrastructure. The team needs reliable source control and a consistent way to collaborate on infrastructure code with reviews and controlled merges. What should you implement?",
+        "answer": "<p>The correct choice is <b>Host the Terraform code in a Git repository such as Cloud Source Repositories or GitHub and enforce branching policies with pull requests to the \"main\" branch<\/b>.<\/p><p>This approach gives the team real version control with branching, history, and peer review. Pull requests enable controlled merges into the main branch and branch protection rules require approvals and status checks so changes are reviewed and consistent. It also integrates cleanly with CI and policy checks that can run terraform plan and tests before merge, which scales well as the team grows.<\/p><p>Cloud Source Repositories has been deprecated and is being retired, so in practice most teams use a hosted Git provider such as GitHub or GitLab. The best practice does not change and this approach remains the right way to collaborate on infrastructure as code.<\/p><p><i>Store the Terraform code in a Cloud Storage bucket with object versioning and let the team download files as needed<\/i> is not a source control system and it lacks branching, pull requests, code reviews, and merge protections. Object versioning preserves file histories but does not provide collaborative workflows or conflict resolution.<\/p><p><i>Use Filestore as a shared NFS location for the Terraform code and create subfolders for each release while making sure engineers edit separate files<\/i> relies on a shared filesystem that offers no commit history, branching, or review gates. It also risks overwrites and coordination issues and does not meet the need for controlled merges.<\/p><p><i>Keep the Terraform code in a shared Google Drive folder and rely on automatic sync while using file-name conventions to mark versions<\/i> is not suitable for infrastructure code because it has no real version control, no branching or pull requests, and no reliable review workflow for controlled merges.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question asks about collaboration, reviews, and controlled merges for infrastructure as code, look for a <i>Git repository with pull requests and branch protection<\/i> rather than storage or shared file systems.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/source-repositories\/docs\/migrate\">https:\/\/cloud.google.com\/source-repositories\/docs\/migrate<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/object-versioning\">https:\/\/cloud.google.com\/storage\/docs\/object-versioning<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/filestore\/docs\/overview\">https:\/\/cloud.google.com\/filestore\/docs\/overview<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/pull-requests\/collaborating-with-pull-requests\">https:\/\/docs.github.com\/en\/pull-requests\/collaborating-with-pull-requests<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Store the Terraform code in a Cloud Storage bucket with object versioning and let the team download files as needed",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Host the Terraform code in a Git repository such as Cloud Source Repositories or GitHub and enforce branching policies with pull requests to the &quot;main&quot; branch",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Use Filestore as a shared NFS location for the Terraform code and create subfolders for each release while making sure engineers edit separate files",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Keep the Terraform code in a shared Google Drive folder and rely on automatic sync while using file-name conventions to mark versions",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "37",
+        "questionId": "",
+        "query": "PrairieSoft is adopting SRE practices for a public API and the product team needs to distinguish internal targets from contractual promises to customers. Which statement best describes how Service Level Objectives relate to Service Level Agreements?",
+        "answer": "<p>The correct option is <b>SLOs define target levels for service performance, while SLAs are customer contracts that commit to those levels<\/b>. This clearly separates internal reliability targets from the contractual promises made to customers.<\/p><p>SLOs are engineering targets that describe the desired level of reliability for a service and they are measured with SLIs such as availability or latency. They guide operational decisions through mechanisms like error budgets and teams may adjust them over time as they learn more about user needs and system behavior. These targets inform prioritization and risk tolerance and are primarily for internal governance even if they are sometimes shared for transparency.<\/p><p>SLAs are external commitments to customers that usually include defined measurement windows and remedies such as service credits when the commitment is not met. Because they are contractual they change less frequently and are often set at or below the internal targets so that the team has room to protect the user experience before breaching a customer commitment.<\/p><p><i>SLOs are fixed and cannot be revised, while SLAs are updated whenever the team adjusts priorities<\/i> is incorrect because SLOs are intentionally adjustable as the team learns and SLAs are contractual and are not casually updated when priorities shift.<\/p><p><i>SLOs and SLAs are both internal metrics and they are never shared with customers<\/i> is incorrect because SLAs are specifically customer facing contracts and are communicated to customers.<\/p><p><i>SLOs list penalties for missed targets, while SLAs are informal goals used by engineers<\/i> is incorrect because penalties such as credits belong in SLAs and SLOs are internal targets that do not include remedies.<\/p><p><b>Exam Tip<\/b><\/p><p>Link <i>SLO<\/i> to internal targets and error budgets and link <i>SLA<\/i> to external customer commitments and remedies. If you see penalties or credits it points to the SLA.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/sre.google\/sre-book\/service-level-objectives\/\">https:\/\/sre.google\/sre-book\/service-level-objectives\/<\/a><\/li><li><a href=\"https:\/\/sre.google\/sre-book\/implementing-slos\/\">https:\/\/sre.google\/sre-book\/implementing-slos\/<\/a><\/li><li><a href=\"https:\/\/sre.google\/workbook\/implementing-slos\/\">https:\/\/sre.google\/workbook\/implementing-slos\/<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/blog\/products\/devops-sre\/sre-fundamentals-slis-slas-and-slos\">https:\/\/cloud.google.com\/blog\/products\/devops-sre\/sre-fundamentals-slis-slas-and-slos<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "SLOs are fixed and cannot be revised, while SLAs are updated whenever the team adjusts priorities",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "SLOs define target levels for service performance, while SLAs are customer contracts that commit to those levels",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "SLOs and SLAs are both internal metrics and they are never shared with customers",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "SLOs list penalties for missed targets, while SLAs are informal goals used by engineers",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "41s",
+        "questionId": "",
+        "query": "In a Google Cloud external HTTPS load balancer, a backend stops receiving traffic and you suspect health checks are failing. What should you check first?",
+        "answer": "<p>The correct option is <b>Permit Google health checker IP ranges in VPC firewall to the health check port<\/b>. This is the first check because if the probes from Google cannot reach your backends on the configured port then the load balancer will mark the backend as unhealthy and stop sending traffic.<\/p><p>Health checks originate from documented Google IP ranges and must be allowed by an ingress firewall rule that targets the backend instances or endpoints on the health check port and protocol. Verifying that your VPC firewall permits the 130.211.0.0\/22 and 35.191.0.0\/16 sources to the backend health check port quickly confirms or rules out a reachability issue.<\/p><p>The option <i>Verify URL map routes to the backend service<\/i> is not the first thing to check when health checks are failing because URL maps affect client request routing while health checks are independent control traffic from Google to the backend.<\/p><p>The option <i>Check SSL certificate validity on the load balancer<\/i> is unrelated to backend health because certificates are used on the frontend between clients and the load balancer and they do not affect whether health check probes can reach and succeed against the backends.<\/p><p>The option <i>Confirm the instance group named port matches the health check port<\/i> can contribute to failures if misconfigured, yet it is not the first thing to verify compared with simple firewall reachability which is the most common cause and fastest to validate.<\/p><p><b>Exam Tip<\/b><\/p><p>When a backend shows unhealthy, think <i>first<\/i> about connectivity for the <i>health checker IP ranges<\/i> to the health check port, then move on to configuration specifics like ports and routing.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/load-balancing\/docs\/health-checks#fw-policy\">https:\/\/cloud.google.com\/load-balancing\/docs\/health-checks#fw-policy<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/load-balancing\/docs\/health-checks#ip-ranges\">https:\/\/cloud.google.com\/load-balancing\/docs\/health-checks#ip-ranges<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/load-balancing\/docs\/https\/troubleshooting#health\">https:\/\/cloud.google.com\/load-balancing\/docs\/https\/troubleshooting#health<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Verify URL map routes to the backend service",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Permit Google health checker IP ranges in VPC firewall to the health check port",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Check SSL certificate validity on the load balancer",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Confirm the instance group named port matches the health check port",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "45",
+        "questionId": "",
+        "query": "Mariner Apps operates in Google Cloud across 120 projects and the security team has mandated that every Cloud Storage bucket must be encrypted with customer managed encryption keys. You need a centrally administered and scalable approach so a small platform team can manage encryption settings without delegating key control to bucket owners. What should you do?",
+        "answer": "<p>The correct option is <b>Build a centralized Cloud KMS key ring in a shared security project and set that key as the default encryption key on every bucket using automation<\/b>.<\/p><p>This approach centralizes key ownership in a dedicated security project while buckets across many projects simply reference the key as their default encryption key. The platform team can manage key creation, rotation and IAM in one place and can use automation to set or enforce the default key on every bucket which scales to hundreds of projects without delegating key control to bucket owners. To make this work you align key locations with bucket locations and you grant the Cloud Storage service agent in each project permission to use the key. You can also add an organization policy that restricts which projects can host CMEK so only the security project is allowed which further strengthens centralized control.<\/p><p><i>Generate a separate CMEK for each bucket and manage each key individually<\/i> is not scalable and creates unnecessary operational overhead for key lifecycle, IAM and quota management. It complicates rotation and auditing and it is not required to meet the mandate.<\/p><p><i>Create a VPC Service Controls perimeter around all projects that use Cloud Storage<\/i> does not enforce encryption settings. VPC Service Controls reduces data exfiltration risk but it does not require or configure CMEK on buckets.<\/p><p><i>Configure an organization wide Cloud KMS policy that forces CMEK on Cloud Storage<\/i> is not possible because there is no organization policy that directly mandates CMEK usage for Cloud Storage buckets. You can restrict which projects can supply CMEK keys when CMEK is used, yet that does not force buckets to use CMEK.<\/p><p><b>Exam Tip<\/b><\/p><p>When you see a requirement for centralized <i>CMEK<\/i> across many projects, think of a dedicated security project that owns keys and use <i>automation<\/i> to set the default KMS key on every bucket. Remember that <i>VPC Service Controls<\/i> protects perimeters while org policies can restrict where keys come from but they often do not force a service to use <i>CMEK<\/i>.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/encryption\/customer-managed-keys\">https:\/\/cloud.google.com\/storage\/docs\/encryption\/customer-managed-keys<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/encryption\/using-customer-managed-keys\">https:\/\/cloud.google.com\/storage\/docs\/encryption\/using-customer-managed-keys<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/encryption\/default-keys\">https:\/\/cloud.google.com\/storage\/docs\/encryption\/default-keys<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/kms\/docs\/best-practices\">https:\/\/cloud.google.com\/kms\/docs\/best-practices<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/resource-manager\/docs\/organization-policy\/restricting-cmek-usage\">https:\/\/cloud.google.com\/resource-manager\/docs\/organization-policy\/restricting-cmek-usage<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/vpc-service-controls\/docs\/overview\">https:\/\/cloud.google.com\/vpc-service-controls\/docs\/overview<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Generate a separate CMEK for each bucket and manage each key individually",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Create a VPC Service Controls perimeter around all projects that use Cloud Storage",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Build a centralized Cloud KMS key ring in a shared security project and set that key as the default encryption key on every bucket using automation",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Configure an organization wide Cloud KMS policy that forces CMEK on Cloud Storage",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "36s",
+        "questionId": "",
+        "query": "Which actions in Google Cloud Deploy reduce operational toil and shorten end-to-end deployment time?",
+        "answer": "<p>The correct options are <b>Enable auto approvals for dev to test promotions<\/b> and <b>Configure notifications for pending manual steps<\/b>.<\/p><p><b>Enable auto approvals for dev to test promotions<\/b> removes a manual gate in lower risk environments so Cloud Deploy can advance the rollout automatically when the prior step succeeds. This reduces handoffs and waiting time which shortens the overall delivery cycle and decreases operator effort. You can still keep approvals for higher environments where the risk is greater.<\/p><p><b>Configure notifications for pending manual steps<\/b> ensures approvers are alerted immediately when human action is required. This reduces idle time because teams do not need to poll the system and it lowers toil by turning manual checks into prompt actionable messages.<\/p><p><i>Split the automation into many smaller tasks<\/i> increases coordination overhead and fragmentation of the pipeline which often adds more steps to manage and more transitions to wait on. This typically does not shorten end to end time and can raise operational effort.<\/p><p><i>Enable Binary Authorization on each environment<\/i> is a valuable security control that verifies images against policies. It does not target reduction of operational toil or cycle time and can add additional checks that slightly increase deployment latency.<\/p><p><i>Require manual approval at every stage<\/i> adds human gates throughout the pipeline which increases waiting time and the number of handoffs. This directly opposes the goal of reducing toil and shortening deployment duration.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question asks about reducing toil and speeding delivery look for options that <i>remove manual gates in low risk stages<\/i> and that <i>add timely notifications<\/i>. Be wary of choices that <i>add approvals<\/i> or <i>extra checks<\/i> because these usually slow pipelines.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/deploy\/docs\/notifications\">https:\/\/cloud.google.com\/deploy\/docs\/notifications<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/deploy\/docs\/reference\/rest\/v1\/projects.locations.targets#Target\">https:\/\/cloud.google.com\/deploy\/docs\/reference\/rest\/v1\/projects.locations.targets#Target<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/deploy\/docs\/best-practices\">https:\/\/cloud.google.com\/deploy\/docs\/best-practices<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/binary-authorization\">https:\/\/cloud.google.com\/binary-authorization<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Split the automation into many smaller tasks",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Enable auto approvals for dev to test promotions",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Enable Binary Authorization on each environment",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Configure notifications for pending manual steps",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Require manual approval at every stage",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "47",
+        "questionId": "",
+        "query": "You are the primary on call for a core payments service at a travel marketplace named TrailPort. A page reports a broad spike of request failures that is cascading to many downstream systems and the issue is affecting roughly 900,000 active users. Following your SRE incident response playbook you step in as the Incident Commander and you assign an Operations Lead and a Communications Lead to help. What is the next action you should take?",
+        "answer": "<p>The correct option is <b>Create a single real time communication channel and bridge so responders and leads can coordinate<\/b>.<\/p><p>This is the next action for an Incident Commander because an effective response depends on every responder working in a single place. Establishing one channel and bridge creates a single source of truth and prevents fragmented conversations. It enables rapid coordination, clear ownership, and faster triage while allowing the Communications Lead to gather accurate updates for stakeholders without distraction.<\/p><p><i>Contact the dependent service owners and send an immediate status update<\/i> is premature because you need a centralized channel first so information is consistent and coordinated. Outreach and stakeholder updates are more effective once the responders are aligned in one place.<\/p><p><i>Open a P1 case with Google Cloud Support<\/i> may be appropriate if you suspect a platform issue or need vendor assistance, yet it is not the immediate next step. You first organize your response and begin triage in a single channel, then you escalate to the vendor as needed.<\/p><p><i>Roll out production mitigations to reduce user impact right away<\/i> is risky without coordinated assessment. Acting before you align responders can cause conflicting changes and can worsen the incident. You should first establish the shared channel, confirm the plan, and then execute mitigations safely.<\/p><p><b>Exam Tip<\/b><\/p><p>When a prompt asks for the <i>next action<\/i> during an outage, favor steps that create a <i>single source of truth<\/i> and align responders before mitigation or vendor escalation.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/sre.google\/sre-book\/incident-response\/\">https:\/\/sre.google\/sre-book\/incident-response\/<\/a><\/li><li><a href=\"https:\/\/sre.google\/workbook\/incident-response\/\">https:\/\/sre.google\/workbook\/incident-response\/<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/support\/docs\/priority-levels\">https:\/\/cloud.google.com\/support\/docs\/priority-levels<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Contact the dependent service owners and send an immediate status update",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Open a P1 case with Google Cloud Support",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Create a single real time communication channel and bridge so responders and leads can coordinate",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Roll out production mitigations to reduce user impact right away",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "55",
+        "questionId": "",
+        "query": "A regional fintech startup named SilverQuill Payments has launched a new service on Google Cloud and needs to send Cloud Audit Logs and VPC Flow Logs to an external SIEM for security analytics. You are responsible for wiring up the log integration so that the SIEM ingests the right data consistently across projects and receives it with minimal delay. What should you do?",
+        "answer": "<p>The correct option is <b>Create a Cloud Logging sink to a Pub\/Sub topic and integrate the SIEM using a Pub\/Sub subscription for streaming ingestion<\/b>.<\/p><p>This approach streams entries from the Log Router with very low latency and it scales reliably for sustained ingestion. You can use aggregated sinks to apply consistent filters across projects and include only Cloud Audit Logs and VPC Flow Logs so the SIEM receives exactly what it needs. The SIEM can subscribe using pull or push and process messages as they arrive which keeps delay minimal.<\/p><p><i>Export logs to BigQuery and connect the SIEM to query the dataset on a schedule<\/i> is incorrect because BigQuery exports are batch oriented and scheduled queries add delay. This does not meet the requirement for minimal delay and it also shifts parsing and scheduling complexity to the SIEM.<\/p><p><i>Have the SIEM pull entries directly from the Cloud Logging API for continual retrieval<\/i> is incorrect because polling the API is not a scalable or reliable export pattern for near real time delivery. It adds latency, risks hitting quotas, and complicates cross project consistency.<\/p><p><i>Route logs to Cloud Storage and use the SIEM connector for object ingestion<\/i> is incorrect because object based ingestion is batch oriented and log files arrive with noticeable delay. This does not satisfy the need for minimal delay and continuous streaming.<\/p><p><b>Exam Tip<\/b><\/p><p>When you see a requirement for <i>minimal delay<\/i> and cross project consistency, think <i>streaming<\/i> from Cloud Logging via Pub\/Sub and consider <i>aggregated sinks<\/i> with targeted <i>filters<\/i> to include only the needed log types.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/logging\/docs\/routing\/overview\">https:\/\/cloud.google.com\/logging\/docs\/routing\/overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/logging\/docs\/routing\/aggregated-sinks\">https:\/\/cloud.google.com\/logging\/docs\/routing\/aggregated-sinks<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/logging\/docs\/export\/pubsub\">https:\/\/cloud.google.com\/logging\/docs\/export\/pubsub<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/logging\/docs\/audit\">https:\/\/cloud.google.com\/logging\/docs\/audit<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/vpc\/docs\/using-flow-logs\">https:\/\/cloud.google.com\/vpc\/docs\/using-flow-logs<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/pubsub\/docs\/overview\">https:\/\/cloud.google.com\/pubsub\/docs\/overview<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Export logs to BigQuery and connect the SIEM to query the dataset on a schedule",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Have the SIEM pull entries directly from the Cloud Logging API for continual retrieval",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Create a Cloud Logging sink to a Pub\/Sub topic and integrate the SIEM using a Pub\/Sub subscription for streaming ingestion",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Route logs to Cloud Storage and use the SIEM connector for object ingestion",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "54",
+        "questionId": "",
+        "query": "At Riverleaf Retail you are designing a CI and CD workflow for nine interdependent microservices that will run on Google Kubernetes Engine. You want rollouts to be dependable and you need a practical way to handle service to service dependencies without manual coordination during releases. Which approach should you choose to manage these dependencies during deployment?",
+        "answer": "<p>The correct option is <b>Build independent CI and CD pipelines for each microservice and rely on Kubernetes readiness and liveness probes to gate traffic during rollout<\/b>.<\/p><p>This approach preserves microservice autonomy and lets each service roll out on its own cadence while still providing dependable releases. Readiness probes ensure a pod only receives traffic once it is prepared to serve requests, and liveness probes detect and restart unhealthy containers. During rolling updates on Google Kubernetes Engine, the readiness signal controls when new pods are added to service endpoints, which naturally prevents broken dependencies from receiving traffic. This removes the need for manual coordination because each service announces when it is ready, and clients can rely on standard resiliency patterns such as retries and timeouts during the brief periods when dependencies are not yet ready.<\/p><p><i>Create one Cloud Build pipeline that deploys all services in a fixed sequence using hard coded dependency steps<\/i> tightly couples all services and creates a brittle release train. It increases blast radius, slows independent teams, and does not address the runtime health and readiness that actually determine safe cutover during deployment.<\/p><p><i>Use Kubernetes init containers to enforce startup sequencing between different microservices<\/i> does not work for cross service coordination because init containers only manage initialization inside a single pod. They cannot orchestrate the startup order of separate services, and startup ordering is fragile compared to readiness based gating during rolling updates.<\/p><p><i>Package every microservice into a single container image and deploy them as one workload<\/i> defeats the purpose of microservices by removing independent build, scale, and deploy. It creates a large blast radius and makes dependency management and rollbacks riskier rather than safer.<\/p><p><b>Exam Tip<\/b><\/p><p>When options mention *manual sequencing* or fixed deployment order, prefer designs that use *readiness probes* and independent pipelines so the platform gates traffic based on health rather than scripted timing.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/kubernetes.io\/docs\/tasks\/configure-pod-container\/configure-liveness-readiness-startup-probes\/\">https:\/\/kubernetes.io\/docs\/tasks\/configure-pod-container\/configure-liveness-readiness-startup-probes\/<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/health-checks\">https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/health-checks<\/a><\/li><li><a href=\"https:\/\/kubernetes.io\/docs\/concepts\/workloads\/controllers\/deployment\/\">https:\/\/kubernetes.io\/docs\/concepts\/workloads\/controllers\/deployment\/<\/a><\/li><li><a href=\"https:\/\/kubernetes.io\/docs\/concepts\/workloads\/pods\/init-containers\/\">https:\/\/kubernetes.io\/docs\/concepts\/workloads\/pods\/init-containers\/<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Create one Cloud Build pipeline that deploys all services in a fixed sequence using hard coded dependency steps",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Use Kubernetes init containers to enforce startup sequencing between different microservices",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Build independent CI and CD pipelines for each microservice and rely on Kubernetes readiness and liveness probes to gate traffic during rollout",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Package every microservice into a single container image and deploy them as one workload",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "49s",
+        "questionId": "",
+        "query": "Which GCP CI and CD pipeline best supports trunk based development with automated test gates before production?",
+        "answer": "<p>The correct option is <b>Cloud Build on push with unit tests then build and push to Artifact Registry then stage for integration and acceptance tests then deploy to production with smoke tests<\/b>.<\/p><p>This pipeline fits trunk based development because each push triggers a clean and automated sequence that validates code early and often. Unit tests run before creating the artifact which helps catch defects quickly. The artifact is then stored immutably which enables controlled promotion. Integration and acceptance tests run in a staging environment which creates automated gates that must pass before any production release. Final smoke tests after deployment provide quick verification while the main risk has already been addressed by the earlier gates.<\/p><p><i>Cloud Deploy with manual approvals and canary only in production with no pre production tests<\/i> is unsuitable because manual approvals reduce automation and there are no automated tests in a pre production environment to stop risky changes. A canary that occurs only in production without earlier test gates does not meet the requirement for automated gates before production.<\/p><p><i>Cloud Build runs unit tests then deploys straight to production and runs acceptance tests afterward<\/i> does not meet the requirement because acceptance tests happen after the production release rather than gating it. This approach skips a staging environment and introduces unnecessary risk for trunk based delivery.<\/p><p><b>Exam Tip<\/b><\/p><p>When you see a requirement for <i>trunk based development<\/i> and automated test gates <i>before production<\/i> favor pipelines that trigger on push, run unit tests, build and store artifacts, validate in staging with integration and acceptance tests, and only then promote with smoke checks.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/architecture\/devops\/devops-tech-trunk\">https:\/\/cloud.google.com\/architecture\/devops\/devops-tech-trunk<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/build\/docs\/overview\">https:\/\/cloud.google.com\/build\/docs\/overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/build\/docs\/automate-builds\/create-manage-triggers\">https:\/\/cloud.google.com\/build\/docs\/automate-builds\/create-manage-triggers<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/artifact-registry\/docs\/overview\">https:\/\/cloud.google.com\/artifact-registry\/docs\/overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/deploy\/docs\/overview\">https:\/\/cloud.google.com\/deploy\/docs\/overview<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Cloud Deploy with manual approvals and canary only in production with no pre production tests",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Cloud Build on push with unit tests then build and push to Artifact Registry then stage for integration and acceptance tests then deploy to production with smoke tests",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Cloud Build runs unit tests then deploys straight to production and runs acceptance tests afterward",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "64",
+        "questionId": "",
+        "query": "Your DevOps team at Northlake Retail is building a CI or CD workflow on Google Cloud and the platform standards require that every piece of infrastructure be defined declaratively and kept in a Git repository so that changes are reviewed and applied by the pipeline. Which approach should you take to meet these requirements?",
+        "answer": "<p>The correct approach is <b>Use Google Cloud Deployment Manager with declarative templates committed to Git and executed by the pipeline<\/b>.<\/p><p><b>Deployment Manager<\/b> lets you define infrastructure in declarative templates that represent the desired state. You store those templates in Git so every change is versioned and reviewed. Your CI or CD pipeline can then execute updates from Git to apply changes in a controlled and repeatable way. This aligns with GitOps practices because the repository is the source of truth and the pipeline is the only actor that applies changes.<\/p><p><i>Use Cloud Build triggers to run build steps that create resources directly<\/i> relies on imperative steps inside builds and does not ensure a declarative desired state is captured in templates. It can create resources but it does not provide the same reproducibility and reviewable configuration that a declarative tool offers.<\/p><p><i>Maintain custom shell scripts that describe the environment and commit updates by hand to Git<\/i> is imperative and error prone. It also violates the requirement that the pipeline should apply changes because it depends on manual updates and scripting rather than a declarative system driven by the pipeline.<\/p><p><i>Use Cloud Functions to provision infrastructure on demand and keep the function code in Git<\/i> is event driven and not suited for controlled pipeline based rollouts of infrastructure. It does not provide a declarative desired state and can introduce configuration drift outside of your CI or CD process.<\/p><p><b>Exam Tip<\/b><\/p><p>When you see requirements for <i>declarative<\/i> definitions stored in <i>Git<\/i> and applied only by the <i>pipeline<\/i>, choose a native infrastructure as code service. Avoid imperative scripts or event driven runtimes because they do not enforce a desired state managed by the repository.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/deployment-manager\/docs\/overview\">https:\/\/cloud.google.com\/deployment-manager\/docs\/overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/deployment-manager\/docs\/configuration\">https:\/\/cloud.google.com\/deployment-manager\/docs\/configuration<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/architecture\/choose-infrastructure-as-code-solution\">https:\/\/cloud.google.com\/architecture\/choose-infrastructure-as-code-solution<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/build\/docs\/automating-builds\/create-manage-triggers\">https:\/\/cloud.google.com\/build\/docs\/automating-builds\/create-manage-triggers<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Use Cloud Build triggers to run build steps that create resources directly",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Maintain custom shell scripts that describe the environment and commit updates by hand to Git",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Use Google Cloud Deployment Manager with declarative templates committed to Git and executed by the pipeline",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Use Cloud Functions to provision infrastructure on demand and keep the function code in Git",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "57s",
+        "questionId": "",
+        "query": "In Cloud Deploy you have QA, preproduction and production targets and a release is created. How should you roll out the release following Google recommended practices?",
+        "answer": "<p>The correct option is <b>Promote the created release from QA to preproduction and then to production<\/b>.<\/p><p>This follows Cloud Deploy design where you create a single immutable release and then roll it out to a defined sequence of targets. Promotion ensures the same artifacts and configuration advance through QA then preproduction then production which preserves consistency and traceability. It also lets you use built in features such as approvals and verifications on each target while keeping a clear audit trail.<\/p><p><i>Use Cloud Build to deploy directly to each target<\/i> is not recommended because Cloud Build is used to build and package artifacts and to trigger Cloud Deploy. Bypassing Cloud Deploy for direct deployments removes the controlled promotion flow and reduces visibility and governance.<\/p><p><i>Configure Binary Authorization approvals for each environment<\/i> does not answer how to roll out the release. Binary Authorization is a policy control that can gate deployments but it does not replace the Cloud Deploy promotion model through targets.<\/p><p><i>Create separate releases per environment and deploy them directly<\/i> goes against the recommended practice of promoting one immutable release across environments. Creating different releases increases the risk of drift and makes it harder to prove what was tested is what reached production.<\/p><p><b>Exam Tip<\/b><\/p><p>When Cloud Deploy questions mention multiple environments think in terms of a <i>single immutable release<\/i> that you <i>promote<\/i> through ordered <i>targets<\/i>. Build with Cloud Build and let Cloud Deploy orchestrate rollouts and gates while other controls like Binary Authorization are <i>gates<\/i> and not the rollout mechanism.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/deploy\/docs\/promote-releases\">https:\/\/cloud.google.com\/deploy\/docs\/promote-releases<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/deploy\/docs\/concepts\/targets\">https:\/\/cloud.google.com\/deploy\/docs\/concepts\/targets<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/deploy\/docs\/concepts\/releases\">https:\/\/cloud.google.com\/deploy\/docs\/concepts\/releases<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/deploy\/docs\/best-practices\">https:\/\/cloud.google.com\/deploy\/docs\/best-practices<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/binary-authorization\/docs\/integrate-with-cloud-deploy\">https:\/\/cloud.google.com\/binary-authorization\/docs\/integrate-with-cloud-deploy<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Use Cloud Build to deploy directly to each target",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Promote the created release from QA to preproduction and then to production",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Configure Binary Authorization approvals for each environment",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Create separate releases per environment and deploy them directly",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "43s",
+        "questionId": "",
+        "query": "Which Cloud Monitoring configuration ensures an alert triggers only when CPU utilization remains above 90% for at least 9 minutes?",
+        "answer": "<p>The correct option is <b>Metric threshold with 9 minute rolling mean at 90%<\/b>.<\/p><p>Configuring a metric threshold that uses a nine minute rolling mean ensures the alert opens only when CPU utilization remains high for the full window. The rolling mean smooths brief spikes and confirms that the average stays above ninety percent for at least nine minutes, which matches the requirement for a sustained breach rather than a momentary one.<\/p><p><i>Logs-based metric with metric absence and 9 minute window<\/i> is not appropriate because metric absence alerts when data stops arriving. It does not evaluate whether CPU utilization is high and is designed for missing signals rather than sustained threshold breaches.<\/p><p><i>SLO alerting on error budget burn<\/i> targets service reliability using SLOs and burn rates. It does not track resource metrics like CPU utilization and therefore cannot enforce a nine minute CPU threshold condition.<\/p><p><i>Notification channel rate limiting<\/i> affects how often notifications are sent, not when an alerting policy fires. It cannot ensure that CPU utilization is above ninety percent for nine minutes before triggering.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question asks for an alert only after a <i>sustained<\/i> breach, look for a metric threshold that uses a <i>rolling window<\/i> or a condition <i>duration<\/i> so brief spikes do not trigger alerts.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/monitoring\/alerts\/using-alerting\">https:\/\/cloud.google.com\/monitoring\/alerts\/using-alerting<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/monitoring\/alerts\">https:\/\/cloud.google.com\/monitoring\/alerts<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/monitoring\/api\/v3\/aggregation\">https:\/\/cloud.google.com\/monitoring\/api\/v3\/aggregation<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/service-monitoring\/docs\/alerting-on-slos\">https:\/\/cloud.google.com\/service-monitoring\/docs\/alerting-on-slos<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/monitoring\/alerts\/notifications\">https:\/\/cloud.google.com\/monitoring\/alerts\/notifications<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Logs-based metric with metric absence and 9 minute window",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Metric threshold with 9 minute rolling mean at 90%",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "SLO alerting on error budget burn",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Notification channel rate limiting",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "68",
+        "questionId": "",
+        "query": "A media startup named BlueSky Streams runs a containerized web service on Cloud Run. After QA approval, a candidate build is ready for production validation, and a small external beta group must try it in the production environment without any regular customers being routed to it. How should you configure access for the beta group so that production users are not affected?",
+        "answer": "<p>Only <b>Publish a new revision with a revision tag and the \"--no-traffic\" flag and share the tagged URL with testers<\/b> is correct.<\/p><p>Cloud Run revision tags give each tagged revision a unique URL that directly reaches that specific revision even when it receives zero percent traffic. Deploying the candidate with no traffic ensures the default service URL continues to route all users to the current production revision. You can then share the tagged URL with the beta group so they can validate the build in the production environment while regular customers are never routed to it.<\/p><p><i>Shift 2% of production traffic to the new revision for beta evaluation<\/i> is wrong because it deliberately sends some regular users to the candidate build and that violates the requirement to avoid affecting production users.<\/p><p><i>Run the container on a private Compute Engine VM that only the testing group can reach<\/i> is wrong because it changes the runtime environment and bypasses Cloud Run\u2019s deployment and routing model. This adds overhead and does not validate the service as it will actually run on Cloud Run in production.<\/p><p><i>Place Cloud Run behind an external Application Load Balancer and enable Identity Aware Proxy for a testers-only group<\/i> is wrong because it adds unnecessary complexity and does not by itself provide a clean way to reach a non-traffic revision. Cloud Run tags already offer direct access to a specific revision without exposing production users.<\/p><p><b>Exam Tip<\/b><\/p><p>When you must test in production without impacting users, think <i>revision tags<\/i> and <i>no traffic<\/i> so testers use the tagged URL while the default URL stays on the stable revision. If you see traffic splitting, remember it still sends real users to the new build.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/run\/docs\/rollouts-rollbacks-traffic-migration\">https:\/\/cloud.google.com\/run\/docs\/rollouts-rollbacks-traffic-migration<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/sdk\/gcloud\/reference\/run\/deploy\">https:\/\/cloud.google.com\/sdk\/gcloud\/reference\/run\/deploy<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Shift 2% of production traffic to the new revision for beta evaluation",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Publish a new revision with a revision tag and the &quot;--no-traffic&quot; flag and share the tagged URL with testers",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Run the container on a private Compute Engine VM that only the testing group can reach",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Place Cloud Run behind an external Application Load Balancer and enable Identity Aware Proxy for a testers-only group",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "58",
+        "questionId": "",
+        "query": "You are the DevOps lead for a streaming analytics startup named PineCrowd that runs microservices on Google Cloud. During the past 90 days customers have reported periodic latency spikes during peak traffic and leadership wants both improved performance and clear visibility into user impact before and after changes. What actions should you take to achieve these goals?",
+        "answer": "<p>The correct options are: <b>Build custom dashboards in Cloud Monitoring using service metrics and SLOs to identify user impact and latency hotspots across key services<\/b> and <b>Configure autoscaling for your managed instance groups and GKE workloads based on CPU utilization and request rate so capacity expands and contracts with demand<\/b>.<\/p><p>The dashboards and SLOs provide clear visibility into how latency and errors affect users. You can track error budgets and latency percentiles across services, segment by region or endpoint, and compare performance before and after releases. This approach lets you pinpoint where spikes occur and quantify user impact so you can prioritize the most important fixes.<\/p><p>Scaling capacity with demand directly addresses peak traffic spikes. When traffic rises, instances and pods scale out to preserve headroom and protect tail latency, and when traffic falls they scale in to control cost. Using CPU and request driven signals aligns resources with real load patterns and reduces both queuing and overprovisioning.<\/p><p><i>Consolidate the microservices into a single monolithic service to simplify deployments<\/i> is not appropriate because it removes the benefits of independent scaling and deployment and it does not target the actual cause of latency spikes. It increases the blast radius of changes and can slow iteration.<\/p><p><i>Turn off Cloud Logging and Cloud Monitoring to eliminate agent overhead on all services<\/i> would eliminate the visibility you need to detect user impact and validate improvements. The operational overhead is minimal compared to the value of observability and managed services can collect many metrics without agents.<\/p><p><i>Set a fixed high number of instances for every service without reviewing actual utilization<\/i> is wasteful and still risks under or overprovisioning because traffic is variable. It does not adapt to peaks or troughs and it obscures the true demand profile that you need to manage performance effectively.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question asks for performance and visibility, pair capacity that adapts to load with <i>SLOs<\/i> and focused metrics. Prefer options that enable <i>autoscaling<\/i> and strong <i>observability<\/i> and avoid choices that remove monitoring or hard code capacity.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/monitoring\/dashboards\">https:\/\/cloud.google.com\/monitoring\/dashboards<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/monitoring\/service-monitoring\">https:\/\/cloud.google.com\/monitoring\/service-monitoring<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/monitoring\/service-monitoring\/slo-overview\">https:\/\/cloud.google.com\/monitoring\/service-monitoring\/slo-overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/autoscaler\">https:\/\/cloud.google.com\/compute\/docs\/autoscaler<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/horizontalpodautoscaler\">https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/horizontalpodautoscaler<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Consolidate the microservices into a single monolithic service to simplify deployments",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Build custom dashboards in Cloud Monitoring using service metrics and SLOs to identify user impact and latency hotspots across key services",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Turn off Cloud Logging and Cloud Monitoring to eliminate agent overhead on all services",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Configure autoscaling for your managed instance groups and GKE workloads based on CPU utilization and request rate so capacity expands and contracts with demand",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Set a fixed high number of instances for every service without reviewing actual utilization",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "44",
+        "questionId": "",
+        "query": "During a scheduled feature rollout at OrionPay, a production outage begins shortly after the change and customers cannot complete purchases. You are the DevOps engineer on call and must quickly assess the impact and lead the response. What should you do to manage the incident effectively and reduce the chance of recurrence?",
+        "answer": "<p>The correct option is <b>Revert the deployment then execute the incident playbook with communication run a blameless root cause analysis and implement preventive fixes<\/b>. This approach prioritizes fast user impact mitigation, structured coordination, clear communication, and long term prevention.<\/p><p>Rolling back to the last known good version is the quickest way to restore service when an outage follows a change. Once stability is restored, follow the incident playbook to assign roles, establish communication channels, capture timelines, and provide frequent updates to stakeholders and customers.<\/p><p>After containment, complete a blameless root cause analysis that documents what happened and why, including contributing factors and gaps in detection or process. Turn findings into preventive actions such as automated canary or progressive rollouts, health and synthetic checks, deployment gates with rollback automation, improved runbooks, and stronger alerting tied to SLOs. This reduces the likelihood and impact of future incidents.<\/p><p><i>Fail over the service to another region and delay any investigation<\/i> is risky because a bad build or configuration will follow to the new region and you may increase the blast radius and latency. You still need immediate coordination and investigation to stop the bleeding and to understand the fault.<\/p><p><i>Let Cloud Monitoring autohealing handle recovery without coordinating a response<\/i> is insufficient because automated restarts or rescheduling cannot fix a defective release, schema change, or configuration issue. You need human led incident management with clear ownership, communication, and remediation steps.<\/p><p><i>Hotfix the code directly in production while avoiding stakeholder updates<\/i> increases risk and can prolong the outage. Unreviewed changes in production can introduce new failures, and withholding updates undermines effective coordination and customer trust.<\/p><p><b>Exam Tip<\/b><\/p><p>When an outage follows a change, think rollback first, then follow the incident playbook with clear roles and <i>communication<\/i>, and finish with a blameless <i>postmortem<\/i> that drives concrete preventive actions.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/sre.google\/workbook\/incident-response\/\">https:\/\/sre.google\/workbook\/incident-response\/<\/a><\/li><li><a href=\"https:\/\/sre.google\/sre-book\/postmortem-culture\/\">https:\/\/sre.google\/sre-book\/postmortem-culture\/<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/deploy\/docs\/rollbacks\">https:\/\/cloud.google.com\/deploy\/docs\/rollbacks<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/instance-groups\/autohealing-instances-in-migs\">https:\/\/cloud.google.com\/compute\/docs\/instance-groups\/autohealing-instances-in-migs<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/monitoring\/alerts\">https:\/\/cloud.google.com\/monitoring\/alerts<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Fail over the service to another region and delay any investigation",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Let Cloud Monitoring autohealing handle recovery without coordinating a response",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Revert the deployment then execute the incident playbook with communication run a blameless root cause analysis and implement preventive fixes",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Hotfix the code directly in production while avoiding stakeholder updates",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "65",
+        "questionId": "",
+        "query": "Sunrise Outfitters has rolled out a containerized NGINX frontend on Google Kubernetes Engine and exposed it to the internet through an HTTP Ingress that uses a Google Cloud external HTTP load balancer. You want autoscaling to follow a service level indicator that represents actual user traffic so the frontend scales appropriately. What should you do?",
+        "answer": "<p>The correct answer is <b>Install the Cloud Monitoring custom metrics adapter and configure a Horizontal Pod Autoscaler to use the load balancer request count metric<\/b>.<\/p><p>With GKE Ingress using the external HTTP load balancer, request volume is exported to Cloud Monitoring as load balancer metrics that reflect actual user traffic. By installing the Cloud Monitoring custom metrics adapter you expose those Cloud Monitoring metrics to Kubernetes as external metrics. Then an HPA can track the request count and adjust replicas so scaling follows the real SLI for user requests.<\/p><p>This approach keeps autoscaling within the native HPA control loop. It reacts quickly and proportionally as traffic changes and does not require custom glue code or brittle alert based workflows.<\/p><p><i>Configure a vertical pod autoscaler and rely on the cluster autoscaler to expand the node pool<\/i> is incorrect because VPA tunes CPU and memory requests for pods and the cluster autoscaler adds or removes nodes. Neither of these scales the number of pod replicas based on user traffic.<\/p><p><i>Use the average latency from readiness and liveness probes as the metric for the Horizontal Pod Autoscaler<\/i> is incorrect because probe timings are not a supported HPA metric and probes measure container health rather than real user traffic. Even if observed, they would not provide a reliable signal for scaling.<\/p><p><i>Create an SLO in Cloud Monitoring for request latency and attach an alerting policy to trigger scaling actions<\/i> is incorrect because alerting policies are for notifications and do not directly drive HPA. Building autoscaling around alerts would be slow and fragile and it would not provide the continuous control that HPA offers.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question asks to scale on <i>user traffic<\/i> think about exposing load balancer metrics through the Cloud Monitoring adapter and using an <i>HPA<\/i> on external or custom metrics rather than relying on VPA or alerting workflows.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/kubernetes-engine\/docs\/how-to\/horizontal-pod-autoscaling\">https:\/\/cloud.google.com\/kubernetes-engine\/docs\/how-to\/horizontal-pod-autoscaling<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/kubernetes-engine\/docs\/how-to\/custom-metrics-autoscaling\">https:\/\/cloud.google.com\/kubernetes-engine\/docs\/how-to\/custom-metrics-autoscaling<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/load-balancing\/docs\/https\/monitoring\">https:\/\/cloud.google.com\/load-balancing\/docs\/https\/monitoring<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/verticalpodautoscaler\">https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/verticalpodautoscaler<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/monitoring\/alerts\">https:\/\/cloud.google.com\/monitoring\/alerts<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Configure a vertical pod autoscaler and rely on the cluster autoscaler to expand the node pool",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Install the Cloud Monitoring custom metrics adapter and configure a Horizontal Pod Autoscaler to use the load balancer request count metric",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Use the average latency from readiness and liveness probes as the metric for the Horizontal Pod Autoscaler",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Create an SLO in Cloud Monitoring for request latency and attach an alerting policy to trigger scaling actions",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "46s",
+        "questionId": "",
+        "query": "Which Google Cloud service provides centralized secret storage with IAM controlled access for pipeline service accounts and allows rotating leaked secrets within 48 hours without changing source control or pipeline configuration?",
+        "answer": "<p>The correct option is <b>Secret Manager<\/b>.<\/p><p>This service provides centralized secret storage with fine grained IAM policies so pipeline service accounts can be granted precise access. You can rotate a leaked secret quickly by adding a new secret version and disabling the compromised version, and clients can continue to fetch the latest version without changing source control or pipeline configuration. Versioning, audit logs, and optional automated rotation help you meet a tight remediation window while keeping pipelines unchanged.<\/p><p><i>Kubernetes Secrets<\/i> are scoped to a cluster and rely on Kubernetes RBAC rather than Cloud IAM, and they are only base64 encoded in etcd by default. Rotation typically requires updating the secret and often restarting or redeploying workloads, which means you usually need changes to manifests or pipeline steps.<\/p><p><i>Cloud Storage with Cloud KMS<\/i> encrypts objects but it is not a purpose built secret manager. Storing secrets as objects complicates rotation since you must write new objects and update references, and there is no native secret versioning or seamless retrieval of the latest version for pipelines.<\/p><p><i>Workload Identity Federation<\/i> addresses credentialless access by exchanging external identities for short lived Google tokens. It does not store secrets, it does not provide secret versioning, and it is not used to rotate leaked secrets.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question emphasizes <i>centralized secret storage<\/i>, <i>IAM controlled access<\/i>, and <i>rotation without code or pipeline changes<\/i>, map it to Secret Manager and look for hints about <i>versions<\/i> and <i>latest<\/i> retrieval.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/secret-manager\/docs\/overview\">https:\/\/cloud.google.com\/secret-manager\/docs\/overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/secret-manager\/docs\/rotating-secrets\">https:\/\/cloud.google.com\/secret-manager\/docs\/rotating-secrets<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/secret-manager\/docs\/access-control\">https:\/\/cloud.google.com\/secret-manager\/docs\/access-control<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/secret-manager\/docs\/secret-manager-about#kms\">https:\/\/cloud.google.com\/secret-manager\/docs\/secret-manager-about#kms<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/iam\/docs\/workload-identity-federation\">https:\/\/cloud.google.com\/iam\/docs\/workload-identity-federation<\/a><\/li><li><a href=\"https:\/\/kubernetes.io\/docs\/concepts\/configuration\/secret\/\">https:\/\/kubernetes.io\/docs\/concepts\/configuration\/secret\/<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Kubernetes Secrets",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Cloud Storage with Cloud KMS",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Secret Manager",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Workload Identity Federation",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "59",
+        "questionId": "",
+        "query": "At Aurora Outfitters you manage a Compute Engine VM in a custom VPC and VPC Flow Logs are enabled on the subnet with a 30 second aggregation interval. You are filtering Cloud Logging for connections to a specific port but the records you expect do not show even though the VM responds to requests. What should you do to determine why the flow entries are missing?",
+        "answer": "<p>The correct option is <b>Check whether the traffic volume is very small which can be missed due to sampling<\/b>.<\/p><p>VPC Flow Logs use sampling which means only a percentage of flows are recorded. When traffic to a specific port is infrequent or very light, the sampled records can omit those flows even though the VM successfully responds. With a 30 second aggregation interval, short or sporadic connections can be aggregated without producing a sampled entry, so verifying the traffic volume and understanding the sampling behavior explains why the entries might be missing.<\/p><p><i>Ensure your filter does not exclude the TCP protocol because VPC Flow Logs include TCP by default<\/i> is incorrect because VPC Flow Logs already capture TCP traffic and other protocols when sampled, and a typical filter for a destination port would not hide correctly sampled TCP entries. The issue in this scenario is the probabilistic sampling, not protocol inclusion.<\/p><p><i>Lower the VPC Flow Logs sample rate to increase the chance of capturing these flows<\/i> is incorrect because lowering the sample rate reduces the probability that flows are logged. Increasing the sample rate would capture more flows, and any change only affects future logs.<\/p><p><i>Enable Firewall Rules Logging on the related rule to view hits from the source<\/i> is incorrect because firewall rules logging reports allow and deny decisions at the firewall stage, which is different telemetry than flow logs. It does not resolve why sampled flow log entries for allowed traffic are missing.<\/p><p><b>Exam Tip<\/b><\/p><p>When expected VPC Flow Logs are not present, think about <i>sampling<\/i> and the <i>aggregation interval<\/i> before blaming filters. Low volume or bursty traffic can be omitted, so generate sustained traffic or raise the <i>sample rate<\/i> to validate.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/vpc\/docs\/flow-logs\">https:\/\/cloud.google.com\/vpc\/docs\/flow-logs<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/vpc\/docs\/firewall-rules-logging\">https:\/\/cloud.google.com\/vpc\/docs\/firewall-rules-logging<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/logging\/docs\/view\/advanced-queries\">https:\/\/cloud.google.com\/logging\/docs\/view\/advanced-queries<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Ensure your filter does not exclude the TCP protocol because VPC Flow Logs include TCP by default",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Lower the VPC Flow Logs sample rate to increase the chance of capturing these flows",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Check whether the traffic volume is very small which can be missed due to sampling",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Enable Firewall Rules Logging on the related rule to view hits from the source",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "52",
+        "questionId": "",
+        "query": "You are the DevOps Engineer for a media streaming startup that runs a three-tier service on approximately 40 Compute Engine virtual machines spread across two regions. Your team needs operating system metrics and custom application metrics from these instances to appear in Cloud Monitoring dashboards and to be usable for alerting and SLOs. What should you implement to meet this requirement?",
+        "answer": "<p>The correct option is <b>Install the Ops Agent on the Compute Engine VMs and configure it to collect system and application metrics<\/b>.<\/p><p>This approach is the recommended way to gather operating system metrics from Compute Engine instances and to collect application metrics through built in integrations and scraping. It sends telemetry directly to Cloud Monitoring so the data is ready for dashboards, alerting policies and service level objectives. It scales well across many VMs and regions and it replaces the older separate Logging and Monitoring agents which makes it the preferred choice.<\/p><p><i>Push metrics from each VM to a Pub\/Sub topic and connect Pub\/Sub to Cloud Monitoring<\/i> is incorrect because Cloud Monitoring does not ingest metrics from Pub\/Sub. To publish custom metrics you must send time series to the Cloud Monitoring API or use an agent that does this for you.<\/p><p><i>Enable the Cloud Monitoring API in the project and rely on default instance metrics<\/i> is incorrect because the default metrics are limited and do not include detailed operating system metrics like memory usage and processes or any custom application metrics. The requirement explicitly asks for both system and application metrics which are not provided without installing an agent or writing custom metrics.<\/p><p><i>Export VM logs to Cloud Storage and create log-based metrics for dashboards<\/i> is incorrect because log based metrics are derived from logs rather than a metrics pipeline and they are not a comprehensive or timely source for operating system or application metrics. This adds complexity and storage costs and still fails to provide native Cloud Monitoring metrics for alerting and service level objectives.<\/p><p><b>Exam Tip<\/b><\/p><p>When you need operating system and application metrics from Compute Engine think of the <i>Ops Agent<\/i>. Options that rely on <i>Pub\/Sub<\/i> or <i>log-based metrics<\/i> are usually distractors for Monitoring use cases. Remember that <i>custom metrics<\/i> are written through the Monitoring API or collected by the agent.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/stackdriver\/docs\/solutions\/agents\/ops-agent\">https:\/\/cloud.google.com\/stackdriver\/docs\/solutions\/agents\/ops-agent<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/stackdriver\/docs\/solutions\/agents\/ops-agent\/installation\">https:\/\/cloud.google.com\/stackdriver\/docs\/solutions\/agents\/ops-agent\/installation<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/monitoring\/custom-metrics\">https:\/\/cloud.google.com\/monitoring\/custom-metrics<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/logging\/docs\/logs-based-metrics\">https:\/\/cloud.google.com\/logging\/docs\/logs-based-metrics<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/monitoring\">https:\/\/cloud.google.com\/compute\/docs\/monitoring<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Push metrics from each VM to a Pub\/Sub topic and connect Pub\/Sub to Cloud Monitoring",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Enable the Cloud Monitoring API in the project and rely on default instance metrics",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Install the Ops Agent on the Compute Engine VMs and configure it to collect system and application metrics",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Export VM logs to Cloud Storage and create log-based metrics for dashboards",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "38",
+        "questionId": "",
+        "query": "At Orion Analytics you operate a Cloud Build continuous integration and delivery pipeline that runs about 300 builds each day and installs open source Python packages from public repositories. Your security team is concerned about software supply chain risks and known vulnerabilities in those dependencies. You need a secure, scalable and cost conscious way to lower this risk while keeping the pipeline simple. What should you do?",
+        "answer": "<p>The correct option is <b>Use Assured Open Source Software to source curated Python packages in Cloud Build<\/b>.<\/p><p>This service provides a curated and continuously vetted set of popular open source packages that are built from source by Google and delivered from a secure repository with provenance and signing. You can point pip in Cloud Build to this repository which keeps the pipeline simple while reducing the risk of tampered packages and known vulnerabilities. It scales without additional maintenance effort and is cost conscious for a high volume of daily builds.<\/p><p><i>Mirror all required Python packages into a private Artifact Registry repository<\/i> does not address the core risk because you would still host the same vulnerable packages unless you also take on the ongoing work of curation and vulnerability triage. It adds operational overhead and complexity without providing stronger assurance.<\/p><p><i>Enable vulnerability scanning in Artifact Registry and block image promotion when issues are found<\/i> focuses on scanning built container images rather than controlling the source of Python dependencies at install time. It does not provide safer packages and image promotion gating is not a native feature of Artifact Registry alone, so this option does not meet the simplicity requirement.<\/p><p><i>Integrate OSV Scanner in the Cloud Build steps to fail builds that include vulnerable dependencies<\/i> can detect known issues but it adds steps to every build and increases maintenance. It only finds problems after dependencies are pulled from public repositories and it does not provide curated and trusted sources, which makes it a less preventative and less streamlined choice.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question emphasizes reducing risk from open source <i>dependencies<\/i> while keeping CI simple, look for a managed and <i>curated<\/i> source of packages rather than adding more <i>scanning<\/i> steps. Prefer solutions that change the <i>source<\/i> of artifacts instead of only inspecting results.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/assured-open-source-software\">https:\/\/cloud.google.com\/assured-open-source-software<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/assured-open-source-software\/docs\/overview\">https:\/\/cloud.google.com\/assured-open-source-software\/docs\/overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/assured-open-source-software\/docs\/use-with-python\">https:\/\/cloud.google.com\/assured-open-source-software\/docs\/use-with-python<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/artifact-analysis\/docs\/overview\">https:\/\/cloud.google.com\/artifact-analysis\/docs\/overview<\/a><\/li><li><a href=\"https:\/\/github.com\/google\/osv-scanner\">https:\/\/github.com\/google\/osv-scanner<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Mirror all required Python packages into a private Artifact Registry repository",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Enable vulnerability scanning in Artifact Registry and block image promotion when issues are found",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Use Assured Open Source Software to source curated Python packages in Cloud Build",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Integrate OSV Scanner in the Cloud Build steps to fail builds that include vulnerable dependencies",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "61s",
+        "questionId": "",
+        "query": "You need to send a JSON payload for every Cloud Build event to an external HTTPS webhook while keeping the pipeline loosely coupled. What is the simplest GCP approach?",
+        "answer": "<p>The correct option is <b>Cloud Pub\/Sub push subscription on the cloud-builds topic to the HTTPS webhook<\/b>.<\/p><p>This <b>Pub\/Sub push subscription<\/b> consumes Cloud Build events from the managed cloud-builds topic and delivers them to the external webhook with automatic retries and acknowledgment control. It requires no additional build logic and does not interfere with execution of the pipeline which keeps the systems independent.<\/p><p>Using a <b>push subscription<\/b> is the simplest managed choice because Cloud Build already publishes every build state change to that topic. You can configure an OIDC token on the <b>push subscription<\/b> so the webhook is invoked securely without adding new services to operate.<\/p><p><i>Add a final step in Cloud Build that posts build details to the webhook<\/i> couples notification logic to the build and it may not run when a prior step fails which means events can be missed and it only runs at the end rather than for every event.<\/p><p><i>Cloud Functions subscribed to cloud-builds that forwards events to the webhook<\/i> introduces an extra component to build and maintain which increases latency and cost and is unnecessary when a direct push subscription already provides managed delivery and retries.<\/p><p><b>Exam Tip<\/b><\/p><p>When you see requirements for <i>loosely coupled<\/i> and <i>simplest<\/i> event delivery from Cloud Build, prefer Pub\/Sub with a <i>push subscription<\/i> on the <i>cloud-builds<\/i> topic over adding build steps or extra compute.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/build\/docs\/subscribe-build-notifications\">https:\/\/cloud.google.com\/build\/docs\/subscribe-build-notifications<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/pubsub\/docs\/push\">https:\/\/cloud.google.com\/pubsub\/docs\/push<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/pubsub\/docs\/push#authentication_and_authorization\">https:\/\/cloud.google.com\/pubsub\/docs\/push#authentication_and_authorization<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Add a final step in Cloud Build that posts build details to the webhook",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Cloud Pub\/Sub push subscription on the cloud-builds topic to the HTTPS webhook",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Cloud Functions subscribed to cloud-builds that forwards events to the webhook",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "60",
+        "questionId": "",
+        "query": "Sundial Media Inc. runs a customer facing service on Compute Engine virtual machines, and the service has a monthly SLA of 99% availability. Metrics for the first 20 days of the month record 8,400,000 requests with 99.35% availability. The engineering group has prepared new functionality and wants to roll it out. Given SRE principles and the current performance, which deployment strategy should the team choose?",
+        "answer": "<p>The correct option is <b>Release the changes using a canary or progressive rollout now with close monitoring<\/b>.<\/p><p>A monthly target of 99 percent availability leaves a 1 percent error budget. Performance over the first 20 days shows 99.35 percent availability, which means 0.65 percent of requests have failed so far. Given 8,400,000 requests, that is 54,600 errors, which is well within a full month budget that would allow roughly 1 percent of the month\u2019s requests to fail. This indicates there is budget left to take controlled risk. A canary or progressive rollout limits blast radius, provides rapid feedback, and supports rollback if error budget burn accelerates, which aligns with SRE release practices.<\/p><p><i>Postpone the release until next month<\/i> is unnecessarily conservative because there is still error budget remaining. SRE recommends using the available budget to ship changes while controlling risk rather than halting all releases when budget is not exhausted.<\/p><p><i>Ask customers to update the SLOs mid month and deploy the new version immediately<\/i> is an anti pattern because SLOs are agreed with stakeholders and are not changed midstream to fit a release schedule. You should adapt the rollout strategy to the budget rather than redefine the target.<\/p><p><i>Move the workloads to Confidential VMs and push the new version right away<\/i> does not address availability or rollout risk. Confidential VMs focus on memory encryption and data confidentiality, and migrating platforms adds change risk without providing a controlled deployment strategy.<\/p><p><b>Exam Tip<\/b><\/p><p>Always compute the current <i>error budget<\/i> and burn rate from the stated SLO window, then choose a rollout that matches the remaining budget. If budget remains prefer a <i>canary<\/i> or progressive rollout with strong monitoring, and if it is exhausted then <i>freeze<\/i> changes until it recovers.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/sre.google\/sre-book\/embracing-risk\/\">https:\/\/sre.google\/sre-book\/embracing-risk\/<\/a><\/li><li><a href=\"https:\/\/sre.google\/sre-book\/service-level-objectives\/\">https:\/\/sre.google\/sre-book\/service-level-objectives\/<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/architecture\/devops\/devops-tech-canary-releases\">https:\/\/cloud.google.com\/architecture\/devops\/devops-tech-canary-releases<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Postpone the release until next month",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Ask customers to update the SLOs mid month and deploy the new version immediately",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Release the changes using a canary or progressive rollout now with close monitoring",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Move the workloads to Confidential VMs and push the new version right away",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "48",
+        "questionId": "",
+        "query": "You are the DevOps engineer for a media startup named SilverWave Media that runs a microservices application on Google Kubernetes Engine. Your team wants the CI and CD pipeline to provide continuous feedback on latency and resource usage while canary deployments progress. What approach should you take to monitor the performance of the application and its microservices during deployments?",
+        "answer": "<p>The correct option is <b>Instrument each service with OpenTelemetry and export metrics and traces to Cloud Monitoring and Cloud Trace for dashboards and alerts during rollouts<\/b>.<\/p><p>This approach gives you standardized telemetry across all microservices so you can observe latency, error rates, and resource usage for each version as canaries progress. You can create actionable dashboards and configure alerts that evaluate real service level indicators during the rollout. This enables automated and human feedback loops during CI and CD so you can halt or roll back if latency or errors regress while maintaining visibility across service boundaries with distributed tracing.<\/p><p><i>Depend only on Kubernetes liveness and readiness probes to judge performance during releases<\/i> is not sufficient because these checks only indicate basic health and startup readiness. They do not measure latency, resource consumption, or end user experience and they do not provide distributed traces or historical trend analysis during a rollout.<\/p><p><i>Build separate logging for every microservice and manually review the logs after each deployment to infer performance<\/i> is inefficient and error prone. Manual log review does not provide consistent metrics or traces and it does not yield timely or automatic feedback that a pipeline can use to gate canary progress.<\/p><p><i>Use Cloud Build logs as the sole source of performance feedback during the pipeline<\/i> is incorrect because build logs describe build steps and outcomes rather than runtime behavior in the cluster. They do not measure live latency or resource usage of services receiving production or canary traffic.<\/p><p><b>Exam Tip<\/b><\/p><p>When evaluating monitoring approaches during rollouts look for solutions that provide automated <i>metrics<\/i> and <i>traces<\/i> tied to <i>latency<\/i>, errors, and resource usage. Prefer instrumentation that feeds dashboards and alerts which a pipeline can use to make go or no go decisions during canary stages.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/observability\/docs\/otel\">https:\/\/cloud.google.com\/observability\/docs\/otel<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/trace\/docs\/overview\">https:\/\/cloud.google.com\/trace\/docs\/overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/monitoring\">https:\/\/cloud.google.com\/monitoring<\/a><\/li><li><a href=\"https:\/\/kubernetes.io\/docs\/tasks\/configure-pod-container\/configure-liveness-readiness-startup-probes\/\">https:\/\/kubernetes.io\/docs\/tasks\/configure-pod-container\/configure-liveness-readiness-startup-probes\/<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Depend only on Kubernetes liveness and readiness probes to judge performance during releases",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Build separate logging for every microservice and manually review the logs after each deployment to infer performance",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Instrument each service with OpenTelemetry and export metrics and traces to Cloud Monitoring and Cloud Trace for dashboards and alerts during rollouts",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Use Cloud Build logs as the sole source of performance feedback during the pipeline",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "40",
+        "questionId": "",
+        "query": "A media streaming startup runs dozens of microservices on Google Kubernetes Engine across two regions and needs to observe how quickly the error budget is being consumed so that it can protect users and enforce release gates. Which action should the team take to achieve this goal?",
+        "answer": "<p>The correct choice is <b>Define SLOs and create an alert policy that uses the select_slo_burn_rate metric to warn when the error budget burns too fast<\/b>. This directly measures how quickly the error budget is consumed and lets the team set proactive alerts that support user protection and release gating.<\/p><p>Cloud Monitoring lets you define services and SLOs, which automatically establish an error budget. A burn rate alert evaluates the speed of error budget consumption across sliding windows, which is exactly what you need to catch rapid regressions and to pause or roll back releases before users are broadly impacted. You can implement this through the built in SLO burn rate alert condition or by using the MQL macro that selects the burn rate, which aligns with the requirement to monitor budget consumption for many microservices across regions.<\/p><p><i>Define an SLO and configure uptime checks and alert when checks fail<\/i> is not sufficient because uptime checks only tell you if an endpoint is reachable. They do not measure compliance against an SLO or quantify how fast the error budget is burning.<\/p><p><i>Rely on Anthos Service Mesh metrics to assess microservice health<\/i> provides rich telemetry but it does not translate those signals into SLOs or calculate error budget burn rate. You still need SLO definitions and alerting based on budget consumption.<\/p><p><i>Build SLIs from service metrics and create alerting policies when the indicators miss their targets<\/i> alerts on threshold breaches rather than on the rate at which the error budget is being consumed. This approach lacks the multi window burn rate logic that reduces noise and focuses on protecting users during rapid degradation.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question mentions <i>error budget<\/i> and how quickly it is being consumed, look for SLO <i>burn rate<\/i> alerting rather than basic availability checks or raw metric thresholds. Burn rate alerts are designed to drive <i>release gates<\/i> and rapid rollback decisions.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/monitoring\/service-level-objectives\">https:\/\/cloud.google.com\/monitoring\/service-level-objectives<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/monitoring\/service-level-objectives\/using-slos\">https:\/\/cloud.google.com\/monitoring\/service-level-objectives\/using-slos<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/monitoring\/mql\/reference\">https:\/\/cloud.google.com\/monitoring\/mql\/reference<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/monitoring\/uptime-checks\">https:\/\/cloud.google.com\/monitoring\/uptime-checks<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/service-mesh\/docs\">https:\/\/cloud.google.com\/service-mesh\/docs<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Define an SLO and configure uptime checks and alert when checks fail",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Rely on Anthos Service Mesh metrics to assess microservice health",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Define SLOs and create an alert policy that uses the select_slo_burn_rate metric to warn when the error budget burns too fast",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Build SLIs from service metrics and create alerting policies when the indicators miss their targets",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "51s",
+        "questionId": "",
+        "query": "A pipeline ingests about 2,400 events per second and requires end to end latency under 2 seconds. Which GCP approach best reduces latency and optimizes resource use for a Cloud Pub\/Sub to Cloud Dataflow stream that writes to Cloud Storage?",
+        "answer": "<p>The correct option is <b>Cloud Dataflow streaming with autoscaling enabled<\/b>.<\/p><p>A streaming pipeline processes events as they arrive which is needed to meet an end to end latency target under two seconds at a sustained rate around 2400 events per second. Autoscaling adjusts the worker pool in response to backlog and throughput so it keeps latency low during spikes and reduces resources during quieter periods which optimizes cost. This approach fits the common pattern of ingesting from Cloud Pub\/Sub and writing to Cloud Storage while minimizing operational overhead.<\/p><p><i>Move the pipeline to Dataproc with Spark Streaming<\/i> is not the best latency or efficiency choice because managing and right sizing a cluster adds overhead and it does not provide the same integrated streaming autoscaling behavior for Cloud Pub\/Sub to Cloud Storage pipelines as a fully managed service purpose built for this pattern.<\/p><p><i>Enable Cloud Pub\/Sub ordering keys and exactly once delivery<\/i> does not reduce latency for this use case and can constrain parallelism and add processing overhead which can increase end to end delay. These features target delivery semantics rather than throughput and latency optimization to Cloud Storage.<\/p><p><i>Run Cloud Dataflow in batch mode with larger workers<\/i> conflicts with the sub two second requirement because batch processing introduces buffering windows and periodic execution. Larger workers increase vertical capacity but do not provide continuous low latency processing.<\/p><p><b>Exam Tip<\/b><\/p><p>When you see strict low latency for continuous events think <i>streaming<\/i> with <i>autoscaling<\/i>. Features like <i>ordering keys<\/i> or <i>exactly once<\/i> improve delivery guarantees but often trade away throughput and latency.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/dataflow\/docs\/guides\/streaming-pipelines-overview\">https:\/\/cloud.google.com\/dataflow\/docs\/guides\/streaming-pipelines-overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/dataflow\/docs\/guides\/deploying-a-pipeline#autoscaling\">https:\/\/cloud.google.com\/dataflow\/docs\/guides\/deploying-a-pipeline#autoscaling<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/pubsub\/docs\/ordering\">https:\/\/cloud.google.com\/pubsub\/docs\/ordering<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/pubsub\/docs\/exactly-once-delivery\">https:\/\/cloud.google.com\/pubsub\/docs\/exactly-once-delivery<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/architecture\/big-data-analytics\/streaming-data-analytics\/overview#batch_vs_streaming\">https:\/\/cloud.google.com\/architecture\/big-data-analytics\/streaming-data-analytics\/overview#batch_vs_streaming<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Move the pipeline to Dataproc with Spark Streaming",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Cloud Dataflow streaming with autoscaling enabled",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Enable Cloud Pub\/Sub ordering keys and exactly once delivery",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Run Cloud Dataflow in batch mode with larger workers",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "50",
+        "questionId": "",
+        "query": "Your team at LunaCart is defining Service Level Objectives for a busy web platform that runs in multiple regions. Customers expect steady availability and quick responses and current feedback shows they are happy with performance. Over the last 30 days you measured a 90th percentile latency of 110ms and a 95th percentile latency of 260ms. Which latency SLO would you recommend the team publish?",
+        "answer": "<p>The correct option is <b>90 percentile 140ms and 95 percentile 300ms<\/b>.<\/p><p>This target is slightly looser than the last 30 days of observed performance while still representing a high standard that protects user experience. Since customers are already happy and the measured 90th and 95th percentile latencies were 110 ms and 260 ms, setting the SLO a bit above those values makes it achievable under normal variability and preserves an error budget for brief spikes and regional fluctuations. Publishing an SLO that the system can consistently meet encourages stability and meaningful alerts when performance materially degrades.<\/p><p><i>90 percentile 240ms and 95 percentile 380ms<\/i> is too lenient compared to current performance and would allow significant regression before any SLO breach, which weakens the protection of user experience.<\/p><p><i>90 percentile 110ms and 95 percentile 260ms<\/i> exactly mirrors recent performance and leaves no headroom. Any minor variance would breach the SLO, which is impractical for sustained operations and does not preserve an error budget.<\/p><p><i>90 percentile 90ms and 95 percentile 220ms<\/i> is tighter than what has been observed and is likely unrealistic without major optimization. It would cause frequent breaches and noisy alerting without clear user benefit.<\/p><p><b>Exam Tip<\/b><\/p><p>Choose latency SLOs that are slightly looser than recent performance to preserve an <i>error budget<\/i> and to account for normal variability. Favor <i>percentiles<\/i> over averages so the SLO reflects real user experience.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/monitoring\/service-level-objectives\">https:\/\/cloud.google.com\/monitoring\/service-level-objectives<\/a><\/li><li><a href=\"https:\/\/sre.google\/workbook\/implementing-slos\/\">https:\/\/sre.google\/workbook\/implementing-slos\/<\/a><\/li><li><a href=\"https:\/\/sre.google\/sre-book\/service-level-objectives\/\">https:\/\/sre.google\/sre-book\/service-level-objectives\/<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "90 percentile 240ms and 95 percentile 380ms",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "90 percentile 110ms and 95 percentile 260ms",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "90 percentile 140ms and 95 percentile 300ms",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "90 percentile 90ms and 95 percentile 220ms",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    }
+]

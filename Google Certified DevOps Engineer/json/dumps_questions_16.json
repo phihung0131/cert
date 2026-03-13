@@ -1,0 +1,681 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "ijK48OC3PYA28jyF570d",
+        "question_id": 76,
+        "timestamp": "2025-01-30 20:18:00",
+        "unix_timestamp": 1738264680,
+        "answers_community": [
+          "C (55%)",
+          "B (45%)"
+        ],
+        "exam_id": 7,
+        "answer_ET": "C",
+        "answer": "C",
+        "discussion": [
+          {
+            "upvote_count": "1",
+            "comment_id": "1585569",
+            "content": "Selected Answer: C\nC because you should set SLOs with some space between the current performance",
+            "timestamp": "1752235680.0",
+            "poster": "8136dd0"
+          },
+          {
+            "timestamp": "1751438700.0",
+            "poster": "maurer",
+            "comment_id": "1582378",
+            "content": "C. Setting SLOs with reasonable headroom (190ms/330ms) above current performance (160ms/300ms) follows SRE best practices by providing operational flexibility while maintaining customer satisfaction.",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1750588080.0",
+            "poster": "khush6",
+            "upvote_count": "1",
+            "comment_id": "1579540",
+            "content": "Selected Answer: B\nB. 90th percentile - 160 ms, 95th percentile - 300 ms\n\nWhy?\nSLOs Should Reflect Current User Happiness:\n\nSince customers are already satisfied with the current performance (90th @ 160ms, 95th @ 300ms), these values should be your baseline SLOs.\n\nTightening the SLO (e.g., Option A) risks unnecessary breaches, while loosening it (e.g., Options C/D) reduces accountability.\n\nGoogle SRE Best Practices:\n\nSLOs should be based on historical data (here, 28-day measurements).\n\nAvoid overpromising (A) or undercommitting (C/D).\n\nPercentile Choice:\n\nThe 90th/95th percentiles are standard for latency SLOs (captures \"most users\" without outliers dominating).\n\nWhy Not the Others?\nA (Tighter SLOs): Unnecessary risk—why promise 150ms if users are happy with 160ms?\n\nC/D (Looser SLOs): Degrades trust—customers expect consistency, not regression."
+          },
+          {
+            "comment_id": "1395453",
+            "content": "Selected Answer: B\nThe appropriate latency SLO to publish would be 90th percentile - 160 ms and 95th percentile - 300 ms, as these values reflect the current performance measurements over a 28-day window. These values are based on the actual data, and since customers are already happy with the application's performance and availability, it's reasonable to set the SLOs in line with the current performance metrics.",
+            "upvote_count": "2",
+            "timestamp": "1741907640.0",
+            "poster": "cachopo"
+          },
+          {
+            "upvote_count": "2",
+            "content": "Selected Answer: C\nSLO should never be the same as current performance. You should always leave some room for error budget.",
+            "comment_id": "1365114",
+            "timestamp": "1741120740.0",
+            "poster": "Mileke"
+          },
+          {
+            "timestamp": "1740025020.0",
+            "poster": "LONGBOW_RA",
+            "comment_id": "1359086",
+            "content": "Selected Answer: C\nWhen setting up SLO based on SLI, there should be some margin, but not too much. Therefore C",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1739454360.0",
+            "poster": "bartrek",
+            "upvote_count": "1",
+            "comment_id": "1356135",
+            "content": "Selected Answer: C\nC since B does not provide any error budget at all and D seem too relaxed"
+          },
+          {
+            "content": "Selected Answer: B\nIn B SLO makes sense because it pushes engineering teams to maintain strong performance. Then, a more relaxed SLA could be introduced to reduce financial risk, and so that consumers don´t assume current performance as the SLA.",
+            "comment_id": "1349192",
+            "upvote_count": "2",
+            "timestamp": "1738264680.0",
+            "poster": "ricardovazz"
+          }
+        ],
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/155724-exam-professional-cloud-devops-engineer-topic-1-question-167/",
+        "isMC": true,
+        "choices": {
+          "B": "90th percentile - 160 ms\n95th percentile - 300 ms",
+          "A": "90th percentile - 150 ms\n95th percentile - 290 ms",
+          "C": "90th percentile - 190 ms\n95th percentile - 330 ms",
+          "D": "90th percentile - 300 ms\n95th percentile - 450 ms"
+        },
+        "answer_images": [],
+        "topic": "1",
+        "question_text": "You need to define SLOs for a high-traffic web application. Customers are currently happy with the application performance and availability. Based on current measurement, the 90th percentile of latency is 160 ms and the 95th percentile of latency is 300 ms over a 28-day window. What latency SLO should you publish?",
+        "answer_description": ""
+      },
+      {
+        "id": "NnGd0kzOm5yd5nt69Db2",
+        "question_id": 77,
+        "timestamp": "2025-01-24 05:02:00",
+        "unix_timestamp": 1737691320,
+        "answers_community": [
+          "D (100%)"
+        ],
+        "exam_id": 7,
+        "answer_ET": "D",
+        "answer": "D",
+        "discussion": [
+          {
+            "timestamp": "1742295780.0",
+            "poster": "09bd94b",
+            "content": "Selected Answer: D\nD is the right choice",
+            "comment_id": "1400090",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1395455",
+            "content": "Selected Answer: D\nInstalling and configuring Config Connector in GKE is the best option. Config Connector allows you to manage Google Cloud resources using Kubernetes Custom Resource Definitions (CRDs). It integrates tightly with GKE, enabling developers to define, deploy, and manage Google Cloud resources as Kubernetes resources. This aligns with Google-recommended practices for managing infrastructure as code, and it is supported by the Google Cloud Support Portal, ensuring that your organization can get the necessary support for any issues.",
+            "comments": [
+              {
+                "comment_id": "1395456",
+                "content": "A\nConfiguring Cloud Build with a Terraform builder is useful for managing infrastructure as code, but it doesn’t align with the goal of managing resources using Kubernetes CRDs. This approach would also not integrate as seamlessly with GKE as Config Connector does, and it doesn’t directly provide support for the CRD-based setup you’re looking for.",
+                "upvote_count": "1",
+                "timestamp": "1741907880.0",
+                "poster": "cachopo",
+                "comments": [
+                  {
+                    "content": "B\nCrossplane is an alternative to Config Connector and is used for managing cloud resources in a Kubernetes-native way. However, Config Connector is specifically designed and fully supported by Google Cloud for managing Google Cloud resources in GKE, making it a more appropriate choice in this case.",
+                    "comment_id": "1395457",
+                    "upvote_count": "1",
+                    "timestamp": "1741907880.0",
+                    "poster": "cachopo"
+                  }
+                ]
+              }
+            ],
+            "poster": "cachopo",
+            "timestamp": "1741907820.0"
+          }
+        ],
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/155336-exam-professional-cloud-devops-engineer-topic-1-question-168/",
+        "isMC": true,
+        "choices": {
+          "A": "Configure Cloud Build with a Terraform builder to execute the terraform plan and terraform apply commands.",
+          "B": "Install and configure Crossplane in GKE.",
+          "D": "Install and configure Config Connector in GKE.",
+          "C": "Configure a GitHub Action with a Terraform builder to execute the terraform plan and terraform apply commands as part of the pull request process."
+        },
+        "answer_images": [],
+        "topic": "1",
+        "answer_description": "",
+        "question_text": "Your company runs applications in Google Kubernetes Engine (GKE). Application developers frequently create cloud resources to support their applications. You need to give developers the ability to manage infrastructure as code while adhering to Google-recommended practices. You want to manage infrastructure as code through Kubernetes Custom Resource Definitions (CRDs) and ensure that your chosen setup can be supported by the Google Cloud Support Portal. What should you do?"
+      },
+      {
+        "id": "qOuRfNmBWGH288Y9FNOp",
+        "exam_id": 7,
+        "answer_ET": "C",
+        "discussion": [
+          {
+            "timestamp": "1741908000.0",
+            "poster": "cachopo",
+            "comment_id": "1395460",
+            "content": "Selected Answer: C\nCreating an organization-level aggregated sink with a siem Pub/Sub topic as the destination and setting an inclusion filter to include all logs is the best approach. This will ensure that logs from all existing and future projects within the organization are automatically captured and sent to the SIEM system via Pub/Sub. By setting the sink at the organization level, you ensure that all logs, regardless of which team or project they belong to, are processed by the SIEM without requiring manual configuration for each new project or team.",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nSIEM ingests logs by using Pub/Sub",
+            "comment_id": "1359089",
+            "timestamp": "1740025560.0",
+            "poster": "LONGBOW_RA"
+          },
+          {
+            "upvote_count": "2",
+            "content": "Selected Answer: C\nsince we are using another app/system , so best to use queue solution in between it i.e pubsub \nso C",
+            "comment_id": "1341111",
+            "timestamp": "1736957100.0",
+            "poster": "roaming_panda"
+          }
+        ],
+        "answer": "C",
+        "answers_community": [
+          "C (100%)"
+        ],
+        "timestamp": "2025-01-15 17:05:00",
+        "question_id": 78,
+        "unix_timestamp": 1736957100,
+        "answer_description": "",
+        "question_text": "Your company runs services on Google Cloud. Each team runs their applications in a dedicated project. New teams and projects are created regularly. Your security team requires that all logs are processed by a security information and event management (SIEM) system. The SIEM ingests logs by using Pub/Sub. You must ensure that all existing and future logs are scanned by the SIEM. What should you do?",
+        "url": "https://www.examtopics.com/discussions/google/view/154587-exam-professional-cloud-devops-engineer-topic-1-question-169/",
+        "question_images": [],
+        "isMC": true,
+        "topic": "1",
+        "choices": {
+          "B": "Create a folder-level aggregated sink with a siem Pub/Sub topic as the destination. Set an inclusion filter to include all logs. Repeat for each folder.",
+          "A": "Create an organization-level aggregated sink with a siem log bucket as the destination. Set an inclusion filter to include all logs.",
+          "C": "Create an organization-level aggregated sink with a siem Pub/Sub topic as the destination. Set an inclusion filter to include all logs.",
+          "D": "Create a project-level logging sink with a siem Pub/Sub topic as the destination. Set an inclusion filter to include all logs. Repeat for each project."
+        },
+        "answer_images": []
+      },
+      {
+        "id": "gb3k2Xnku7O1szIU5QS8",
+        "question_text": "You support an e-commerce application that runs on a large Google Kubernetes Engine (GKE) cluster deployed on-premises and on Google Cloud Platform. The application consists of microservices that run in containers. You want to identify containers that are using the most CPU and memory. What should you do?",
+        "answer_description": "",
+        "answer_images": [],
+        "choices": {
+          "A": "Use Stackdriver Kubernetes Engine Monitoring.",
+          "B": "Use Prometheus to collect and aggregate logs per container, and then analyze the results in Grafana.",
+          "D": "Use Stackdriver Logging to export application logs to BigQuery, aggregate logs per container, and then analyze CPU and memory consumption.",
+          "C": "Use the Stackdriver Monitoring API to create custom metrics, and then organize your containers using groups."
+        },
+        "topic": "1",
+        "isMC": true,
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/54245-exam-professional-cloud-devops-engineer-topic-1-question-17/",
+        "answers_community": [
+          "A (69%)",
+          "B (25%)",
+          "6%"
+        ],
+        "discussion": [
+          {
+            "comments": [
+              {
+                "content": "we are talking about GKE and GKE on Premise \nso you need a multi cloud monitoring option not a GKE logging option like A",
+                "comment_id": "523059",
+                "upvote_count": "6",
+                "poster": "helg",
+                "timestamp": "1657735500.0",
+                "comments": [
+                  {
+                    "comments": [
+                      {
+                        "upvote_count": "2",
+                        "content": "I found another link indicating B is the answer, https://cloud.google.com/anthos/clusters/docs/on-prem/1.3/concepts/logging-and-monitoring\nI copy a slice:\nYou have several logging and monitoring options for your GKE on-prem clusters:\n- Cloud Logging and Cloud Monitoring, enabled by in-cluster agents deployed with GKE on-prem.\n- Prometheus and Grafana, disabled by default.\n- Validated configurations with third-party solutions.",
+                        "comment_id": "1106213",
+                        "timestamp": "1719412140.0",
+                        "poster": "Feliphus"
+                      }
+                    ],
+                    "timestamp": "1719209700.0",
+                    "poster": "Feliphus",
+                    "upvote_count": "2",
+                    "comment_id": "1104496",
+                    "content": "I agree with @helg, if you check the link: https://cloud.google.com/kubernetes-engine/docs/concepts/observability. It says: \"Note: The provided GKE dashboards only display information for GKE clusters running on Google Cloud. They don't display information for GKE clusters running anywhere else, for example using on-premises or bare-metal servers.\""
+                  }
+                ]
+              }
+            ],
+            "timestamp": "1646213220.0",
+            "poster": "danchoif2",
+            "upvote_count": "22",
+            "content": "* https://cloud.google.com/anthos/clusters/docs/on-prem\nGKE on-prem is also called Anthos clusters on VMware\n\n* https://cloud.google.com/anthos/clusters/docs/on-prem/concepts/logging-and-monitoring\nYou have several logging and monitoring options for your Anthos clusters on VMware:\n+ Cloud Logging and Cloud Monitoring, enabled by in-cluster agents deployed with Anthos clusters on VMware.\n+ Prometheus and Grafana, disabled by default.\n+ Validated configurations with third-party solutions.\n\n=> it means, if not a special situation, the correct should be using the first option: Logging and Monitoring. In this case, we want metrics, so Monitoring (aka. Cloud Monitoring, Stackdriver Monitoring) should be used. We are talking about GKE, so we will use Kubernetest Engine Monitoring (https://cloud.google.com/kubernetes-engine-monitoring).\n\nObviously, A is correct.",
+            "comment_id": "437697"
+          },
+          {
+            "comments": [
+              {
+                "upvote_count": "13",
+                "content": "Point for discussion : \nGoogle highly recommends Google Logging and monitoring when running workloads only on GKE on-prem and GKE. For applications with component running on GKE on-prem and traditional on-premises infrastructure, other monitoring and logging solutions for an end-to-end view of application can be considered\n\nconsidering what is stated in the question \"GKE cluster deployed on-premises and Google Cloud Platform\", should \"A\" be the answer",
+                "comment_id": "421669",
+                "comments": [
+                  {
+                    "upvote_count": "3",
+                    "comment_id": "523057",
+                    "content": "nor for A! \nSTackdriver Kub Engine only supports GKE not GKE on premise!",
+                    "timestamp": "1657735440.0",
+                    "poster": "helg"
+                  }
+                ],
+                "timestamp": "1644337320.0",
+                "poster": "raf2121"
+              }
+            ],
+            "poster": "Charun",
+            "timestamp": "1640734500.0",
+            "upvote_count": "13",
+            "comment_id": "393265",
+            "content": "B correct"
+          },
+          {
+            "timestamp": "1725707040.0",
+            "poster": "jinaldesailive",
+            "content": "Selected Answer: B\nThe answer will change pre and post GKE 1.24 release.\nIf the question is asked before the release of GKE 1.24 the answer should be A.\nPost GKE 1.24 release metrics deprecated, B is the answer.",
+            "comment_id": "1168006",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1722253980.0",
+            "poster": "alpha_canary",
+            "comment_id": "1135015",
+            "content": "Selected Answer: A\nIf the on-prem was a non-GKE kubernetes solution, the the answer would be B. \nBut it's GKE on-prem, A is the best option here",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1717301820.0",
+            "poster": "jomonkp",
+            "upvote_count": "1",
+            "content": "option A",
+            "comment_id": "1085745"
+          },
+          {
+            "timestamp": "1707457320.0",
+            "poster": "SarumanMX",
+            "content": "Selected Answer: B\nGKE workload monitoring has been deprecated, so should be Prometheus\nhttps://cloud.google.com/stackdriver/docs/solutions/gke/managing-metrics",
+            "comment_id": "976210",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nIt should be B check this link\nIt is clearly mentioned if you are application running on GKE or anthos cluster on Vmware you use stack driver counter part but if it is on On-prem then better find other solution\nWith respect to options we have here it is prometheus\n\nhttps://cloud.google.com/anthos/clusters/docs/on-prem/latest/concepts/logging-and-monitoring#:~:text=For%20applications%20with%20components%20running%20on%20Anthos%20clusters%20on%20VMware%20and%20traditional%20on%2Dpremises%20infrastructure%2C%20you%20might%20consider%20other%20solutions%20for%20an%20end%2Dto%2Dend%20view%20of%20those%20applications",
+            "comment_id": "956296",
+            "timestamp": "1705651740.0",
+            "poster": "Ajitshetty"
+          },
+          {
+            "comments": [
+              {
+                "content": "Its telling to pick which uses most cpu and memory this has nothing to do with logs",
+                "comment_id": "938252",
+                "upvote_count": "1",
+                "poster": "sidharthwader",
+                "timestamp": "1703867100.0",
+                "comments": [
+                  {
+                    "timestamp": "1705369260.0",
+                    "poster": "aswani",
+                    "content": "are these questions still relevant?",
+                    "comment_id": "952774",
+                    "upvote_count": "2"
+                  }
+                ]
+              }
+            ],
+            "poster": "felipeschossler",
+            "timestamp": "1697102400.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nPrometheus is made for metrics not logs, in this way the correct answer is A, not be.",
+            "comment_id": "868096"
+          },
+          {
+            "timestamp": "1690087860.0",
+            "poster": "taqihurr",
+            "comment_id": "785053",
+            "content": "B. Use Prometheus to collect and aggregate logs per container, and then analyze the results in Grafana.\n\nPrometheus is a popular open-source monitoring and alerting system that is well-suited for monitoring containers running in a Kubernetes cluster. It can scrape metrics from the Kubernetes API server and export them to a time series database, where they can be queried and visualized in Grafana. This approach allows you to monitor CPU and memory usage of individual containers, and set up alerts if usage exceeds certain thresholds.",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "772057",
+            "content": "Selected Answer: B\nI think the answer is B.\nA cant be because is not for on premises.",
+            "timestamp": "1689046440.0",
+            "poster": "JonathanSJ"
+          },
+          {
+            "comments": [
+              {
+                "upvote_count": "1",
+                "comment_id": "792963",
+                "content": "any way to take dump of the discussions?",
+                "timestamp": "1690722780.0",
+                "poster": "jaykumarjkd99"
+              }
+            ],
+            "poster": "floppino",
+            "timestamp": "1687670340.0",
+            "upvote_count": "2",
+            "comment_id": "755468",
+            "content": "Selected Answer: A\nAns: A\n\nExam passed and taken on 19/12/2022, 50/50 from this dump without buying the full access and looking for 'devops' word here: https://www.examtopics.com/discussions/google/1/"
+          },
+          {
+            "timestamp": "1685129100.0",
+            "poster": "DoodleDo",
+            "upvote_count": "1",
+            "comment_id": "727822",
+            "content": "Ans A - Anthos GKE On-Prem agent collects systems metric however it doesn't collect applications metric. Given that question asks for CPU and Memory GKE On-Prem agent should suffice of containers in on-prem. Source - https://cloud.google.com/anthos/clusters/docs/on-prem/1.3/concepts/logging-and-monitoring"
+          },
+          {
+            "upvote_count": "1",
+            "content": "for anthos clusters, need cloud monitoring & cloud logging agent, not GKE monitoring.",
+            "comment_id": "726300",
+            "timestamp": "1684968540.0",
+            "poster": "hanweiCN"
+          },
+          {
+            "comments": [
+              {
+                "comment_id": "745786",
+                "content": "\" Cloud Operations Suite for GKE \" is a tailored cloud monitoring & logging service for GKE. not cloud monitoring & logging service. A is correct.",
+                "upvote_count": "1",
+                "timestamp": "1686805860.0",
+                "poster": "hanweiCN"
+              }
+            ],
+            "timestamp": "1684968180.0",
+            "poster": "hanweiCN",
+            "upvote_count": "1",
+            "content": "The Cloud Operations Suite for GKE only displays information for GKE clusters running on Google Cloud. It does not display information for GKE clusters running elsewhere, such as using on-premises or bare metal servers \nhttps://cloud-google-com.translate.goog/stackdriver/docs/solutions/gke?hl=fr&_x_tr_sl=fr&_x_tr_tl=en&_x_tr_hl=en&_x_tr_pto=sc",
+            "comment_id": "726295"
+          },
+          {
+            "comment_id": "718087",
+            "content": "Selected Answer: B\nThe eCommerce app is a workload. \nSince v. 1.24 GKE workload metrics were deprecated and replaced with Prometheus https://cloud.google.com/stackdriver/docs/solutions/gke/workload-metrics#gcloud\nhttps://cloud.google.com/stackdriver/docs/solutions/gke/gmp-migration",
+            "upvote_count": "1",
+            "timestamp": "1684073400.0",
+            "poster": "enter_co"
+          },
+          {
+            "upvote_count": "4",
+            "comment_id": "711714",
+            "content": "Selected Answer: A\nI work in the hybrid environment [anthos] and can confirm the required metric availability",
+            "timestamp": "1683278460.0",
+            "poster": "mudot"
+          },
+          {
+            "timestamp": "1682505900.0",
+            "poster": "AzureDP900",
+            "upvote_count": "1",
+            "content": "A is correct\nCloud Operations for GKE is designed to monitor GKE clusters. It manages Monitoring and Logging services together and features a Cloud Operations for GKE dashboard that provides a customized interface for GKE clusters:\n\nYou can view a cluster's key metrics, such as CPU utilization, memory utilization, and the number of open incidents.\n\nYou can view clusters by their infrastructure, workloads, or services.\n\nYou can inspect namespaces, nodes, workloads, services, pods, and containers.\nFor pods and containers, you can view metrics as a function of time and view log entries.https://cloud.google.com/stackdriver/docs/solutions/gke",
+            "comment_id": "704578"
+          },
+          {
+            "timestamp": "1682343300.0",
+            "poster": "zellck",
+            "content": "Selected Answer: A\nA is the answer.\n\nhttps://cloud.google.com/anthos/clusters/docs/on-prem/latest/concepts/logging-and-monitoring#logging_and_monitoring\nGoogle Cloud's operations suite (formerly Stackdriver) is the built-in observability solution for Google Cloud. It offers a fully managed logging solution, metrics collection, monitoring, dashboarding, and alerting. Cloud Monitoring monitors Anthos clusters on VMware clusters in a similar way as cloud-based GKE clusters.",
+            "comment_id": "703056",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1674764280.0",
+            "poster": "gcp_learner123",
+            "comment_id": "637564",
+            "content": "\"Note: Cloud Operations for GKE only displays information for GKE clusters running on Google Cloud. It doesn't display information for GKE clusters running anywhere else, for example using on-premise or bare-metal servers.\"\n\n\nSo, A is wrong. Correct ans is B\n\n\nSource: https://cloud.google.com/stackdriver/docs/solutions/gke#about-skm",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1674554460.0",
+            "poster": "GCP72",
+            "content": "Selected Answer: A\nA is correct",
+            "comment_id": "635923",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "553256",
+            "content": "Selected Answer: C\nagree with francisco_guerra, gcpengineer, & helg. Cloud operations for GKE only displays information for GKE Clusters running on Google cloud.",
+            "timestamp": "1661108220.0",
+            "poster": "zygomar"
+          },
+          {
+            "timestamp": "1658716500.0",
+            "poster": "Nalex9ja",
+            "upvote_count": "1",
+            "comment_id": "531822",
+            "content": "From this documentation, A should be the answer.\nIt is the recommend way. If application logs were to be collected, this solution won't work an Prometheus would have been the desired solution. I this case only system a system metric (CPU utilisation) is required. \nhttps://cloud.google.com/anthos/clusters/docs/on-prem/1.3/concepts/logging-and-monitoring#:~:text=GKE%20on%2Dprem%20includes%20multiple,proper%20solution%20for%20your%20environment."
+          },
+          {
+            "content": "C for monitoring containers ..\nA - No because Stackdriver Kubernetes Engine Monitoring only supports GKE (on Google Cloud) - https://cloud.google.com/stackdriver/docs/solutions/gke \nB - nope for prometheus / Grafana (non managed and non GCP solutions) \nD- Nope for logging \nC - Yes - Cloud Monitoring can help https://cloud.google.com/anthos/clusters/docs/on-prem/1.3/concepts/logging-and-monitoring#configure_stackdriver_agents",
+            "comment_id": "523077",
+            "upvote_count": "2",
+            "timestamp": "1657736040.0",
+            "poster": "helg"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "523052",
+            "content": "No for A! \nNote: Cloud Operations for GKE only displays information for GKE clusters running on Google Cloud. It doesn't display information for GKE clusters running anywhere else, for example using on-premise or bare-metal servers.",
+            "timestamp": "1657735200.0",
+            "poster": "helg"
+          },
+          {
+            "upvote_count": "3",
+            "content": "Selected Answer: A\nCorrect Answer is A",
+            "comment_id": "516672",
+            "timestamp": "1656935520.0",
+            "poster": "simbu1299"
+          },
+          {
+            "timestamp": "1656367980.0",
+            "poster": "TNT87",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nA is the answer...check GKE monitoring onthe doc",
+            "comment_id": "510683"
+          },
+          {
+            "timestamp": "1655810040.0",
+            "poster": "guid1984",
+            "comment_id": "506120",
+            "content": "The question is application is running on Google Kubernetes Engine (GKE) cluster deployed on-premises and also on the Google Cloud Platform, this means we need to add grouping for containers that are running on-prem GKE and also in GKE GCP. Option C is more relevant in this case as compared to A",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "494316",
+            "content": "Ans : B",
+            "upvote_count": "1",
+            "timestamp": "1654423860.0",
+            "poster": "alaahakim"
+          },
+          {
+            "timestamp": "1654409520.0",
+            "poster": "TNT87",
+            "comment_id": "494150",
+            "content": "C is he answer, B is not in GCP\nhttps://cloud.google.com/anthos/clusters/docs/on-prem/1.0/concepts/logging-and-monitoring",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1653512520.0",
+            "poster": "muk5658",
+            "content": "Selected Answer: A\nCloud Logging and Cloud Monitoring, enabled by in-cluster agents deployed with GKE on-prem.\n\nReference:https://cloud.google.com/anthos/clusters/docs/on-prem/1.5/concepts/logging-and-monitoring",
+            "comment_id": "486973",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1652778840.0",
+            "poster": "awrgdasfg",
+            "upvote_count": "2",
+            "comment_id": "479975",
+            "content": "Selected Answer: A\nhttps://cloud.google.com/anthos/clusters/docs/on-prem/1.9/concepts/logging-and-monitoring#logging_and_monitoring"
+          },
+          {
+            "upvote_count": "2",
+            "content": "Answer is A. Reason - this statement \"We highly recommend Logging and Monitoring when running workloads only on GKE on-prem, or workloads on GKE and GKE on-prem. For applications with components running on GKE on-prem and traditional on-premises infrastructure, you might consider other solutions for an end-to-end view of those applications.\"\nTHis question is about app running on GKE on-prem & GKE on Cloud - hence answer is A\nReference: https://cloud.google.com/anthos/clusters/docs/on-prem/1.5/concepts/logging-and-monitoring",
+            "comment_id": "477123",
+            "timestamp": "1652374920.0",
+            "poster": "Biden"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "475164",
+            "content": "it's should be A\n\nOptions for GKE on-prem\nYou have several logging and monitoring options for your GKE on-prem clusters:\n\nCloud Logging and Cloud Monitoring, enabled by in-cluster agents deployed with GKE on-prem.\nPrometheus and Grafana, disabled by default.\nValidated configurations with third-party solutions.\nhttps://cloud.google.com/anthos/clusters/docs/on-prem/1.5/concepts/logging-and-monitoring#stackdriver_gkeop",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "comment_id": "532834",
+                "content": "Read the article you posted - pod metrics are not exported.",
+                "timestamp": "1658828040.0",
+                "poster": "pddddd"
+              }
+            ],
+            "timestamp": "1652140560.0",
+            "poster": "Manh"
+          },
+          {
+            "comment_id": "440882",
+            "content": "B- You have several logging and monitoring options for your GKE On-Prem clusters:\n\nCloud Logging and Cloud Monitoring, enabled by in-cluster agents deployed with GKE On-Prem.\nPrometheus and Grafana, enabled by default in new clusters.",
+            "upvote_count": "2",
+            "timestamp": "1646660100.0",
+            "poster": "MF2C"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "438280",
+            "content": "B\nhttps://cloud.google.com/anthos/clusters/docs/on-prem/1.7/concepts/logging-and-monitoring",
+            "timestamp": "1646291940.0",
+            "poster": "TNT87"
+          },
+          {
+            "timestamp": "1643300400.0",
+            "poster": "grace_lau",
+            "content": "1. both prometheus & stackdriver need to be configured\n2. Prometheus doesn't collect & aggregate logs, it only plays metrics.\n3. stackdriver is a default component for GKE on-prem\nI would choose C.",
+            "comment_id": "415523",
+            "upvote_count": "3"
+          },
+          {
+            "timestamp": "1640877900.0",
+            "poster": "WakandaF",
+            "upvote_count": "2",
+            "content": "Monitoring(Stackdriver) allows you to view and address that type of behavior, but yes you need to have Anthos!\nNot sure if is A or B?",
+            "comment_id": "394760"
+          },
+          {
+            "comments": [
+              {
+                "timestamp": "1640807640.0",
+                "poster": "francisco_guerra",
+                "upvote_count": "2",
+                "comment_id": "394124",
+                "content": "Like you say Cloud monitoring is not the same that Kubernetes engine monitoring"
+              }
+            ],
+            "timestamp": "1640394060.0",
+            "poster": "guruguru",
+            "upvote_count": "3",
+            "content": "A - because CPU and memory are standard metrics, you shouldn't need to create any custom metric for them. And as holahola mentioned, \"Cloud Monitoring monitors GKE on-prem clusters in a similar way as cloud-based GKE clusters.\" \nhttps://cloud.google.com/anthos/clusters/docs/on-prem/1.7/concepts/logging-and-monitoring",
+            "comment_id": "389967"
+          },
+          {
+            "poster": "francisco_guerra",
+            "timestamp": "1640049600.0",
+            "comments": [
+              {
+                "timestamp": "1644591300.0",
+                "poster": "gcpengineer",
+                "upvote_count": "1",
+                "comment_id": "423322",
+                "content": "stackdiver monitoring displays GKE on prem."
+              }
+            ],
+            "comment_id": "386614",
+            "content": "Ans: C\n\nA: No, Cloud Operations for GKE (Stackdriver Kubernetes Engine Monitoring)only displays information for GKE clusters running on Google Cloud. It doesn't display information for GKE clusters running anywhere else, for example using on-premise or bare-metal servers.\n\nB: Google only recommed prometeus and Grafana if you have previous knowledge about it\nC: Correct its the Google's recommendation \nD: You want to monitoring\n\nhttps://cloud.google.com/stackdriver/docs/solutions/gke\n\nhttps://cloud.google.com/anthos/clusters/docs/on-prem/1.7/concepts/logging-and-monitoring",
+            "upvote_count": "4"
+          },
+          {
+            "timestamp": "1639835880.0",
+            "poster": "holahola",
+            "content": "A - because \"Cloud Monitoring monitors GKE on-prem clusters in a similar way as cloud-based GKE clusters.\" It includes CPU and RAM utilization. https://cloud.google.com/anthos/clusters/docs/on-prem/1.5/concepts/logging-and-monitoring.\nPrometheus and grafana - disabled by default.",
+            "comment_id": "384787",
+            "upvote_count": "5"
+          },
+          {
+            "upvote_count": "6",
+            "content": "C - workload is only on GKE, https://cloud.google.com/anthos/clusters/docs/on-prem/1.0/concepts/logging-and-monitoring",
+            "comment_id": "384119",
+            "timestamp": "1639745760.0",
+            "poster": "ralf_cc"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "380400",
+            "content": "Answer -B\n\nhttps://cloud.google.com/anthos/clusters/docs/on-prem/1.5/concepts/logging-and-monitoring",
+            "timestamp": "1639314300.0",
+            "poster": "akg001"
+          },
+          {
+            "comment_id": "372832",
+            "content": "B because on gcp it provides stack driver by default but on premise we need to setup promotheus and graphana to monitor metrics like cpu memory etc",
+            "upvote_count": "2",
+            "timestamp": "1638466380.0",
+            "poster": "devopsbatch"
+          }
+        ],
+        "answer": "A",
+        "answer_ET": "A",
+        "exam_id": 7,
+        "unix_timestamp": 1622647980,
+        "question_id": 79,
+        "timestamp": "2021-06-02 17:33:00"
+      },
+      {
+        "id": "actR1jYLCmSGj6DDvMiD",
+        "question_id": 80,
+        "timestamp": "2025-03-25 00:49:00",
+        "unix_timestamp": 1742860140,
+        "answers_community": [
+          "D (100%)"
+        ],
+        "answer_ET": "D",
+        "exam_id": 7,
+        "discussion": [
+          {
+            "timestamp": "1742860140.0",
+            "poster": "kitaharazyl",
+            "comment_id": "1409843",
+            "content": "Selected Answer: D\nD. Enable the compute.restrictXpnProjectLienRemoval organization policy constraint.",
+            "upvote_count": "1"
+          }
+        ],
+        "answer": "D",
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/169788-exam-professional-cloud-devops-engineer-topic-1-question-170/",
+        "isMC": true,
+        "choices": {
+          "A": "Instruct teams to only perform IAM permission management as code with Terraform.",
+          "B": "Enable VPC Service Controls for the container.googleapis.com API service.",
+          "D": "Enable the compute.restrictXpnProjectLienRemoval organization policy constraint.",
+          "C": "Revoke the resourcemanager.projects.updateLiens permission from all users associated with the project."
+        },
+        "answer_images": [],
+        "topic": "1",
+        "answer_description": "",
+        "question_text": "Your company allows teams to self-manage Google Cloud projects, including project-level Identity and Access Management (IAM). You are concerned that the team responsible for the Shared VPC project might accidentally delete the project, so a lien has been placed on the project. You need to design a solution to restrict Shared VPC project deletion to those with the resourcemanager.projects.updateLiens permission at the organization level. What should you do?"
+      }
+    ],
+    "exam": {
+      "isMCOnly": true,
+      "numberOfQuestions": 202,
+      "isImplemented": true,
+      "name": "Professional Cloud DevOps Engineer",
+      "provider": "Google",
+      "lastUpdated": "05 Aug 2025",
+      "id": 7,
+      "isBeta": false
+    },
+    "currentPage": 16
+  },
+  "__N_SSP": true
+}

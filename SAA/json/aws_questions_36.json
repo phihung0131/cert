@@ -1,0 +1,1926 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "htWUaZpdMT6kl0poA6jo",
+        "answer": "A",
+        "url": "https://www.examtopics.com/discussions/amazon/view/95365-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "timestamp": "2023-01-15 04:25:00",
+        "answer_description": "",
+        "question_text": "A solutions architect needs to design a new microservice for a company’s application. Clients must be able to call an HTTPS endpoint to reach the microservice. The microservice also must use AWS Identity and Access Management (IAM) to authenticate calls. The solutions architect will write the logic for this microservice by using a single AWS Lambda function that is written in Go 1.x.\n\nWhich solution will deploy the function in the MOST operationally efficient way?",
+        "exam_id": 32,
+        "isMC": true,
+        "unix_timestamp": 1673753100,
+        "discussion": [
+          {
+            "comments": [
+              {
+                "poster": "FlyingHawk",
+                "content": "Simplicity:\n\nLambda Function URLs provide a direct HTTPS endpoint with minimal configuration. You don’t need to set up API Gateway, which reduces complexity.\n\nIAM Authentication:\n\nLambda Function URLs natively support IAM authentication, eliminating the need for custom logic or additional services.",
+                "comment_id": "1344010",
+                "timestamp": "1737435060.0",
+                "upvote_count": "2"
+              }
+            ],
+            "comment_id": "776512",
+            "poster": "mhmt4438",
+            "content": "Selected Answer: A\nA. Create an Amazon API Gateway REST API. Configure the method to use the Lambda function. Enable IAM authentication on the API.\nThis option is the most operationally efficient as it allows you to use API Gateway to handle the HTTPS endpoint and also allows you to use IAM to authenticate the calls to the microservice. API Gateway also provides many additional features such as caching, throttling, and monitoring, which can be useful for a microservice.",
+            "upvote_count": "23",
+            "timestamp": "1673784720.0"
+          },
+          {
+            "upvote_count": "6",
+            "timestamp": "1724939880.0",
+            "comment_id": "1274541",
+            "poster": "OlehKom",
+            "content": "The question specifically asks for the solution that is most operationally efficient, not necessarily the one with the most features (which is A). \n\nOption B—using a Lambda function URL with AWS_IAM authentication—is indeed the most operationally efficient because:\n1) Minimal Configuration: Lambda function URLs are designed to quickly create HTTPS endpoints without the need for additional AWS services like API Gateway.\n2) Built-in IAM Authentication: You can easily specify AWS_IAM as the authentication type directly, fulfilling the requirement without extra setup.\n3) No Extra Overhead: Unlike API Gateway, there’s no need to manage complex API configurations, throttling settings, or additional API management features unless specifically required."
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1752133740.0",
+            "poster": "Clouddon",
+            "content": "Selected Answer: B\nCorrect Answer: B. Create a Lambda function URL for the function. Specify AWS_IAM as the authentication type.\n\n🔍 Explanation:\nAWS Lambda Function URLs provide a dedicated HTTPS endpoint for your Lambda function with built-in AWS IAM authentication — no need for API Gateway, no extra cost, and low operational overhead.\n\nKey benefits:\n\n🚀 Fastest deployment of a web-accessible microservice.\n\n🔒 Built-in IAM-based authentication (AWS_IAM).\n\n🧰 Fully managed HTTPS endpoint — ideal for simple use cases like a single Lambda function.\n\nFor a Go 1.x Lambda function that needs to be exposed via HTTPS and protected by IAM, this is the most operationally efficient approach.",
+            "comment_id": "1585187"
+          },
+          {
+            "poster": "jagga82",
+            "content": "Selected Answer: B\nAs per Gemini",
+            "comment_id": "1582650",
+            "upvote_count": "2",
+            "timestamp": "1751501400.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1750512600.0",
+            "poster": "Charlesvg",
+            "content": "Selected Answer: A\nb is not suited for production so not operationnaly efficient",
+            "comment_id": "1579405"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1744565100.0",
+            "comment_id": "1560381",
+            "poster": "Yak_Yeti",
+            "content": "Selected Answer: B\nLambda function URLs with AWS_IAM authentication provide the most streamlined and operationally efficient way to deploy a single Go Lambda function behind an HTTPS endpoint with IAM-based authentication for client calls. It minimizes the number of moving parts and configuration required, leading to easier management and lower potential for operational issues."
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1732674000.0",
+            "comment_id": "1318390",
+            "content": "Selected Answer: B\nUse Lambda Function URLs for simplicity, low cost, and direct integration with IAM for authentication. If your microservice evolves to require more complex features, you can later integrate with API Gateway as needed.\nAPI Gateway can integrate with Lambda and enable IAM authentication, but it introduces more operational overhead and cost compared to a Lambda Function URL. It's unnecessary unless the application requires additional features like request validation, throttling, or custom authorizers.",
+            "poster": "FlyingHawk"
+          },
+          {
+            "content": "Selected Answer: B\nWhy is B better than A: Both options meet the requirements, but Lambda function URLs are simpler and involve less operational overhead compared to setting up and managing an API Gateway, so B for sure.",
+            "poster": "LeonSauveterre",
+            "comment_id": "1316575",
+            "upvote_count": "3",
+            "timestamp": "1732340640.0"
+          },
+          {
+            "poster": "maryam_sh",
+            "content": "Selected Answer: B\nB is the most operationally efficient solution. It provides the necessary functionality with minimal setup and cost, directly supports IAM authentication, and avoids the additional complexity and overhead associated with other options. This approach is particularly suitable for scenarios where the API requirements are straightforward and do not need the advanced features provided by API Gateway or CloudFront.",
+            "comment_id": "1262139",
+            "upvote_count": "4",
+            "timestamp": "1723043100.0"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1710545280.0",
+            "poster": "hro",
+            "content": "I think from a decoupllng and separation of concerns A is the answer. You dont want to have a heavy reliance on the Lambda function with you have specific services for what is being required.\nthere is operationally efficient incorrect and operationally efficient correct.\nSo A is the best answer.",
+            "comment_id": "1174568"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1708528140.0",
+            "content": "Selected Answer: B\nAccording to this statement \"MOST operationally efficient way\" and the following link related to Lambda Function URL security: \nhttps://docs.aws.amazon.com/lambda/latest/dg/urls-auth.html",
+            "poster": "bujuman",
+            "comment_id": "1155624"
+          },
+          {
+            "content": "I originally voted B but after reading this article, I am not sure if A is wrong or is just badly worded. \nIf A actually said \"Configure the [authorization] method to use the Lambda function\" then it would be way more logical than B but this could be intentional. Although I think this is AWS test not IELTS so picking right answers based on small word mistakes is not the intention!\n\nhttps://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-lambda-authorizer.html",
+            "poster": "awsgeek75",
+            "comment_id": "1125224",
+            "upvote_count": "3",
+            "timestamp": "1705517040.0"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1704475320.0",
+            "comments": [
+              {
+                "content": "Reference link why B is here: https://aws.amazon.com/blogs/aws/announcing-aws-lambda-function-urls-built-in-https-endpoints-for-single-function-microservices/",
+                "poster": "upliftinghut",
+                "comment_id": "1114694",
+                "timestamp": "1704475380.0",
+                "upvote_count": "4"
+              }
+            ],
+            "comment_id": "1114692",
+            "poster": "upliftinghut",
+            "content": "Selected Answer: B\nA& B are all good. The requirement is most operationally efficient so B is faster. In real life, I won't risk B for production, dev & test makes sense but no production please"
+          },
+          {
+            "poster": "awsgeek75",
+            "content": "Selected Answer: B\nI think this question has 2 answers as both A and B will work. However, B is more operationally efficient due to Lambda function URL and direct support for AWS_IAM as the auth type for this setup.\nhttps://docs.aws.amazon.com/lambda/latest/dg/urls-auth.html#urls-auth-iam\n\nC, D are not operationally efficient and GO is not supported on Lambda@Edge or CloudFront functions. Even if AWS start supporting it, the operational efficiency with increase because of CloudFront",
+            "comment_id": "1111343",
+            "comments": [
+              {
+                "poster": "awsgeek75",
+                "content": "* meant to say \"operational efficiency will decrease\" because of CloudFront",
+                "comment_id": "1111344",
+                "timestamp": "1704126240.0",
+                "upvote_count": "2"
+              }
+            ],
+            "upvote_count": "2",
+            "timestamp": "1704126180.0"
+          },
+          {
+            "comment_id": "1107484",
+            "content": "Selected Answer: B\nWe know that the application provides \"an HTTPS endpoint\" but we don't even know whether it is a REST API. The question is not mentioning any other requirements besides IAM authentication, which can be handled by Lambda alone.\n\nA would work, but would be an additional processing step (lowering operational efficiency). It would also provide benefits but none of those is asked for in the question.\n\nC and D is wrong because Lambda@Edge does not support Go.",
+            "poster": "pentium75",
+            "upvote_count": "3",
+            "timestamp": "1703744100.0"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1701308100.0",
+            "comment_id": "1083905",
+            "poster": "meowruki",
+            "content": "Selected Answer: A\nOptions B, C, and D involve using Lambda function URLs or CloudFront, but they lack the full set of features provided by API Gateway, such as built-in IAM authentication, throttling, and other API management capabilities."
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1700823900.0",
+            "content": "Selected Answer: B\nI think it is B - most operationally efficient. A is a better answer, but more complicated.",
+            "poster": "google_platform_team",
+            "comment_id": "1079201"
+          },
+          {
+            "poster": "swap001",
+            "content": "Selected Answer: B\nThere is no need of an additional API gateway when Lambda itself can support the need. This is more operationally efficient.",
+            "comment_id": "1043561",
+            "upvote_count": "3",
+            "timestamp": "1697297460.0"
+          },
+          {
+            "poster": "OlehKom",
+            "content": "Why not B? I agree that A is a nice choice, but it clearly says \"MOST operationally efficient way\", there is nothing said about API. B in this case suits absolutely fine, it's simpler and cheaper.",
+            "comment_id": "1023266",
+            "comments": [
+              {
+                "timestamp": "1732340520.0",
+                "upvote_count": "1",
+                "comment_id": "1316574",
+                "content": "I totally agree. The answer should be B instead of A. I'm sure of it.",
+                "poster": "LeonSauveterre"
+              }
+            ],
+            "upvote_count": "2",
+            "timestamp": "1696263120.0"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1695624660.0",
+            "comment_id": "1016542",
+            "poster": "TariqKipkemei",
+            "content": "Selected Answer: A\nCreate an Amazon API Gateway REST API. Configure the method to use the Lambda function. Enable IAM authentication on the API"
+          },
+          {
+            "content": "Selected Answer: A\nA. Create an Amazon API Gateway REST API. Configure the method to use the Lambda function. Enable IAM authentication on the API.\nThis option is the most operationally efficient as it allows you to use API Gateway to handle the HTTPS endpoint and also allows you to use IAM to authenticate the calls to the microservice. API Gateway also provides many additional features such as caching, throttling, and monitoring, which can be useful for a microservice.",
+            "poster": "Guru4Cloud",
+            "comment_id": "1004837",
+            "upvote_count": "4",
+            "timestamp": "1694437980.0"
+          },
+          {
+            "comment_id": "970417",
+            "poster": "Smart",
+            "content": "Selected Answer: B\nC & D (incorrect) - what will be the origin for CDN? Plus Go is not supported. Plus for option D, IAM is not supported.\n\nA, why develop and manage API in API GW?\n\nJust enable Lambda function URL...",
+            "upvote_count": "2",
+            "timestamp": "1690997100.0"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1690661880.0",
+            "poster": "Zeezie",
+            "content": "B -- MOST operationally efficient. Just look at the Lambda Create function console...\n\nEnable function URL > \nUse function URLs to assign HTTP(S) endpoints to your Lambda function.\n\nAuth type\nChoose the auth type for your function URL. > \nAWS_IAM\nOnly authenticated IAM users and roles can make requests to your function URL.",
+            "comment_id": "966628"
+          },
+          {
+            "comment_id": "966402",
+            "content": "Selected Answer: B\nThe MOST operationally efficient way\nhttps://docs.aws.amazon.com/lambda/latest/dg/urls-auth.html\nhttps://docs.aws.amazon.com/lambda/latest/dg/lambda-urls.html",
+            "poster": "testopesto",
+            "upvote_count": "3",
+            "timestamp": "1690633740.0"
+          },
+          {
+            "content": "Selected Answer: A\nCreate an Amazon API Gateway REST API. Configure the method to use the Lambda function. Enable IAM authentication on the API.",
+            "poster": "Undisputed",
+            "comment_id": "965658",
+            "upvote_count": "2",
+            "timestamp": "1690559160.0"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1687956120.0",
+            "comments": [
+              {
+                "comment_id": "970415",
+                "content": "The question is not asking for API Gateway benefits.",
+                "poster": "Smart",
+                "timestamp": "1690996680.0",
+                "upvote_count": "3"
+              },
+              {
+                "timestamp": "1705879920.0",
+                "upvote_count": "2",
+                "content": "Also, Lambda URL is not available in all regions.\nNote:\nFunction URLs are not supported in the following regions: Asia Pacific (Hyderabad) (ap-south-2), Asia Pacific (Melbourne) (ap-southeast-4), Europe (Spain) (eu-south-2), Europe (Zurich) (eu-central-2), Israel (Tel Aviv) (il-central-1), and Middle East (UAE) (me-central-1).",
+                "poster": "foha2012",
+                "comment_id": "1128247"
+              }
+            ],
+            "comment_id": "936663",
+            "poster": "cookieMr",
+            "content": "Selected Answer: A\nBy creating an API Gateway REST API, you can define the HTTPS endpoint that clients can call to reach the microservice. Enable IAM authentication on the API to enforce authentication for the API calls. This ensures that only authenticated requests are allowed to reach the microservice. This solution is operationally efficient as it leverages the built-in capabilities of API Gateway to handle the HTTP endpoint, request routing, and IAM authentication. It provides a scalable and managed solution without the need for additional infrastructure components.\n\nB suggests creating a Lambda URL and specifying AWS IAM as the authentication type. While this can provide IAM authentication, it lacks the benefits of API Gateway, such as request validation, rate limiting, and easy management of API configurations.\n\nC and D involve using CloudFront, Lambda@Edge, and CloudFront Functions. While these services offer flexibility and the ability to run logic at the edge locations, they introduce additional complexity and may not be necessary for the given requirement."
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1685594640.0",
+            "comment_id": "911724",
+            "content": "Selected Answer: B\nhttps://docs.aws.amazon.com/lambda/latest/dg/urls-configuration.html",
+            "poster": "vassdlevi"
+          },
+          {
+            "poster": "PRASAD180",
+            "content": "A is crt 100%",
+            "comment_id": "819017",
+            "upvote_count": "2",
+            "timestamp": "1677144240.0"
+          },
+          {
+            "poster": "tellmenowwwww",
+            "content": "Why c is not correct? ?",
+            "comment_id": "814974",
+            "comments": [
+              {
+                "comments": [
+                  {
+                    "comment_id": "940542",
+                    "poster": "vassdlevi",
+                    "content": "AWS Lambda natively supports Java, Go, PowerShell, Node.js, C#, Python, and Ruby code, and provides a Runtime API which allows you to use any additional programming languages to author your functions.",
+                    "upvote_count": "2",
+                    "timestamp": "1688273040.0"
+                  }
+                ],
+                "comment_id": "906536",
+                "poster": "moiraqi",
+                "content": "Lambda@Edge only support NodeJS or Python",
+                "timestamp": "1685005140.0",
+                "upvote_count": "3"
+              }
+            ],
+            "upvote_count": "3",
+            "timestamp": "1676879580.0"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1676401560.0",
+            "comment_id": "808720",
+            "content": "Selected Answer: A\nhttps://asanchez.dev/blog/deploy-api-go-aws-lambda-gateway/",
+            "poster": "bdp123"
+          },
+          {
+            "comments": [
+              {
+                "comment_id": "786215",
+                "poster": "JayBee65",
+                "content": "With CloudFront Functions in Amazon CloudFront, you can write lightweight functions in JavaScript for high-scale, latency-sensitive CDN customizations. But you are using Go 1.x. Lambda supports go. So A makes a lot more sense than D",
+                "timestamp": "1674542400.0",
+                "upvote_count": "2"
+              }
+            ],
+            "comment_id": "776135",
+            "poster": "SanLi",
+            "content": "D\nhttps://aws.amazon.com/premiumsupport/knowledge-center/iam-authentication-api-gateway/",
+            "upvote_count": "1",
+            "timestamp": "1673753100.0"
+          }
+        ],
+        "choices": {
+          "A": "Create an Amazon API Gateway REST API. Configure the method to use the Lambda function. Enable IAM authentication on the API.",
+          "D": "Create an Amazon CloudFront distribution. Deploy the function to CloudFront Functions. Specify AWS_IAM as the authentication type.",
+          "B": "Create a Lambda function URL for the function. Specify AWS_IAM as the authentication type.",
+          "C": "Create an Amazon CloudFront distribution. Deploy the function to Lambda@Edge. Integrate IAM authentication logic into the Lambda@Edge function."
+        },
+        "answer_images": [],
+        "answer_ET": "A",
+        "question_images": [],
+        "topic": "1",
+        "answers_community": [
+          "A (52%)",
+          "B (48%)"
+        ],
+        "question_id": 176
+      },
+      {
+        "id": "jzko5ZSZLbLBwptvfDkW",
+        "answers_community": [
+          "B (65%)",
+          "C (24%)",
+          "10%"
+        ],
+        "topic": "1",
+        "question_id": 177,
+        "question_images": [],
+        "answer_ET": "B",
+        "discussion": [
+          {
+            "content": "Selected Answer: B\nhttps://www.examtopics.com/discussions/amazon/view/68306-exam-aws-certified-solutions-architect-associate-saa-c02/",
+            "poster": "sba21",
+            "comment_id": "692095",
+            "upvote_count": "39",
+            "timestamp": "1665491340.0"
+          },
+          {
+            "comments": [
+              {
+                "timestamp": "1735575780.0",
+                "upvote_count": "3",
+                "poster": "satyaammm",
+                "content": "Hey brother, I think you might be wrong. The AWS Cost Explorer retains for 12 months and the 14 days visibility is actually for the free trial. So it has nothing related to how much the cost explorer can retain. I hope I made myself clear.",
+                "comment_id": "1334252"
+              },
+              {
+                "poster": "kidomaruto",
+                "content": "\"The Cost Explorer Hourly and Resource level granularity allows you to access cost and usage data at hourly granularity for the past 14 days and resource level granularity.\"\n\nhttps://aws.amazon.com/fr/aws-cost-management/aws-cost-explorer/pricing/#:~:text=The%20Cost%20Explorer%20Hourly%20and,available%20for%20EC2%20instances%20only.",
+                "comment_id": "1059436",
+                "timestamp": "1698824700.0",
+                "upvote_count": "2"
+              },
+              {
+                "timestamp": "1669800600.0",
+                "upvote_count": "17",
+                "comments": [
+                  {
+                    "comment_id": "1308809",
+                    "poster": "JA2018",
+                    "content": "https://docs.aws.amazon.com/cost-management/latest/userguide/differences-billing-data-cost-explorer-data.html\n\nCost Explorer supports deep-dive analysis so that you can identify savings opportunities. Cost Explorer data provides more granular dimensions (such as Availability Zone or operating system) and includes features that might show differences when compared to billing data. On the Cost Management preferences page, you can manage your preferences for Cost Explorer data, including linked account access and historical and granular data settings. For more information, see Controlling access to Cost Explorer.",
+                    "upvote_count": "1",
+                    "timestamp": "1731074040.0"
+                  }
+                ],
+                "comment_id": "731271",
+                "content": "Cost Explorer, AWS prepares the data about your costs for the current month and the last 12 months: https://aws.amazon.com/aws-cost-management/aws-cost-explorer/",
+                "poster": "Udoyen"
+              },
+              {
+                "comment_id": "700643",
+                "poster": "goku58",
+                "content": "12 months data visible on Cost Explorer.",
+                "timestamp": "1666339320.0",
+                "upvote_count": "17"
+              },
+              {
+                "poster": "lofzee",
+                "content": "14 days? Fam, you ever logged into the console?",
+                "comment_id": "805758",
+                "comments": [
+                  {
+                    "content": "Never be over-confident! check the below AWS link, which mentions the below.\nCost Explorer allows customers to understand their spend for the past 14 days at the most granular hourly level. You can monitor your hourly cost and usage to determine appropriate SP/RI commitment or understand peak hour usage. \nhttps://aws.amazon.com/aws-cost-management/aws-cost-explorer/features/#:~:text=Cost%20Explorer%20allows%20customers%20to,or%20understand%20peak%20hour%20usage.",
+                    "poster": "ManikRoy",
+                    "comment_id": "1183298",
+                    "comments": [
+                      {
+                        "timestamp": "1716482280.0",
+                        "upvote_count": "1",
+                        "poster": "lofzee",
+                        "content": "The answer is B because least operational overhead",
+                        "comment_id": "1216749"
+                      },
+                      {
+                        "poster": "Mr_Marcus",
+                        "content": "Neither the requirement nor answer B state the need for the \"most granular hourly level.\" Correct answer is B.",
+                        "comment_id": "1212180",
+                        "timestamp": "1715817420.0",
+                        "upvote_count": "2"
+                      }
+                    ],
+                    "upvote_count": "5",
+                    "timestamp": "1711455540.0"
+                  }
+                ],
+                "timestamp": "1676159220.0",
+                "upvote_count": "23"
+              },
+              {
+                "content": "B. This is correct because there is no limit of 14 days. Quoted from Amazon \"AWS prepares the data about your costs for the current month and the last 12 months, and then calculates the forecast for the next 12 months.\" (https://aws.amazon.com/aws-cost-management/aws-cost-explorer/).",
+                "poster": "Ello2023",
+                "comment_id": "798101",
+                "timestamp": "1675524180.0",
+                "upvote_count": "11"
+              }
+            ],
+            "comment_id": "696285",
+            "content": "Selected Answer: C\nThe requested result is a graph, so...\nA - can't be as the result is a report\nB - can't be as it is limited to 14 days visibility and the graph has to cover 2 months\nC - seems to provide graphs and the best option available, as...\nD - could provide graphs, BUT involves operational overhead, which has been requested to be minimised.",
+            "poster": "123jhl0",
+            "upvote_count": "31",
+            "timestamp": "1665930600.0"
+          },
+          {
+            "poster": "607d657",
+            "content": "Selected Answer: B\n- AWS Cost Explorer provides built-in visualizations and granular filtering by dimensions like instance type, linked account, region, and even EC2 instance ID",
+            "comment_id": "1589503",
+            "upvote_count": "1",
+            "timestamp": "1753248360.0"
+          },
+          {
+            "comment_id": "1582471",
+            "poster": "Clouddon",
+            "content": "Selected Answer: B\nUse AWS Cost Explorer for an interactive, low-effort, and detailed view of EC2 cost trends by instance type — perfect for identifying unwanted vertical scaling.\n❌ Why the Other Options Are Not Optimal:\nA. AWS Budgets\nBudgets help track and alert on cost thresholds, not analyze past cost trends in detail.\n\nIt won’t show detailed instance-type usage or cost breakdowns over time.\n\nC. Billing and Cost Management dashboard\nProvides summary-level graphs, not granular filtering by EC2 instance types.\n\nLess useful for in-depth root cause analysis of instance size changes.\n\nD. Cost and Usage Reports + S3 + QuickSight\nWhile powerful, this setup involves significant operational overhead:\n\nCreating reports,\n\nManaging S3 buckets,\n\nConfiguring QuickSight data sources and dashboards.\n\nOverkill for a quick comparison and analysis.",
+            "upvote_count": "1",
+            "timestamp": "1751463960.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1750948380.0",
+            "poster": "jpush",
+            "content": "Selected Answer: B\nCost Explorer always you to look back for a year or so",
+            "comment_id": "1580870",
+            "comments": [
+              {
+                "comment_id": "1580871",
+                "poster": "jpush",
+                "content": "allows*",
+                "timestamp": "1750948440.0",
+                "upvote_count": "1"
+              }
+            ]
+          },
+          {
+            "comment_id": "1563749",
+            "poster": "Gongs",
+            "content": "Selected Answer: C\nC cause Timescale in b is wrong",
+            "upvote_count": "1",
+            "timestamp": "1745604840.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1745059620.0",
+            "comment_id": "1561908",
+            "poster": "Juju66",
+            "content": "Selected Answer: B\nC can't provide granular filter."
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1739824380.0",
+            "comment_id": "1357974",
+            "poster": "Vandaman",
+            "content": "Selected Answer: B\nI see lately that you can look back as far as 3 years."
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1738853580.0",
+            "poster": "AshishDhole",
+            "content": "Selected Answer: B\nCost Explorer, AWS prepares the data about your costs for the current month and the last 12 months, and then calculates the forecast for the next 12 months. The current month's data is available for viewing in about 24 hours. The rest of your data takes a few days longer. Cost Explorer updates your cost data at least once every 24 hours.",
+            "comment_id": "1352457"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1737276780.0",
+            "poster": "V2910",
+            "content": "Selected Answer: B\nCost explorer has option to filter by service and we can modify the timeline also to compare the costs across 3 months",
+            "comment_id": "1342929"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1734007380.0",
+            "comment_id": "1325601",
+            "poster": "aatikah",
+            "content": "Selected Answer: B\nAWS Cost Explorer allows you to view cost and usage data with granular filtering. However, the historical data retention depends on the level of granularity:\n\nDaily granularity: You can access up to the past 12 months of daily cost and usage data.\n\nHourly granularity: If you have detailed billing enabled, you can view up to the past 14 days of hourly usage data.\n\nMonthly granularity: You can access up to the past 12 months of cost and usage data, and also forecast costs for the next 12 months."
+          },
+          {
+            "upvote_count": "4",
+            "timestamp": "1729743060.0",
+            "comment_id": "1302293",
+            "content": "Selected Answer: B\nB. Use Cost Explorer's granular filtering feature to perform an in-depth analysis of EC2 costs based on instance types.\n\nExplanation:\nCost Explorer provides an easy way to analyze AWS costs and usage visually. It allows you to filter data by multiple parameters, such as instance types, regions, and time periods. It also enables you to drill down and identify specific cost drivers, such as unwanted vertical scaling.\nThis option is suitable because it provides granular insights with minimal operational overhead, as it is a built-in AWS tool specifically designed for cost analysis.",
+            "poster": "mzeynalli"
+          },
+          {
+            "comment_id": "1302292",
+            "poster": "mzeynalli",
+            "content": "The correct answer is:\n\nB. Use Cost Explorer's granular filtering feature to perform an in-depth analysis of EC2 costs based on instance types.\n\nExplanation:\n\nCost Explorer provides an easy way to analyze AWS costs and usage visually. It allows you to filter data by multiple parameters, such as instance types, regions, and time periods. It also enables you to drill down and identify specific cost drivers, such as unwanted vertical scaling.\nThis option is suitable because it provides granular insights with minimal operational overhead, as it is a built-in AWS tool specifically designed for cost analysis.\nWhy Other Options Are Less Suitable:\n\nC. AWS Billing and Cost Management Dashboard: It provides a high-level view of costs, but it lacks the specific filtering capabilities needed for a granular, instance-type-level analysis over time.",
+            "upvote_count": "2",
+            "timestamp": "1729742940.0"
+          },
+          {
+            "content": "Option B:\nUse AWS Cost Explorer, a tool that makes it easy to view your costs and break them down into categories like EC2 instance types, time periods, and more.\nWith Cost Explorer, you can easily filter the information to see which EC2 instance types caused the increase in costs over the last two months. This lets you do an in-depth analysis without much effort.",
+            "poster": "PaulEkwem",
+            "comment_id": "1296712",
+            "upvote_count": "3",
+            "timestamp": "1728787380.0"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1723580160.0",
+            "comment_id": "1265343",
+            "poster": "PaulGa",
+            "content": "Selected Answer: B\nI would have gone for Ans B but apparently the right one is Ans C. \nI’m not convinced because neither B or C actually determine the root cause – they just point you in the right direction and then you’ll need to do some further analysis around resource demand (CPU, storage, network, etc), data/network traffic, what function/ instructions are actually being processed, along with taking a view of the scaling algorithms. On that basis I’d have said Ans B because it requires the LEAST overhead to get to the next step which is the one that matters: the root analysis for vertical scaling."
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1721651280.0",
+            "comment_id": "1253073",
+            "content": "Selected Answer: B\nAWS Cost explorer will provide your usage and cost by main graph.\nhttps://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
+            "poster": "DavidNgTan"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1716424560.0",
+            "poster": "stlwell",
+            "content": "Selected Answer: C\nI think the highest priority is \"with the LEAST operational overhead?\". B is very good for \"perform an in-depth analysis\" but C overwhelming win on cost.",
+            "comment_id": "1216116"
+          },
+          {
+            "comment_id": "1194063",
+            "content": "Selected Answer: D\nBoth B and D has their merits and achieve the ask of a question. Infact Option D would give more streamlined and automated approach and will be very less overhead once setup.",
+            "poster": "firsttimetesttaker",
+            "upvote_count": "1",
+            "timestamp": "1712883360.0"
+          },
+          {
+            "comments": [
+              {
+                "comment_id": "1187781",
+                "poster": "JohnZh",
+                "content": "Oh I see why: they want to identify \"unwanted vertical scaling of instance types for a couple of EC2 instances\", which could be RDS, ES, ElasticCache, and etc:\nhttps://aws.amazon.com/aws-cost-management/aws-cost-explorer/features/#:~:text=Cost%20Explorer%20allows%20customers%20to,or%20understand%20peak%20hour%20usage",
+                "timestamp": "1712020920.0",
+                "upvote_count": "2"
+              }
+            ],
+            "content": "Not sure why it's B -- how can cost explorer identify the root cause of the vertical scaling?",
+            "poster": "JohnZh",
+            "comment_id": "1187780",
+            "upvote_count": "1",
+            "timestamp": "1712020740.0"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1711455900.0",
+            "poster": "ManikRoy",
+            "content": "Selected Answer: B\nNote that If Hourly granularity is required then the correct option might not be B as cost explorer hourly granular details are provided only for past 14 days. \nreference link -\nhttps://aws.amazon.com/aws-cost-management/aws-cost-explorer/features/#:~:text=Cost%20Explorer%20allows%20customers%20to,or%20understand%20peak%20hour%20usage.",
+            "comment_id": "1183305"
+          },
+          {
+            "content": "Cost and usage report is the right tool for analyzing and understanding your bill. Cost explorer is mostly used for monitoring usage/expenditure over time to forecast and decide on more suitable plan/ package.",
+            "poster": "vi24",
+            "comment_id": "1168273",
+            "upvote_count": "1",
+            "timestamp": "1709836800.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1707735000.0",
+            "comment_id": "1147994",
+            "content": "The answer is B.\nYou can enable Cost Explorer for your account using this procedure on the Billing and Cost Management console. You can't enable Cost Explorer using the API. After you enable Cost Explorer, AWS prepares the data about your costs for the current month and the last 12 months, and then calculates the forecast for the next 12 months. The current month's data is available for viewing in about 24 hours. The rest of your data takes a few days longer. Cost Explorer updates your cost data at least once every 24 hours.",
+            "poster": "cheroh_tots"
+          },
+          {
+            "comment_id": "1146008",
+            "poster": "Ikki77",
+            "content": "Selected Answer: B\nCost Explorer",
+            "upvote_count": "1",
+            "timestamp": "1707556920.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1705324080.0",
+            "poster": "andyngkh86",
+            "content": "The option that provides the least operational overhead for generating a graph comparing the last 2 months of EC2 costs based on instance types is:\n\nD. Use AWS Cost and Usage Reports to create a report and send it to an Amazon S3 bucket. Use Amazon QuickSight with Amazon S3 as a source to generate an interactive graph based on instance types.\n\nThis option leverages the AWS Cost and Usage Reports to export detailed billing information to an Amazon S3 bucket. Then, using Amazon QuickSight, you can easily create interactive graphs and perform in-depth analysis based on instance types. This approach provides flexibility and customization in analyzing the cost data with minimal operational overhead.",
+            "comment_id": "1123381",
+            "comments": [
+              {
+                "timestamp": "1711455360.0",
+                "upvote_count": "2",
+                "content": "While this option will give the most detailed visibility of the cost, its certainly not one with the least operational overhead.",
+                "poster": "ManikRoy",
+                "comment_id": "1183292"
+              }
+            ]
+          },
+          {
+            "upvote_count": "4",
+            "timestamp": "1705178580.0",
+            "content": "Selected Answer: B\nB is least operational overhead\nA: Can't do that\nC: Not granular enough\nD: Too much operational overhead",
+            "poster": "awsgeek75",
+            "comment_id": "1122040"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1705149420.0",
+            "comment_id": "1121635",
+            "poster": "A_jaa",
+            "content": "Selected Answer: B\nAnswer-B"
+          },
+          {
+            "comments": [
+              {
+                "timestamp": "1704751620.0",
+                "upvote_count": "2",
+                "comment_id": "1117054",
+                "content": "I agree.",
+                "poster": "firstpirateking"
+              }
+            ],
+            "content": "Honestly... I'm mad with this kind of questions...To be honest, there are several ways to do so, but none of them will affect (in a major way) your day to day operations. I'm just saying, useless questions that adds nothing of value.",
+            "poster": "yonwick",
+            "comment_id": "1116409",
+            "upvote_count": "8",
+            "timestamp": "1704689640.0"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1703819760.0",
+            "comment_id": "1108276",
+            "poster": "boooliyooo",
+            "content": "Selected Answer: B\nIn order to clarify why some chosen C, the limitation is only meant for HOURLY COST.\n\"By enabling hourly granularity you can view your hourly costs up to the past 14 days to track costs during nights or off peak hours.\"\nhttps://aws.amazon.com/about-aws/whats-new/2019/11/aws-cost-explorer-supports-hourly-resource-level-granularity/"
+          },
+          {
+            "comment_id": "1104100",
+            "poster": "tipopeso",
+            "content": "Selected Answer: D\nCost Explorer is a tool within AWS that allows for detailed analysis of AWS costs and usage. It provides an interactive interface where you can visualize your data, detect cost trends, and dive deeper into cost drivers. By using its granular filtering features, you can specifically look at EC2 costs, filter by instance type, and compare the costs over the last two months. This direct approach requires no additional setup or external tools and is designed for in-depth cost analysis, making it the most efficient choice for the task at hand.",
+            "comments": [
+              {
+                "poster": "SVDK",
+                "content": "D is incorrect because the question says \"with the LEAST overhead\". Although D is a viable option it takes more effort and hence cannot be the correct answer.",
+                "comment_id": "1109728",
+                "timestamp": "1703939580.0",
+                "upvote_count": "2"
+              }
+            ],
+            "upvote_count": "2",
+            "timestamp": "1703345340.0"
+          },
+          {
+            "upvote_count": "4",
+            "timestamp": "1702926840.0",
+            "poster": "viru",
+            "content": "Selected Answer: B\nVerified this in AWS console",
+            "comment_id": "1099980",
+            "comments": [
+              {
+                "timestamp": "1704751680.0",
+                "upvote_count": "1",
+                "poster": "firstpirateking",
+                "content": "good job!",
+                "comment_id": "1117056"
+              }
+            ]
+          },
+          {
+            "content": "Billing and Cost management dashboard doesn't provide cost analysis feature, cost explorer does. We have granularity options there to select monthly, daily, and hourly analysis.",
+            "poster": "byteb",
+            "comment_id": "1094432",
+            "upvote_count": "2",
+            "timestamp": "1702380720.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1702300620.0",
+            "comment_id": "1093477",
+            "poster": "awstime",
+            "content": "Selected Answer: B\nhttps://docs.aws.amazon.com/cost-management/latest/userguide/ce-filtering.html\n\nYou can filter costs by instance type using AWS Cost Explorer."
+          },
+          {
+            "upvote_count": "4",
+            "timestamp": "1701694980.0",
+            "poster": "bsfl",
+            "content": "At an initial glance without getting deep into both it can cause confusion, but I'll try to break them down below.\n\nAWS Billing and Cost Management provides a summarised view of spending i.e. what you spent so far this month, and the predicted end of month bill, this is quite static and gives you a high level overview of spending. In addition you can configure your billing details from here. All of these features are free to use with no charge for accessing the interface.\n\nAWS Cost explorer on the other hand is a paid service ($0.01 per query). By using cost explorer you can dig down into the finer details of expenditure, such as on a region, service, usage type or even tag based level. Using this you can identify costs by targeting your query to be specific enough to identify these charges. Additionally you can make use of hourly billing to get the most accurate upto date billing",
+            "comment_id": "1087648"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1700490180.0",
+            "content": "Selected Answer: D\nD. Use AWS Cost and Usage Reports to create a report and send it to an Amazon S3 bucket. Use Amazon QuickSight with Amazon S3 as a source to generate an interactive graph based on instance types.\n\nExplanation:\n- AWS Cost and Usage Reports provide detailed billing information, including usage and costs broken down by services and resources, making it suitable for in-depth analysis.\n- Sending the report to an Amazon S3 bucket allows for storage and easy access to historical data.\n- Amazon QuickSight can connect to the S3 bucket and create interactive graphs, providing a more detailed and customizable analysis.\n- This approach offers flexibility and control for a comprehensive analysis of EC2 costs based on instance types over the last two months with the least operational overhead.\n\nWhile other options (A, B, C) provide certain capabilities, using AWS Cost and Usage Reports along with Amazon QuickSight provides a more robust and customizable solution for detailed analysis.",
+            "poster": "t0nx",
+            "comment_id": "1075470"
+          },
+          {
+            "content": "B. Quoted from Amazon \"AWS prepares the data about your costs for the current month and the last 12 months, and then calculates the forecast for the next 12 months.\" (https://aws.amazon.com/aws-cost-management/aws-cost-explorer/).",
+            "poster": "Ruffyit",
+            "comment_id": "1054461",
+            "upvote_count": "1",
+            "timestamp": "1698316320.0"
+          },
+          {
+            "comment_id": "1025627",
+            "poster": "prabhjot",
+            "content": "Option c-- adn why not B - Option B (Cost Explorer's granular filtering): Cost Explorer can provide detailed cost analysis, but it involves more manual work to create custom reports and may not offer the same level of simplicity for this specific analysis.",
+            "upvote_count": "1",
+            "timestamp": "1696508280.0"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1696498140.0",
+            "comment_id": "1025502",
+            "content": "Option B\n- Option B: Cost Explorer is a tool that enables you to view and analyze your costs and usage. You can filter graphs by values such as API operation, Availability Zone, AWS service, custom cost allocation tag, instance type, and more. This makes it a powerful tool for in-depth analysis of costs.\n- Option C: The AWS Billing and Cost Management dashboard provides a high-level view of costs and does not offer the granular filtering needed for an in-depth analysis.",
+            "poster": "awsleffe"
+          },
+          {
+            "content": "Selected Answer: C\nyeah this is really tricky, because \"B\" and \"C\"can do the job, but \"B\" using granular filtering cost money, even if is just 0.01$ for every 1000 records, cost more money than answer \"C\" which does not cost any money at all, because you are just analyzing graphs.",
+            "poster": "David_Ang",
+            "comment_id": "1017871",
+            "upvote_count": "1",
+            "timestamp": "1695738960.0"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1693940640.0",
+            "poster": "MakaylaLearns",
+            "content": "The answer is cost explorer\n\nBilling and Cost management → An OVERALL look at all of the costs within your AWS organization or billing account \n\nFor central management. \n\nIn the management billing console you can do things such as add your credit card, add or remove regions, change your default currency but cost explorer is sort of different- its mainly for finding out what’s being charged the most- you can review costs in both services but remember management billing console is for configurations mainly…\n\nCost Explorer can be used to filter and find the ROOT of problems\n\nIt can make visualizations, graphs \n\nYou can find unusual spending patterns \n\nYou can use cost allocation tags \n\nReview your costs by day, week or month & custom timeframes\n\nI hope this helps",
+            "comment_id": "999827"
+          },
+          {
+            "comment_id": "997467",
+            "content": "AWS Cost and Usage Reports provide detailed billing data in a structured format, including instance types and costs, which makes it suitable for in-depth analysis. Answer is C",
+            "poster": "midriss",
+            "upvote_count": "1",
+            "timestamp": "1693731120.0"
+          },
+          {
+            "content": "answer is b because\nThe Monthly costs by service report shows your costs for the last six months, grouped by service. \nhttps://docs.aws.amazon.com/cost-management/latest/userguide/ce-default-reports.html",
+            "poster": "Hassaoo",
+            "comment_id": "993704",
+            "upvote_count": "1",
+            "timestamp": "1693369920.0"
+          },
+          {
+            "comment_id": "991069",
+            "poster": "BrijMohan08",
+            "content": "Selected Answer: D\nNot B - Hourly granularity will reduce your dataset to your past 14 days of usage only.",
+            "upvote_count": "2",
+            "timestamp": "1693086900.0"
+          },
+          {
+            "comment_id": "990216",
+            "content": "Selected Answer: B\nB is the right answer",
+            "poster": "bahaa_shaker",
+            "upvote_count": "1",
+            "timestamp": "1692980880.0"
+          },
+          {
+            "poster": "TariqKipkemei",
+            "content": "Selected Answer: B\nI just logged into console: AWS Cost Management>AWS Cost Explorer>View in Cost Explorer>Filter Graph by 'DateRange', 'Service EC2', 'Instance Type'",
+            "comment_id": "969658",
+            "upvote_count": "4",
+            "timestamp": "1690950000.0"
+          },
+          {
+            "comment_id": "965198",
+            "poster": "hsinchang",
+            "content": "Budgets is used to set goals, not for analysis.\nThe Billing and Cost Management dashboard is a dashboard, no in-depth analysis is provided.\nOption D introduces S3 into the solution, adds operational overhead.\nSo B.",
+            "upvote_count": "4",
+            "timestamp": "1690505160.0"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1689947160.0",
+            "poster": "Guru4Cloud",
+            "content": "Selected Answer: D\nAWS Cost and Usage Reports: By setting up AWS Cost and Usage Reports, you can collect detailed cost and usage data for your AWS resources, including EC2 instances, and store it in an S3 bucket. This provides the data required for an in-depth analysis.\n\n Amazon S3 Bucket: Storing the cost and usage data in an S3 bucket allows you to have a centralized and secure location for your data, making it easily accessible for further analysis.\n\n Amazon QuickSight: With Amazon QuickSight as a data visualization tool, you can easily connect to the data stored in the S3 bucket and create interactive graphs and visualizations. QuickSight offers various chart types and filtering options to perform an in-depth analysis based on instance types, cost trends, and usage patterns over the last 2 months.",
+            "comment_id": "958568"
+          },
+          {
+            "poster": "miki111",
+            "content": "Option B is the right answer for this.",
+            "comment_id": "953564",
+            "upvote_count": "1",
+            "timestamp": "1689532860.0"
+          },
+          {
+            "comment_id": "950566",
+            "content": "Selected Answer: C\nThis way the job can be done with minimal effort.",
+            "poster": "Kaab_B",
+            "upvote_count": "1",
+            "timestamp": "1689244680.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1689197940.0",
+            "comment_id": "950198",
+            "poster": "ibu007",
+            "content": "Selected Answer: B\nYou can enable Cost Explorer for your account using this procedure on the Billing and Cost Management console. You can't enable Cost Explorer using the API. After you enable Cost Explorer, AWS prepares the data about your costs for the current month and the last 12 months, and then calculates the forecast for the next 12 months. The current month's data is available for viewing in about 24 hours. The rest of your data takes a few days longer. Cost Explorer updates your cost data at least once every 24 hours."
+          },
+          {
+            "comment_id": "948826",
+            "content": "Selected Answer: B\nA and C are distractions. B and D have the granularity required, but the overhead of B is less. Thus B. One fellow argued that it cannot be B as there is a 14 day visibility limit that pertains and 2 months data is needed. However, the documentation says that there is 12 months of historic data. https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
+            "poster": "RupeC",
+            "upvote_count": "2",
+            "timestamp": "1689065460.0"
+          },
+          {
+            "content": "Selected Answer: B\nAnswer - B\nhttps://tutorialsdojo.com/aws-billing-and-cost-management/\nOther default reports available are:\nThe EC2 Monthly Cost and Usage report lets you view all of your AWS costs over the past two months, as well as your current month-to-date costs.",
+            "poster": "Mia2009687",
+            "comment_id": "934035",
+            "upvote_count": "1",
+            "timestamp": "1687754220.0"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1687079400.0",
+            "poster": "cookieMr",
+            "content": "Selected Answer: D\nBy configuring AWS Cost and Usage Reports, the architect can generate detailed reports containing cost and usage information for various AWS services, including EC2. The reports can be automatically delivered to an Amazon S3 bucket, providing a centralized location for storing cost data.\n\nTo visualize and analyze the EC2 costs based on instance types, the architect can use Amazon QuickSight, a business intelligence tool offered by AWS. QuickSight can directly access data stored in Amazon S3 and generate interactive graphs, charts, and dashboards for detailed analysis. By connecting QuickSight to the S3 bucket containing the cost reports, the architect can easily create a graph comparing the EC2 costs over the last 2 months based on instance types.\n\nThis approach minimizes operational overhead by leveraging AWS services (Cost and Usage Reports, Amazon S3, and QuickSight) to automate data retrieval, storage, and visualization, allowing for efficient analysis of EC2 costs without the need for manual data gathering and processing.",
+            "comment_id": "926580"
+          },
+          {
+            "comment_id": "922339",
+            "content": "Selected Answer: B\nB is the answer",
+            "poster": "BECAUSE",
+            "upvote_count": "1",
+            "timestamp": "1686670140.0"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1684310340.0",
+            "comment_id": "899832",
+            "poster": "beginnercloud",
+            "content": "Selected Answer: B\nB. This is correct because there is no limit of 14 days"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1684043400.0",
+            "poster": "Abrar2022",
+            "content": "Questions says \"in-depth analysis\" \nAnswer keyword - Granular (monthly,weekly,daily,hourly, min,sec) so use AWS Cost Explorer",
+            "comment_id": "897286"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1683459180.0",
+            "content": "D. Use AWS Cost and Usage Reports to create a report and send it to an Amazon S3 bucket. Use Amazon QuickSight with Amazon S3 as a source to generate an interactive graph based on instance types.\nAWS Cost and Usage Reports provide a detailed report of your AWS costs, and can be configured to send to an S3 bucket. Using Amazon QuickSight with S3 as a source, the solutions architect can create an interactive graph to compare the last 2 months of EC2 costs based on instance types. This solution provides the most flexibility and customization in terms of generating the report and analyzing the data. AWS Budgets and Cost Explorer are useful tools, but they may not provide the same level of detail and customization for this particular scenario. Using the graphs from the AWS Billing and Cost Management dashboard may not provide enough detail to identify the root cause of the vertical scaling.",
+            "poster": "Adeshina",
+            "comment_id": "891342"
+          },
+          {
+            "poster": "Rahulbit34",
+            "content": "Billing and Cost Management console is the place to look for the details",
+            "comment_id": "886609",
+            "upvote_count": "1",
+            "timestamp": "1682966340.0"
+          },
+          {
+            "upvote_count": "8",
+            "timestamp": "1680911460.0",
+            "comment_id": "864303",
+            "poster": "PhucVuu",
+            "content": "Selected Answer: B\nKeywords: Create a graph comparing the LAST 2 MONTHS of EC2 costs and perform an IN-DEPTH analysis.\n\nA: Incorrect - AWS Budgets just report general infomation and it's reported from the time we create it. We can not see report from the last 2 months\nB: Correct - Cost Explorer have an IN-DEAPTH analysis with monthly/hour granular\nC: Incorrect - it's only show the general info in the AWS Billing and Cost Management dashboard\nD: Incorrect - we can do this way but it's required more than Cost Explorer"
+          },
+          {
+            "content": "Selected Answer: B\nThe correct answer is: B. Use Cost Explorer's granular filtering feature to perform an in-depth analysis of EC2 costs based on instance types.\n\nAWS Cost Explorer is a tool that helps you analyze your AWS costs. You can use Cost Explorer to view your costs by service, by region, and by instance type. You can also use Cost Explorer to identify cost trends and to compare your costs to those of other AWS customers.\n\nThe granular filtering feature in Cost Explorer allows you to filter your data by specific attributes. In this case, you can filter your data by instance type. This will allow you to see the costs of each instance type over the last 2 months.\n\nOnce you have identified the instance types that are causing the increase in costs, you can take steps to reduce those costs. For example, you can downsize the instance types or switch to a different instance type.",
+            "poster": "linux_admin",
+            "comment_id": "856951",
+            "upvote_count": "1",
+            "timestamp": "1680260760.0"
+          },
+          {
+            "content": "Feel like all the answers have a little bit ambiguous, so here is my breaking them down:\nAWS Billing and Cost Management provides a summarised view of spending i.e. what you spent so far this month, and the predicted end of month bill, this is quite static and gives you a high level overview of spending. In addition you can configure your billing details from here. All of these features are free to use with no charge for accessing the interface.\n\nAWS Cost explorer on the other hand is a paid service ($0.01 per query). By using cost explorer you can dig down into the finer details of expenditure, such as on a region, service, usage type or even tag based level. Using this you can identify costs by targeting your query to be specific enough to identify these charges. Additionally you can make use of hourly billing to get the most accurate upto date billing",
+            "poster": "toohuynh",
+            "comment_id": "816183",
+            "upvote_count": "5",
+            "timestamp": "1676952960.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1676732760.0",
+            "content": "Selected Answer: B\nB. is correct.\nC. there is not such thing as \"the AWS Billing and Cost Management dashboard\"",
+            "poster": "vherman",
+            "comment_id": "813160"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1675233120.0",
+            "comment_id": "794880",
+            "poster": "hanen",
+            "content": "Selected Answer: B\nAWS Cost Explorer would be the easiest way to graph this data. Cost Explorer can be accessed easily and has features for filtering billing data and graphing across relevant time periods.\nhttps://aws.amazon.com/aws-cost-management/aws-cost-explorer/"
+          },
+          {
+            "content": "most comprehensive cost tool --B",
+            "poster": "Rishi1",
+            "comment_id": "789346",
+            "upvote_count": "1",
+            "timestamp": "1674798240.0"
+          },
+          {
+            "comment_id": "785218",
+            "poster": "Tony1980",
+            "content": "Correct Answer is B:\nThe solutions architect can use the AWS Cost Explorer to generate a graph comparing the last 2 months of EC2 costs. This tool allows the user to view and analyze cost and usage data, and can be used to identify the root cause of the vertical scaling. Additionally, the solutions architect can use CloudWatch metrics to monitor the resource usage of the specific instances in question and identify any abnormal behavior. This solution would have minimal operational overhead as it utilizes built-in AWS services that do not require additional setup or maintenance.",
+            "upvote_count": "2",
+            "timestamp": "1674469560.0"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1674469500.0",
+            "comment_id": "785217",
+            "content": "The solutions architect can use the AWS Cost Explorer to generate a graph comparing the last 2 months of EC2 costs. This tool allows the user to view and analyze cost and usage data, and can be used to identify the root cause of the vertical scaling. Additionally, the solutions architect can use CloudWatch metrics to monitor the resource usage of the specific instances in question and identify any abnormal behavior. This solution would have minimal operational overhead as it utilizes built-in AWS services that do not require additional setup or maintenance.",
+            "poster": "Tony1980"
+          },
+          {
+            "comment_id": "782414",
+            "content": "Selected Answer: B\nB seems correct.",
+            "poster": "jainparag1",
+            "upvote_count": "2",
+            "timestamp": "1674228720.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1673933280.0",
+            "poster": "nalindm",
+            "content": "Selected Answer: B\nA is incorrect as AWS Budgets does not support for this use case as it's suitable for users to better manage their AWS costs and avoid unexpected charges. D is wrong as it not a LEAST operational overhead solution with using QuickSight. C is incorrect as AWS Billing and Cost Management dashboard does not give you in-depth analysis of this use case with a graphical interface.\nThere for B is the correct answer with Cost Explorer's granular filtering feature will give you in-depth analysis with graphical view.",
+            "comment_id": "778593"
+          },
+          {
+            "comments": [
+              {
+                "timestamp": "1673963580.0",
+                "upvote_count": "1",
+                "content": "As far as I can see, it says that the Billing Dashboard only provides a general view of your spending, whereas the question is asking for in-depth analysis. \n\nFrom your link:\n\"Viewing your AWS costs in the AWS Billing console dashboard doesn't require turning on Cost Explorer. To turn on Cost Explorer to access additional views of your cost and usage data, see Enabling AWS Cost Explorer.\"",
+                "poster": "BlueVolcano1",
+                "comment_id": "778984"
+              }
+            ],
+            "comment_id": "771583",
+            "content": "C, Please refer the following link https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/view-billing-dashboard.html",
+            "poster": "mackeda",
+            "upvote_count": "1",
+            "timestamp": "1673365860.0"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1673168280.0",
+            "poster": "goodmail",
+            "content": "I prefer B.\nI think this is not a good question. Cost Explorer is under the AWS billing & cost management service, i.e. Cost Explorer is a kind of dashboards from the latter one. But answer B states \"in-depth analysis\" which matches the question's need.",
+            "comment_id": "769223"
+          },
+          {
+            "comments": [
+              {
+                "comment_id": "778989",
+                "poster": "BlueVolcano1",
+                "content": "Do you have a link to AWS Docs where it says you can identify root causes of cost increases using the Billing and Cost Management dashbaord?\n\n\"Cost Anomaly Detection\" identifies root causes of cost increases, and it's a feature of Cost Explorer (which in turn is a feature of Cost Management). So I would have thought the correct answer is B.\nhttps://aws.amazon.com/aws-cost-management/aws-cost-anomaly-detection/",
+                "timestamp": "1673963760.0",
+                "upvote_count": "1"
+              }
+            ],
+            "poster": "SilentMilli",
+            "content": "Selected Answer: C\nThe AWS Billing and Cost Management dashboard provides a set of default graphs that allow you to view your costs and usage by service, by linked account, by date, and more. You can use the dashboard to view the cost and usage trends for your resources and identify the root cause of cost increases. You can also customize the graphs by adding or removing data points, adjusting the time period, or changing the graph type.",
+            "comment_id": "768063",
+            "upvote_count": "1",
+            "timestamp": "1673037060.0"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1671987900.0",
+            "comment_id": "755846",
+            "content": "Selected Answer: B\nAWS Cost Explorer has an easy-to-use interface that lets you visualize, understand, and manage your AWS costs and usage over time. Get started quickly by creating custom reports that analyze cost and usage data. Analyze your data at a high level (for example, total costs and usage across all accounts) or dive deeper into your cost and usage data to identify trends, pinpoint cost drivers, and detect anomalies.\nhttps://aws.amazon.com/aws-cost-management/aws-cost-explorer/",
+            "poster": "Chirantan"
+          },
+          {
+            "upvote_count": "4",
+            "timestamp": "1671501660.0",
+            "poster": "Buruguduystunstugudunstuy",
+            "content": "Selected Answer: C\nThe solution that will generate the information with the least operational overhead is C: Use graphs from the AWS Billing and Cost Management dashboard to compare EC2 costs based on instance types for the last 2 months.\n\nThe AWS Billing and Cost Management dashboard provides a range of tools and features to help you monitor and optimize your AWS costs. It includes customizable graphs that allow you to view and compare your costs across various dimensions, such as instance types. You can use the graphs from the dashboard to compare EC2 costs based on instance types for the last 2 months to identify the root cause of the vertical scaling. This will allow you to quickly and easily perform an in-depth analysis of your EC2 costs with minimal operational overhead.",
+            "comment_id": "750393",
+            "comments": [
+              {
+                "timestamp": "1671501660.0",
+                "upvote_count": "2",
+                "poster": "Buruguduystunstugudunstuy",
+                "content": "Option A, using AWS Budgets to create a budget report, is not a good choice because it does not provide the granular level of detail needed to identify the root cause of the vertical scaling.\n\nOption B, using Cost Explorer's granular filtering feature, is not a good choice because it requires additional operational overhead to set up and use.\n\nOption D, using AWS Cost and Usage Reports and Amazon QuickSight, is not a good choice because it requires additional operational overhead to set up and use, and is more complex than using the graphs from the AWS Billing and Cost Management dashboard.",
+                "comment_id": "750394"
+              }
+            ]
+          },
+          {
+            "comment_id": "750337",
+            "content": "Selected Answer: B\nneeds to create a graph comparing the last 2 months of EC2 costs = cost explorer",
+            "poster": "pazabal",
+            "upvote_count": "1",
+            "timestamp": "1671494100.0"
+          },
+          {
+            "content": "B \nAWS Cost Explorer to perform an in-depth analysis of EC2 costs based on instance types. Cost Explorer allows the user to filter the cost and usage data by different dimensions, including instance type, to identify trends and anomalies in the usage and costs. Option C, using graphs from the AWS Billing and Cost Management dashboard, would not provide the necessary level of granularity to perform an in-depth analysis of EC2 costs based on instance types.",
+            "poster": "Shasha1",
+            "comment_id": "743276",
+            "upvote_count": "1",
+            "timestamp": "1670874480.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1670760240.0",
+            "poster": "prethesh",
+            "content": "Selected Answer: B\nhttps://docs.aws.amazon.com/cost-management/latest/userguide/ce-modify.html",
+            "comment_id": "741657"
+          },
+          {
+            "content": "isn't cost and usage report only have the ability to give a granular data!",
+            "poster": "Rn11",
+            "comment_id": "736996",
+            "upvote_count": "1",
+            "timestamp": "1670344140.0"
+          },
+          {
+            "content": "Selected Answer: D\nI would say D\nPlease note that in order to receive the AWS Cost & Usage Report, you will need to create and configure an Amazon S3 bucket. ... In case for large volume of data, you can select options such as Redshift, Athena or QuickSight to help manage and query data that you need.\n\nhttps://aws.amazon.com/aws-cost-management/aws-cost-and-usage-reporting/faqs/",
+            "poster": "JohnnyBG",
+            "comment_id": "731224",
+            "upvote_count": "3",
+            "timestamp": "1669796100.0"
+          },
+          {
+            "comment_id": "723497",
+            "content": "B is correct",
+            "poster": "Wpcorgan",
+            "upvote_count": "2",
+            "timestamp": "1669035300.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1668657960.0",
+            "comment_id": "720188",
+            "poster": "koreanmonkey",
+            "content": "Selected Answer: B\nBecause Cost Explorer also provide recommandation about after 12month, I think B is better than C"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1667726700.0",
+            "comment_id": "712225",
+            "content": "B: AWS Cost Explorer is a tool that enables you to view and analyze your costs and usage. You can explore your usage and costs using the main graph, the Cost Explorer cost and usage reports, or the Cost Explorer RI reports. You can view data for up to the last 12 months.\n\nRef: https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
+            "poster": "pm2229"
+          },
+          {
+            "upvote_count": "4",
+            "timestamp": "1667163960.0",
+            "comments": [
+              {
+                "timestamp": "1667809980.0",
+                "upvote_count": "6",
+                "comment_id": "712930",
+                "poster": "dduque10",
+                "content": "I think you are confusing operational overhead with cost effectiveness"
+              }
+            ],
+            "content": "C is the right answer. B talks about cost explorer granularity filtering and there is a cost assosicated with the usage of indepth analysis. To get indepth analysis you will have to set it to 1hour granularity and this has a cost, as against the questions that says \"least operational overhead\". For more information read through this: https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/cost_monitor_usage_detailed_source.html",
+            "poster": "keezbadger",
+            "comment_id": "708047"
+          },
+          {
+            "comment_id": "703152",
+            "poster": "Six_Fingered_Jose",
+            "content": "This question is honestly too vague,\nC does not state EXACTLY where from the dashboard they are pulling the graph from, and as for B, it is true that for granular filtering the function only allows for up to 14 days, but cost explorer itself should be able to easily view 2 months.\n\nquestion states LEAST amount of overhead which means D should be out of the question since that requires a lot of work.\n\nthink it's either B or C but can't say for sure, why do AWS keeps coming up with these weird questions man",
+            "upvote_count": "7",
+            "timestamp": "1666624020.0"
+          },
+          {
+            "upvote_count": "4",
+            "timestamp": "1665929880.0",
+            "comment_id": "696280",
+            "content": "B can't be the answer, as the functionality only works for the last 14 days and the task in the questions requires \"create a graph comparing the last 2 months...\". Check this restriction at https://aws.amazon.com/aws-cost-management/pricing/",
+            "poster": "123jhl0"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1665823800.0",
+            "comment_id": "695299",
+            "content": "Selected Answer: B\nI think it's Cost Explorer too. https://aws.amazon.com/about-aws/whats-new/2019/11/aws-cost-explorer-supports-hourly-resource-level-granularity/",
+            "poster": "Valero_"
+          },
+          {
+            "comment_id": "695069",
+            "poster": "ninjawrz",
+            "content": "B. AWS Cost Explorer is a tool that enables you to view and analyze your costs and usage. You can explore your usage and costs using the main graph, the Cost Explorer cost and usage reports, or the Cost Explorer RI reports. You can view data for up to the last 12 months, forecast how much you're likely to spend for the next 12 months, and get recommendations for what Reserved Instances to purchase. You can use Cost Explorer to identify areas that need further inquiry and see trends that you can use to understand your costs.\nhttps://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
+            "upvote_count": "2",
+            "timestamp": "1665793560.0"
+          },
+          {
+            "comment_id": "692590",
+            "poster": "tubtab",
+            "content": "Selected Answer: B\ni think b",
+            "upvote_count": "2",
+            "timestamp": "1665544140.0"
+          },
+          {
+            "poster": "galbimandu",
+            "content": "Selected Answer: D\nhttps://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html",
+            "comment_id": "691677",
+            "comments": [
+              {
+                "timestamp": "1668568920.0",
+                "upvote_count": "1",
+                "poster": "17Master",
+                "content": "it doesn't say anything about EC2.\nYour report files consist of a .csv file or a collection of .csv files and a manifest file. You can choose to configure your report data for integration with Amazon Athena, Amazon Redshift, or Amazon QuickSight.",
+                "comment_id": "719299"
+              }
+            ],
+            "upvote_count": "1",
+            "timestamp": "1665458040.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1665414120.0",
+            "poster": "ogerber",
+            "content": "Selected Answer: D\ni think its D.",
+            "comment_id": "691277"
+          }
+        ],
+        "unix_timestamp": 1665414120,
+        "answer_images": [],
+        "choices": {
+          "A": "Use AWS Budgets to create a budget report and compare EC2 costs based on instance types.",
+          "D": "Use AWS Cost and Usage Reports to create a report and send it to an Amazon S3 bucket. Use Amazon QuickSight with Amazon S3 as a source to generate an interactive graph based on instance types.",
+          "B": "Use Cost Explorer's granular filtering feature to perform an in-depth analysis of EC2 costs based on instance types.",
+          "C": "Use graphs from the AWS Billing and Cost Management dashboard to compare EC2 costs based on instance types for the last 2 months."
+        },
+        "timestamp": "2022-10-10 17:02:00",
+        "url": "https://www.examtopics.com/discussions/amazon/view/85038-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer": "B",
+        "isMC": true,
+        "exam_id": 32,
+        "question_text": "A company observes an increase in Amazon EC2 costs in its most recent bill. The billing team notices unwanted vertical scaling of instance types for a couple of EC2 instances. A solutions architect needs to create a graph comparing the last 2 months of EC2 costs and perform an in-depth analysis to identify the root cause of the vertical scaling.\nHow should the solutions architect generate the information with the LEAST operational overhead?",
+        "answer_description": ""
+      },
+      {
+        "id": "960TROQlKdcavEHEXCLL",
+        "question_id": 178,
+        "answers_community": [
+          "D (94%)",
+          "4%"
+        ],
+        "topic": "1",
+        "question_images": [],
+        "answer_ET": "D",
+        "answer_images": [],
+        "choices": {
+          "D": "Host the visualization tool in the same AWS Region as the data warehouse and access it over a Direct Connect connection at a location in the same Region.",
+          "B": "Host the visualization tool in the same AWS Region as the data warehouse. Access it over the internet.",
+          "C": "Host the visualization tool on premises and query the data warehouse directly over a Direct Connect connection at a location in the same AWS Region.",
+          "A": "Host the visualization tool on premises and query the data warehouse directly over the internet."
+        },
+        "unix_timestamp": 1673603700,
+        "discussion": [
+          {
+            "comments": [
+              {
+                "timestamp": "1719071880.0",
+                "upvote_count": "3",
+                "poster": "Jacky_S",
+                "content": "It is not quite making sense that the answer D to mention on AWS Direct Connect if the tool is staying with AWS already. That is the main reason i vote on C rather than D.",
+                "comment_id": "1235492"
+              },
+              {
+                "timestamp": "1710537780.0",
+                "upvote_count": "3",
+                "poster": "hro",
+                "content": "I thought Direct Connect is exclusively for on-prem to VPC. Why would you use DirectConnect to connect to a service in your own Region in the AWS Cloud? \nI believe C is correct.",
+                "comment_id": "1174513",
+                "comments": [
+                  {
+                    "content": "Agree with you 100%",
+                    "poster": "chickenmf",
+                    "comment_id": "1176015",
+                    "upvote_count": "1",
+                    "timestamp": "1710700140.0"
+                  }
+                ]
+              }
+            ],
+            "content": "Selected Answer: D\nA. --> No since if you access via internet you are creating egress traffic.\nB. -->It's a good choice to have both DWH and visualization in the same region to lower the egress transfer (i.e. data going egress/out of the region) but if you access over internet you might still have egress transfer.\nC. -> Valid but in this case you send out of AWS 50MB if you query the DWH instead of the visualization tool, D removes this need since puts the visualization tools in AWS with the DWH so reduces data returned out of AWS from 50MB to 500KB\nD. --> Correct, see explanation on answer C\n-------------------------------------------------------------------------------------------------------------------------------------------\nUseful links:\nAWS Direct Connect connection create a connection in an AWS Direct Connect location to establish a network connection from your premises to an AWS Region.\nhttps://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html",
+            "poster": "AlessandraSAA",
+            "comment_id": "826759",
+            "upvote_count": "16",
+            "timestamp": "1677754440.0"
+          },
+          {
+            "content": "Selected Answer: D\nHosting the visualization tool in the same AWS Region as the data warehouse and accessing it over a Direct Connect connection within the same Region eliminates data transfer fees and ensures low-latency, high-bandwidth connectivity.\n\nA. Hosting the visualization tool on premises and querying the data warehouse over the internet incurs data transfer costs for every query result, as well as potential latency and bandwidth limitations.\n\nB. Hosting the visualization tool in the same AWS Region as the data warehouse but accessing it over the internet still incurs data transfer costs for each query result.\n\nC. Hosting the visualization tool on premises and querying the data warehouse over a Direct Connect connection within the same AWS Region incurs data transfer costs for every query result and adds complexity by requiring on-premises infrastructure.",
+            "poster": "cookieMr",
+            "comment_id": "936666",
+            "upvote_count": "5",
+            "timestamp": "1687956300.0"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1732341000.0",
+            "comment_id": "1316578",
+            "content": "Selected Answer: D\nWhy C is Less Cost-Effective Than D: While Direct Connect minimizes costs in both cases, hosting the visualization tool on premises (C) still incurs some egress costs when pulling large query results to the corporate office. Hosting the visualization tool in the same AWS Region as the data warehouse (D) eliminates most egress costs **entirely** due to AWS's intra-region free data transfer policy.",
+            "poster": "LeonSauveterre"
+          },
+          {
+            "comment_id": "1217304",
+            "content": "This is question that need a careful reading of the question. Please note: in the question that the company has a DX connection but it doesn't mention the company is utilizing the DX to query the data warehouse (this indicates that the query was using internet). So my verdict would be to place the visualization tool on-prem (which it already is) and use the DX to query the data warehouse to reduce cost of (DTO) so I vote for C",
+            "poster": "Jazz888",
+            "upvote_count": "2",
+            "timestamp": "1716538320.0"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1710469680.0",
+            "comment_id": "1173988",
+            "content": "The answer is C. At no point does the question suggest that the DWH source is out of Region.",
+            "poster": "hro"
+          },
+          {
+            "comment_id": "1153759",
+            "poster": "reviewmine",
+            "content": "Selected Answer: D\nIt's D. Host the visualization on the same region to avoid egress cost and access the tool via AWS Direct connection.",
+            "upvote_count": "3",
+            "timestamp": "1708328640.0"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1704475980.0",
+            "poster": "upliftinghut",
+            "content": "Selected Answer: D\nLeverage the existing DirectConnect so not incur data transfer charge",
+            "comment_id": "1114702"
+          },
+          {
+            "comment_id": "1078395",
+            "poster": "Ruffyit",
+            "content": "D. Host the visualization tool in the same AWS Region as the data warehouse and access it over a Direct Connect connection at a location in the same Region.",
+            "upvote_count": "2",
+            "timestamp": "1700740800.0"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1695624840.0",
+            "comment_id": "1016544",
+            "content": "Selected Answer: D\nHost the visualization tool in the same AWS Region as the data warehouse and access it over a Direct Connect connection at a location in the same Region",
+            "poster": "TariqKipkemei"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1694437740.0",
+            "comment_id": "1004830",
+            "poster": "Guru4Cloud",
+            "content": "Selected Answer: D\nD. Host the visualization tool in the same AWS Region as the data warehouse and access it over a Direct Connect connection at a location in the same Region."
+          },
+          {
+            "comments": [
+              {
+                "timestamp": "1703744460.0",
+                "upvote_count": "2",
+                "content": "We don't want \"lowest cost\", we want \"lowest data transfer egress cost\". And \"data transfer egress\" cost for Direct Connect is WAY lower than for Internet. (Therefor the circuit itself is expensive, but that does exist anyway.)",
+                "poster": "pentium75",
+                "comment_id": "1107489"
+              }
+            ],
+            "comment_id": "949512",
+            "content": "Selected Answer: B\nby hosting in same region, you have 500kb transfer charged on internet transfer teir, 50MB charged in inter-region tier.\n\nusing direct link, both are charged in direct link tier. direct link tier is not cheap. \n\nso i go for B",
+            "poster": "jtexam",
+            "upvote_count": "1",
+            "timestamp": "1689142140.0"
+          },
+          {
+            "comment_id": "941269",
+            "content": "Aaaaaaaa",
+            "poster": "Mmmmmmkkkk",
+            "upvote_count": "1",
+            "timestamp": "1688335740.0"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1674897480.0",
+            "poster": "dexpos",
+            "content": "Selected Answer: D\nD let you reduce at minimum the data transfer costs",
+            "comment_id": "790450"
+          },
+          {
+            "upvote_count": "5",
+            "timestamp": "1674364860.0",
+            "comment_id": "783927",
+            "poster": "alexleely",
+            "content": "Selected Answer: D\nD: Direct Connect connection at a location in the same Region will provide the lowest data transfer egress cost, improved performance, and lower complexity\n\nWhy it is not C is because the visualization tool is hosted on-premises, as it's not hosted in the same region as the data warehouse the data transfer between them would occur over the internet, thus, would incur in egress data transfer costs.",
+            "comments": [
+              {
+                "timestamp": "1687114860.0",
+                "upvote_count": "1",
+                "comment_id": "926868",
+                "content": "C option doesnt travel through internet because we have a direct connect. If you are hosting your visualization tool in same region why you need a direct connection which D has? Doesn't make sense. So, C is the right answer.",
+                "poster": "markw92"
+              }
+            ]
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1674050160.0",
+            "comments": [
+              {
+                "poster": "JayBee65",
+                "content": "Whilst \"Direct Connect can help lower egress costs even after taking the installation costs into account. This is because AWS charges lower transfer rates.\" D removes the need to send the query results out of AWS and instead returns the web page, so reduces data returned from 50MB to 500KB, so D",
+                "comment_id": "786220",
+                "timestamp": "1674542700.0",
+                "upvote_count": "3"
+              }
+            ],
+            "content": "Selected Answer: C\nhttps://www.nops.io/reduce-aws-data-transfer-costs-dont-get-stung-by-hefty-egress-fees/",
+            "poster": "Vickysss",
+            "comment_id": "780056"
+          },
+          {
+            "poster": "mhmt4438",
+            "content": "Selected Answer: D\nCorrect answer is D",
+            "comment_id": "776515",
+            "upvote_count": "5",
+            "timestamp": "1673784960.0"
+          },
+          {
+            "content": "Selected Answer: D\nShould be D\nhttps://aws.amazon.com/directconnect/pricing/\nhttps://aws.amazon.com/blogs/aws/aws-data-transfer-prices-reduced/",
+            "poster": "Aninina",
+            "comment_id": "775856",
+            "upvote_count": "3",
+            "timestamp": "1673723580.0"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1673603700.0",
+            "poster": "Morinator",
+            "content": "Selected Answer: D\nhttps://www.examtopics.com/discussions/amazon/view/47140-exam-aws-certified-solutions-architect-associate-saa-c02/",
+            "comment_id": "774308"
+          }
+        ],
+        "exam_id": 32,
+        "isMC": true,
+        "answer_description": "",
+        "question_text": "A company previously migrated its data warehouse solution to AWS. The company also has an AWS Direct Connect connection. Corporate office users query the data warehouse using a visualization tool. The average size of a query returned by the data warehouse is 50 MB and each webpage sent by the visualization tool is approximately 500 KB. Result sets returned by the data warehouse are not cached.\n\nWhich solution provides the LOWEST data transfer egress cost for the company?",
+        "timestamp": "2023-01-13 10:55:00",
+        "answer": "D",
+        "url": "https://www.examtopics.com/discussions/amazon/view/94998-exam-aws-certified-solutions-architect-associate-saa-c03/"
+      },
+      {
+        "id": "GRxqRFUQQ3LdQ6vaevYd",
+        "question_images": [],
+        "answer_ET": "C",
+        "topic": "1",
+        "answers_community": [
+          "C (82%)",
+          "B (18%)"
+        ],
+        "question_id": 179,
+        "timestamp": "2023-01-13 10:57:00",
+        "answer": "C",
+        "url": "https://www.examtopics.com/discussions/amazon/view/95000-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "isMC": true,
+        "exam_id": 32,
+        "answer_description": "",
+        "question_text": "An online learning company is migrating to the AWS Cloud. The company maintains its student records in a PostgreSQL database. The company needs a solution in which its data is available and online across multiple AWS Regions at all times.\n\nWhich solution will meet these requirements with the LEAST amount of operational overhead?",
+        "discussion": [
+          {
+            "comment_id": "826112",
+            "poster": "Steve_4542636",
+            "content": "Selected Answer: C\nMulti az is not the same as multi regional",
+            "upvote_count": "48",
+            "timestamp": "1677690960.0"
+          },
+          {
+            "upvote_count": "16",
+            "timestamp": "1674364140.0",
+            "comment_id": "783922",
+            "poster": "alexleely",
+            "content": "Selected Answer: B\nB: Amazon RDS Multi-AZ feature automatically creates a synchronous replica in another availability zone and failover to the replica in the event of an outage. This will provide high availability and data durability across multiple AWS regions which fit the requirements. \n\nThough C may sound good, it in fact requires manual management and monitoring of the replication process due to the fact that Amazon RDS read replicas are asynchronous, meaning there is a delay between the primary and read replica. Therefore, there will be a need to ensure that the read replica is constantly up-to-date and someone still has to fix any read replica errors during the replication process which may cause data inconsistency. Lastly, you still have to configure additional steps to make it fail over to the read replica.",
+            "comments": [
+              {
+                "comments": [
+                  {
+                    "upvote_count": "3",
+                    "timestamp": "1705517580.0",
+                    "poster": "awsgeek75",
+                    "content": "They also ask for multiple regions which is not covered by Multi AZ",
+                    "comment_id": "1125230"
+                  }
+                ],
+                "content": "I go with option B because:\nMulti-AZ is for high availiblity\nRead replicas are for low-latency\nin question they talk about available online",
+                "poster": "Rehan33",
+                "comment_id": "815069",
+                "timestamp": "1676887140.0",
+                "upvote_count": "4"
+              },
+              {
+                "comments": [
+                  {
+                    "content": "You are right, Multi-AZ is only within one Region. C would be the right answer.",
+                    "poster": "alexleely",
+                    "comment_id": "787214",
+                    "comments": [
+                      {
+                        "comment_id": "921803",
+                        "poster": "smartegnine",
+                        "content": "https://aws.amazon.com/rds/features/multi-az/\n\n\nsmartegnine 0 minutes ago Awaiting moderator approval\nSelected Answer: B\nIn an Amazon RDS Multi-AZ deployment, Amazon RDS automatically creates a primary database (DB) instance and synchronously replicates the data to an instance in a different AZ.",
+                        "timestamp": "1686611640.0",
+                        "upvote_count": "1"
+                      }
+                    ],
+                    "upvote_count": "15",
+                    "timestamp": "1674614400.0"
+                  }
+                ],
+                "content": "But the question is clearly asking for Multiple Regions. Multi-AZ is not across Regions.",
+                "poster": "Mahadeva",
+                "comment_id": "786561",
+                "timestamp": "1674566940.0",
+                "upvote_count": "22"
+              }
+            ]
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1732726740.0",
+            "content": "Selected Answer: C\nC. Migrate the PostgreSQL database to an Amazon RDS for PostgreSQL DB instance. Create a read replica in another Region.\n\nThis option provides cross-region availability with minimal operational overhead, as RDS manages the replication process for you.",
+            "poster": "hasiet",
+            "comment_id": "1318811"
+          },
+          {
+            "comment_id": "1255404",
+            "poster": "akshay243007",
+            "content": "Selected Answer: C\nMulti AZ is not supported in to diffrent region\nread Raplica is supported in to diffrent region \n\nSo I am go with the option C",
+            "upvote_count": "2",
+            "timestamp": "1721967840.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1711492920.0",
+            "comment_id": "1183675",
+            "poster": "Uzbekistan",
+            "content": "Selected Answer: B\nOption C involves setting up read replicas in another region, which provides cross-region availability but may introduce additional complexity in managing replication and monitoring.\n\nB. Migrate the PostgreSQL database to an Amazon RDS for PostgreSQL DB instance with Multi-AZ:\n\nHigh Availability: Amazon RDS Multi-AZ deployments provide high availability and failover support for DB instances. With Multi-AZ, Amazon RDS automatically provisions and maintains a synchronous standby replica in a different Availability Zone (AZ). In the event of a failure, Amazon RDS automatically fails over to the standby replica, ensuring data availability and minimal downtime. + Cross-Region Replication."
+          },
+          {
+            "content": "Selected Answer: C\nA - Just no\nB - Multi-AZ is multiple AZs in same region, does not meet \"Multiple AWS Regions\" requirement\nC - Meets requirements\nD - Does not meet the \"online ... at all times\" requirement",
+            "poster": "pentium75",
+            "comment_id": "1107505",
+            "upvote_count": "11",
+            "timestamp": "1703745240.0"
+          },
+          {
+            "comment_id": "1089229",
+            "content": "Multi az is not the same as multi regional",
+            "poster": "Ruffyit",
+            "upvote_count": "2",
+            "timestamp": "1701860640.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1695988260.0",
+            "comment_id": "1020734",
+            "poster": "vijaykamal",
+            "content": "Selected Answer: B\nOption C, while providing a read replica in another Region, adds complexity to the architecture and may introduce some additional operational overhead compared to Multi-AZ. Cross-Region replication involves setting up and managing replication between two separate RDS instances.",
+            "comments": [
+              {
+                "timestamp": "1703745060.0",
+                "upvote_count": "2",
+                "poster": "pentium75",
+                "content": "But data must be online \"across multiple AWS regions\"!",
+                "comment_id": "1107499"
+              }
+            ]
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1695625020.0",
+            "comment_id": "1016546",
+            "content": "Selected Answer: C\nMigrate the PostgreSQL database to an Amazon RDS for PostgreSQL DB instance. Create a read replica in another Region",
+            "poster": "TariqKipkemei"
+          },
+          {
+            "upvote_count": "4",
+            "timestamp": "1694437500.0",
+            "poster": "Guru4Cloud",
+            "content": "Selected Answer: C\nMulti-AZ is not the same as Multi-Regional",
+            "comment_id": "1004828"
+          },
+          {
+            "comments": [
+              {
+                "timestamp": "1703745120.0",
+                "upvote_count": "3",
+                "comment_id": "1107500",
+                "poster": "pentium75",
+                "content": "\"Data must be online (!) across multiple AWS regions at all times (!)\". Snapshots are not online."
+              }
+            ],
+            "content": "can someone explain why not D",
+            "poster": "Valder21",
+            "comment_id": "999166",
+            "upvote_count": "3",
+            "timestamp": "1693895160.0"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1693207920.0",
+            "comment_id": "991883",
+            "content": "Selected Answer: C\nkey words \"AWS Regions at all times\" so C is correct",
+            "poster": "beginnercloud"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1689371400.0",
+            "comment_id": "951857",
+            "poster": "fuzzycr",
+            "content": "Selected Answer: C\nkey words \"AWS Regions at all times\""
+          },
+          {
+            "upvote_count": "6",
+            "timestamp": "1687956780.0",
+            "poster": "cookieMr",
+            "content": "Selected Answer: C\nBy migrating the PostgreSQL database to an RDS for PostgreSQL DB instance and creating a read replica in another AWS Region, you can achieve data availability and online access across multiple Regions. This solution requires less operational overhead compared to managing a PostgreSQL cluster on EC2 instances (Option A) or setting up manual replication using snapshots (Option D). Additionally, Amazon RDS handles the underlying infrastructure and replication setup, reducing the operational complexity for the company.\n\nOption B, is a valid solution for achieving high availability within a single AWS Region. However, it does not meet the requirement of having the data available and online across multiple AWS Regions at all times, which is specified in the question. The Multi-AZ feature in RDS provides automatic failover within the same Region, but it does not replicate the data to multiple Regions.",
+            "comment_id": "936673"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1686920940.0",
+            "comments": [
+              {
+                "content": "its data is available and online across multiple AWS Regions at all times",
+                "poster": "Guru4Cloud",
+                "comment_id": "1012309",
+                "timestamp": "1695213120.0",
+                "upvote_count": "1"
+              },
+              {
+                "poster": "pentium75",
+                "content": "\"Another single region\" plus the original region ARE of course \"multiple regions\", what else? While B \"Multi-AZ\" is two AZs in the same region.",
+                "comment_id": "1107501",
+                "timestamp": "1703745180.0",
+                "upvote_count": "2"
+              }
+            ],
+            "comment_id": "925190",
+            "poster": "mal1903",
+            "content": "Selected Answer: B\nC and D just specifiy another single region. This does not translate to multiple regions.\n\nB (Multi-AZ) means the solution will be highly available. \n\nThe data will be available in multiple regions for both B and C but B is a better solution!"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1686858780.0",
+            "comment_id": "924552",
+            "poster": "MrAWSAssociate",
+            "content": "Selected Answer: C\nAnswer B is not right, because \"RDS Multi-AZ\" always span at least two Availability Zones within a single region and the question requirment RDS DB should be available in multiple regions. Therefore, C is the most suitable answer for this question.",
+            "comments": [
+              {
+                "poster": "MrAWSAssociate",
+                "content": "I would like to change my answer to \"B\". The question has some distractor words: \"its data is available and online across multiple AWS Regions at all times\". We agree that AWS is a could service available online around the world in 99 regions. So the option \"B\" is the most appropriate answer, since multi-AZ focuses on the avialability factor and it has the LEAST amount of operational overhead.",
+                "comment_id": "924933",
+                "timestamp": "1686898800.0",
+                "upvote_count": "1"
+              }
+            ]
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1686742260.0",
+            "comments": [
+              {
+                "comment_id": "1012311",
+                "poster": "Guru4Cloud",
+                "content": "Multi-AZ is not the same as Multi-Regional",
+                "timestamp": "1695213180.0",
+                "upvote_count": "1"
+              }
+            ],
+            "comment_id": "923072",
+            "content": "Selected Answer: B\nB & C both makes data available. However, B is less overhead. \nWhat I think, the question is asking for data availability across multiple regions not for a DR solution. So, RDS being accessible over public IP will do the trick for data being available across regions.",
+            "poster": "abhishek2021"
+          },
+          {
+            "poster": "Bmarodi",
+            "content": "Selected Answer: C\nOption meets the requirements, ref. link: https://aws.amazon.com/blogs/database/best-practices-for-amazon-rds-for-postgresql-cross-region-read-replicas/",
+            "comment_id": "922191",
+            "upvote_count": "2",
+            "timestamp": "1686657660.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1686611580.0",
+            "content": "Selected Answer: B\nIn an Amazon RDS Multi-AZ deployment, Amazon RDS automatically creates a primary database (DB) instance and synchronously replicates the data to an instance in a different AZ.\n\nhttps://aws.amazon.com/rds/features/multi-az/",
+            "poster": "smartegnine",
+            "comment_id": "921801"
+          },
+          {
+            "comment_id": "905960",
+            "content": "Selected Answer: C\nB is wrong because Multi AZ feature don't allow to have replicas in another region!!!! (the requirement is that \"data should be available and online across multiple AWS Regions at all times\") ... only feasible option is C",
+            "poster": "ruqui",
+            "upvote_count": "2",
+            "timestamp": "1684937700.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1684570020.0",
+            "comment_id": "902429",
+            "content": "Multi-AZ provides redundancy within a single Region, it does not replicate data across multiple Regions. If the requirement specifically states the need for data availability across multiple Regions, creating a read replica in another Region (option C) would be the more appropriate choice.",
+            "poster": "kaustubhBarhate"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1683786360.0",
+            "poster": "fakrap",
+            "content": "Selected Answer: C\nMulti region",
+            "comment_id": "894642"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1683528960.0",
+            "content": "Selected Answer: B\noption C could make the data available across multiple AWS Regions, but it may not provide the same level of availability and minimal operational overhead as option B.",
+            "poster": "mandragon",
+            "comment_id": "891865"
+          },
+          {
+            "upvote_count": "5",
+            "timestamp": "1680070980.0",
+            "comment_id": "854073",
+            "poster": "channn",
+            "content": "Selected Answer: C\nReplica can do across multiple AWS Regions"
+          },
+          {
+            "poster": "gold4otas",
+            "content": "Selected Answer: B\nB: Use Multi-AZ deployments for High Availability/Failover and Read Replicas for read scalability.",
+            "comment_id": "852366",
+            "upvote_count": "2",
+            "timestamp": "1679940540.0"
+          },
+          {
+            "comment_id": "814753",
+            "poster": "KZM",
+            "content": "Option \"C\" would be a better solution.\nOption \"B\" not specifically mention about cross multiple Regions.",
+            "upvote_count": "3",
+            "timestamp": "1676860440.0"
+          },
+          {
+            "content": "Selected Answer: C\n\"online across multiple AWS Regions\"\nin B we did not have any words about Regions, Multi-AZ only for one region!",
+            "poster": "nickolaj",
+            "comment_id": "802900",
+            "upvote_count": "5",
+            "timestamp": "1675925580.0"
+          },
+          {
+            "upvote_count": "5",
+            "timestamp": "1675516500.0",
+            "comment_id": "797974",
+            "content": "Selected Answer: C\nC is the correct answer, read replicas can be created cross region and can be promoted to be main database",
+            "poster": "aakashkumar1999"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1675480560.0",
+            "comment_id": "797561",
+            "poster": "remand",
+            "content": "Selected Answer: B\nrequires manual intervention to promote the read replica"
+          },
+          {
+            "upvote_count": "7",
+            "timestamp": "1674938160.0",
+            "content": "Selected Answer: C\nQuestion asks for \"available and online across multiple AWS Regions at all times\". Multi-AZ is only within one region. Database can be replicated cross-region.",
+            "poster": "dark_firzen",
+            "comment_id": "791073"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1674897720.0",
+            "comment_id": "790456",
+            "content": "Selected Answer: C\nMulti AZ can be cross region but the nodes in the other regions would be read replicas",
+            "poster": "dexpos"
+          },
+          {
+            "content": "Selected Answer: C\nQuestion says \" online across multiple AWS Regions at all times\". Currently only Read Replica supports cross-regions , Multi-AZ does not support cross-region (it works only in same region)\nhttps://aws.amazon.com/about-aws/whats-new/2018/01/amazon-rds-read-replicas-now-support-multi-az-deployments/",
+            "poster": "Mahakali",
+            "comment_id": "789361",
+            "upvote_count": "4",
+            "timestamp": "1674800760.0"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1674721620.0",
+            "content": "Selected Answer: C\nBecause data must be available all the time. With multi-AZ, you can not read stand-by database.",
+            "poster": "aws4myself",
+            "comment_id": "788527"
+          },
+          {
+            "comment_id": "787121",
+            "content": "Selected Answer: B\nOption C would meet the requirement of data being available across multiple regions, but it would require additional operational overhead in terms of managing and maintaining the read replica in the other region. This would also require additional infrastructure to handle replication and failover. Option B (RDS Multi-AZ) provides automatic failover across regions with minimal operational overhead, making it the best option in terms of minimizing operational overhead.",
+            "poster": "bullrem",
+            "comments": [
+              {
+                "comments": [
+                  {
+                    "upvote_count": "1",
+                    "timestamp": "1676459040.0",
+                    "comment_id": "809399",
+                    "poster": "Parsons",
+                    "content": "Availability is not High Availability"
+                  }
+                ],
+                "content": "Option B (using Multi-AZ feature on RDS) provides automatic failover and high availability across multiple regions with less operational overhead, that is why it is the best solution.",
+                "poster": "bullrem",
+                "comment_id": "787122",
+                "timestamp": "1674607320.0",
+                "upvote_count": "1"
+              }
+            ],
+            "upvote_count": "1",
+            "timestamp": "1674607200.0"
+          },
+          {
+            "comment_id": "786222",
+            "poster": "JayBee65",
+            "content": "Selected Answer: B\nEAST amount of operational overhead = PostgreSQL DB instance with the Multi-AZ feature turned on. No read replicas to manage.",
+            "upvote_count": "1",
+            "timestamp": "1674542820.0"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1674392460.0",
+            "content": "Selected Answer: C\nC for sure",
+            "poster": "John_Zhuang",
+            "comment_id": "784319"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1674184620.0",
+            "poster": "LuckyAro",
+            "content": "Selected Answer: B\nAmazon RDS for PostgreSQL DB instance with the Multi-AZ feature turned on",
+            "comment_id": "781823"
+          },
+          {
+            "upvote_count": "5",
+            "timestamp": "1673785200.0",
+            "comment_id": "776522",
+            "content": "Selected Answer: C\nhttps://www.examtopics.com/discussions/amazon/view/61056-exam-aws-certified-solutions-architect-associate-saa-c02/",
+            "poster": "mhmt4438"
+          },
+          {
+            "content": "Selected Answer: C\nshould be C: multiple AWS regions",
+            "poster": "Aninina",
+            "comment_id": "775862",
+            "upvote_count": "3",
+            "timestamp": "1673724240.0"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1673603820.0",
+            "comment_id": "774311",
+            "content": "Selected Answer: C\nhttps://aws.amazon.com/blogs/aws/cross-region-read-replicas-for-amazon-rds-for-mysql/",
+            "poster": "Morinator"
+          }
+        ],
+        "unix_timestamp": 1673603820,
+        "choices": {
+          "D": "Migrate the PostgreSQL database to an Amazon RDS for PostgreSQL DB instance. Set up DB snapshots to be copied to another Region.",
+          "B": "Migrate the PostgreSQL database to an Amazon RDS for PostgreSQL DB instance with the Multi-AZ feature turned on.",
+          "C": "Migrate the PostgreSQL database to an Amazon RDS for PostgreSQL DB instance. Create a read replica in another Region.",
+          "A": "Migrate the PostgreSQL database to a PostgreSQL cluster on Amazon EC2 instances."
+        },
+        "answer_images": []
+      },
+      {
+        "id": "UNQxnrDxOUkT0rnQDjtP",
+        "question_images": [],
+        "answer_ET": "C",
+        "question_id": 180,
+        "topic": "1",
+        "answers_community": [
+          "C (97%)",
+          "3%"
+        ],
+        "exam_id": 32,
+        "isMC": true,
+        "question_text": "A company hosts its web application on AWS using seven Amazon EC2 instances. The company requires that the IP addresses of all healthy EC2 instances be returned in response to DNS queries.\n\nWhich policy should be used to meet this requirement?",
+        "answer_description": "",
+        "timestamp": "2023-01-13 10:58:00",
+        "url": "https://www.examtopics.com/discussions/amazon/view/95001-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer": "C",
+        "answer_images": [],
+        "choices": {
+          "A": "Simple routing policy",
+          "D": "Geolocation routing policy",
+          "B": "Latency routing policy",
+          "C": "Multivalue routing policy"
+        },
+        "unix_timestamp": 1673603880,
+        "discussion": [
+          {
+            "comment_id": "936675",
+            "content": "The Multivalue routing policy allows Route 53 to respond to DNS queries with multiple healthy IP addresses for the same resource. This is particularly useful in scenarios where multiple instances are serving the same purpose and need to be load balanced or failover capable. With the Multivalue routing policy, Route 53 returns multiple IP addresses in a random order to distribute the traffic across all healthy instances.\n\nOption A (Simple routing policy) would only return a single IP address in response to DNS queries and does not support returning multiple addresses.\n\nOption B (Latency routing policy) is used to route traffic based on the lowest latency to the resource and does not fulfill the requirement of returning all healthy IP addresses.\n\nOption D (Geolocation routing policy) is used to route traffic based on the geographic location of the user and does not fulfill the requirement of returning all healthy IP addresses.\n\nTherefore, the Multivalue routing policy is the most suitable option for returning the IP addresses of all healthy EC2 instances in response to DNS queries.",
+            "poster": "cookieMr",
+            "upvote_count": "16",
+            "timestamp": "1703775300.0"
+          },
+          {
+            "comment_id": "781863",
+            "poster": "LuckyAro",
+            "content": "Selected Answer: C\nUse a multivalue answer routing policy to help distribute DNS responses across multiple resources. For example, use multivalue answer routing when you want to associate your routing records with a Route 53 health check. For example, use multivalue answer routing when you need to return multiple values for a DNS query and route traffic to multiple IP addresses.\n\nhttps://aws.amazon.com/premiumsupport/knowledge-center/multivalue-versus-simple-policies/",
+            "upvote_count": "14",
+            "timestamp": "1689818880.0"
+          },
+          {
+            "upvote_count": "5",
+            "timestamp": "1719845220.0",
+            "comment_id": "1111353",
+            "content": "Selected Answer: C\nhttps://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html#routing-policy-multivalue\n\n\"Multivalue answer routing policy – Use when you want Route 53 to respond to DNS queries with up to eight healthy records selected at random. You can use multivalue answer routing to create records in a private hosted zone.\"\n\nCompany requires that the IP addresses of \"ALL\" healthy EC2 instances be returned so C is the only option.",
+            "poster": "awsgeek75"
+          },
+          {
+            "poster": "Ruffyit",
+            "content": "Use a multivalue answer routing policy to help distribute DNS responses across multiple resources. For example, use multivalue answer routing when you want to associate your routing records with a Route 53 health check. For example, use multivalue answer routing when you need to return multiple values for a DNS query and route traffic to multiple IP addresses.",
+            "comment_id": "1089234",
+            "upvote_count": "2",
+            "timestamp": "1717664940.0"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1711436820.0",
+            "comment_id": "1017390",
+            "poster": "TariqKipkemei",
+            "content": "Selected Answer: C\nUse Multivalue answer routing policy when you want Route 53 to respond to DNS queries with up to eight healthy records selected at random."
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1710169320.0",
+            "comment_id": "1004823",
+            "content": "Selected Answer: C\nC. Multivalue routing policy",
+            "poster": "Guru4Cloud"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1710169260.0",
+            "comment_id": "1004822",
+            "poster": "Guru4Cloud",
+            "content": "Selected Answer: A\nA. Deploy an AWS Storage Gateway file gateway as a virtual machine (VM) on premises at each clinic",
+            "comments": [
+              {
+                "content": "This is for a different question I guess",
+                "poster": "pentium75",
+                "comment_id": "1107508",
+                "timestamp": "1719549360.0",
+                "upvote_count": "2"
+              }
+            ]
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1704282900.0",
+            "poster": "animefan1",
+            "content": "multivalue supports health checks",
+            "comment_id": "941681"
+          },
+          {
+            "upvote_count": "4",
+            "timestamp": "1695124200.0",
+            "content": "IP are returned RANDOMLY for multi-value Routing, is this what we want ?",
+            "poster": "MLCL",
+            "comment_id": "843788"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1694577360.0",
+            "poster": "WherecanIstart",
+            "content": "Selected Answer: C\nMultivalue answer routing policy ...answer is C",
+            "comment_id": "837669"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1689417600.0",
+            "content": "Selected Answer: C\nAnswer is C",
+            "poster": "mhmt4438",
+            "comment_id": "776545"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1689355500.0",
+            "comment_id": "775863",
+            "poster": "Aninina",
+            "content": "Selected Answer: C\nShould be C"
+          },
+          {
+            "content": "Selected Answer: C\nhttps://www.examtopics.com/discussions/amazon/view/46491-exam-aws-certified-solutions-architect-associate-saa-c02/",
+            "poster": "bamishr",
+            "comment_id": "774384",
+            "upvote_count": "2",
+            "timestamp": "1689240600.0"
+          },
+          {
+            "comment_id": "774312",
+            "content": "Selected Answer: C\nhttps://www.examtopics.com/discussions/amazon/view/46491-exam-aws-certified-solutions-architect-associate-saa-c02/",
+            "poster": "Morinator",
+            "upvote_count": "2",
+            "timestamp": "1689235080.0"
+          }
+        ]
+      }
+    ],
+    "exam": {
+      "isMCOnly": true,
+      "id": 32,
+      "name": "AWS Certified Solutions Architect - Associate SAA-C03",
+      "provider": "Amazon",
+      "isBeta": false,
+      "lastUpdated": "06 Aug 2025",
+      "isImplemented": true,
+      "numberOfQuestions": 1019
+    },
+    "currentPage": 36
+  },
+  "__N_SSP": true
+}

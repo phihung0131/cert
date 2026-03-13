@@ -1,0 +1,506 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "36KnwAWJ9H8pE2Ot0kPr",
+        "answer_description": "",
+        "question_text": "You are creating a CI/CD pipeline to perform Terraform deployments of Google Cloud resources. Your CI/CD tooling is running in Google Kubernetes Engine (GKE) and uses an ephemeral Pod for each pipeline run. You must ensure that the pipelines that run in the Pods have the appropriate Identity and Access Management (IAM) permissions to perform the Terraform deployments. You want to follow Google-recommended practices for identity management. What should you do? (Choose two.)",
+        "topic": "1",
+        "choices": {
+          "B": "Create a new JSON service account key for the Google service account, store the key as a Kubernetes secret, inject the key into the Pods, and set the GOOGLE_APPLICATION_CREDENTIALS environment variable.",
+          "D": "Create a new JSON service account key for the Google service account, store the key in the secret management store for the CI/CD tool, and configure Terraform to use this key for authentication.",
+          "A": "Create a new Kubernetes service account, and assign the service account to the Pods. Use Workload Identity to authenticate as the Google service account.",
+          "E": "Assign the appropriate IAM permissions to the Google service account associated with the Compute Engine VM instances that run the Pods.",
+          "C": "Create a new Google service account, and assign the appropriate IAM permissions."
+        },
+        "answer_images": [],
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/122633-exam-professional-cloud-devops-engineer-topic-1-question-93/",
+        "isMC": true,
+        "exam_id": 7,
+        "answer_ET": "AC",
+        "discussion": [
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: AC\nthe best options are A and C, which involve creating a Google service account, assigning the necessary IAM permissions, and using Workload Identity to securely authenticate the Pods running the CI/CD pipeline.",
+            "comment_id": "1359277",
+            "timestamp": "1740060240.0",
+            "poster": "manishk39"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: AC\nI will go for AC",
+            "comment_id": "1357486",
+            "timestamp": "1739750040.0",
+            "poster": "JonathanSJ"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: CD\nC and D. Gke service account needs to impersonate.",
+            "comment_id": "1265887",
+            "timestamp": "1723656780.0",
+            "poster": "6a8c7ad"
+          },
+          {
+            "timestamp": "1701825180.0",
+            "poster": "xhilmi",
+            "upvote_count": "4",
+            "content": "Selected Answer: AC\nOption A: Suggests creating a new Kubernetes service account and assigning it to the Pods. This service account is then associated with a Google service account using Workload Identity. This setup enables seamless authentication of Pods as the specified Google service account without relying on manual management of service account keys.\n\nOption C: Complements the approach by emphasizing the creation of a new Google service account and assigning the necessary IAM permissions. While the Kubernetes service account establishes the identity within the GKE cluster, the Google service account is associated with the underlying Google Cloud resources, ensuring that the appropriate permissions are granted for Terraform deployments.",
+            "comment_id": "1088920"
+          },
+          {
+            "timestamp": "1698865080.0",
+            "poster": "khoukha",
+            "upvote_count": "4",
+            "content": "Selected Answer: AC\nA.for the pod to authenticate as service account with the necessary permissions without handling keys\nC.to perform operations on google cloud ressources",
+            "comment_id": "1060001"
+          },
+          {
+            "comment_id": "1053860",
+            "content": "Selected Answer: AC\nI would go with A,C",
+            "upvote_count": "3",
+            "timestamp": "1698249900.0",
+            "poster": "Jason_Cloud_at"
+          },
+          {
+            "content": "I think is A, C \nWorkload Identity is the recommended way to authenticate to Google Cloud services from GKE. \nreference: https://cloud.google.com/kubernetes-engine/docs/tutorials/authenticating-to-cloud-platform",
+            "comment_id": "1051043",
+            "upvote_count": "4",
+            "timestamp": "1698005100.0",
+            "poster": "ldgomez"
+          },
+          {
+            "timestamp": "1697072040.0",
+            "poster": "activist",
+            "upvote_count": "2",
+            "content": "B, C are best answers per the URL link below. \nhttps://cloud.google.com/kubernetes-engine/docs/tutorials/authenticating-to-cloud-platform",
+            "comment_id": "1041270"
+          },
+          {
+            "poster": "activist",
+            "timestamp": "1697071260.0",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "comment_id": "1046563",
+                "content": "you don't want to configure tf to consume the key, instead you delegate the auth to the kube things like pod",
+                "timestamp": "1697604480.0",
+                "poster": "lelele2023"
+              }
+            ],
+            "comment_id": "1041260",
+            "content": "Why not answers C, D?",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1696560180.0",
+            "poster": "PrayasMohanty",
+            "content": "My Recomendtion is CB",
+            "comment_id": "1026171",
+            "upvote_count": "2"
+          }
+        ],
+        "answer": "AC",
+        "answers_community": [
+          "AC (93%)",
+          "7%"
+        ],
+        "unix_timestamp": 1696560180,
+        "timestamp": "2023-10-06 04:43:00",
+        "question_id": 196
+      },
+      {
+        "id": "rE0Y4uPojvCBACMGvn1X",
+        "question_images": [
+          "https://img.examtopics.com/professional-cloud-devops-engineer/image1.png"
+        ],
+        "url": "https://www.examtopics.com/discussions/google/view/123804-exam-professional-cloud-devops-engineer-topic-1-question-94/",
+        "isMC": true,
+        "topic": "1",
+        "choices": {
+          "B": "Add a virtual queue to the online store that allows typical traffic levels.",
+          "A": "Decrease the acknowledgment deadline on the subscription.",
+          "C": "Increase the number of Pod replicas.",
+          "D": "Increase the Pod CPU and memory limits."
+        },
+        "answer_images": [],
+        "answer_description": "",
+        "question_text": "You are the on-call Site Reliability Engineer for a microservice that is deployed to a Google Kubernetes Engine (GKE) Autopilot cluster. Your company runs an online store that publishes order messages to Pub/Sub, and a microservice receives these messages and updates stock information in the warehousing system. A sales event caused an increase in orders, and the stock information is not being updated quickly enough. This is causing a large number of orders to be accepted for products that are out of stock. You check the metrics for the microservice and compare them to typical levels:\n\n//IMG//\n\n\nYou need to ensure that the warehouse system accurately reflects product inventory at the time orders are placed and minimize the impact on customers. What should you do?",
+        "timestamp": "2023-10-17 03:25:00",
+        "question_id": 197,
+        "unix_timestamp": 1697505900,
+        "answer_ET": "C",
+        "exam_id": 7,
+        "discussion": [
+          {
+            "comments": [
+              {
+                "poster": "ABZ10",
+                "timestamp": "1713395040.0",
+                "comments": [
+                  {
+                    "comment_id": "1056460",
+                    "content": "The increase in the number of undelivered messages indicates that the microservice is not fully processing the messages.\nIt is believed that the number of messages that can be processed can be increased by increasing the number of pods.",
+                    "upvote_count": "4",
+                    "timestamp": "1714339260.0",
+                    "poster": "YushiSato"
+                  }
+                ],
+                "content": "How does increasing the pod replica help? The pod memory and cpu have barely gone up. Shouldn't it be B?",
+                "comment_id": "1046413",
+                "upvote_count": "1"
+              }
+            ],
+            "poster": "activist",
+            "timestamp": "1713317100.0",
+            "upvote_count": "6",
+            "comment_id": "1045433",
+            "content": "Selected Answer: C\nAgree with C as answer."
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1142892",
+            "content": "Given the scenario where a sales event has caused an increase in orders and the stock information is not being updated quickly enough, leading to a large number of orders being accepted for out-of-stock products, the most appropriate action to ensure that the warehouse system accurately reflects product inventory at the time of order placement and minimize the impact on customers would be:\n\nC. Increase the number of Pod replicas.\n\nIncreasing the number of Pod replicas can help scale out the microservice to handle the increased load efficiently. This will allow the microservice to process the order messages and update the stock information in the warehousing system more quickly, reducing the likelihood of accepting orders for out-of-stock products. This approach addresses the issue at its root by ensuring that there are enough resources available to handle the increased workload effectively.",
+            "timestamp": "1722989400.0",
+            "poster": "piyu1515"
+          },
+          {
+            "content": "Selected Answer: C\nIncreasing the number of Pod replicas (Option C) is a suitable solution as it allows the microservice deployed in the Google Kubernetes Engine (GKE) Autopilot cluster to efficiently handle a surge in orders during a sales event.\n\nBy scaling horizontally, additional instances of the microservice are created, enabling parallel processing of order messages and reducing the backlog. This approach leverages the flexibility and automation of GKE Autopilot, ensuring that the infrastructure dynamically adapts to the increased load, providing a more responsive and scalable solution to minimize the impact on customers and maintain accurate stock information in the warehousing system.",
+            "comment_id": "1088923",
+            "upvote_count": "1",
+            "timestamp": "1717629480.0",
+            "poster": "xhilmi"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1087925",
+            "content": "Selected Answer: C\nAnswer C. This action would help accommodate the increased load by parallelizing the work and should be implemented first to mitigate the issue. If after scaling the number of replicas the CPU or memory usage approaches the limits, then considering scaling up the resources (CPU and memory limits) for each Pod might be the next step.",
+            "timestamp": "1717523700.0",
+            "poster": "filipemotta"
+          },
+          {
+            "timestamp": "1716650820.0",
+            "poster": "Andrei_Z",
+            "upvote_count": "1",
+            "comment_id": "1080196",
+            "content": "Selected Answer: C\nThe average acknowledgement latency from Pub/Sub has not significantly increased, which suggests that Pub/Sub is still able to handle the message load effectively. However, the significant increase in the oldest unacknowledged message age and the number of undelivered messages indicates that the pods are not processing the messages quickly enough.\n\nIncreasing the number of Pod replicas would allow your microservice to process more messages concurrently, reducing the backlog and ensuring that stock information is updated more quickly."
+          },
+          {
+            "comments": [
+              {
+                "content": "It would work but degrade the user experience and therefore not suitable.",
+                "comment_id": "1102875",
+                "upvote_count": "1",
+                "timestamp": "1718988240.0",
+                "poster": "Raz0r"
+              }
+            ],
+            "timestamp": "1713894660.0",
+            "poster": "PGontijo",
+            "upvote_count": "1",
+            "comment_id": "1052134",
+            "content": "B for sure."
+          }
+        ],
+        "answer": "C",
+        "answers_community": [
+          "C (100%)"
+        ]
+      },
+      {
+        "id": "66bKxT07cdTgNvA6m2pV",
+        "answer_description": "",
+        "question_text": "Your team deploys applications to three Google Kubernetes Engine (GKE) environments: development, staging, and production. You use GitHub repositories as your source of truth. You need to ensure that the three environments are consistent. You want to follow Google-recommended practices to enforce and install network policies and a logging DaemonSet on all the GKE clusters in those environments. What should you do?",
+        "choices": {
+          "A": "Use Google Cloud Deploy to deploy the network policies and the DaemonSet. Use Cloud Monitoring to trigger an alert if the network policies and DaemonSet drift from your source in the repository.",
+          "B": "Use Google Cloud Deploy to deploy the DaemonSet and use Policy Controller to configure the network policies. Use Cloud Monitoring to detect drifts from the source in the repository and Cloud Functions to correct the drifts.",
+          "D": "Use Cloud Build to render and deploy the network policies and the DaemonSet. Set up a Policy Controller to enforce the configurations for the three environments.",
+          "C": "Use Cloud Build to render and deploy the network policies and the DaemonSet. Set up Config Sync to sync the configurations for the three environments."
+        },
+        "answer_images": [],
+        "topic": "1",
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/122018-exam-professional-cloud-devops-engineer-topic-1-question-95/",
+        "isMC": true,
+        "answers_community": [
+          "C (55%)",
+          "D (45%)"
+        ],
+        "answer_ET": "C",
+        "exam_id": 7,
+        "answer": "C",
+        "discussion": [
+          {
+            "timestamp": "1696150140.0",
+            "poster": "ManishKS",
+            "content": "Option C is not as effective as Option D because it does not enforce the network policies and DaemonSet configurations. This means that unauthorized changes could still be made to the configurations.\n\nConfig Sync is a tool that can be used to synchronize Kubernetes configurations across multiple clusters. However, it does not prevent unauthorized changes from being made to the configurations.\n\nPolicy Controller is a tool that can be used to enforce Kubernetes configurations. It does this by monitoring the Kubernetes API for changes to the configurations and automatically reverting unauthorized changes.\n\nTherefore, Option D is a more secure and reliable option for ensuring that the network policies and DaemonSet are enforced and installed consistently across the three environments.",
+            "comment_id": "1022133",
+            "upvote_count": "9"
+          },
+          {
+            "content": "Selected Answer: C\nBakhti --> C",
+            "comment_id": "1581568",
+            "upvote_count": "1",
+            "timestamp": "1751188680.0",
+            "poster": "Bakhti"
+          },
+          {
+            "timestamp": "1741899540.0",
+            "poster": "cachopo",
+            "comment_id": "1394257",
+            "content": "Selected Answer: C\nWhy use Cloud Build?\n- Cloud Build allows you to automate rendering and deploying Kubernetes manifests.\n- It ensures that changes are version-controlled and applied consistently across all environments.\n\nWhy use Config Sync?\n- Config Sync ensures that your GKE clusters stay in sync with the GitHub repository (source of truth).\n- It automatically detects and corrects drift, enforcing the desired state.\n- It is Google's recommended practice for managing multi-cluster configurations.",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1740060540.0",
+            "poster": "manishk39",
+            "comment_id": "1359280",
+            "content": "Selected Answer: C\nUse Cloud Build to render and deploy the network policies and the DaemonSet. Set up Config Sync to sync the configurations for the three environments. This approach uses Cloud Build for CI/CD processes and leverages Config Sync for GitOps practices, ensuring that your GKE environments are consistent with the configurations defined in your GitHub repositories. Config Sync will continuously reconcile the cluster state with the desired state in the repository, and Policy Controller which is part of Config Sync will enforce the network policies.",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "1357495",
+            "content": "Selected Answer: C\nI will go for C.\n\nCloud Build: Cloud Build is excellent for building and deploying configurations. It can be used to render your network policies and DaemonSet configurations from your GitHub repository.   \nConfig Sync: Config Sync is specifically designed for managing and synchronizing configurations across multiple Kubernetes clusters.1 It allows you to define your desired state in a Git repository (your GitHub repo) and then automatically applies those configurations to your GKE clusters (development, staging, and production).2 This ensures consistency across environments and provides version control for your infrastructure configurations.",
+            "upvote_count": "1",
+            "timestamp": "1739750760.0",
+            "poster": "JonathanSJ"
+          },
+          {
+            "timestamp": "1723395840.0",
+            "poster": "surfer111",
+            "comment_id": "1264242",
+            "content": "Its a toss up here. C hits all the keywords in \"https://cloud.google.com/kubernetes-engine/enterprise/config-sync/docs/overview\" - source of truth, gitops, but does not talk about enforcement. However, policy controller is a subset of configsync and it does handle enforcement.\n\n\"Constraints can be applied directly to your clusters using the Kubernetes API, or distributed to a set of clusters from a centralized source, like a Git repository, by using Config Sync.\" https://cloud.google.com/kubernetes-engine/enterprise/policy-controller/docs/overview#constraints\n\nReally seems like a trick question leading you to D when C is the right answer with the knowledge that you would configure policy controller as a sub step when setting up config sync for your gitops.",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1225333",
+            "content": "Selected Answer: C\nThis method leverages Cloud Build for rendering and deploying configurations, and Config Sync to ensure that the desired state specified in your GitHub repositories is consistently applied across all GKE clusters. This approach provides robust management and automatic synchronization, ensuring that configurations remain consistent across development, staging, and production environments.",
+            "comments": [
+              {
+                "timestamp": "1717666740.0",
+                "poster": "winston9",
+                "upvote_count": "1",
+                "comment_id": "1225334",
+                "content": "C better than D: While Cloud Build and Policy Controller can work together, Config Sync provides a more complete solution for synchronizing configurations across multiple clusters."
+              }
+            ],
+            "timestamp": "1717666620.0",
+            "poster": "winston9"
+          },
+          {
+            "timestamp": "1715449140.0",
+            "poster": "dija123",
+            "upvote_count": "1",
+            "comment_id": "1209899",
+            "content": "Selected Answer: D\nShould be D"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1151658",
+            "content": "Selected Answer: D\nPolicy Controller can enforce the configurations specified in the repositories, ensuring consistency across the environments and enforcing compliance with defined policies.",
+            "timestamp": "1708044780.0",
+            "poster": "Xoxoo"
+          },
+          {
+            "timestamp": "1707049020.0",
+            "poster": "medox89",
+            "upvote_count": "3",
+            "comment_id": "1140070",
+            "content": "Option C is the right one.\"\nCloud Build:\n\nIdeal for building and deploying software artifacts based on your GitHub repositories, your chosen source of truth.\nRenders your network policies and DaemonSet configurations, ensuring consistency before deployment.\nConfig Sync:\n\nDesigned for configuration management across GKE clusters.\nContinuously synchronizes your rendered configurations (network policies and DaemonSet) from GitHub to all three environments (development, staging, production).\nProvides automated drift detection and remediation, ensuring consistency remains enforced."
+          },
+          {
+            "timestamp": "1701825720.0",
+            "poster": "xhilmi",
+            "comment_id": "1088927",
+            "content": "Selected Answer: D\nOption D is the recommended approach for ensuring consistency across the three Google Kubernetes Engine (GKE) environments—development, staging, and production—while adhering to Google-recommended practices.\n\nBy using Cloud Build to render and deploy network policies and a DaemonSet, and implementing Policy Controller, you can enforce configurations uniformly across environments.\n\nPolicy Controller ensures that the deployed configurations align with your desired state, providing a consistent and policy-driven approach. This method leverages the declarative nature of Kubernetes configurations, facilitating configuration management.\n\nOverall, Option D combines infrastructure-as-code principles with policy enforcement to maintain consistency and enhance manageability across GKE clusters in different environments.",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1700497800.0",
+            "poster": "Andrei_Z",
+            "comment_id": "1075599",
+            "content": "Selected Answer: D\nI would go for D as well",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1699090080.0",
+            "poster": "lelele2023",
+            "comment_id": "1061985",
+            "content": "Selected Answer: D\n\"Policy Controller can catch and enforce policy violations on those resources before they are deployed. \"\n\nhttps://cloud.google.com/anthos-config-management/docs/concepts/config-controller-overview",
+            "upvote_count": "1"
+          }
+        ],
+        "unix_timestamp": 1696150140,
+        "question_id": 198,
+        "timestamp": "2023-10-01 10:49:00"
+      },
+      {
+        "id": "J5lnJe58V3MDapT965uF",
+        "timestamp": "2023-10-06 05:16:00",
+        "question_id": 199,
+        "unix_timestamp": 1696562160,
+        "answer": "B",
+        "discussion": [
+          {
+            "timestamp": "1723762500.0",
+            "poster": "Xoxoo",
+            "content": "Selected Answer: B\nThe Terraform tfstate file contains the state of the infrastructure managed by Terraform. Storing this file in Cloud Storage with the Terraform Google Cloud Storage (GCS) backend ensures that it is shared across executions of the pipeline.",
+            "comment_id": "1151659",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1144529",
+            "content": "Selected Answer: B\nhttps://cloud.google.com/docs/terraform/resource-management/managing-infrastructure-as-code#configuring_terraform_to_store_state_in_a_cloud_storage_bucket",
+            "timestamp": "1723118640.0",
+            "poster": "alpha_canary"
+          },
+          {
+            "timestamp": "1719407880.0",
+            "poster": "kish18",
+            "content": "B is correct, storing the state file to the gcs bucket maintains the state correctly",
+            "comment_id": "1106128",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1717630080.0",
+            "poster": "xhilmi",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nOption B is the recommended approach to optimize cloud spending and ensure a single instance of your infrastructure stack exists at a time when using Terraform within a CI/CD pipeline.\n\nBy storing and retrieving the terraform.tfstate file from Cloud Storage with the Terraform Google Cloud Storage (GCS) backend, you centralize the state management. This ensures that Terraform has a single source of truth for the infrastructure state, preventing the creation of redundant instances.\n\nThe GCS backend enables state locking, consistency, and collaboration across the CI/CD pipeline, allowing for proper tracking and management of infrastructure changes. This practice helps avoid unnecessary duplication of resources and promotes efficient cloud spend management.",
+            "comment_id": "1088928"
+          },
+          {
+            "timestamp": "1714963620.0",
+            "poster": "mshafa",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nB is correct.",
+            "comment_id": "1063508"
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "1050206",
+            "content": "Selected Answer: B\nB is correct.",
+            "timestamp": "1713760260.0",
+            "poster": "nhiguchi"
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "1026194",
+            "content": "B appears correct to me.",
+            "timestamp": "1712373360.0",
+            "poster": "PrayasMohanty"
+          }
+        ],
+        "exam_id": 7,
+        "answer_ET": "B",
+        "answers_community": [
+          "B (100%)"
+        ],
+        "isMC": true,
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/122634-exam-professional-cloud-devops-engineer-topic-1-question-96/",
+        "topic": "1",
+        "answer_images": [],
+        "choices": {
+          "C": "Verify that the pipeline is storing and retrieving the terraform.tfstate file from a source control.",
+          "D": "Update the pipeline to remove any existing infrastructure before you apply the latest configuration.",
+          "B": "Confirm that the pipeline is storing and retrieving the terraform.tfstate file from Cloud Storage with the Terraform gcs backend.",
+          "A": "Create a new pipeline to delete old infrastructure stacks when they are no longer needed."
+        },
+        "question_text": "You are using Terraform to manage infrastructure as code within a CI/CD pipeline. You notice that multiple copies of the entire infrastructure stack exist in your Google Cloud project, and a new copy is created each time a change to the existing infrastructure is made. You need to optimize your cloud spend by ensuring that only a single instance of your infrastructure stack exists at a time. You want to follow Google-recommended practices. What should you do?",
+        "answer_description": ""
+      },
+      {
+        "id": "5BP1hWuUkHJfMdMejSr8",
+        "answers_community": [
+          "D (100%)"
+        ],
+        "answer_ET": "D",
+        "exam_id": 7,
+        "discussion": [
+          {
+            "timestamp": "1728186960.0",
+            "poster": "PrayasMohanty",
+            "content": "I vote for D",
+            "comment_id": "1026220",
+            "upvote_count": "6"
+          },
+          {
+            "comment_id": "1088930",
+            "content": "Selected Answer: D\nTo minimize the number of log sinks and ensure that the log sink configurations are applied to future projects, the optimal choice is Option D.\n\nBy creating an aggregated log sink at the folder level for both the Dev and Prod folders, you can enforce consistent export configurations for all existing and forthcoming projects within each folder.\n\nThis approach facilitates centralized management, eliminating the need for creating individual sinks for each project. It reduces complexity and ensures that any new projects added to the Dev or Prod folders will automatically adopt the log sink configuration, streamlining the process and fostering uniformity throughout the organization.",
+            "upvote_count": "2",
+            "timestamp": "1733448660.0",
+            "poster": "xhilmi"
+          },
+          {
+            "timestamp": "1731586920.0",
+            "poster": "khoukha",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nneed to create two sinks at folder level. if there is new projects inside each folder, the rule will be applied to them too",
+            "comment_id": "1070358"
+          },
+          {
+            "timestamp": "1729706160.0",
+            "poster": "PGontijo",
+            "comment_id": "1052138",
+            "content": "D for sure.",
+            "upvote_count": "3"
+          },
+          {
+            "poster": "ManishKS",
+            "timestamp": "1727774460.0",
+            "comments": [
+              {
+                "upvote_count": "3",
+                "comment_id": "1066578",
+                "content": "but doesn't apply for future projects hence D is a better option",
+                "timestamp": "1731174420.0",
+                "poster": "elskander"
+              },
+              {
+                "content": "I vote for D. If you use project ID, you can't scale. Your explanation also suggests D, because if you configure the sink at folder level, all projects into folder (present and future) inherit the sink.",
+                "comment_id": "1023857",
+                "upvote_count": "2",
+                "timestamp": "1727953140.0",
+                "poster": "syslog"
+              }
+            ],
+            "comment_id": "1022145",
+            "content": "C. Create two aggregated log sinks at the organization level, and filter by project ID.\n\nBy creating two aggregated log sinks at the organization level and applying filters based on project ID, you can achieve the desired log entry routing for both development and production projects. This approach allows for scalability and ensures that future projects in the respective folders will inherit the log sink configurations.",
+            "upvote_count": "2"
+          }
+        ],
+        "answer": "D",
+        "question_id": 200,
+        "timestamp": "2023-10-01 11:21:00",
+        "unix_timestamp": 1696152060,
+        "question_text": "You are creating Cloud Logging sinks to export log entries from Cloud Logging to BigQuery for future analysis. Your organization has a Google Cloud folder named Dev that contains development projects and a folder named Prod that contains production projects. Log entries for development projects must be exported to dev_dataset, and log entries for production projects must be exported to prod_dataset. You need to minimize the number of log sinks created, and you want to ensure that the log sinks apply to future projects. What should you do?",
+        "answer_description": "",
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/122020-exam-professional-cloud-devops-engineer-topic-1-question-97/",
+        "isMC": true,
+        "choices": {
+          "D": "Create an aggregated log sink in the Dev and Prod folders.",
+          "C": "Create two aggregated log sinks at the organization level, and filter by project ID.",
+          "A": "Create a single aggregated log sink at the organization level.",
+          "B": "Create a log sink in each project."
+        },
+        "answer_images": [],
+        "topic": "1"
+      }
+    ],
+    "exam": {
+      "isMCOnly": true,
+      "isImplemented": true,
+      "numberOfQuestions": 202,
+      "name": "Professional Cloud DevOps Engineer",
+      "id": 7,
+      "lastUpdated": "05 Aug 2025",
+      "provider": "Google",
+      "isBeta": false
+    },
+    "currentPage": 40
+  },
+  "__N_SSP": true
+}

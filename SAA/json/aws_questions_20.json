@@ -1,0 +1,1164 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "ZrQqpn2pxEoymHE63ryA",
+        "answer_images": [],
+        "answer": "D",
+        "choices": {
+          "A": "Use Spot Instances exclusively to handle the maximum capacity required.",
+          "C": "Use Reserved Instances for the baseline capacity and use Spot Instances to handle additional capacity.",
+          "D": "Use Reserved Instances for the baseline capacity and use On-Demand Instances to handle additional capacity.",
+          "B": "Use Reserved Instances exclusively to handle the maximum capacity required."
+        },
+        "answers_community": [
+          "D (56%)",
+          "C (44%)",
+          "0%"
+        ],
+        "exam_id": 32,
+        "timestamp": "2022-11-15 14:38:00",
+        "unix_timestamp": 1668519480,
+        "discussion": [
+          {
+            "upvote_count": "49",
+            "timestamp": "1672822740.0",
+            "comment_id": "765413",
+            "content": "Selected Answer: C\n\"without any downtime\" - Reserved Instances for the baseline capacity\n\"MOST cost-effectively\" - Spot Instances to handle additional capacity",
+            "comments": [
+              {
+                "timestamp": "1673909520.0",
+                "upvote_count": "3",
+                "content": "Dude, read the question, cost consideration was not mentioned in the question.",
+                "comment_id": "778353",
+                "comments": [
+                  {
+                    "upvote_count": "46",
+                    "timestamp": "1674233820.0",
+                    "content": "Dude, read the question, \"Which solution meets these requirements MOST cost-effectively?\"",
+                    "comment_id": "782531",
+                    "poster": "ShinobiGrappler",
+                    "comments": [
+                      {
+                        "comment_id": "861332",
+                        "content": "I am leaning towards C because the idea of having a queue is to decouple the processing. If an instance goes down(spot) while processing will it not show up back after the visibility timeout? So using spot meets the cost-effective objective.",
+                        "poster": "kraken21",
+                        "comments": [
+                          {
+                            "comment_id": "997821",
+                            "content": "Intermediate data stored in SQS queue so once free then it take data and process.",
+                            "poster": "Sutariya",
+                            "upvote_count": "1",
+                            "timestamp": "1693761000.0"
+                          }
+                        ],
+                        "timestamp": "1680629820.0",
+                        "upvote_count": "5"
+                      },
+                      {
+                        "timestamp": "1682742720.0",
+                        "upvote_count": "18",
+                        "content": "cost-effectively means, Cheapest solution (cost) that achieve all the requirements (effectively). Its not cost-effectively if is just cheapest solution that fail to address all the requirements, in this case. (This application should continually process messages without any downtime) no matter the volume, since it is unpredictable. B for example, address the requirement but not the cheapest solution that achieve it. D is the cheaper choice that address the requirement (without any downtime). and C is cheaper than D but do not garantee that you wont have downtime since it is SPOT instances.",
+                        "comment_id": "884033",
+                        "poster": "MrSaint"
+                      }
+                    ]
+                  }
+                ],
+                "poster": "LuckyAro"
+              },
+              {
+                "poster": "kraken21",
+                "comments": [
+                  {
+                    "content": "For this reason I think correct answer is A",
+                    "comment_id": "958447",
+                    "poster": "MutiverseAgent",
+                    "comments": [
+                      {
+                        "content": "No way you're considering Spot instances! What if an instance goes down? Then your job is ruined which is unacceptable for the requirement",
+                        "comment_id": "1594953",
+                        "poster": "allanm",
+                        "timestamp": "1754347620.0",
+                        "upvote_count": "1"
+                      },
+                      {
+                        "timestamp": "1699889460.0",
+                        "upvote_count": "5",
+                        "poster": "Macadam",
+                        "comment_id": "1069454",
+                        "content": "Spot instances cannot be an option as it is unreliable and the question requires the messages to be continuously processed"
+                      }
+                    ],
+                    "upvote_count": "1",
+                    "timestamp": "1689941340.0"
+                  }
+                ],
+                "comment_id": "854977",
+                "content": "How can you have baseline capacity when your message volume is unpredictable and often has intermittent traffic?",
+                "timestamp": "1680125400.0",
+                "upvote_count": "4"
+              }
+            ],
+            "poster": "HayLLlHuK"
+          },
+          {
+            "comment_id": "720240",
+            "content": "Selected Answer: D\nD is the correct answer",
+            "comments": [
+              {
+                "timestamp": "1676053320.0",
+                "upvote_count": "7",
+                "comments": [
+                  {
+                    "upvote_count": "1",
+                    "timestamp": "1689656040.0",
+                    "comments": [
+                      {
+                        "comment_id": "954957",
+                        "content": "so i think C is incorrect*. the Correct ans is D.",
+                        "poster": "diabloexodia",
+                        "timestamp": "1689656040.0",
+                        "upvote_count": "2"
+                      }
+                    ],
+                    "poster": "diabloexodia",
+                    "comment_id": "954956",
+                    "content": "AWS has stopped issuing spot instances so i think C"
+                  },
+                  {
+                    "upvote_count": "13",
+                    "timestamp": "1680074160.0",
+                    "poster": "sezer",
+                    "comments": [
+                      {
+                        "comment_id": "907310",
+                        "content": "Why downtime when there are baseline reserved instances?",
+                        "poster": "Kumaran1508",
+                        "comments": [
+                          {
+                            "comment_id": "1248629",
+                            "content": "When traffic spikes and there happens to an increase in the spot price, if the price exceeds the threshold set then there would be downtime as no additional compute can be acquired. Hence even if spot instances are more cost effective, I would interpret the cost effective requirement to be the ability to reliably acquire new instances and dispose of when not needed, hence on demand instances",
+                            "poster": "creamymangosauce",
+                            "upvote_count": "2",
+                            "timestamp": "1721097300.0"
+                          }
+                        ],
+                        "timestamp": "1685100960.0",
+                        "upvote_count": "3"
+                      }
+                    ],
+                    "content": "if you cannot find enough spot instance you will have downtime\nyou cannot always find spot instance",
+                    "comment_id": "854111"
+                  }
+                ],
+                "poster": "Drayen25",
+                "content": "C is correct, read for cost effectiveness",
+                "comment_id": "804640"
+              }
+            ],
+            "poster": "taer",
+            "upvote_count": "28",
+            "timestamp": "1668663660.0"
+          },
+          {
+            "content": "Selected Answer: C\nReserved capacity esnures no downtime and additional capacity can be handled with spot instances cost effectively",
+            "comment_id": "1584083",
+            "poster": "lalaraj",
+            "upvote_count": "1",
+            "timestamp": "1751898540.0"
+          },
+          {
+            "poster": "network_enthusiast",
+            "comment_id": "1560898",
+            "content": "Selected Answer: C\nC is the correct answer",
+            "upvote_count": "1",
+            "timestamp": "1744724040.0"
+          },
+          {
+            "content": "Selected Answer: C\n\"MOST cost-effectively\" - Spot Instances to handle additional capacity\nThe application will process the messages with the reserved instances - slowly - with no downtime.",
+            "comment_id": "1559349",
+            "poster": "Yak_Yeti",
+            "upvote_count": "1",
+            "timestamp": "1744224780.0"
+          },
+          {
+            "comment_id": "1558696",
+            "content": "Selected Answer: C\nCost-effective - C.",
+            "poster": "chest_jd",
+            "upvote_count": "1",
+            "timestamp": "1744053960.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1743424500.0",
+            "poster": "Faraz999",
+            "comment_id": "1415116",
+            "content": "Selected Answer: C\nI am leaning towards C because the idea of having a queue is to decouple the processing."
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1743335520.0",
+            "poster": "triptimandal01",
+            "comment_id": "1412204",
+            "content": "Selected Answer: C\nSpot Instances can be used to handle additional capacity to accommodate intermittent traffic. Spot Instances are ideal for variable and unpredictable workloads because they allow you to take advantage of unused EC2 capacity at a significantly lower cost than On-Demand Instances."
+          },
+          {
+            "poster": "tch",
+            "content": "Selected Answer: D\nbaseline capacity\" refers to the normal or expected capacity performance of a system or process, so use reserved instance - this to fulfil without any downtime and cost-effective \n\nif \"additional capacity\" refers to resources or capabilities beyond the standard or baseline capacity needed to handle normal operations, allowing for flexibility and the ability to handle surges in demand or unexpected events - then we should use on-demand instances",
+            "comment_id": "1366475",
+            "upvote_count": "2",
+            "timestamp": "1741404780.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1738907580.0",
+            "poster": "iamroyalty_k",
+            "comment_id": "1352854",
+            "content": "Selected Answer: C\nC is correct because it balances cost and reliability using a combination of:\n\n- Reserved Instances for steady-state traffic (ensuring continuous processing).\n- Spot Instances for handling spikes in traffic (reducing costs significantly).\n\nA - ❌ Not Reliable – Spot Instances can be interrupted at any time. Using them exclusively could cause processing delays or failures.\nB - ❌ Not Cost-Effective – RIs are best for predictable workloads, but over-provisioning for peak loads leads to unnecessary costs when traffic is low.\nD - ❌ More Expensive Than Spot Instances – On-Demand Instances are more costly than Spot Instances for handling additional capacity."
+          },
+          {
+            "poster": "Dharmarajan",
+            "comment_id": "1352586",
+            "content": "Selected Answer: D\nI believe the best fit for the scenario is D. D has a portion that is about 90% more expensive than C. However, Spot instances can be interrupted which means that some of the processes can be interrupted, which is not acceptable. So considering that I am choosing D.",
+            "upvote_count": "2",
+            "timestamp": "1738867680.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1738732620.0",
+            "poster": "Mrigraj12",
+            "comment_id": "1351714",
+            "content": "Selected Answer: C\nEasily the most cost effective"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1738344180.0",
+            "poster": "mayorpasca32",
+            "comment_id": "1349606",
+            "content": "Selected Answer: C\nSpot Instances – Can be scaled up dynamically when message volume increases, at a much lower cost than On-Demand instances."
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1737610200.0",
+            "poster": "skybrink",
+            "content": "Selected Answer: C\nWhy Option C is Correct:\nReserved Instances: Provide a cost-effective solution for the baseline capacity (predictable, steady traffic) with a significant discount compared to On-Demand Instances.\nSpot Instances: Are highly cost-effective (up to 90% cheaper than On-Demand Instances) and can be used for handling additional, variable traffic since the application processes messages in parallel and can tolerate instance interruptions.\nCombining these instance types ensures a balance of cost savings and availability.",
+            "comment_id": "1345114"
+          },
+          {
+            "content": "Selected Answer: C\nI think it is C\nThe instance will remove the message from the queue when it is already processed, there is one downside here when the spot instance is terminated before message removal, it will lead to double processing. The question is not talking about time, so having baseline + spot is the most cost effective here.",
+            "comment_id": "1336459",
+            "poster": "henrikamirbekyan",
+            "upvote_count": "1",
+            "timestamp": "1736011260.0"
+          },
+          {
+            "poster": "HiraPBI",
+            "content": "Selected Answer: C\nC - Because of cost effectiveness.",
+            "comment_id": "1331056",
+            "upvote_count": "1",
+            "timestamp": "1735029420.0"
+          },
+          {
+            "poster": "wellzz5422",
+            "comment_id": "1321999",
+            "content": "Selected Answer: D\nD. Use Reserved Instances for the baseline capacity and use On-Demand Instances to handle additional capacity. Most Voted",
+            "upvote_count": "1",
+            "timestamp": "1733326980.0"
+          }
+        ],
+        "isMC": true,
+        "question_images": [],
+        "topic": "1",
+        "question_id": 96,
+        "url": "https://www.examtopics.com/discussions/amazon/view/87510-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer_description": "",
+        "answer_ET": "D",
+        "question_text": "A company runs a production application on a fleet of Amazon EC2 instances. The application reads the data from an Amazon SQS queue and processes the messages in parallel. The message volume is unpredictable and often has intermittent traffic. This application should continually process messages without any downtime.\n\nWhich solution meets these requirements MOST cost-effectively?"
+      },
+      {
+        "id": "IYtJctJvCOJasQOx02Q8",
+        "topic": "1",
+        "question_id": 97,
+        "question_text": "A security team wants to limit access to specific services or actions in all of the team’s AWS accounts. All accounts belong to a large organization in AWS Organizations. The solution must be scalable and there must be a single point where permissions can be maintained.\n\nWhat should a solutions architect do to accomplish this?",
+        "answer_ET": "D",
+        "answer_description": "",
+        "url": "https://www.examtopics.com/discussions/amazon/view/87512-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answers_community": [
+          "D (100%)"
+        ],
+        "choices": {
+          "A": "Create an ACL to provide access to the services or actions.",
+          "C": "Create cross-account roles in each account to deny access to the services or actions.",
+          "D": "Create a service control policy in the root organizational unit to deny access to the services or actions.",
+          "B": "Create a security group to allow accounts and attach it to user groups."
+        },
+        "answer": "D",
+        "answer_images": [],
+        "question_images": [],
+        "isMC": true,
+        "discussion": [
+          {
+            "content": "D. Service control policies (SCPs) are one type of policy that you can use to manage your organization. SCPs offer central control over the maximum available permissions for all accounts in your organization, allowing you to ensure your accounts stay within your organization's access control guidelines. See https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scp.html.",
+            "comment_id": "718869",
+            "poster": "Nigma",
+            "upvote_count": "22",
+            "timestamp": "1668523260.0"
+          },
+          {
+            "content": "By creating an SCP in the root organizational unit, the security team can define and enforce fine-grained permissions that limit access to specific services or actions across all member accounts. The SCP acts as a guardrail, denying access to specified services or actions, ensuring that the permissions are consistent and applied uniformly across the organization. SCPs are scalable and provide a single point of control for managing permissions, allowing the security team to centrally manage access restrictions without needing to modify individual account settings.\n\nOption A and option B are not suitable for controlling access across multiple accounts in AWS Organizations. ACLs and security groups are typically used for managing network traffic and access within a single account or a specific resource.\n\nOption C is not the recommended approach. Cross-account roles are used for granting access, and denying access through cross-account roles can be complex and less manageable compared to using SCPs.",
+            "comment_id": "934159",
+            "poster": "cookieMr",
+            "comments": [
+              {
+                "timestamp": "1697141520.0",
+                "upvote_count": "2",
+                "comment_id": "1042073",
+                "content": "This was a good explanation of why A and B are not correct. I was thinking A but after reading this I agree with you D is correct.",
+                "poster": "awashenko"
+              }
+            ],
+            "upvote_count": "10",
+            "timestamp": "1687764300.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1739034120.0",
+            "comment_id": "1353517",
+            "content": "Selected Answer: D\nSCP are most suitable with AWS Organizations",
+            "poster": "satyaammm"
+          },
+          {
+            "comment_id": "1352587",
+            "content": "Selected Answer: D\nD is the best fit among the options. Better fit would be using AWS Control tower.",
+            "poster": "Dharmarajan",
+            "upvote_count": "1",
+            "timestamp": "1738867740.0"
+          },
+          {
+            "poster": "PaulGa",
+            "comment_id": "1303223",
+            "content": "Selected Answer: D\nAns D - \"A service control policy in the root organizational unit to deny access to the services or actions\" does it at source",
+            "upvote_count": "2",
+            "timestamp": "1729937340.0"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1701342780.0",
+            "poster": "Ruffyit",
+            "content": "D. Service control policies (SCPs) are one type of policy that you can use to manage your organization. SCPs offer central control over the maximum available permissions for all accounts in your organization, allowing you to ensure your accounts stay within your organization's access control guidelines. See https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scp.html.",
+            "comment_id": "1084276"
+          },
+          {
+            "comment_id": "1059407",
+            "content": "is D because of Deeznuts",
+            "comments": [
+              {
+                "poster": "the_bong_lord",
+                "comment_id": "1129953",
+                "content": "gottem",
+                "timestamp": "1706036460.0",
+                "upvote_count": "1"
+              }
+            ],
+            "poster": "mach2022",
+            "upvote_count": "2",
+            "timestamp": "1698820920.0"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1697654400.0",
+            "poster": "xplusfb",
+            "content": "Selected Answer: D\nIts very clear question answer is D",
+            "comment_id": "1047148"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1694413500.0",
+            "content": "Selected Answer: D\nService control policies (SCPs) are a type of organization policy that you can use to manage permissions in your organization. SCPs offer central control over the maximum available permissions for all accounts in your organization. SCPs help you to ensure your accounts stay within your organization’s access control guidelines.",
+            "comment_id": "1004492",
+            "poster": "TariqKipkemei"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1692281100.0",
+            "poster": "Guru4Cloud",
+            "comment_id": "983717",
+            "content": "Selected Answer: D\nD. Service control policies (SCPs) are one type of policy that you can use to manage your organization. SCPs offer central control over the maximum available permissions for all accounts in your organization, allowing you to ensure your accounts stay within your organization's access control guidelines. See https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scp.html."
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1684930860.0",
+            "poster": "Bmarodi",
+            "comment_id": "905877",
+            "content": "Selected Answer: D\nI vote for option D by Creating a service control policy ( SCP) in the root organizational unit to deny access to the services or actions, meets the requirements."
+          },
+          {
+            "poster": "Buruguduystunstugudunstuy",
+            "content": "Selected Answer: D\nTo limit access to specific services or actions in all of the team's AWS accounts and maintain a single point where permissions can be managed, the solutions architect should create a service control policy (SCP) in the root organizational unit to deny access to the services or actions (Option D).\n\nService control policies (SCPs) are policies that you can use to set fine-grained permissions for your AWS accounts within your organization. SCPs are attached to the root of the organizational unit (OU) or to individual accounts, and they specify the permissions that are allowed or denied for the accounts within the scope of the policy. By creating an SCP in the root organizational unit, the security team can set permissions for all of the accounts in the organization from a single location, ensuring that the permissions are consistently applied across all accounts.",
+            "comment_id": "753561",
+            "upvote_count": "6",
+            "timestamp": "1671732900.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1671307680.0",
+            "poster": "career360guru",
+            "content": "Selected Answer: D\nOption D",
+            "comment_id": "748371"
+          },
+          {
+            "poster": "Wpcorgan",
+            "comment_id": "724469",
+            "content": "D iscorrect",
+            "upvote_count": "1",
+            "timestamp": "1669134720.0"
+          },
+          {
+            "poster": "babaxoxo",
+            "content": "an organization and requires single point place to manage permissions",
+            "comment_id": "719595",
+            "upvote_count": "2",
+            "timestamp": "1668600060.0"
+          },
+          {
+            "upvote_count": "4",
+            "timestamp": "1668519600.0",
+            "comment_id": "718757",
+            "content": "Selected Answer: D\nSCP for organization",
+            "poster": "goatbernard"
+          }
+        ],
+        "unix_timestamp": 1668519600,
+        "exam_id": 32,
+        "timestamp": "2022-11-15 14:40:00"
+      },
+      {
+        "id": "GNwnoo7vpVr8goTMBafX",
+        "answers_community": [
+          "C (100%)"
+        ],
+        "answer_images": [],
+        "choices": {
+          "D": "Configure Amazon GuardDuty to monitor the ALB.",
+          "A": "Add an Amazon Inspector agent to the ALB.",
+          "C": "Enable AWS Shield Advanced to prevent attacks.",
+          "B": "Configure Amazon Macie to prevent attacks."
+        },
+        "answer": "C",
+        "isMC": true,
+        "question_images": [],
+        "unix_timestamp": 1668523680,
+        "exam_id": 32,
+        "timestamp": "2022-11-15 15:48:00",
+        "discussion": [
+          {
+            "upvote_count": "12",
+            "timestamp": "1683976680.0",
+            "comment_id": "896620",
+            "content": "What's going on, suddenly the questions are so easy",
+            "comments": [
+              {
+                "timestamp": "1690362060.0",
+                "upvote_count": "8",
+                "poster": "Sutariya",
+                "content": "Its due to confidence level going up after experience.",
+                "comment_id": "963538"
+              }
+            ],
+            "poster": "studynoplay"
+          },
+          {
+            "poster": "awashenko",
+            "content": "Selected Answer: C\nWhen you see DDOS immediately think Shield",
+            "comment_id": "1042075",
+            "upvote_count": "7",
+            "timestamp": "1697141640.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1739034180.0",
+            "poster": "satyaammm",
+            "comment_id": "1353519",
+            "content": "Selected Answer: C\nAWS Shield is most suitable for DDoS attacks."
+          },
+          {
+            "comment_id": "1303225",
+            "content": "Selected Answer: C\nAns C - DDoS under AWS = Shield/ Shield Advanced",
+            "poster": "PaulGa",
+            "upvote_count": "2",
+            "timestamp": "1729937520.0"
+          },
+          {
+            "upvote_count": "6",
+            "timestamp": "1701342840.0",
+            "content": "When you see DDOS immediately think Shield",
+            "comment_id": "1084277",
+            "poster": "Ruffyit"
+          },
+          {
+            "comment_id": "1004496",
+            "content": "Selected Answer: C\nAWS Shield is a managed DDoS protection service that safeguards applications running on AWS.",
+            "poster": "TariqKipkemei",
+            "upvote_count": "2",
+            "timestamp": "1694413680.0"
+          },
+          {
+            "comment_id": "983756",
+            "content": "Selected Answer: C\nEnable AWS Shield Advanced to prevent attacks.",
+            "poster": "Guru4Cloud",
+            "upvote_count": "2",
+            "timestamp": "1692284100.0"
+          },
+          {
+            "upvote_count": "4",
+            "timestamp": "1687764720.0",
+            "poster": "cookieMr",
+            "comment_id": "934170",
+            "content": "Selected Answer: C\nBy enabling Shield Advanced, the web application benefits from automatic protection against common and sophisticated DDoS attacks. It utilizes advanced detection and mitigation techniques, including ML algorithms and traffic analysis, to provide effective DDoS protection.\nIt also includes features like real-time monitoring, attack notifications, and detailed attack reports.\n\nA is not related to DDoS protection. Amazon Inspector is a security assessment service that helps identify vulnerabilities and security issues in applications and EC2.\n\nB is also not the appropriate solution. Macie is a service that uses machine learning to discover, classify, and protect sensitive data stored in AWS. It focuses on data security and protection, not specifically on DDoS prevention.\n\nD is not the most effective solution. GuardDuty is a threat detection service that analyzes events and network traffic to identify potential security threats and anomalies. While it can provide insights into potential DDoS attacks, it does not actively prevent or mitigate them."
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1672248840.0",
+            "comment_id": "760158",
+            "content": "Explained in details here https://medium.com/@tshemku/aws-waf-vs-firewall-manager-vs-shield-vs-shield-advanced-4c86911e94c6",
+            "poster": "techhb"
+          },
+          {
+            "comment_id": "753562",
+            "content": "Selected Answer: C\nTo reduce the risk of DDoS attacks against the application, the solutions architect should enable AWS Shield Advanced (Option C).\n\nAWS Shield is a managed Distributed Denial of Service (DDoS) protection service that helps protect web applications running on AWS from DDoS attacks. AWS Shield Advanced is an additional layer of protection that provides enhanced DDoS protection capabilities, including proactive monitoring and automatic inline mitigations, to help protect against even the largest and most sophisticated DDoS attacks. By enabling AWS Shield Advanced, the solutions architect can help protect the application from DDoS attacks and reduce the risk of disruption to the application.",
+            "poster": "Buruguduystunstugudunstuy",
+            "upvote_count": "5",
+            "timestamp": "1671733080.0"
+          },
+          {
+            "poster": "career360guru",
+            "content": "Selected Answer: C\nC is right answer",
+            "comment_id": "748374",
+            "upvote_count": "2",
+            "timestamp": "1671307740.0"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1669134720.0",
+            "poster": "Wpcorgan",
+            "content": "C is correct",
+            "comment_id": "724470"
+          },
+          {
+            "content": "Selected Answer: C\nAWS Shield Advanced",
+            "comment_id": "719189",
+            "poster": "goatbernard",
+            "upvote_count": "4",
+            "timestamp": "1668556260.0"
+          },
+          {
+            "comment_id": "718871",
+            "content": "DDOS = AWS Shield",
+            "poster": "Nigma",
+            "upvote_count": "5",
+            "timestamp": "1668523680.0"
+          }
+        ],
+        "topic": "1",
+        "question_id": 98,
+        "question_text": "A company is concerned about the security of its public web application due to recent web attacks. The application uses an Application Load Balancer (ALB). A solutions architect must reduce the risk of DDoS attacks against the application.\n\nWhat should the solutions architect do to meet this requirement?",
+        "answer_ET": "C",
+        "url": "https://www.examtopics.com/discussions/amazon/view/87526-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer_description": ""
+      },
+      {
+        "id": "acIsPeYSrqC7CO5aSluB",
+        "question_text": "A company is implementing a new business application. The application runs on two Amazon EC2 instances and uses an Amazon S3 bucket for document storage. A solutions architect needs to ensure that the EC2 instances can access the S3 bucket.\nWhat should the solutions architect do to meet this requirement?",
+        "answer_ET": "A",
+        "answer_description": "",
+        "url": "https://www.examtopics.com/discussions/amazon/view/85032-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_id": 99,
+        "topic": "1",
+        "question_images": [],
+        "isMC": true,
+        "discussion": [
+          {
+            "upvote_count": "103",
+            "timestamp": "1665484140.0",
+            "poster": "sba21",
+            "comment_id": "692001",
+            "content": "Selected Answer: A\nAlways remember that you should associate IAM roles to EC2 instances"
+          },
+          {
+            "upvote_count": "75",
+            "timestamp": "1672171800.0",
+            "comment_id": "759007",
+            "content": "Selected Answer: A\nThe correct option to meet this requirement is A: Create an IAM role that grants access to the S3 bucket and attach the role to the EC2 instances.\n\nAn IAM role is an AWS resource that allows you to delegate access to AWS resources and services. You can create an IAM role that grants access to the S3 bucket and then attach the role to the EC2 instances. This will allow the EC2 instances to access the S3 bucket and the documents stored within it.\n\nOption B is incorrect because an IAM policy is used to define permissions for an IAM user or group, not for an EC2 instance.\n\nOption C is incorrect because an IAM group is used to group together IAM users and policies, not to grant access to resources.\n\nOption D is incorrect because an IAM user is used to represent a person or service that interacts with AWS resources, not to grant access to resources.",
+            "poster": "Buruguduystunstugudunstuy"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1751463060.0",
+            "content": "Selected Answer: A\nUse an IAM role attached to the EC2 instances to securely and efficiently grant access to the Amazon S3 bucket.",
+            "comment_id": "1582462",
+            "poster": "Clouddon"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1751424000.0",
+            "poster": "jr1521675287",
+            "content": "Selected Answer: A\nonly A",
+            "comment_id": "1582338"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1735494060.0",
+            "content": "Selected Answer: A\nOnly IAM role is suitable here as policies are added to IAM groups or users. Moreover, IAM groups cannot be attached to a resource and attaching IAM user credentials to a IAM role in risky and thereby not suitable.",
+            "comment_id": "1333649",
+            "poster": "satyaammm"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1733939220.0",
+            "comment_id": "1325137",
+            "content": "Selected Answer: A\nAns. A\n\nHere's why:\n\nIAM Role: Roles are designed to be assumed by entities like EC2 instances. By creating an IAM role with the necessary permissions to access the S3 bucket and attaching this role to the EC2 instances, you ensure that the instances can securely access the S3 bucket without needing to manage long-term credentials.\nIAM Policy: While policies define permissions, they need to be attached to roles or users. Attaching a policy directly to EC2 instances is not possible.\nIAM Group: Groups are used to manage permissions for multiple users, not instances.\nIAM User: Users are intended for individual people or applications, not for EC2 instances.\nBy using an IAM role, you follow AWS best practices for security and manageability. If you have any more questions or need further clarification, feel free to ask!",
+            "poster": "Tjazz04"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1731569100.0",
+            "poster": "EzKkk",
+            "comment_id": "1311780",
+            "content": "Selected Answer: A\nIAM Role + EC2 instance = go-to solution"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1723378680.0",
+            "poster": "PaulGa",
+            "comment_id": "1264122",
+            "content": "Selected Answer: A\nAns A - as per \"Buruguduystunstugudunstuy\" response."
+          },
+          {
+            "comment_id": "1121625",
+            "content": "Selected Answer: A\nAnswer-A",
+            "poster": "A_jaa",
+            "upvote_count": "2",
+            "timestamp": "1705149240.0"
+          },
+          {
+            "poster": "thewalker",
+            "comments": [
+              {
+                "content": "Some key points:\n1. Attaching an IAM role is preferred over creating a resource-based policy for S3 access from EC2 as it provides centralized access management.\n2. The instance will need internet access to communicate with S3. Make sure the associated security group and NACL rules allow outbound internet access.\n3. Check AWS documentation for latest steps to create and associate an IAM role with an EC2 instance. The console and CLI provide options to automate this process.",
+                "comment_id": "1114363",
+                "poster": "thewalker",
+                "timestamp": "1704444360.0",
+                "upvote_count": "1"
+              }
+            ],
+            "content": "Selected Answer: A\nBelow is the response from Amazon Q: \n\nTo access S3 from an EC2 instance, you need to create an IAM role and associate that role with the EC2 instance. Here are the basic steps:\n1. Create an IAM role and attach the AmazonS3ReadOnlyAccess or AmazonS3FullAccess managed policy to grant S3 access.\n2. Launch the EC2 instance and select the IAM role you created during launch.\n3. The instance will now have the permissions defined in the IAM role and you can access S3 from the instance.",
+            "comment_id": "1114362",
+            "upvote_count": "2",
+            "timestamp": "1704444300.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1702075920.0",
+            "content": "Strangely straight forward, Almost had me confused.",
+            "comment_id": "1091356",
+            "poster": "jjcode"
+          },
+          {
+            "comment_id": "1059340",
+            "content": "Selected Answer: A\nFor sure",
+            "poster": "GabrielSGoncalves",
+            "upvote_count": "1",
+            "timestamp": "1698808440.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1698292020.0",
+            "poster": "Ruffyit",
+            "content": "The correct option to meet this requirement is A: Create an IAM role that grants access to the S3 bucket and attach the role to the EC2 instances.\n\nAn IAM role is an AWS resource that allows you to delegate access to AWS resources and services. You can create an IAM role that grants access to the S3 bucket and then attach the role to the EC2 instances. This will allow the EC2 instances to access the S3 bucket and the documents stored within it.\n\nOption B is incorrect because an IAM policy is used to define permissions for an IAM user or group, not for an EC2 instance.\n\nOption C is incorrect because an IAM group is used to group together IAM users and policies, not to grant access to resources.\n\nOption D is incorrect because an IAM user is used to represent a person or service that interacts with AWS resources, not to grant access to resources.",
+            "comment_id": "1054266"
+          },
+          {
+            "poster": "danielpark99",
+            "content": "Selected Answer: A\nEC2 instances should be associated with IAM roles.\nPolicies can be applying to users and groups can help to apply multiple roles.",
+            "comment_id": "1028777",
+            "upvote_count": "1",
+            "timestamp": "1696849440.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1691488380.0",
+            "comment_id": "975417",
+            "content": "Option B may work but ,\n suggests creating an IAM policy directly and attaching it to the EC2 instances. While this might work, it's not the recommended approach. Using an IAM role is more secure and manageable.",
+            "poster": "Abdou1604"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1689864780.0",
+            "content": "Selected Answer: A\nAlways remember that you should associate IAM roles to EC2 instances.\nAn IAM role is an AWS resource that allows you to delegate access to AWS resources and services. You can create an IAM role that grants access to the S3 bucket and then attach the role to the EC2 instances. This will allow the EC2 instances to access the S3 bucket and the documents stored within it.",
+            "comment_id": "957714",
+            "poster": "Guru4Cloud"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1689683580.0",
+            "content": "Selected Answer: A\nIAM roles should be associated to EC2 instance",
+            "comment_id": "955399",
+            "poster": "Rexino"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1689179700.0",
+            "poster": "miki111",
+            "comment_id": "950008",
+            "content": "Option A MET THE REQUIREMENT"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1687075800.0",
+            "poster": "cookieMr",
+            "comment_id": "926539",
+            "content": "Selected Answer: A\nOption A is the correct approach because IAM roles are designed to provide temporary credentials to AWS resources such as EC2 instances. By creating an IAM role, you can define the necessary permissions and policies that allow the EC2 instances to access the S3 bucket securely. Attaching the IAM role to the EC2 instances will automatically provide the necessary credentials to access the S3 bucket without the need for explicit access keys or secrets.\n\nOption B is not recommended in this case because IAM policies alone cannot be directly attached to EC2 instances. Policies are usually attached to IAM users, groups, or roles.\n\nOption C is not the most appropriate choice because IAM groups are used to manage collections of IAM users and their permissions, rather than granting access to specific resources like S3 buckets.\n\nOption D is not the optimal solution because IAM users are intended for individual user accounts and are not the recommended approach for granting access to resources within EC2 instances."
+          },
+          {
+            "poster": "big0007",
+            "comment_id": "899717",
+            "content": "IAM Roles manage who/what has access to your AWS resources, whereas IAM policies control their permissions.\n\nTherefore, a Policy alone is useless without an active IAM Role or IAM User.",
+            "upvote_count": "1",
+            "timestamp": "1684294740.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1684049280.0",
+            "poster": "cheese929",
+            "content": "Selected Answer: A\nA is correct",
+            "comment_id": "897352"
+          },
+          {
+            "poster": "zoblazo",
+            "content": "Selected Answer: A\nalways role for ec2 instance",
+            "comment_id": "871369",
+            "upvote_count": "1",
+            "timestamp": "1681600800.0"
+          },
+          {
+            "comment_id": "863431",
+            "content": "Keywords: EC2 instances can access the S3 bucket.\n\nA: Correct - IAM role is used to grant access for AWS services like EC2, Lambda,... \nB: Incorrect - IAM policy only apply for users cannot attach it to EC2 (AWS service).\nC: Incorrect - IAM group is used to group of permission and attach to list of users.\nD: Incorrect - To make EC2 work we need access key and secret access key but not user account. But even when we use access key and secret access key of user it's not recommended because anyone can access EC2 instance can get your access key and secret access key and get all permission from the owner. The secure way is using IAM role which we just specify enough role for EC2 instance.",
+            "poster": "PhucVuu",
+            "upvote_count": "4",
+            "timestamp": "1680833340.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1680575580.0",
+            "content": "A is correct",
+            "comment_id": "860555",
+            "poster": "thanhvx1"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1679745300.0",
+            "poster": "r1skkam",
+            "content": "Selected Answer: A\nA",
+            "comment_id": "850088"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1679177340.0",
+            "poster": "gold4otas",
+            "content": "Selected Answer: A\nIAM Role is the correct anwser.",
+            "comment_id": "843203"
+          },
+          {
+            "content": "Selected Answer: A\nIAM Role is the correct anwser.",
+            "comment_id": "823078",
+            "poster": "bilel500",
+            "upvote_count": "1",
+            "timestamp": "1677456900.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1676273940.0",
+            "content": "Selected Answer: A\nIAM Role",
+            "comment_id": "807149",
+            "poster": "buiducvu"
+          },
+          {
+            "content": "Selected Answer: A\nAssociate IAM roles to EC2 instances",
+            "comment_id": "790979",
+            "poster": "Pankul",
+            "upvote_count": "1",
+            "timestamp": "1674932520.0"
+          },
+          {
+            "poster": "SilentMilli",
+            "content": "Selected Answer: A\nAn IAM role is an AWS identity that you can create and use to delegate permissions to AWS resources. To give the EC2 instances access to the S3 bucket, you can create an IAM role that grants the necessary permissions and then attach the role to the instances. This will allow the instances to access the S3 bucket using the permissions granted by the role.",
+            "comment_id": "767938",
+            "upvote_count": "1",
+            "timestamp": "1673027580.0"
+          },
+          {
+            "poster": "Zerotn3",
+            "content": "it's A: Create an IAM role that grants access to the S3 bucket. Attach the role to the EC2 instances.",
+            "comment_id": "757141",
+            "upvote_count": "1",
+            "timestamp": "1672037460.0"
+          },
+          {
+            "poster": "BENICE",
+            "content": "A is correct answer",
+            "comment_id": "750464",
+            "upvote_count": "1",
+            "timestamp": "1671508320.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1671442860.0",
+            "poster": "psr83",
+            "comment_id": "749683",
+            "content": "Selected Answer: A\nA\nHow can I grant my Amazon EC2 instance access to an Amazon S3 bucket?"
+          },
+          {
+            "comment_id": "746448",
+            "content": "Selected Answer: A\nIAM role can be assigned to Amazon EC2 instance\n1. create one IAM role 2. give S3 access to it. 3.Attach to EC2",
+            "poster": "NikaCZ",
+            "upvote_count": "1",
+            "timestamp": "1671131640.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1670662680.0",
+            "comment_id": "740793",
+            "content": "A since EC2 instance is tied to role not policy",
+            "poster": "benaws"
+          },
+          {
+            "upvote_count": "4",
+            "timestamp": "1670354940.0",
+            "comment_id": "737162",
+            "content": "IAM Role = services",
+            "poster": "beto07"
+          },
+          {
+            "poster": "AlaN652",
+            "comment_id": "736265",
+            "content": "Selected Answer: A\nOption A is the correct one",
+            "upvote_count": "1",
+            "timestamp": "1670271480.0"
+          },
+          {
+            "comment_id": "735070",
+            "content": "Selected Answer: A\nAAAAAAAAAAAA",
+            "poster": "9014",
+            "upvote_count": "1",
+            "timestamp": "1670156520.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1669792200.0",
+            "poster": "miki111",
+            "comment_id": "731185",
+            "content": "AAAAAAAAAA"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1669518060.0",
+            "poster": "DerekMinstP",
+            "content": "A for sure",
+            "comment_id": "727903"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1669320420.0",
+            "poster": "sherbo",
+            "content": "Selected Answer: A\nA is correct",
+            "comment_id": "726156"
+          },
+          {
+            "content": "Selected Answer: A\nA is correct",
+            "comment_id": "724625",
+            "poster": "ashish_t",
+            "upvote_count": "1",
+            "timestamp": "1669146840.0"
+          },
+          {
+            "comment_id": "723485",
+            "content": "A is correct",
+            "poster": "Wpcorgan",
+            "upvote_count": "1",
+            "timestamp": "1669034640.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1669005960.0",
+            "comment_id": "723163",
+            "content": "Selected Answer: A\nIAM role is a better solution",
+            "poster": "ABCMail"
+          },
+          {
+            "upvote_count": "4",
+            "timestamp": "1668235800.0",
+            "comment_id": "716498",
+            "content": "Selected Answer: A\nIAM roles",
+            "poster": "libz"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1666622940.0",
+            "comment_id": "703140",
+            "content": "Selected Answer: A\nagree with A",
+            "poster": "Six_Fingered_Jose"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1665841980.0",
+            "poster": "Jahangeer_17",
+            "comment_id": "695442",
+            "content": "Create one IAM role, give S3 access to it. Attach to EC2"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1665757800.0",
+            "poster": "Chunsli",
+            "comment_id": "694849",
+            "content": "Policy is conceptual, role or account is more physical."
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1665649440.0",
+            "comment_id": "693743",
+            "content": "Selected Answer: A\nIAM roles are the best and easiest way for this",
+            "poster": "Sinaneos"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1665459660.0",
+            "comment_id": "691689",
+            "content": "isnt the correct answer create role and attach policy?",
+            "comments": [
+              {
+                "poster": "RBSK",
+                "comment_id": "735602",
+                "content": "You attach Policy to role. Q is Attaching to EC2, hence you attach role to EC2 instance",
+                "timestamp": "1670205660.0",
+                "upvote_count": "1"
+              },
+              {
+                "timestamp": "1665459660.0",
+                "upvote_count": "4",
+                "poster": "mattlai",
+                "content": "nah create role and attach role",
+                "comment_id": "691690"
+              }
+            ],
+            "poster": "mattlai"
+          },
+          {
+            "comment_id": "691645",
+            "content": "Selected Answer: A\nCreate an AWS Identity and Access Management (IAM) profile role that grants access to Amazon S3. Attach the IAM instance profile to the instance.",
+            "comments": [
+              {
+                "timestamp": "1665452820.0",
+                "upvote_count": "2",
+                "poster": "galbimandu",
+                "content": "IAM role, Bucket policy.",
+                "comment_id": "691647"
+              }
+            ],
+            "poster": "galbimandu",
+            "upvote_count": "1",
+            "timestamp": "1665452700.0"
+          },
+          {
+            "comment_id": "691409",
+            "content": "A.",
+            "poster": "Ekie",
+            "upvote_count": "3",
+            "timestamp": "1665426060.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1665412140.0",
+            "comment_id": "691247",
+            "content": "Selected Answer: B\nB is correct. you attach a policy to an instance not a role.",
+            "comments": [
+              {
+                "poster": "ArielSchivo",
+                "comment_id": "697365",
+                "content": "How's so? You can go to the instance, then \"attach/replace IAM role\".",
+                "timestamp": "1666006500.0",
+                "upvote_count": "3"
+              }
+            ],
+            "poster": "ogerber"
+          }
+        ],
+        "unix_timestamp": 1665412140,
+        "exam_id": 32,
+        "timestamp": "2022-10-10 16:29:00",
+        "answers_community": [
+          "A (100%)"
+        ],
+        "choices": {
+          "D": "Create an IAM user that grants access to the S3 bucket. Attach the user account to the EC2 instances.",
+          "C": "Create an IAM group that grants access to the S3 bucket. Attach the group to the EC2 instances.",
+          "A": "Create an IAM role that grants access to the S3 bucket. Attach the role to the EC2 instances.",
+          "B": "Create an IAM policy that grants access to the S3 bucket. Attach the policy to the EC2 instances."
+        },
+        "answer": "A",
+        "answer_images": []
+      },
+      {
+        "id": "wyEhkrGWdMBsE6GB4cJR",
+        "answers_community": [
+          "C (100%)"
+        ],
+        "choices": {
+          "B": "Configure the security group on the Application Load Balancer.",
+          "D": "Configure the network ACL for the subnet that contains the EC2 instances.",
+          "C": "Configure AWS WAF on the Application Load Balancer in a VPC.",
+          "A": "Configure the security group for the EC2 instances."
+        },
+        "answer": "C",
+        "answer_images": [],
+        "question_images": [],
+        "isMC": true,
+        "discussion": [
+          {
+            "poster": "handyplazt",
+            "content": "Selected Answer: C\nGeographic (Geo) Match Conditions in AWS WAF. This new condition type allows you to use AWS WAF to restrict application access based on the geographic location of your viewers. With geo match conditions you can choose the countries from which AWS WAF should allow access. \nhttps://aws.amazon.com/about-aws/whats-new/2017/10/aws-waf-now-supports-geographic-match/",
+            "comment_id": "723531",
+            "upvote_count": "29",
+            "timestamp": "1669036620.0"
+          },
+          {
+            "upvote_count": "6",
+            "timestamp": "1671733260.0",
+            "poster": "Buruguduystunstugudunstuy",
+            "comment_id": "753564",
+            "content": "Selected Answer: C\nTo meet the requirement of allowing the web application to be accessed from one specific country only, the company should configure AWS WAF (Web Application Firewall) on the Application Load Balancer in a VPC (Option C).\n\nAWS WAF is a web application firewall service that helps protect web applications from common web exploits that could affect application availability, compromise security, or consume excessive resources. AWS WAF allows you to create rules that block or allow traffic based on the values of specific request parameters, such as IP address, HTTP header, or query string value. By configuring AWS WAF on the Application Load Balancer and creating rules that allow traffic from a specific country, the company can ensure that the web application is only accessible from that country."
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1738867920.0",
+            "content": "Selected Answer: C\nAWF's Geo Match rule helps in this scenario.",
+            "comment_id": "1352588",
+            "poster": "Dharmarajan"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1729938060.0",
+            "content": "Selected Answer: C\nAns C - WAF with geo-match (region or country). \nhttps://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-geo-match.html",
+            "comment_id": "1303227",
+            "poster": "PaulGa"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1722798180.0",
+            "comment_id": "1260774",
+            "content": "C --> One of the feature of WAF is Access Control: Implement IP whitelisting and blacklisting to allow or block traffic from specific IP addresses or address ranges. This can be useful for restricting access to your web application to trusted users or regions.",
+            "poster": "PoolDead"
+          },
+          {
+            "upvote_count": "4",
+            "timestamp": "1701343080.0",
+            "poster": "Ruffyit",
+            "comment_id": "1084283",
+            "content": "Geographic (Geo) Match Conditions in AWS WAF. This new condition type allows you to use AWS WAF to restrict application access based on the geographic location of your viewers. With geo match conditions you can choose the countries from which AWS WAF should allow access.\nhttps://aws.amazon.com/about-aws/whats-new/2017/10/aws-waf-now-supports-geographic-match/"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1692284160.0",
+            "poster": "Guru4Cloud",
+            "content": "Selected Answer: C\nC. Configure AWS WAF on the Application Load Balancer in a VPC",
+            "comment_id": "983757"
+          },
+          {
+            "content": "We can use AWS WAF to configure access control rule to access from specific location.",
+            "comment_id": "963540",
+            "poster": "Sutariya",
+            "upvote_count": "1",
+            "timestamp": "1690362180.0"
+          },
+          {
+            "upvote_count": "5",
+            "timestamp": "1687764900.0",
+            "content": "Selected Answer: C\nBy configuring AWS WAF on the ALB in a VPC, you can apply access control rules based on the geographic location of the incoming requests. AWS WAF allows you to create rules that include conditions based on the IP addresses' country of origin. You can specify the desired country and deny access to requests originating from any other country by leveraging AWS WAF's Geo Match feature.\n\nOption A and option B focus on network-level access control and do not provide country-specific filtering capabilities.\n\nOption D is not the ideal solution for restricting access based on country. Network ACLs primarily control traffic at the subnet level based on IP addresses and port numbers, but they do not have built-in capabilities for country-based filtering.",
+            "comment_id": "934173",
+            "poster": "cookieMr"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1685263380.0",
+            "comment_id": "908447",
+            "content": "Configure AWS WAF for Geo Match Policy",
+            "poster": "Abrar2022"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1673195820.0",
+            "content": "Selected Answer: C\nSource from an AWS link\nGeographic (Geo) Match Conditions in AWS WAF. This condition type allows you to use AWS WAF to restrict application access based on the geographic location of your viewers.\nWith geo match conditions you can choose the countries from which AWS WAF should allow access.",
+            "comment_id": "769629",
+            "poster": "aba2s"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1671990540.0",
+            "poster": "techhb",
+            "comment_id": "755875",
+            "content": "Selected Answer: C\nWAF Shield Advanced for DDOS,\nGuardDuty is a continuous monitoring service that alerts you of potential threats, while Inspector is a one-time assessment service that provides a report of vulnerabilities and deviations from best practices."
+          },
+          {
+            "poster": "career360guru",
+            "comment_id": "748324",
+            "content": "Selected Answer: C\nOptionC. Configure WAF for Geo Match Policy",
+            "upvote_count": "2",
+            "timestamp": "1671304560.0"
+          },
+          {
+            "content": "C is correct",
+            "comment_id": "724471",
+            "poster": "Wpcorgan",
+            "upvote_count": "2",
+            "timestamp": "1669134780.0"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1668601320.0",
+            "comment_id": "719605",
+            "content": "Selected Answer: C\nC\nhttps://aws.amazon.com/about-aws/whats-new/2017/10/aws-waf-now-supports-geographic-match/",
+            "poster": "mricee9"
+          },
+          {
+            "poster": "Nigma",
+            "content": "C. WAF with ALB is the right option",
+            "comment_id": "718880",
+            "upvote_count": "2",
+            "timestamp": "1668523980.0"
+          }
+        ],
+        "unix_timestamp": 1668523980,
+        "exam_id": 32,
+        "timestamp": "2022-11-15 15:53:00",
+        "topic": "1",
+        "question_id": 100,
+        "question_text": "A company’s web application is running on Amazon EC2 instances behind an Application Load Balancer. The company recently changed its policy, which now requires the application to be accessed from one specific country only.\n\nWhich configuration will meet this requirement?",
+        "answer_ET": "C",
+        "answer_description": "",
+        "url": "https://www.examtopics.com/discussions/amazon/view/87528-exam-aws-certified-solutions-architect-associate-saa-c03/"
+      }
+    ],
+    "exam": {
+      "isImplemented": true,
+      "lastUpdated": "06 Aug 2025",
+      "id": 32,
+      "name": "AWS Certified Solutions Architect - Associate SAA-C03",
+      "isBeta": false,
+      "isMCOnly": true,
+      "provider": "Amazon",
+      "numberOfQuestions": 1019
+    },
+    "currentPage": 20
+  },
+  "__N_SSP": true
+}

@@ -1,0 +1,845 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "NUco6epZtVH9ZoguWjvB",
+        "unix_timestamp": 1747569420,
+        "answers_community": [
+          "B (100%)"
+        ],
+        "question_id": 216,
+        "answer_images": [],
+        "topic": "1",
+        "question_text": "You work for a financial services company that operates as a stock market broker. Your company is planning to migrate to Google Cloud. You need to plan the network design in Google Cloud. Your design must:\n• Minimize the latency between all production systems.\n• Minimize costs related to your development environment.\n\nWhat should you do?",
+        "timestamp": "2025-05-18 13:57:00",
+        "question_images": [],
+        "answer": "B",
+        "choices": {
+          "C": "Create a VPC in the Premium Tier, and deploy both production and development workloads on this VPC.",
+          "A": "Create a VPC in the Standard Tier and one in the Premium Tier. Deploy production workloads in the Standard Tier and development workloads in the Premium Tier.",
+          "B": "Create a VPC in the Standard Tier and one in the Premium Tier. Deploy development workloads in the Standard Tier and production workloads in the Premium Tier.",
+          "D": "Create a VPC in the Standard Tier, and deploy both production and development workloads on this VPC."
+        },
+        "answer_ET": "B",
+        "url": "https://www.examtopics.com/discussions/google/view/303705-exam-associate-cloud-engineer-topic-1-question-293/",
+        "isMC": true,
+        "discussion": [
+          {
+            "poster": "MohannadSamir",
+            "timestamp": "1747569420.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nItsss B",
+            "comment_id": "1569817"
+          }
+        ],
+        "exam_id": 1,
+        "answer_description": ""
+      },
+      {
+        "id": "2ifK14X6jJYnxVOfqRau",
+        "timestamp": "2025-05-18 14:03:00",
+        "question_text": "Your company was recently impacted by a service disruption that caused multiple Dataflow jobs to get stuck, resulting in significant downtime in downstream applications and revenue loss. You were able to resolve the issue by identifying and fixing an error you found in the code. You need to design a solution with minimal management effort to identify when jobs are stuck in the future to ensure that this issue does not occur again. What should you do?",
+        "topic": "1",
+        "answer_images": [],
+        "question_id": 217,
+        "answers_community": [
+          "B (100%)"
+        ],
+        "unix_timestamp": 1747569780,
+        "answer_description": "",
+        "exam_id": 1,
+        "discussion": [
+          {
+            "content": "Selected Answer: B\nData freshness is a key indicator of whether a job is processing data in a timely manner or getting stuck",
+            "comment_id": "1569818",
+            "poster": "MohannadSamir",
+            "timestamp": "1747569780.0",
+            "upvote_count": "2"
+          }
+        ],
+        "isMC": true,
+        "url": "https://www.examtopics.com/discussions/google/view/303706-exam-associate-cloud-engineer-topic-1-question-295/",
+        "answer_ET": "B",
+        "choices": {
+          "B": "Set up Cloud Monitoring alerts on the data freshness metric for the Dataflow jobs to receive a notification when a certain threshold is reached.",
+          "D": "Use the Personalized Service Health dashboard to identify issues with Dataflow jobs across regions.",
+          "C": "Set up Error Reporting to identify stack traces that indicate slowdowns in Dataflow jobs. Set up alerts based on these log entries.",
+          "A": "Update the Dataflow job configurations to send messages to a Pub/Sub topic when there are delays. Configure a backup Dataflow job to process jobs that are delayed. Use Cloud Tasks to trigger an alert when messages are pushed to the Pub/Sub topic."
+        },
+        "answer": "B",
+        "question_images": []
+      },
+      {
+        "id": "e7yhhZAneJWmcKDpI2pE",
+        "discussion": [
+          {
+            "content": "Selected Answer: B\nCorrect answear is B.\nA&D - BigQuery Data Viewer IAM role on the project (user will have access to all datasets)\nC - Constantly rotating service accounts is impractical, introduces risk, and doesn't actually reduce credential lifetime",
+            "comment_id": "1590996",
+            "timestamp": "1753698780.0",
+            "poster": "b02d5eb",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "ahannora",
+            "timestamp": "1752819240.0",
+            "comment_id": "1588191",
+            "content": "Selected Answer: B\nB: Least privilege, secure access, and minimal effort."
+          },
+          {
+            "content": "Selected Answer: B\nTemp credentials --> Service account\nLeast privilege --> on dataset",
+            "comment_id": "1569819",
+            "poster": "MohannadSamir",
+            "timestamp": "1747570020.0",
+            "upvote_count": "3"
+          }
+        ],
+        "isMC": true,
+        "url": "https://www.examtopics.com/discussions/google/view/303707-exam-associate-cloud-engineer-topic-1-question-297/",
+        "answer_description": "",
+        "exam_id": 1,
+        "answer": "B",
+        "question_images": [],
+        "answer_ET": "B",
+        "choices": {
+          "B": "Attach a custom service account to the instance, and grant the service account the BigQuery Data Viewer IAM role on the dataset.",
+          "D": "Attach a custom service account to the instance, and grant the service account the BigQuery Data Viewer IAM role on the project.",
+          "C": "Attach a new service account to the instance every hour, and grant the service account the BigQuery Data Viewer IAM role on the dataset.",
+          "A": "Attach a new service account to the instance every hour, and grant the service account the BigQuery Data Viewer IAM role on the project."
+        },
+        "answer_images": [],
+        "question_id": 218,
+        "answers_community": [
+          "B (100%)"
+        ],
+        "timestamp": "2025-05-18 14:07:00",
+        "topic": "1",
+        "question_text": "You have an application running inside a Compute Engine instance. You want to provide the application with secure access to a BigQuery dataset. You must ensure that credentials are only valid for a short period of time, and your application will only have access to the intended BigQuery dataset. You want to follow Google-recommended practices and minimize your operational costs. What should you do?",
+        "unix_timestamp": 1747570020
+      },
+      {
+        "id": "vYANOMxSyhRFgwxfxJ5w",
+        "unix_timestamp": 1585022820,
+        "topic": "1",
+        "question_text": "You want to select and configure a cost-effective solution for relational data on Google Cloud Platform. You are working with a small set of operational data in one geographic location. You need to support point-in-time recovery. What should you do?",
+        "timestamp": "2020-03-24 05:07:00",
+        "question_id": 219,
+        "answers_community": [
+          "A (100%)"
+        ],
+        "answer_images": [],
+        "choices": {
+          "A": "Select Cloud SQL (MySQL). Verify that the enable binary logging option is selected.",
+          "C": "Select Cloud Spanner. Set up your instance with 2 nodes.",
+          "D": "Select Cloud Spanner. Set up your instance as multi-regional.",
+          "B": "Select Cloud SQL (MySQL). Select the create failover replicas option."
+        },
+        "answer_ET": "A",
+        "question_images": [],
+        "answer": "A",
+        "exam_id": 1,
+        "answer_description": "",
+        "discussion": [
+          {
+            "content": "A is Correct. You must enable binary logging to use point-in-time recovery. Enabling binary logging causes a slight reduction in write performance. https://cloud.google.com/sql/docs/mysql/backup-recovery/backups",
+            "comment_id": "82853",
+            "poster": "YashBindlish",
+            "timestamp": "1726818180.0",
+            "upvote_count": "52",
+            "comments": [
+              {
+                "timestamp": "1726818240.0",
+                "poster": "ryumada",
+                "upvote_count": "6",
+                "content": "In this link below, the docs explains clearly that point-in-time recovery requires binary logging.\n\nhttps://cloud.google.com/sql/docs/mysql/backup-recovery/pitr#disk-usage",
+                "comment_id": "637789"
+              }
+            ]
+          },
+          {
+            "upvote_count": "11",
+            "timestamp": "1585022820.0",
+            "poster": "Bharathy",
+            "comment_id": "67437",
+            "content": "A is correct, as Binary Logging enables Point in Recovery in Cloud SQL"
+          },
+          {
+            "comment_id": "1591478",
+            "content": "Selected Answer: A\nPoint-in time = binary logging",
+            "upvote_count": "1",
+            "poster": "BlairOnIce",
+            "timestamp": "1753788360.0"
+          },
+          {
+            "comment_id": "1573887",
+            "content": "Selected Answer: A\nA. binary logging is uaed to setup point in time recovery. This basically records every single action to the db (crud) and stores on a binary log. So can be used to replicate. Logging like this means you can recover to any point in time rather than just eg 1 months agao when you last backed up - this way you can choose the day instead - ie before the issue occurred. MOre finer grained recovery. add a little latency to to sql response though.",
+            "upvote_count": "1",
+            "timestamp": "1748767260.0",
+            "poster": "kewgard"
+          },
+          {
+            "poster": "Akp965",
+            "timestamp": "1743448860.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nA is correct .................\n\nyou need to enable binary logging. Cloud SQL for MySQL supports binary logging, which allows you to perform point-in-time recovery of the database.",
+            "comment_id": "1415238"
+          },
+          {
+            "timestamp": "1727263560.0",
+            "poster": "denno22",
+            "comments": [
+              {
+                "content": "When you create a Cloud SQL instance in the Google Cloud console, PITR is enabled by default. \nPITR uses binary logging to archive logs.",
+                "comment_id": "1297301",
+                "timestamp": "1728891600.0",
+                "poster": "denno22",
+                "upvote_count": "1"
+              }
+            ],
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nhttps://cloud.google.com/sql/docs/mysql/backup-recovery/restore#tips-pitr",
+            "comment_id": "1288971"
+          },
+          {
+            "content": "**Best Choice: A**\n\nCloud SQL (MySQL) with binary logging enabled will provide point-in-time recovery capabilities, which meet your requirement for relational data in a single geographic location. It is also cost-effective for smaller datasets compared to Cloud Spanner.",
+            "comment_id": "1263753",
+            "poster": "harsh5kalsait",
+            "timestamp": "1726818180.0",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "MUNHU",
+            "timestamp": "1718235120.0",
+            "comment_id": "1229551",
+            "content": "I agree with A"
+          },
+          {
+            "content": "Selected Answer: A\nA is Correct",
+            "comment_id": "1154123",
+            "poster": "Ele24",
+            "timestamp": "1708361520.0",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "1095806",
+            "content": "Selected Answer: A\nA is right answer!",
+            "upvote_count": "1",
+            "timestamp": "1702499820.0",
+            "poster": "MiscoMove"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1700545080.0",
+            "poster": "thewalker",
+            "comment_id": "1076042",
+            "content": "Selected Answer: A\nNo need of Cloud Spanner in this scenario. A is correct."
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1699217400.0",
+            "poster": "BAofBK",
+            "comment_id": "1063272",
+            "content": "The answer is A"
+          },
+          {
+            "content": "Selected Answer: A\nA is correct",
+            "comment_id": "1042947",
+            "timestamp": "1697229660.0",
+            "poster": "guicane",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "1040387",
+            "content": "A is Correct",
+            "upvote_count": "1",
+            "timestamp": "1697014080.0",
+            "poster": "Evan7557"
+          },
+          {
+            "content": "Correct answer is A. Cloud SQL is a fully-managed relational database service that supports MySQL, PostgreSQL, and SQL Server. It offers high availability, automatic backups, and point-in-time recovery. By enabling binary logging, you can restore your database to a specific point in time. Cloud SQL is a cost-effective solution for small sets of operational data in one geographic location. It is also a good choice for developers who are familiar with MySQL.",
+            "comment_id": "1014125",
+            "timestamp": "1695388140.0",
+            "poster": "YourCloudGuru",
+            "upvote_count": "4"
+          },
+          {
+            "timestamp": "1693581060.0",
+            "poster": "Captain1212",
+            "upvote_count": "1",
+            "content": "for point in recovery - binary logging a is the correct answer",
+            "comment_id": "996157"
+          },
+          {
+            "poster": "Mogamat",
+            "timestamp": "1690170780.0",
+            "upvote_count": "1",
+            "content": "Answe A",
+            "comment_id": "961099"
+          },
+          {
+            "timestamp": "1686170580.0",
+            "poster": "TSEMSOUS",
+            "upvote_count": "2",
+            "content": "A is the correct answer Answer A: small set of operational data in one geographic location - CloudSQL (Cloud Spanner generally to hold large data and global)",
+            "comment_id": "917602"
+          },
+          {
+            "comment_id": "873569",
+            "content": "Selected Answer: A\nOption A:\n\nhttps://cloud.google.com/sql/docs/mysql/backup-recovery/pitr\n\nPerform the point-in-time recovery using binary log positions\nWhile we recommend you perform point-in-time recovery using timestamps as described in the previous procedure, you can also perform point-in-time recovery by providing a specific binary log position in a binary log file.",
+            "upvote_count": "1",
+            "timestamp": "1681819320.0",
+            "poster": "sabrinakloud"
+          },
+          {
+            "timestamp": "1679477760.0",
+            "poster": "Partha117",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nBinary logging and Cloud SQL is correct fit",
+            "comment_id": "846888"
+          },
+          {
+            "content": "Selected Answer: A\nFor a small set of operational data in one geographic location with the need to support point-in-time recovery, the most cost-effective solution on Google Cloud Platform would be option A, \"Select Cloud SQL (MySQL). Verify that the enable binary logging option is selected.\"\n\nCloud SQL is a fully-managed relational database service that provides high availability and automatic backups, making it an ideal choice for small data sets that require point-in-time recovery. By enabling binary logging in Cloud SQL, you can perform point-in-time recovery and roll back changes to your database to a specific time in the past",
+            "comment_id": "807713",
+            "poster": "nikila99",
+            "timestamp": "1676314020.0",
+            "upvote_count": "3"
+          },
+          {
+            "timestamp": "1672333800.0",
+            "poster": "Buruguduystunstugudunstuy",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nOption A is correct because Cloud SQL (MySQL) is a fully-managed, cloud-native database service that supports point-in-time recovery through the use of binary logs. Enabling binary logging allows you to recover your database at any point in time within the preceding 7 days. \n\nThis is a cost-effective solution because Cloud SQL (MySQL) is fully managed, which means you don't have to worry about patching, backups, or scaling.\n\nhttps://cloud.google.com/sql/docs/mysql",
+            "comment_id": "761295"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1666496820.0",
+            "poster": "leogor",
+            "comment_id": "701890",
+            "content": "A, small amount of operation data doesnt need cloud spanner"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1666334940.0",
+            "poster": "eledu1985",
+            "comment_id": "700575",
+            "content": "the most accurate link is: \nhttps://cloud.google.com/sql/docs/mysql/backup-recovery/pitr#disk-usage"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "Sgegmund",
+            "timestamp": "1664276700.0",
+            "comment_id": "680661",
+            "content": "Selected Answer: A\nPiT Recovery : A"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "GayuSundar",
+            "timestamp": "1662030300.0",
+            "comment_id": "656160",
+            "content": "Answer A: small set of operational data in one geographic location - CloudSQL (Cloud Spanner generally to hold large data and global)\nPoint-in-time recovery means binary logging should be enabled."
+          },
+          {
+            "comment_id": "645251",
+            "content": "-cost effective (eliminating point C and D)\n-point-in-time recovery (Binary Logging)\n\nSo the answer is A",
+            "upvote_count": "2",
+            "poster": "HILMY",
+            "timestamp": "1660191300.0"
+          },
+          {
+            "comment_id": "635853",
+            "content": "Selected Answer: A\nAnswer is A",
+            "upvote_count": "1",
+            "timestamp": "1658630460.0",
+            "poster": "abirroy"
+          },
+          {
+            "poster": "patashish",
+            "timestamp": "1657501680.0",
+            "upvote_count": "1",
+            "content": "A is correct.\nTwo ways \n1) using timestamps \n2) by providing a specific binary log position in a binary log file.\nRef : https://cloud.google.com/sql/docs/mysql/backup-recovery/pitr",
+            "comment_id": "629779"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "AzureDP900",
+            "timestamp": "1655931960.0",
+            "comment_id": "620641",
+            "content": "A is correct"
+          },
+          {
+            "poster": "haroldbenites",
+            "timestamp": "1653000060.0",
+            "upvote_count": "1",
+            "content": "go for A.",
+            "comment_id": "604164"
+          },
+          {
+            "content": "Selected Answer: A\nA ĝustas",
+            "comment_id": "555896",
+            "poster": "ebrulato",
+            "timestamp": "1645785120.0",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "harishbohra089",
+            "timestamp": "1643851140.0",
+            "upvote_count": "1",
+            "content": "A is correct",
+            "comment_id": "539286"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "pranavdhopey",
+            "timestamp": "1643086200.0",
+            "comment_id": "531834",
+            "content": "Selected Answer: A\nA is correct"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1641637560.0",
+            "poster": "SleepyHitman",
+            "comment_id": "519452",
+            "content": "https://cloud.google.com/sql/docs/mysql/backup-recovery/pitr#perform_the_point-in-time_recovery_using_binary_log_positions"
+          },
+          {
+            "poster": "koxow74213",
+            "timestamp": "1638015720.0",
+            "upvote_count": "5",
+            "content": "Selected Answer: A\nOne location - MySQL no doubt.\nBetween A & B, Point in time recovery needs binary logs. So A",
+            "comment_id": "488117"
+          },
+          {
+            "comment_id": "481431",
+            "content": "A is correct,",
+            "upvote_count": "1",
+            "timestamp": "1637305560.0",
+            "poster": "shawnkkk"
+          },
+          {
+            "content": "Selected Answer: A\nAns - A",
+            "comment_id": "481053",
+            "poster": "Jaira1256",
+            "timestamp": "1637270640.0",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "vishnukumartr",
+            "timestamp": "1637244420.0",
+            "comment_id": "480767",
+            "content": "A. Select Cloud SQL (MySQL). Verify that the enable binary logging option is selected."
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1629708540.0",
+            "poster": "wress",
+            "comment_id": "429826",
+            "content": "A is correct"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "Israel",
+            "timestamp": "1627252740.0",
+            "comment_id": "414263",
+            "content": "Before you begin\nBefore completing this task, you must have:\n\nBinary logging and backups enabled for the instance, with continuous binary logs since the last backup before the event you want to recover from. For more information, see Enabling binary logging."
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1626793440.0",
+            "poster": "YAS007",
+            "comment_id": "410362",
+            "content": "A is correct :\nhttps://cloud.google.com/sql/docs/mysql/backup-recovery/pitr"
+          },
+          {
+            "comment_id": "355835",
+            "content": "A is correct. need to enable binary logging.",
+            "upvote_count": "2",
+            "poster": "Finger41",
+            "timestamp": "1620861720.0"
+          },
+          {
+            "content": "A is correct",
+            "comment_id": "354200",
+            "poster": "mcaromit",
+            "timestamp": "1620695040.0",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "Pawar_Shah",
+            "timestamp": "1617228480.0",
+            "upvote_count": "2",
+            "content": "Here the solution should be cost-effective so mysql and binary logging enable option is for the recovery point objective. A is correct.",
+            "comment_id": "325395"
+          },
+          {
+            "comment_id": "306933",
+            "content": "A is correct",
+            "upvote_count": "1",
+            "timestamp": "1615358100.0",
+            "poster": "EABDAJA"
+          },
+          {
+            "content": "A is correct.",
+            "comment_id": "305242",
+            "poster": "ozhai",
+            "timestamp": "1615138260.0",
+            "upvote_count": "1"
+          },
+          {
+            "content": "A. Select Cloud SQL (MySQL). Verify that the enable binary logging option is selected.",
+            "comment_id": "293090",
+            "poster": "GCP_Student1",
+            "timestamp": "1613623800.0",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "276389",
+            "content": "A is Correct. You must enable binary logging to use point-in-time recovery",
+            "upvote_count": "1",
+            "poster": "INASR",
+            "timestamp": "1611615660.0"
+          },
+          {
+            "content": "A. Select Cloud SQL (MySQL). Verify that the enable binary logging option is selected.",
+            "comment_id": "203523",
+            "timestamp": "1603254480.0",
+            "poster": "swatititame",
+            "upvote_count": "1"
+          },
+          {
+            "content": "A. Select Cloud SQL (MySQL). Verify that the enable binary logging option is selected.",
+            "comment_id": "195024",
+            "timestamp": "1602060840.0",
+            "poster": "glam",
+            "upvote_count": "4"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "dragosup",
+            "timestamp": "1595493360.0",
+            "comment_id": "141839",
+            "content": "A is correct"
+          },
+          {
+            "content": "A is my solution",
+            "comment_id": "141061",
+            "poster": "qafro",
+            "timestamp": "1595414880.0",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "professor",
+            "timestamp": "1593109380.0",
+            "comment_id": "119698",
+            "content": "Ans is A\n\nRelational database with small data set and backup and restore"
+          },
+          {
+            "poster": "Khaled_Rashwan",
+            "timestamp": "1589370000.0",
+            "upvote_count": "8",
+            "content": "A is correct\nSQL is suitable for cost effective small sets and as per google documentation, enabling binary loggin grants the activity of the point-in-time recovery.\nhttps://cloud.google.com/sql/docs/mysql/backup-recovery/backups#tips-pitr\nB is not correct because fail over replicas doesn't log specific points of time, it only backup last state for recovery.\nC, D are not correct because Spanner is suitable for large data sets",
+            "comment_id": "88235"
+          },
+          {
+            "content": "A is correct",
+            "comment_id": "87167",
+            "poster": "zukko78",
+            "timestamp": "1589206680.0",
+            "upvote_count": "1"
+          }
+        ],
+        "isMC": true,
+        "url": "https://www.examtopics.com/discussions/google/view/17330-exam-associate-cloud-engineer-topic-1-question-3-discussion/"
+      },
+      {
+        "id": "JnqtICqVwaIkgBDcYdWP",
+        "isMC": true,
+        "discussion": [
+          {
+            "content": "B is right: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/\nSome typical uses of a DaemonSet are:\n\nrunning a cluster storage daemon on every node\nrunning a logs collection daemon on every node\nrunning a node monitoring daemon on every node",
+            "comment_id": "300050",
+            "poster": "JackGlemins",
+            "timestamp": "1614395820.0",
+            "upvote_count": "48"
+          },
+          {
+            "comment_id": "75027",
+            "content": "B is correct",
+            "upvote_count": "25",
+            "timestamp": "1586981040.0",
+            "poster": "Agents89"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1748793840.0",
+            "poster": "kewgard",
+            "comment_id": "1573983",
+            "content": "Selected Answer: B\nDefinately Daemon set. forces every node to setup an object. Stateful is about persistent file storage, referencing object will not create it at every node."
+          },
+          {
+            "comment_id": "1354574",
+            "content": "Selected Answer: B\nin K8S, Deploying and monitoring the pod in a DaemonSet object.",
+            "upvote_count": "1",
+            "poster": "Cloudmoh",
+            "timestamp": "1739205960.0"
+          },
+          {
+            "timestamp": "1724754660.0",
+            "poster": "ACEqa",
+            "upvote_count": "1",
+            "content": "The correct answer is B",
+            "comment_id": "1273352"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1702905720.0",
+            "poster": "JB28",
+            "comment_id": "1099730",
+            "content": "Option B"
+          },
+          {
+            "poster": "YourCloudGuru",
+            "timestamp": "1695916680.0",
+            "upvote_count": "7",
+            "content": "Selected Answer: B\nThe correct answer is B\n\nDaemonSets ensure that one running instance of the pod is scheduled on every node in the cluster. This means that even if the cluster autoscaler scales the cluster up or down, the monitoring pod will continue to run on each node.\n\nThe other options are not as good:\nA This is not necessary for the monitoring pod, and it can make it more difficult to scale the cluster\nC This is not necessary for the monitoring pod, and it can make it more difficult to scale the cluster\nD This is not the best way to deploy the monitoring pod, because it makes it difficult to update the monitoring pod and it does not ensure that the monitoring pod is running on every node in the cluster.\n\nhttps://kubernetes.io/docs/concepts/workloads/controllers/daemonset/",
+            "comment_id": "1020079"
+          },
+          {
+            "content": "B seems more correcnt",
+            "comment_id": "996220",
+            "timestamp": "1693584120.0",
+            "poster": "Captain1212",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "839973",
+            "content": "Selected Answer: B\ndaemonset- makes sure that a fixed number of pods is running in every moment in every node of the cluster",
+            "upvote_count": "4",
+            "poster": "senatori",
+            "timestamp": "1678890480.0"
+          },
+          {
+            "upvote_count": "14",
+            "poster": "Buruguduystunstugudunstuy",
+            "timestamp": "1676783160.0",
+            "comment_id": "813764",
+            "content": "Selected Answer: B\nAnswer B, Deploy the monitoring pod in a DaemonSet object, is the correct answer.\n\nA DaemonSet ensures that all (or some) nodes in a cluster run a copy of a specific Pod. By deploying the monitoring pod in a DaemonSet object, a copy of the pod will run on each node of the cluster. This ensures that the metrics for all containers running on each node will be sent to the third-party monitoring solution.\n\nA. StatefulSet is used for stateful applications that require unique network identifiers, stable storage, and ordered deployment and scaling.\n\nC. A Deployment object is used to manage a set of replica Pods in a declarative way.\n\nD. Cluster initializers are deprecated and no longer recommended for use in Kubernetes."
+          },
+          {
+            "upvote_count": "1",
+            "poster": "leogor",
+            "timestamp": "1666532160.0",
+            "comment_id": "702210",
+            "content": "B DaemonSet"
+          },
+          {
+            "content": "B is correct",
+            "comment_id": "620612",
+            "timestamp": "1655929560.0",
+            "poster": "AzureDP900",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "608728",
+            "content": "Selected Answer: B\nDaemonSets attempt to adhere to a one-Pod-per-node model, either across the entire cluster or a subset of nodes. As you add nodes to a node pool, DaemonSets automatically add Pods to the new nodes as needed.",
+            "upvote_count": "7",
+            "timestamp": "1653821580.0",
+            "poster": "pfabio"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "haroldbenites",
+            "timestamp": "1653442200.0",
+            "comment_id": "606969",
+            "content": "go for B"
+          },
+          {
+            "content": "Go for B",
+            "comment_id": "605909",
+            "poster": "haroldbenites",
+            "timestamp": "1653292140.0",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1651768800.0",
+            "poster": "adityachowta",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nB is correct",
+            "comment_id": "597393"
+          },
+          {
+            "content": "\"Every Node\" is the keyword here, which is what DaemonSet is used for",
+            "comment_id": "558657",
+            "timestamp": "1646120880.0",
+            "poster": "obeythefist",
+            "upvote_count": "2"
+          },
+          {
+            "poster": "ionutr",
+            "timestamp": "1643245320.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nB 2000%",
+            "comment_id": "533382"
+          },
+          {
+            "content": "Selected Answer: B\nI will vote B",
+            "comment_id": "491742",
+            "poster": "Skyerh",
+            "timestamp": "1638370440.0",
+            "upvote_count": "3"
+          },
+          {
+            "content": "B. Deploy the monitoring pod in a DaemonSet object.",
+            "comment_id": "481478",
+            "poster": "shawnkkk",
+            "timestamp": "1637309040.0",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "vishnukumartr",
+            "timestamp": "1637303220.0",
+            "comment_id": "481399",
+            "content": "B. Deploy the monitoring pod in a DaemonSet object."
+          },
+          {
+            "comment_id": "481158",
+            "content": "B is correct",
+            "upvote_count": "1",
+            "timestamp": "1637274300.0",
+            "poster": "Jaira1256"
+          },
+          {
+            "comment_id": "434435",
+            "content": "B is right https://cloud.google.com/kubernetes-engine/docs/concepts/daemonset",
+            "upvote_count": "1",
+            "poster": "vikram___",
+            "timestamp": "1630230060.0"
+          },
+          {
+            "comment_id": "354431",
+            "content": "B is correct answer",
+            "upvote_count": "1",
+            "timestamp": "1620717900.0",
+            "poster": "mcaromit"
+          },
+          {
+            "comment_id": "341526",
+            "content": "B is correct https://cloud.google.com/kubernetes-engine/docs/concepts/daemonset#usage_patterns",
+            "upvote_count": "1",
+            "timestamp": "1619175900.0",
+            "poster": "max94"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1615360200.0",
+            "poster": "EABDAJA",
+            "comment_id": "306979",
+            "content": "B is correct"
+          },
+          {
+            "comment_id": "298530",
+            "content": "B is the correct answer:\nDeploy the monitoring pod in a DaemonSet object.",
+            "upvote_count": "1",
+            "poster": "nliaustemac",
+            "timestamp": "1614196920.0"
+          },
+          {
+            "content": "B. Deploy the monitoring pod in a DaemonSet object.",
+            "comment_id": "295459",
+            "timestamp": "1613867280.0",
+            "poster": "GCP_Student1",
+            "comments": [
+              {
+                "content": "https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/",
+                "comment_id": "295466",
+                "poster": "GCP_Student1",
+                "timestamp": "1613867640.0",
+                "upvote_count": "1"
+              }
+            ],
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "279063",
+            "content": "B is correct",
+            "upvote_count": "1",
+            "timestamp": "1611898800.0",
+            "poster": "DucSiu"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1611623820.0",
+            "poster": "INASR",
+            "comment_id": "276475",
+            "content": "B is correct"
+          },
+          {
+            "comment_id": "235724",
+            "content": "B is correct",
+            "upvote_count": "1",
+            "timestamp": "1607173740.0",
+            "poster": "Dineshvon"
+          },
+          {
+            "comment_id": "233332",
+            "content": "Use Daemonset to export all container metrics - https://cloud.google.com/stackdriver/docs/solutions/gke/legacy-stackdriver/monitoring",
+            "upvote_count": "4",
+            "timestamp": "1606936560.0",
+            "poster": "robor97"
+          },
+          {
+            "upvote_count": "3",
+            "poster": "glam",
+            "timestamp": "1602055920.0",
+            "comment_id": "194958",
+            "content": "B. Deploy the monitoring pod in a DaemonSet object."
+          },
+          {
+            "poster": "professor",
+            "timestamp": "1593118140.0",
+            "upvote_count": "6",
+            "content": "Ans is B\n\nDaemonset runs on every node",
+            "comment_id": "119830"
+          }
+        ],
+        "url": "https://www.examtopics.com/discussions/google/view/18519-exam-associate-cloud-engineer-topic-1-question-30-discussion/",
+        "answer_description": "",
+        "exam_id": 1,
+        "answer": "B",
+        "question_images": [],
+        "answer_ET": "B",
+        "choices": {
+          "A": "Deploy the monitoring pod in a StatefulSet object.",
+          "C": "Reference the monitoring pod in a Deployment object.",
+          "D": "Reference the monitoring pod in a cluster initializer at the GKE cluster creation time.",
+          "B": "Deploy the monitoring pod in a DaemonSet object."
+        },
+        "answer_images": [],
+        "question_id": 220,
+        "answers_community": [
+          "B (100%)"
+        ],
+        "timestamp": "2020-04-15 22:04:00",
+        "topic": "1",
+        "question_text": "You are creating a Google Kubernetes Engine (GKE) cluster with a cluster autoscaler feature enabled. You need to make sure that each node of the cluster will run a monitoring pod that sends container metrics to a third-party monitoring solution. What should you do?",
+        "unix_timestamp": 1586981040
+      }
+    ],
+    "exam": {
+      "numberOfQuestions": 302,
+      "lastUpdated": "05 Aug 2025",
+      "isBeta": false,
+      "isMCOnly": true,
+      "isImplemented": true,
+      "name": "Associate Cloud Engineer",
+      "id": 1,
+      "provider": "Google"
+    },
+    "currentPage": 44
+  },
+  "__N_SSP": true
+}

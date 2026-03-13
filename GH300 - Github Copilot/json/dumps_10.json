@@ -1,0 +1,30 @@
+[
+    {
+        "qid": "427s",
+        "questionId": "",
+        "query": "Which GitHub Copilot setting best protects proprietary code and PII by disabling model training and data retention while still allowing developers to use Copilot?",
+        "answer": "<p>The correct option is <b>Copilot enterprise privacy settings that block training and retention<\/b> because it prevents GitHub from storing prompts and code snippets or using your data to train models while still allowing developers to benefit from Copilot.<\/p><p>These controls can be enforced at the enterprise or organization level so administrators can require that prompts and completions are not retained and are not used to train the underlying models. They also allow blocking suggestions that closely match public code which reduces the chance of leaking proprietary material. This gives strong protection for proprietary code and PII while preserving developer productivity with Copilot.<\/p><p><i>Add comments to mark sensitive code<\/i> is ineffective because Copilot does not honor ad hoc comment markers for privacy controls and comments do not stop backend data collection or training. This approach relies on manual discipline and provides no enforceable guarantees.<\/p><p><i>GitHub Secret Scanning<\/i> focuses on detecting exposed credentials and other secrets in repositories and pull requests. It does not control Copilot model training or data retention so it cannot meet the requirement.<\/p><p><i>Remove GitHub Copilot from the repo<\/i> would stop access altogether which violates the requirement to let developers continue using Copilot. It also targets repository access rather than the centralized privacy settings that govern data handling.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question pairs strong protection with continued use look for policy controls that say <i>do not retain<\/i> and <i>do not train<\/i> rather than tools that solve different problems or choices that disable the feature entirely.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/copilot\/overview-of-github-copilot\/telemetry-privacy-and-security-for-github-copilot\">Telemetry, privacy, and security for GitHub Copilot<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/copilot\/configuring-github-copilot\/configuring-github-copilot-in-your-organization\/enforcing-policies-for-github-copilot-in-your-organization\">Enforcing policies for GitHub Copilot in your organization<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/enterprise-cloud@latest\/copilot\/copilot-for-business\/about-github-copilot-for-business\">About GitHub Copilot for Business<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/code-security\/secret-scanning\/about-secret-scanning\">About secret scanning<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Add comments to mark sensitive code",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Copilot enterprise privacy settings that block training and retention",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "GitHub Secret Scanning",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Remove GitHub Copilot from the repo",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    }
+]

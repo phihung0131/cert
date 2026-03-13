@@ -1,0 +1,391 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "QUTZ404IFXYyimTFTFcA",
+        "answers_community": [
+          "A (100%)"
+        ],
+        "isMC": true,
+        "answer_ET": "A",
+        "question_text": "A company uses Amazon RDS for PostgreSQL databases for its data tier. The company must implement password rotation for the databases.\n\nWhich solution meets this requirement with the LEAST operational overhead?",
+        "answer_description": "",
+        "timestamp": "2024-04-13 22:17:00",
+        "question_images": [],
+        "question_id": 851,
+        "url": "https://www.examtopics.com/discussions/amazon/view/138644-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "unix_timestamp": 1713039420,
+        "exam_id": 32,
+        "answer": "A",
+        "topic": "1",
+        "answer_images": [],
+        "discussion": [
+          {
+            "upvote_count": "4",
+            "comment_id": "1223640",
+            "content": "Selected Answer: A\nAnswerA\n\"In Secrets Manager, you can set up automatic rotation for your secrets.\"\nhttps://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html",
+            "timestamp": "1733243220.0",
+            "poster": "Scheldon"
+          },
+          {
+            "comment_id": "1205862",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nA. AWS Secrets Manager",
+            "timestamp": "1730596140.0",
+            "poster": "88f8032"
+          },
+          {
+            "content": "Option A (Store the password in AWS Secrets Manager and enable automatic rotation on the secret) is the best solution. It meets the requirements with the least operational overhead by leveraging built-in features specifically designed for managing and rotating database credentials securely.",
+            "upvote_count": "3",
+            "comment_id": "1195121",
+            "poster": "jcck202020",
+            "timestamp": "1728850620.0"
+          }
+        ],
+        "choices": {
+          "D": "Store the password in AWS Key Management Service (AWS KMS). Enable automatic rotation on the AWS KMS key.",
+          "B": "Store the password in AWS Systems Manager Parameter Store. Enable automatic rotation on the parameter.",
+          "C": "Store the password in AWS Systems Manager Parameter Store. Write an AWS Lambda function that rotates the password.",
+          "A": "Store the password in AWS Secrets Manager. Enable automatic rotation on the secret."
+        }
+      },
+      {
+        "id": "3752we39kwFXLRd10Oz6",
+        "unix_timestamp": 1713039540,
+        "discussion": [
+          {
+            "comment_id": "1223994",
+            "upvote_count": "3",
+            "content": "Selected Answer: B\nAnswerB\n\nBYOL + third-party features/applications = RDS Custom. Hence customer is using Oracle so we should use RDS customer for Oracle\nhttps://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-custom.html\nhttps://aws.amazon.com/blogs/aws/amazon-rds-custom-for-oracle-new-control-capabilities-in-database-environment/\nhttps://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/working-with-custom-oracle.html",
+            "timestamp": "1733303700.0",
+            "poster": "Scheldon"
+          },
+          {
+            "content": "Selected Answer: B\nAmazon RDS Custom for Oracle by using native tools= to support the third-party features.",
+            "upvote_count": "1",
+            "comment_id": "1202104",
+            "poster": "zinabu",
+            "timestamp": "1729870200.0"
+          },
+          {
+            "poster": "Hkayne",
+            "timestamp": "1729237260.0",
+            "content": "Selected Answer: B\nB IS suitable for this use case : thé use or BYOL and the use or third party features with privileged access",
+            "comment_id": "1197780",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Considering the requirements and the need to use Oracle Database features with privileged access and BYOL, Option B (Migrate the database to Amazon RDS Custom for Oracle by using native tools. Customize the new database settings to support the third-party features) is the most cost-effective and suitable solution. It allows for significant customization needed to accommodate specific third-party features while leveraging existing Oracle licenses.",
+            "upvote_count": "2",
+            "comment_id": "1195122",
+            "poster": "jcck202020",
+            "timestamp": "1728850740.0"
+          }
+        ],
+        "choices": {
+          "C": "Migrate the database to Amazon DynamoDB by using AWS Database Migration Service (AWS DMS). Customize the new database settings to support the third-party features.",
+          "A": "Migrate the database to Amazon RDS for Oracle by using native tools. Replace the third-party features with AWS Lambda.",
+          "B": "Migrate the database to Amazon RDS Custom for Oracle by using native tools. Customize the new database settings to support the third-party features.",
+          "D": "Migrate the database to Amazon RDS for PostgreSQL by using AWS Database Migration Service (AWS DMS). Rewrite the application code to remove the dependency on third-party features."
+        },
+        "topic": "1",
+        "answer_images": [],
+        "answer": "B",
+        "exam_id": 32,
+        "answers_community": [
+          "B (100%)"
+        ],
+        "question_id": 852,
+        "url": "https://www.examtopics.com/discussions/amazon/view/138645-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_images": [],
+        "timestamp": "2024-04-13 22:19:00",
+        "answer_description": "",
+        "answer_ET": "B",
+        "question_text": "A company runs its application on Oracle Database Enterprise Edition. The company needs to migrate the application and the database to AWS. The company can use the Bring Your Own License (BYOL) model while migrating to AWS. The application uses third-party database features that require privileged access.\n\nA solutions architect must design a solution for the database migration.\n\nWhich solution will meet these requirements MOST cost-effectively?",
+        "isMC": true
+      },
+      {
+        "id": "taVViqvFEXzOaaPDsn0v",
+        "exam_id": 32,
+        "answer": "B",
+        "answer_images": [],
+        "topic": "1",
+        "choices": {
+          "D": "Use AWS Systems Manager State Manager to manage the configuration and monitoring of backup tasks.",
+          "B": "Use AWS Backup to configure and monitor all backups for the services in use.",
+          "C": "Use AWS Config to set lifecycle management to take snapshots of all data sources on a schedule.",
+          "A": "Use third-party backup software with an AWS Storage Gateway tape gateway virtual tape library."
+        },
+        "discussion": [
+          {
+            "poster": "Mikado211",
+            "timestamp": "1728077220.0",
+            "content": "Selected Answer: B\nCentralized management of backups == AWS Backup",
+            "upvote_count": "5",
+            "comment_id": "1189555"
+          },
+          {
+            "timestamp": "1733305020.0",
+            "poster": "Scheldon",
+            "comment_id": "1223996",
+            "upvote_count": "3",
+            "content": "Selected Answer: B\nAnswerB\n\nAWS native tool that will support EC2, RDS and DynamoDB = AWS Backup\n\nhttps://docs.aws.amazon.com/aws-backup/latest/devguide/working-with-supported-services.html"
+          },
+          {
+            "timestamp": "1729237440.0",
+            "poster": "Hkayne",
+            "upvote_count": "3",
+            "comment_id": "1197783",
+            "content": "Selected Answer: B\nAutomate backups = AWS Backup"
+          }
+        ],
+        "unix_timestamp": 1712266020,
+        "isMC": true,
+        "answer_ET": "B",
+        "question_text": "A large international university has deployed all of its compute services in the AWS Cloud. These services include Amazon EC2, Amazon RDS, and Amazon DynamoDB. The university currently relies on many custom scripts to back up its infrastructure. However, the university wants to centralize management and automate data backups as much as possible by using AWS native options.\n\nWhich solution will meet these requirements?",
+        "question_images": [],
+        "answer_description": "",
+        "timestamp": "2024-04-04 23:27:00",
+        "url": "https://www.examtopics.com/discussions/amazon/view/137928-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_id": 853,
+        "answers_community": [
+          "B (100%)"
+        ]
+      },
+      {
+        "id": "QLiLJO9Z5vDgRkdTCojs",
+        "answers_community": [
+          "A (100%)"
+        ],
+        "answer_ET": "A",
+        "question_text": "A company has a production web application in which users upload documents through a web interface or a mobile app. According to a new regulatory requirement. new documents cannot be modified or deleted after they are stored.\nWhat should a solutions architect do to meet this requirement?",
+        "isMC": true,
+        "question_images": [],
+        "timestamp": "2022-10-17 20:59:00",
+        "answer_description": "",
+        "question_id": 854,
+        "url": "https://www.examtopics.com/discussions/amazon/view/85751-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "unix_timestamp": 1666033140,
+        "answer": "A",
+        "exam_id": 32,
+        "topic": "1",
+        "answer_images": [],
+        "discussion": [
+          {
+            "poster": "123jhl0",
+            "timestamp": "1666033140.0",
+            "content": "Selected Answer: A\nYou can use S3 Object Lock to store objects using a write-once-read-many (WORM) model. Object Lock can help prevent objects from being deleted or overwritten for a fixed amount of time or indefinitely. You can use S3 Object Lock to meet regulatory requirements that require WORM storage, or add an extra layer of protection against object changes and deletion.\nVersioning is required and automatically activated as Object Lock is enabled.\nhttps://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-overview.html",
+            "comment_id": "697639",
+            "upvote_count": "31"
+          },
+          {
+            "comments": [
+              {
+                "timestamp": "1671595380.0",
+                "poster": "Buruguduystunstugudunstuy",
+                "comment_id": "751859",
+                "upvote_count": "8",
+                "content": "***WRONG***\nOption B, storing the documents in an S3 bucket and configuring an S3 Lifecycle policy to archive them periodically, would not prevent the documents from being modified or deleted. \n\nOption C, storing the documents in an S3 bucket with S3 Versioning enabled and configuring an ACL to restrict all access to read-only, would also not prevent the documents from being modified or deleted, since an ACL only controls access to the object and does not prevent it from being modified or deleted. \n\nOption D, storing the documents on an Amazon Elastic File System (Amazon EFS) volume and accessing the data in read-only mode, would prevent the documents from being modified, but would not prevent them from being deleted."
+              }
+            ],
+            "timestamp": "1671595320.0",
+            "poster": "Buruguduystunstugudunstuy",
+            "comment_id": "751858",
+            "upvote_count": "12",
+            "content": "Selected Answer: A\n***CORRECT***\nA. Store the uploaded documents in an Amazon S3 bucket with S3 Versioning and S3 Object Lock enabled.\n\nS3 Versioning allows multiple versions of an object to be stored in the same bucket. This means that when an object is modified or deleted, the previous version is preserved. S3 Object Lock adds additional protection by allowing objects to be placed under a legal hold or retention period, during which they cannot be deleted or modified. Together, S3 Versioning and S3 Object Lock can be used to meet the requirement of not allowing documents to be modified or deleted after they are stored."
+          },
+          {
+            "poster": "satyaammm",
+            "timestamp": "1736010420.0",
+            "content": "Selected Answer: A\nS3 Object Lock for preventing deletion as it uses Write-Once-Read-Many (WORM) and Bucket Versioning for preserving the older files and thereby preventing modification.",
+            "comment_id": "1336454",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "1284111",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nAns A - 'S3 Object Lock' allows objects to be stored under legal retention regime during which they cannot be changed/deleted. Versioning helps tracking...",
+            "timestamp": "1726404300.0",
+            "poster": "PaulGa"
+          },
+          {
+            "timestamp": "1721561580.0",
+            "poster": "jaradat02",
+            "comment_id": "1252404",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nA is the correct answer"
+          },
+          {
+            "timestamp": "1705265340.0",
+            "poster": "awsgeek75",
+            "comment_id": "1122827",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nhttps://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html\n\"S3 Object Lock can help prevent Amazon S3 objects from being deleted or overwritten for a fixed amount of time or indefinitely. \"\n\nB is archiving which won't stop deletion\nC ACL can be modified\nD Sounds like there will be a write volume and a read volume which means write volume will have permissions for deletion"
+          },
+          {
+            "poster": "Guru4Cloud",
+            "timestamp": "1691757600.0",
+            "comments": [
+              {
+                "content": "Liked the explanation for option C.Thanks!",
+                "upvote_count": "1",
+                "comment_id": "1014934",
+                "poster": "Subhrangsu",
+                "timestamp": "1695475440.0"
+              }
+            ],
+            "content": "Selected Answer: A\nS3 Versioning ensures that all versions of an object are retained when overwritten or deleted - this prevents deletion.\nS3 Object Lock can be used to apply a retention period and legal hold on objects to prevent them from being overwritten or deleted, even by users with full permissions.\nOption B only archives objects on a schedule but does not prevent modification or deletion.\nOption C uses ACLs which can still be overridden by users with full permissions.\nOption D relies on the application to enforce mounting as read-only, which is not as robust as using S3 Object Lock.",
+            "comment_id": "978619",
+            "upvote_count": "3"
+          },
+          {
+            "timestamp": "1687367700.0",
+            "poster": "cookieMr",
+            "comment_id": "929761",
+            "upvote_count": "3",
+            "content": "Selected Answer: A\nS3 Versioning allows you to preserve every version of a document as it is uploaded or modified. This prevents accidental or intentional modifications or deletions of the documents.\n\nS3 Object Loc allows you to set a retention period or legal hold on the objects, making them immutable during the specified period. This ensures that the stored documents cannot be modified or deleted, even by privileged users or administrators.\n\nB. Configuring an S3 Lifecycle policy to archive documents periodically does not guarantee the prevention of document modification or deletion after they are stored.\n\nC. Enabling S3 Versioning alone does not prevent modifications or deletions of objects. Configuring an ACL does not guarantee the prevention of modifications or deletions by authorized users.\n\nD. Using EFS does not prevent modifications or deletions of the documents by users or processes with write permissions."
+          },
+          {
+            "timestamp": "1684652100.0",
+            "poster": "Bmarodi",
+            "upvote_count": "3",
+            "comment_id": "902973",
+            "content": "Selected Answer: A\nS3 Versioning and S3 Object Lock enabled meet the requirements, hence A is correct ans."
+          },
+          {
+            "comment_id": "769562",
+            "upvote_count": "3",
+            "content": "Selected Answer: A\nOption A. Store the uploaded documents in an Amazon S3 bucket with S3 Versioning and S3 Object Lock enabled. This will ensure that the documents cannot be modified or deleted after they are stored, and will meet the regulatory requirement. S3 Versioning allows you to store multiple versions of an object in the same bucket, and S3 Object Lock enables you to apply a retention policy to objects in the bucket to prevent their deletion.",
+            "timestamp": "1673190780.0",
+            "poster": "SilentMilli"
+          },
+          {
+            "content": "Selected Answer: A\nOption A. Object Lock will prevent modifications to documents",
+            "comment_id": "747694",
+            "upvote_count": "2",
+            "poster": "career360guru",
+            "timestamp": "1671236820.0"
+          },
+          {
+            "comment_id": "737364",
+            "upvote_count": "3",
+            "content": "Why not C",
+            "comments": [
+              {
+                "poster": "JayBee65",
+                "timestamp": "1671437640.0",
+                "content": "Configure an ACL to restrict all access to read-only would be you could not write the docs to the bucket in the first place.",
+                "comment_id": "749615",
+                "upvote_count": "3"
+              }
+            ],
+            "timestamp": "1670378460.0",
+            "poster": "HarryZ"
+          },
+          {
+            "content": "A is correct",
+            "comment_id": "723741",
+            "upvote_count": "1",
+            "poster": "Wpcorgan",
+            "timestamp": "1669047900.0"
+          },
+          {
+            "timestamp": "1668042120.0",
+            "poster": "flbcobra",
+            "comment_id": "714832",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nhttps://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-overview.html"
+          },
+          {
+            "poster": "Evangelia",
+            "timestamp": "1666260240.0",
+            "content": "Selected Answer: A\naaaaaaaaa",
+            "comment_id": "699779",
+            "upvote_count": "1"
+          }
+        ],
+        "choices": {
+          "D": "Store the uploaded documents on an Amazon Elastic File System (Amazon EFS) volume. Access the data by mounting the volume in read-only mode.",
+          "C": "Store the uploaded documents in an Amazon S3 bucket with S3 Versioning enabled. Configure an ACL to restrict all access to read-only.",
+          "B": "Store the uploaded documents in an Amazon S3 bucket. Configure an S3 Lifecycle policy to archive the documents periodically.",
+          "A": "Store the uploaded documents in an Amazon S3 bucket with S3 Versioning and S3 Object Lock enabled."
+        }
+      },
+      {
+        "id": "ETRi28MZV7woW1Lii6UP",
+        "unix_timestamp": 1712252160,
+        "answer": "B",
+        "exam_id": 32,
+        "discussion": [
+          {
+            "poster": "NSA_Poker",
+            "timestamp": "1718660400.0",
+            "content": "Selected Answer: B\nVisualize your AWS Infrastructure with Amazon Neptune and AWS Config\nhttps://aws.amazon.com/blogs/database/visualize-your-aws-infrastructure-with-amazon-neptune-and-aws-config/\n\nUsing Amazon Neptune for Security Graphs\nhttps://aws.amazon.com/neptune/security-graphs-on-aws/#:~:text=Using%20Amazon%20Neptune%20for%20Security%20Graphs",
+            "comment_id": "1232135",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1718031660.0",
+            "poster": "Rahulmaddy",
+            "upvote_count": "1",
+            "comment_id": "1227936",
+            "content": "Selected Answer: D\nOption B is very tough to impliment for such a simple usecase."
+          },
+          {
+            "poster": "Scheldon",
+            "timestamp": "1717486980.0",
+            "content": "Selected Answer: B\nAnswerB\n\nNeptune is the only Graph database from all options which seems to be most suitable.\nI'm not sure about SPARQL but hence Neptun is the best option hence SPARQL should be to.\nhttps://docs.aws.amazon.com/neptune/latest/userguide/intro.html",
+            "comment_id": "1223997",
+            "upvote_count": "3"
+          },
+          {
+            "poster": "jcck202020",
+            "timestamp": "1713039600.0",
+            "content": "Option B (Use Amazon Neptune to store the data. Use SPARQL to query the data) is the most suitable choice. Neptune is purpose-built for storing and querying graph data, making it a natural fit for representing and querying the complex relationships inherent in an IT infrastructure map. Additionally, SPARQL is a powerful and efficient query language for graph databases, facilitating quick identification of security risks.",
+            "upvote_count": "4",
+            "comment_id": "1195123"
+          },
+          {
+            "poster": "dds69",
+            "timestamp": "1712252160.0",
+            "content": "Selected Answer: B\nUsing Amazon Neptune with SPARQL, a query language for graph databases, allows the security team to easily query the data in the IT infrastructure map to identify security risks. SPARQL is specifically designed for querying graph data and allows for complex queries to traverse relationships between resources efficiently.",
+            "comment_id": "1189475",
+            "upvote_count": "4"
+          }
+        ],
+        "choices": {
+          "B": "Use Amazon Neptune to store the data. Use SPARQL to query the data to identify security risks.",
+          "C": "Use Amazon Redshift to store the data. Use SQL to query the data to identify security risks.",
+          "A": "Use Amazon RDS to store the data. Use SQL to query the data to identify security risks.",
+          "D": "Use Amazon DynamoDB to store the data. Use PartiQL to query the data to identify security risks."
+        },
+        "topic": "1",
+        "answer_images": [],
+        "answers_community": [
+          "B (90%)",
+          "10%"
+        ],
+        "question_text": "A company wants to build a map of its IT infrastructure to identify and enforce policies on resources that pose security risks. The company's security team must be able to query data in the IT infrastructure map and quickly identify security risks.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
+        "answer_ET": "B",
+        "isMC": true,
+        "question_id": 855,
+        "url": "https://www.examtopics.com/discussions/amazon/view/137910-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "timestamp": "2024-04-04 19:36:00",
+        "answer_description": "",
+        "question_images": []
+      }
+    ],
+    "exam": {
+      "name": "AWS Certified Solutions Architect - Associate SAA-C03",
+      "isBeta": false,
+      "id": 32,
+      "lastUpdated": "06 Aug 2025",
+      "provider": "Amazon",
+      "isMCOnly": true,
+      "isImplemented": true,
+      "numberOfQuestions": 1019
+    },
+    "currentPage": 171
+  },
+  "__N_SSP": true
+}

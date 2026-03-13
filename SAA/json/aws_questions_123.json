@@ -1,0 +1,479 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "ddhsSdmySNt5DA33BprR",
+        "question_id": 611,
+        "exam_id": 32,
+        "question_text": "A solutions architect is creating a data processing job that runs once daily and can take up to 2 hours to complete. If the job is interrupted, it has to restart from the beginning.\n\nHow should the solutions architect address this issue in the MOST cost-effective manner?",
+        "isMC": true,
+        "unix_timestamp": 1699317840,
+        "discussion": [
+          {
+            "poster": "awsgeek75",
+            "comments": [
+              {
+                "upvote_count": "4",
+                "comment_id": "1127213",
+                "content": "A is also nonsense because an EC2 reserved instance will cost the most for the period when the 2 hour job is not running!",
+                "timestamp": "1705748040.0",
+                "poster": "awsgeek75"
+              }
+            ],
+            "timestamp": "1705080300.0",
+            "upvote_count": "10",
+            "content": "Selected Answer: C\nA: Nonsense\nB: Lambda max running time is 15 mins\nD: EC2 is more expensive than Fargate for 2 hours duration as EC2 instance will be billed.",
+            "comment_id": "1120956"
+          },
+          {
+            "poster": "pentium75",
+            "timestamp": "1704202020.0",
+            "content": "Selected Answer: C\nNot B because of running time",
+            "upvote_count": "5",
+            "comment_id": "1111932"
+          },
+          {
+            "timestamp": "1718586000.0",
+            "poster": "KennethNg923",
+            "upvote_count": "2",
+            "content": "Selected Answer: C\nEC2 expensive than Fargate or Lambda, but Lambda has 15 mins limit, so only could choose Fargate for micro service which is C.\nI think no one will create script for that by the way",
+            "comment_id": "1231604"
+          },
+          {
+            "poster": "TariqKipkemei",
+            "timestamp": "1701341640.0",
+            "content": "Selected Answer: C\nAWS Fargate will bill you based on the amount of vCPU, RAM, OS, CPU architecture, and storage that your containerized apps consume while running on EKS or ECS.",
+            "comment_id": "1084262",
+            "upvote_count": "2"
+          },
+          {
+            "content": "Selected Answer: C\nshould be C",
+            "upvote_count": "3",
+            "comment_id": "1083323",
+            "timestamp": "1701250620.0",
+            "poster": "cevin93"
+          },
+          {
+            "content": "Selected Answer: C\nLambda function have a limit timeout about 15 minutes, so cannot be B.\nAnswer is C",
+            "comment_id": "1076150",
+            "upvote_count": "3",
+            "timestamp": "1700558100.0",
+            "poster": "Alex1atd"
+          },
+          {
+            "timestamp": "1699945140.0",
+            "poster": "hungta",
+            "comment_id": "1070082",
+            "content": "Selected Answer: C\nLamda function have a limit timeout about 15 minutes",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1699648560.0",
+            "comments": [
+              {
+                "timestamp": "1702557240.0",
+                "poster": "Murtadhaceit",
+                "content": "Lambda times out after 15 minutes. This job requires a 2-hour time without interruption block. So, definitely not B.",
+                "comment_id": "1096460",
+                "upvote_count": "5"
+              },
+              {
+                "content": "Lambda Maximum execution time: 900 seconds (15 minutes)",
+                "upvote_count": "6",
+                "comment_id": "1070036",
+                "timestamp": "1699941000.0",
+                "poster": "zhdetn"
+              }
+            ],
+            "poster": "cciesam",
+            "upvote_count": "3",
+            "content": "Selected Answer: B\nI think it should be B. Considering the Cost.",
+            "comment_id": "1067517"
+          },
+          {
+            "comment_id": "1064384",
+            "upvote_count": "3",
+            "content": "Selected Answer: C\nI guess it is C",
+            "poster": "potomac",
+            "timestamp": "1699317840.0"
+          }
+        ],
+        "answers_community": [
+          "C (91%)",
+          "9%"
+        ],
+        "answer_description": "",
+        "choices": {
+          "D": "Use an Amazon Elastic Container Service (Amazon ECS) task running on Amazon EC2 triggered by an Amazon EventBridge scheduled event.",
+          "B": "Create an AWS Lambda function triggered by an Amazon EventBridge scheduled event.",
+          "C": "Use an Amazon Elastic Container Service (Amazon ECS) Fargate task triggered by an Amazon EventBridge scheduled event.",
+          "A": "Create a script that runs locally on an Amazon EC2 Reserved Instance that is triggered by a cron job."
+        },
+        "answer": "C",
+        "topic": "1",
+        "answer_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/125542-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "timestamp": "2023-11-07 01:44:00",
+        "answer_ET": "C",
+        "question_images": []
+      },
+      {
+        "id": "aYsxVrrFprmqAr8Hqpr7",
+        "answers_community": [
+          "B (88%)",
+          "13%"
+        ],
+        "unix_timestamp": 1698851100,
+        "discussion": [
+          {
+            "upvote_count": "7",
+            "content": "Selected Answer: B\nRelationships between entities = Graph data = Neptune",
+            "comment_id": "1111944",
+            "timestamp": "1704203700.0",
+            "poster": "pentium75",
+            "comments": [
+              {
+                "poster": "awsgeek75",
+                "comments": [
+                  {
+                    "timestamp": "1726533600.0",
+                    "poster": "MatAlves",
+                    "content": "I come looking for one of you guys comments. Nice.",
+                    "upvote_count": "2",
+                    "comment_id": "1284986"
+                  }
+                ],
+                "timestamp": "1705080480.0",
+                "upvote_count": "6",
+                "content": "Also, Neptune Streams can monitor changes in the data and create a changelog",
+                "comment_id": "1120958"
+              }
+            ]
+          },
+          {
+            "upvote_count": "7",
+            "comment_id": "1084267",
+            "content": "Selected Answer: B\nAmazon Neptune Database is a serverless graph database designed for superior scalability and availability. Neptune Database provides built-in security, continuous backups, and integrations with other AWS services. Suitable for social media. With the Neptune Streams feature, you can generate a complete sequence of change-log entries that record every change made to your graph data as it happens.",
+            "timestamp": "1701342060.0",
+            "poster": "TariqKipkemei"
+          },
+          {
+            "poster": "FlyingHawk",
+            "timestamp": "1738385160.0",
+            "upvote_count": "1",
+            "comment_id": "1349749",
+            "content": "Selected Answer: B\nNeptune is optimized for storing billions of relationships and querying the graph with milliseconds latence. Neptune Streams logs every change to your graph as it happens, in the order that it is made, in a fully managed way.\nAmazon Quantum Ledger Database (QLDB) is a purpose-built ledger database that provides a complete and cryptographically verifiable history of all changes made to your application data."
+          },
+          {
+            "content": "Selected Answer: B\nNormally Amazon Quantum Ledger Database use in blockchain DB more. So i will go for B using Neptune and Neptune Stream for relationship between entities.",
+            "upvote_count": "2",
+            "comment_id": "1231605",
+            "poster": "KennethNg923",
+            "timestamp": "1718586240.0"
+          },
+          {
+            "comment_id": "1169783",
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nAmazon QLDB tracks and maintains a sequential history of every application data change using an immutable and transparent log. It trusts the integrity of your data. Built-in cryptographic authentication provides third-party verification of data changes. QLDB ACID transactions can create accurate, event-driven systems with support for real-time streaming to Amazon Kinesis.",
+            "poster": "haci",
+            "timestamp": "1710014880.0"
+          },
+          {
+            "poster": "NickGordon",
+            "timestamp": "1699582320.0",
+            "content": "Selected Answer: B\nB\n\nSocial network -> Graph Structure -> Neptune",
+            "upvote_count": "3",
+            "comment_id": "1066887"
+          },
+          {
+            "content": "Selected Answer: B\nKeyword: analyze the relationships\nWith Amazon Neptune, you can create sophisticated, interactive graph applications that can query billions of relationships in milliseconds.\n\nhttps://aws.amazon.com/neptune/features/",
+            "comment_id": "1065672",
+            "upvote_count": "5",
+            "timestamp": "1699451880.0",
+            "poster": "ekisako"
+          },
+          {
+            "comment_id": "1064389",
+            "upvote_count": "3",
+            "content": "Selected Answer: C\nAmazon Neptune is primarily used for managing highly connected graph data, making it well-suited for graph-based applications. \n\nIn contrast, Amazon QLDB is designed for applications that require an immutable and auditable transaction history to ensure data integrity.",
+            "poster": "potomac",
+            "comments": [],
+            "timestamp": "1699318500.0"
+          },
+          {
+            "comment_id": "1063240",
+            "content": "Selected Answer: B\nNeptune is a graph type database and Neptune streams provides view on changes into the database: https://docs.aws.amazon.com/neptune/latest/userguide/streams.html",
+            "upvote_count": "3",
+            "poster": "warp",
+            "timestamp": "1699215420.0"
+          },
+          {
+            "timestamp": "1698851100.0",
+            "poster": "AF_1221",
+            "comments": [
+              {
+                "comment_id": "1127215",
+                "upvote_count": "2",
+                "content": "AQLB is like a blockchain database. Are you sure this is the correct option for graph data?",
+                "timestamp": "1705748160.0",
+                "poster": "awsgeek75"
+              }
+            ],
+            "comment_id": "1059846",
+            "upvote_count": "2",
+            "content": "C is the correct answer \nprovides a well-suited, managed, and scalable solution for storing and monitoring the database with the least operational overhead, meeting the requirements of the social media company."
+          }
+        ],
+        "isMC": true,
+        "question_id": 612,
+        "question_text": "A social media company wants to store its database of user profiles, relationships, and interactions in the AWS Cloud. The company needs an application to monitor any changes in the database. The application needs to analyze the relationships between the data entities and to provide recommendations to users.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
+        "exam_id": 32,
+        "question_images": [],
+        "timestamp": "2023-11-01 16:05:00",
+        "answer_ET": "B",
+        "url": "https://www.examtopics.com/discussions/amazon/view/125113-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer_images": [],
+        "topic": "1",
+        "answer": "B",
+        "choices": {
+          "D": "Use Amazon Quantum Ledger Database (Amazon QLDB) to store the information. Use Neptune Streams to process changes in the database.",
+          "C": "Use Amazon Quantum Ledger Database (Amazon QLDB) to store the information. Use Amazon Kinesis Data Streams to process changes in the database.",
+          "B": "Use Amazon Neptune to store the information. Use Neptune Streams to process changes in the database.",
+          "A": "Use Amazon Neptune to store the information. Use Amazon Kinesis Data Streams to process changes in the database."
+        },
+        "answer_description": ""
+      },
+      {
+        "id": "ATWREYD5TzkZcVEzRQ46",
+        "question_id": 613,
+        "question_text": "A company is creating a new application that will store a large amount of data. The data will be analyzed hourly and will be modified by several Amazon EC2 Linux instances that are deployed across multiple Availability Zones. The needed amount of storage space will continue to grow for the next 6 months.\n\nWhich storage solution should a solutions architect recommend to meet these requirements?",
+        "exam_id": 32,
+        "isMC": true,
+        "unix_timestamp": 1698851220,
+        "discussion": [
+          {
+            "content": "Selected Answer: C\nMultiple Linux instances = Amazon Elastic File System (Amazon EFS) with multiple mount targets.",
+            "upvote_count": "6",
+            "comment_id": "1084269",
+            "poster": "TariqKipkemei",
+            "timestamp": "1732964700.0"
+          },
+          {
+            "content": "C is correct \nShared File System: Amazon EFS allows multiple Amazon EC2 instances to mount the same file system simultaneously, making it easy for multiple instances to access and modify the data concurrently.",
+            "comment_id": "1059847",
+            "upvote_count": "5",
+            "poster": "AF_1221",
+            "timestamp": "1730473620.0"
+          },
+          {
+            "poster": "Salilgen",
+            "timestamp": "1735379820.0",
+            "upvote_count": "2",
+            "comment_id": "1332899",
+            "content": "Selected Answer: C\nS3 Glacier (flexible retrieval) is not compatible with hourly job\nEBS can be shared only in same AZ (B and D are out)"
+          },
+          {
+            "poster": "potomac",
+            "timestamp": "1730941020.0",
+            "content": "Selected Answer: C\nC is correct",
+            "upvote_count": "4",
+            "comment_id": "1064391"
+          }
+        ],
+        "answers_community": [
+          "C (100%)"
+        ],
+        "answer_description": "",
+        "choices": {
+          "B": "Store the data in an Amazon Elastic Block Store (Amazon EBS) volume. Mount the EBS volume on the application instances.",
+          "C": "Store the data in an Amazon Elastic File System (Amazon EFS) file system. Mount the file system on the application instances.",
+          "D": "Store the data in an Amazon Elastic Block Store (Amazon EBS) Provisioned IOPS volume shared between the application instances.",
+          "A": "Store the data in Amazon S3 Glacier. Update the S3 Glacier vault policy to allow access to the application instances."
+        },
+        "answer_images": [],
+        "topic": "1",
+        "answer": "C",
+        "url": "https://www.examtopics.com/discussions/amazon/view/125114-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_images": [],
+        "answer_ET": "C",
+        "timestamp": "2023-11-01 16:07:00"
+      },
+      {
+        "id": "DH3ripHf7x4XWGV0O9No",
+        "timestamp": "2023-11-06 11:48:00",
+        "answer_ET": "C",
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/125513-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer": "C",
+        "topic": "1",
+        "answer_images": [],
+        "answer_description": "",
+        "choices": {
+          "C": "Create a read replica from the source DB instance. Serve read traffic from the read replica.",
+          "D": "Use Amazon Kinesis Data Firehose between the application and Amazon RDS to increase the concurrency of database requests.",
+          "B": "Configure the DB instance to use Transfer Acceleration.",
+          "A": "Serve read traffic from the Multi-AZ standby replica."
+        },
+        "answers_community": [
+          "C (100%)"
+        ],
+        "unix_timestamp": 1699267680,
+        "discussion": [
+          {
+            "poster": "TariqKipkemei",
+            "timestamp": "1717060260.0",
+            "upvote_count": "7",
+            "comment_id": "1084273",
+            "content": "Selected Answer: C\nA Multi-AZ DB instance Creates a primary DB instance with one standby DB instance in a different Availability Zone. Using a Multi-AZ DB instance provides high availability, but the standby DB instance doesn't support connections for read workloads.\nTherefore you will need to create a read replica from the source DB instance then serve read traffic from the read replica."
+          },
+          {
+            "timestamp": "1720859220.0",
+            "poster": "awsgeek75",
+            "content": "Selected Answer: C\nRead replica split for read traffic will distribute the overall load and improve the performance.\n\nA: Standby replica cannot serve traffic (Correct me if I am wrong here)\nB: Transfer Accelerator is to speed up S3 traffic. Not the case here\nD: Kiensis will increase concurrency but won't solve the DB performance issues",
+            "comment_id": "1121507",
+            "upvote_count": "5"
+          },
+          {
+            "content": "Selected Answer: C\nyou can’t read from the standby DB instance. If applications require more read capacity, you should create or add additional read replicas.",
+            "comment_id": "1064394",
+            "upvote_count": "3",
+            "poster": "potomac",
+            "timestamp": "1715036460.0"
+          },
+          {
+            "timestamp": "1714985280.0",
+            "poster": "warp",
+            "upvote_count": "4",
+            "comment_id": "1063744",
+            "content": "Selected Answer: C\nAfter you create a read replica from a source DB instance, the source becomes the primary DB instance. When you make updates to the primary DB instance, Amazon RDS copies them asynchronously to the read replica. \nhttps://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+          }
+        ],
+        "isMC": true,
+        "question_id": 614,
+        "exam_id": 32,
+        "question_text": "A company manages an application that stores data on an Amazon RDS for PostgreSQL Multi-AZ DB instance. Increases in traffic are causing performance problems. The company determines that database queries are the primary reason for the slow performance.\n\nWhat should a solutions architect do to improve the application's performance?"
+      },
+      {
+        "id": "2NrhFhDQvD8R67AJG6O6",
+        "discussion": [
+          {
+            "poster": "pentium75",
+            "timestamp": "1719922620.0",
+            "content": "Selected Answer: C\nA doesn't exist\nB is a big \"hell no\"\nD is a bad practice, even with IAM you'd use groups",
+            "comment_id": "1111953",
+            "upvote_count": "9"
+          },
+          {
+            "comment_id": "1170785",
+            "upvote_count": "7",
+            "content": "What if other agencies don't have an aws account?",
+            "comments": [
+              {
+                "comment_id": "1172930",
+                "content": "then we politely tell them \"no.\"",
+                "upvote_count": "9",
+                "poster": "chickenmf",
+                "timestamp": "1726257900.0"
+              }
+            ],
+            "poster": "xBUGx",
+            "timestamp": "1726019340.0"
+          },
+          {
+            "poster": "ln2718",
+            "timestamp": "1753379520.0",
+            "content": "Selected Answer: D\nThe question does not specify if the agencies have AWS accounts. This does not mean that C is the correct answer. A terribly written question, when all they had to say was agencies need access from their AWS accounts, otherwise the real correct answer is D>",
+            "comment_id": "1590096",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1720859460.0",
+            "poster": "awsgeek75",
+            "content": "Selected Answer: C\nOthers have given reason by ABD are wrong. In case you need it, here is an AWS example exercise of understanding option C\n\nhttps://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example2.html",
+            "comment_id": "1121510",
+            "upvote_count": "5"
+          },
+          {
+            "poster": "TariqKipkemei",
+            "timestamp": "1717060680.0",
+            "upvote_count": "3",
+            "comment_id": "1084282",
+            "content": "Selected Answer: C\nWith cross-account bucket permissions Account A—can grant another AWS account, Account B, permission to access its resources such as buckets and objects. Account B can then delegate those permissions to users in its account.\n\nhttps://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example2.html#:~:text=4%3A%20Clean%20up-,An%20AWS%20account,-%E2%80%94for%20example%2C%20Account"
+          },
+          {
+            "content": "Selected Answer: C\nC is the best answer",
+            "upvote_count": "3",
+            "comment_id": "1066892",
+            "timestamp": "1715300220.0",
+            "poster": "NickGordon"
+          },
+          {
+            "content": "Selected Answer: D\nC may not correct as it's doesn't say if the analyst are using AWS services",
+            "comment_id": "1066478",
+            "upvote_count": "1",
+            "timestamp": "1715258280.0",
+            "comments": [
+              {
+                "poster": "awsgeek75",
+                "timestamp": "1720859700.0",
+                "upvote_count": "2",
+                "comment_id": "1121514",
+                "content": "\"consulting agencies\" means some companies which may have one or more analysts each. Making IAM users for each individual to manage permissions is not well-architected. You would at least create groups and assign it to users. \nD will work as it is possible but it won't minimize \"operational efficiency\""
+              },
+              {
+                "content": "in that case, an analyst user group should be created and the access should be assigned to the group. So C is better",
+                "comment_id": "1066890",
+                "upvote_count": "3",
+                "poster": "NickGordon",
+                "timestamp": "1715300160.0"
+              }
+            ],
+            "poster": "cciesam"
+          },
+          {
+            "content": "Selected Answer: C\nI think it is C",
+            "upvote_count": "2",
+            "comment_id": "1064396",
+            "timestamp": "1715037060.0",
+            "poster": "potomac"
+          }
+        ],
+        "unix_timestamp": 1699319460,
+        "answers_community": [
+          "C (92%)",
+          "8%"
+        ],
+        "question_text": "A company collects 10 GB of telemetry data daily from various machines. The company stores the data in an Amazon S3 bucket in a source data account.\n\nThe company has hired several consulting agencies to use this data for analysis. Each agency needs read access to the data for its analysts. The company must share the data from the source data account by choosing a solution that maximizes security and operational efficiency.\n\nWhich solution will meet these requirements?",
+        "exam_id": 32,
+        "question_id": 615,
+        "isMC": true,
+        "url": "https://www.examtopics.com/discussions/amazon/view/125544-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_images": [],
+        "answer_ET": "C",
+        "timestamp": "2023-11-07 02:11:00",
+        "answer_description": "",
+        "choices": {
+          "A": "Configure S3 global tables to replicate data for each agency.",
+          "D": "Set up an IAM user for each analyst in the source data account. Grant each user access to the S3 bucket.",
+          "C": "Configure cross-account access for the S3 bucket to the accounts that the agencies own.",
+          "B": "Make the S3 bucket public for a limited time. Inform only the agencies."
+        },
+        "answer_images": [],
+        "answer": "C",
+        "topic": "1"
+      }
+    ],
+    "exam": {
+      "numberOfQuestions": 1019,
+      "id": 32,
+      "provider": "Amazon",
+      "isImplemented": true,
+      "isMCOnly": true,
+      "name": "AWS Certified Solutions Architect - Associate SAA-C03",
+      "isBeta": false,
+      "lastUpdated": "06 Aug 2025"
+    },
+    "currentPage": 123
+  },
+  "__N_SSP": true
+}

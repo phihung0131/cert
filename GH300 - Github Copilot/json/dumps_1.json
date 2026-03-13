@@ -1,0 +1,277 @@
+[
+    {
+        "qid": "1s",
+        "questionId": "",
+        "query": "Which GitHub REST API endpoint and HTTP method retrieve the active Copilot seat assignments for an organization, and which OAuth scope is required?",
+        "answer": "<p>The correct option is <b>GET \/orgs\/{org}\/copilot\/licenses with admin:org<\/b>. This endpoint returns the active Copilot seat assignments for the specified organization and it requires an access token with the admin:org OAuth scope.<\/p><p>This endpoint is designed for organization administrators who need to enumerate which members currently hold Copilot seats. It is scoped to organization administration and therefore requires admin:org to succeed.<\/p><p><i>GET \/orgs\/{org}\/copilot\/subscriptions with admin:org<\/i> is not the right choice because it does not return the list of active seat assignments. Earlier preview style subscription endpoints have been replaced by the licenses API and are less likely to appear on newer exams.<\/p><p><i>GET \/enterprises\/{enterprise}\/copilot\/licenses with admin:enterprise<\/i> targets an enterprise rather than a single organization and it requires the enterprise admin scope. The question asks specifically about an organization, so this does not match.<\/p><p><i>GET \/orgs\/{org}\/copilot\/billing with admin:org<\/i> returns billing and cost related information and not the per user seat assignments, so it does not answer the question.<\/p><p><b>Exam Tip<\/b><\/p><p>Match the resource in the path to the required scope. If the path uses <i>orgs<\/i> then expect <i>admin:org<\/i> and if it uses <i>enterprises<\/i> then expect <i>admin:enterprise<\/i>. The noun in the path helps too. Choose <i>licenses<\/i> for seat assignments rather than billing or subscriptions.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/rest\/copilot?apiVersion=2022-11-28\">GitHub REST API for Copilot<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/rest\/using-the-rest-api\/understanding-scopes-for-the-rest-api\">Understanding scopes for the REST API<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/copilot\/managing-copilot\/managing-access-to-copilot-for-business\">Managing access to Copilot for Business<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "GET \/orgs\/{org}\/copilot\/subscriptions with admin:org",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "GET \/enterprises\/{enterprise}\/copilot\/licenses with admin:enterprise",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "GET \/orgs\/{org}\/copilot\/licenses with admin:org",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "GET \/orgs\/{org}\/copilot\/billing with admin:org",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "6",
+        "questionId": "",
+        "query": "An engineer at scrumtuous.com relies on a screen reader and reports that GitHub Copilot suggestions are difficult to navigate in their current editor. What should you do to make Copilot accessible for this developer?",
+        "answer": "<p>The correct answer is <b>Use an IDE with strong screen reader support and confirmed Copilot compatibility<\/b>.<\/p><p>This choice aligns the developer\u2019s tools with assistive technology and with the way Copilot integrates into editors. A screen reader friendly IDE that is officially supported by Copilot allows keyboard navigation of suggestions and ensures that suggestion popups and inline completions are announced properly. This reduces friction and preserves productivity without removing functionality.<\/p><p><i>Turn off Copilot for that developer<\/i> is not appropriate because it removes the assistive capability rather than making it accessible. This would hinder productivity and does not solve the underlying accessibility need.<\/p><p><i>Move all coding to Google Cloud Shell Editor<\/i> is not justified because wholesale migration is disruptive and there is no guarantee of full Copilot support and robust screen reader behavior in that environment. The better solution is to pick a supported IDE that is known to work well with screen readers.<\/p><p><i>Have the engineer reuse code by copying snippets from teammates<\/i> does not address accessibility and can introduce quality and compliance risks. It also strips the developer of the ability to benefit from real time suggestions that can be made accessible.<\/p><p><b>Exam Tip<\/b><\/p><p>When you see accessibility in a question, prefer solutions that preserve capability while improving <i>compatibility<\/i> and <i>screen reader<\/i> support. Look for vendor <i>supported IDEs<\/i> or confirmed integrations rather than workarounds or removals.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/copilot\/getting-started-with-github-copilot\/about-github-copilot#supported-ides\">https:\/\/docs.github.com\/en\/copilot\/getting-started-with-github-copilot\/about-github-copilot#supported-ides<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/copilot\/getting-started-with-github-copilot\/getting-started-with-github-copilot-in-visual-studio-code\">https:\/\/docs.github.com\/en\/copilot\/getting-started-with-github-copilot\/getting-started-with-github-copilot-in-visual-studio-code<\/a><\/li><li><a href=\"https:\/\/code.visualstudio.com\/docs\/editor\/accessibility\">https:\/\/code.visualstudio.com\/docs\/editor\/accessibility<\/a><\/li><li><a href=\"https:\/\/www.jetbrains.com\/help\/idea\/accessibility.html\">https:\/\/www.jetbrains.com\/help\/idea\/accessibility.html<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Turn off Copilot for that developer",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Move all coding to Google Cloud Shell Editor",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Use an IDE with strong screen reader support and confirmed Copilot compatibility",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Have the engineer reuse code by copying snippets from teammates",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "2",
+        "questionId": "",
+        "query": "At Northwind Labs an engineer is using GitHub Copilot to implement a pricing routine that must maintain 30 decimal places of accuracy. Copilot does well at proposing code snippets yet you are unsure about its ability to reason and to guarantee precise results. Which statement best reflects what Copilot can and cannot do in this situation?",
+        "answer": "<p>The correct option is <b>GitHub Copilot can write code that performs calculations, yet it relies on the logic you request and it does not inherently understand or assure the accuracy of those results<\/b>.<\/p><p>This is correct because Copilot generates code suggestions from patterns in training data and from your prompts. It does not execute code to validate outputs and it does not perform formal verification. If you need 30 decimal places of accuracy then you must choose appropriate numeric types or arbitrary precision libraries and you must write tests to confirm correctness. Copilot can help draft such code and tests, yet you remain responsible for specifying the algorithm and verifying precision.<\/p><p><i>With Vertex AI integration, GitHub Copilot can reason through formal proofs and ensure that the generated code is mathematically sound<\/i> is wrong because Copilot does not perform formal proofs and it offers no guarantee of mathematical soundness. There is no feature that turns Copilot into a formal verification system and integration with another AI platform does not change that limitation.<\/p><p><i>GitHub Copilot is purpose built for mathematical reasoning and can replace specialized tools like Wolfram Alpha or scientific calculator apps<\/i> is wrong because Copilot is a code completion and chat assistant. It is not a computer algebra system or a high precision computational engine and it does not replace specialized math tools.<\/p><p><i>GitHub Copilot performs complex calculations with guaranteed precision because its deep learning model is optimized for numeric computation<\/i> is wrong because language models generate text and code rather than compute with guaranteed numeric precision. Copilot does not guarantee the accuracy of calculations and it does not optimize for exact arithmetic.<\/p><p><b>Exam Tip<\/b><\/p><p>When options claim an AI assistant can <i>guarantee<\/i> correctness or provide <i>formal proofs<\/i> then prefer the statement that emphasizes generation and the need for your own validation and tests. Treat words like <i>ensure<\/i> and <i>guarantee<\/i> as red flags for tools that suggest code.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/copilot\/overview-of-github-copilot\/about-github-copilot\">https:\/\/docs.github.com\/en\/copilot\/overview-of-github-copilot\/about-github-copilot<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/copilot\/using-github-copilot\/best-practices-for-copilot\">https:\/\/docs.github.com\/en\/copilot\/using-github-copilot\/best-practices-for-copilot<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "With Vertex AI integration, GitHub Copilot can reason through formal proofs and ensure that the generated code is mathematically sound",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "GitHub Copilot can write code that performs calculations, yet it relies on the logic you request and it does not inherently understand or assure the accuracy of those results",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "GitHub Copilot is purpose built for mathematical reasoning and can replace specialized tools like Wolfram Alpha or scientific calculator apps",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "GitHub Copilot performs complex calculations with guaranteed precision because its deep learning model is optimized for numeric computation",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "9s",
+        "questionId": "",
+        "query": "How can a team prevent sensitive files and comments from being included in the context that GitHub Copilot uses to generate code suggestions?",
+        "answer": "<p>The correct option is <b>Use a .copilotignore file<\/b>. This is the supported way to exclude sensitive files and comments from the context that GitHub Copilot uses when generating code suggestions.<\/p><p>This file lets you specify patterns to prevent specific files, directories, or sections from being read into the prompt that Copilot builds in your editor. By filtering the context at the source, you keep credentials, internal notes, or other private material out of suggestions while still keeping Copilot active for the rest of your project.<\/p><p><i>Temporarily disable GitHub Copilot<\/i> is not a good solution because it stops suggestions entirely rather than letting you selectively exclude sensitive material. It addresses the symptom by turning the tool off and it does not provide ongoing control over what is included in the context.<\/p><p><i>Rely on .gitignore<\/i> is incorrect because .gitignore controls what Git tracks in version control and it does not affect what Copilot can read from your local workspace for context. Files ignored by Git can still be visible to your editor and therefore to Copilot without a dedicated ignore file.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question asks how to control <i>context<\/i> or scope for an AI assistant, look for a <i>purpose built<\/i> configuration file for that tool rather than options that disable the tool or rely on Git only behavior.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/copilot\/about-github-copilot\/about-github-copilot\">https:\/\/docs.github.com\/en\/copilot\/about-github-copilot\/about-github-copilot<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/get-started\/getting-started-with-git\/ignoring-files\">https:\/\/docs.github.com\/en\/get-started\/getting-started-with-git\/ignoring-files<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Temporarily disable GitHub Copilot",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Use a .copilotignore file",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Rely on .gitignore",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "5s",
+        "questionId": "",
+        "query": "From within your IDE, what is the appropriate channel to submit detailed GitHub Copilot Chat feedback so it reaches the product team?",
+        "answer": "<p>The correct option is <b>IDE feedback control for Copilot Chat<\/b>.<\/p><p>This channel is built directly into the chat experience in your IDE and it sends context rich feedback straight to the Copilot product team. Submitting feedback from within the chat includes details that help the team investigate and improve the models and it is the path GitHub documents for product feedback about Copilot Chat.<\/p><p><i>GitHub Support portal<\/i> primarily handles account issues, billing and incidents and it does not capture the contextual chat data that the product team needs for improving Copilot Chat. It is not the recommended route for detailed in\u2011IDE chat feedback.<\/p><p><i>Open an issue in the GitHub Copilot repository<\/i> is not appropriate because there is no public issue tracker for Copilot Chat that routes user reports directly to the team and product feedback is not handled through a public repository.<\/p><p><i>GitHub Community Discussions<\/i> is useful for peer help and general conversation yet it is not a direct pipeline to the Copilot engineering team and it will not attach the specific chat context from your IDE.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question asks how to send feedback <i>from within your IDE<\/i> look for a built in feedback control in the product rather than external portals or forums. In product pathways usually ensure the right context reaches the engineering team.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/copilot\/github-copilot-chat\/using-github-copilot-chat-in-visual-studio-code\">https:\/\/docs.github.com\/en\/copilot\/github-copilot-chat\/using-github-copilot-chat-in-visual-studio-code<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/copilot\/github-copilot-chat\/using-github-copilot-chat-in-jetbrains-ides\">https:\/\/docs.github.com\/en\/copilot\/github-copilot-chat\/using-github-copilot-chat-in-jetbrains-ides<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/copilot\/github-copilot-chat\/using-github-copilot-chat-in-visual-studio\">https:\/\/docs.github.com\/en\/copilot\/github-copilot-chat\/using-github-copilot-chat-in-visual-studio<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "GitHub Support portal",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "IDE feedback control for Copilot Chat",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Open an issue in the GitHub Copilot repository",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "GitHub Community Discussions",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "8",
+        "questionId": "",
+        "query": "At BrightWave Studios you oversee 72 engineers who use Copilot Business each day. Executives want a monthly summary that shows how frequently Copilot is used with a breakdown by programming language and by code editor so they can evaluate return on investment. What approach should you take to generate this report?",
+        "answer": "<p>The correct option is <b>Use the GitHub REST API to pull organization Copilot usage metrics<\/b>.<\/p><p>This approach gives you official organization wide Copilot usage data with dimensions for programming language and code editor. You can request a date range and aggregate results into a monthly summary so executives can see adoption and return on investment. It can be scripted and scheduled which makes it repeatable and accurate for all 72 engineers.<\/p><p>The <b>GitHub REST API to pull organization Copilot usage metrics<\/b> supports filtering and grouping so you can produce breakdowns by editor and by language without manual effort. You can export the results into a spreadsheet or a business intelligence tool and you can automate delivery each month.<\/p><p><i>Enable Dependabot alerts and infer Copilot usage from the security dashboard<\/i> is incorrect because Dependabot focuses on dependency vulnerabilities and security insights and it does not track Copilot activity or provide language or editor breakdowns.<\/p><p><i>Ask each developer to export editor logs and manually consolidate usage<\/i> is incorrect because it is manual and inconsistent and it would be error prone and would not reliably normalize usage across different editors or give a trustworthy organization wide view.<\/p><p><i>Cloud Monitoring<\/i> is incorrect because it monitors cloud resources and services rather than GitHub Copilot activity and it does not integrate to provide Copilot usage metrics by language or editor.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question asks for organization wide metrics with specific breakdowns look for a first party <i>API<\/i> that exposes those dimensions and avoid answers that rely on inference or manual collection.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/rest\/copilot\/copilot-usage?apiVersion=2022-11-28#get-copilot-usage-metrics-for-an-organization\">https:\/\/docs.github.com\/en\/rest\/copilot\/copilot-usage?apiVersion=2022-11-28#get-copilot-usage-metrics-for-an-organization<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/rest\/copilot\/copilot-usage?apiVersion=2022-11-28\">https:\/\/docs.github.com\/en\/rest\/copilot\/copilot-usage?apiVersion=2022-11-28<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Enable Dependabot alerts and infer Copilot usage from the security dashboard",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Ask each developer to export editor logs and manually consolidate usage",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Use the GitHub REST API to pull organization Copilot usage metrics",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Cloud Monitoring",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "3s",
+        "questionId": "",
+        "query": "When used in an IDE, what context does GitHub Copilot use to generate its code completion prompt?",
+        "answer": "<p>The correct option is <b>It builds the prompt from surrounding code near the cursor including visible lines comments and symbols in the current file<\/b>.<\/p><p>This is accurate because in an IDE Copilot forms suggestions from the immediate context of the code you are editing. It reads the nearby lines and your recent edits and it pays attention to comments and the structure and symbols in the current file. This local context helps it infer intent and produce relevant completions without requiring information from the entire project.<\/p><p><i>It uses GitHub Code Search to fetch repository context before each completion<\/i> is incorrect because Code Search is a separate capability and Copilot completions in the editor do not depend on invoking repository wide search before each suggestion.<\/p><p><i>It uploads the entire workspace to the model for full project context<\/i> is incorrect because Copilot limits what is sent to the service to the prompt that represents relevant snippets and metadata. It does not transmit your whole project for every completion.<\/p><p><i>It relies only on the function name at the caret<\/i> is incorrect because Copilot uses much richer context than just a name. It considers surrounding lines and comments and the symbols in the current file to guide its suggestions.<\/p><p><b>Exam Tip<\/b><\/p><p>Identify the <i>scope of context<\/i> described by each option. Options that claim the tool reads the entire workspace or depends on unrelated services are usually distractors while options that focus on the immediate file and nearby lines are often correct.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/copilot\/using-github-copilot\/using-github-copilot-in-visual-studio-code\">Using GitHub Copilot in Visual Studio Code<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/copilot\/about-github-copilot\">About GitHub Copilot<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/copilot\/about-github-copilot\/what-data-does-github-copilot-collect\">What data does GitHub Copilot collect<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/search-github\/github-code-search\/understanding-github-code-search\">Understanding GitHub Code Search<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "It uses GitHub Code Search to fetch repository context before each completion",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "It builds the prompt from surrounding code near the cursor including visible lines comments and symbols in the current file",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "It uploads the entire workspace to the model for full project context",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "It relies only on the function name at the caret",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "4",
+        "questionId": "",
+        "query": "You manage the platform team at Riverton Apps with around 90 developers. Your organization recently rolled out GitHub Copilot Business to improve day to day coding, yet several teammates remain unclear about what differentiates this plan from other Copilot tiers. When you are asked to call out what GitHub Copilot Business actually provides, which capability should you include?",
+        "answer": "<p>The correct capability to include is <b>Enterprise security and compliance such as SOC 2 Type II and GDPR coverage<\/b>.<\/p><p>Copilot Business is designed for organizations that need strong security assurances and documented compliance. It offers enterprise grade controls and data handling commitments that align with common audit and privacy expectations, which is why this plan is positioned for teams that must satisfy rigorous standards.<\/p><p><i>Automatic merge conflict resolution during pull requests<\/i> is not a feature of Copilot. While Copilot can suggest code in editors and chat, it does not automatically resolve merge conflicts in pull requests and developers must still review and resolve those conflicts.<\/p><p><i>Native integration with your own private cloud hosted AI models<\/i> is not part of Copilot Business. Copilot Business uses GitHub managed models hosted by Microsoft and does not support bring your own model integration as a native capability.<\/p><p><i>Free GitHub Actions hosted runners for all workflows<\/i> is not included with Copilot Business. Actions usage and runners are billed under GitHub Actions pricing and quotas that are separate from Copilot licensing.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question asks about plan differentiation, map each option to the correct product domain. Copilot Business commonly emphasizes <i>security<\/i> and <i>compliance<\/i>, while items about CI runners or core Git behavior usually belong to other parts of the platform.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/copilot\/getting-started-with-github-copilot\/about-github-copilot-for-business\">https:\/\/docs.github.com\/en\/copilot\/getting-started-with-github-copilot\/about-github-copilot-for-business<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/site-policy\/privacy-policies\/github-copilot-privacy-statement\">https:\/\/docs.github.com\/en\/site-policy\/privacy-policies\/github-copilot-privacy-statement<\/a><\/li><li><a href=\"https:\/\/resources.github.com\/trust\">https:\/\/resources.github.com\/trust<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/billing\/managing-billing-for-github-actions\/about-billing-for-github-actions\">https:\/\/docs.github.com\/en\/billing\/managing-billing-for-github-actions\/about-billing-for-github-actions<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Automatic merge conflict resolution during pull requests",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Enterprise security and compliance such as SOC 2 Type II and GDPR coverage",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Native integration with your own private cloud hosted AI models",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Free GitHub Actions hosted runners for all workflows",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "10",
+        "questionId": "",
+        "query": "A development team at CanyonWorks Analytics uses GitHub Copilot to speed up delivery of a new API that will run on Cloud Run and connect to Cloud SQL. They intend to move this service to production within 45 days. What is a responsible practice when integrating Copilot generated code into the production service?",
+        "answer": "<p>The correct option is <b>Perform code review and run security and license checks on Copilot generated code before promotion to production<\/b>. This ensures the generated code meets quality, security, and compliance requirements before it reaches your Cloud Run service and connects to Cloud SQL.<\/p><p>This practice adds a human review step that can catch logic flaws, insecure patterns, secrets, and improper data handling that compilation and unit tests do not detect. Pairing review with automated scanning such as static analysis, dependency vulnerability checks, license compliance checks, and secret scanning establishes a reliable gate in continuous integration so only vetted changes are promoted to production within the planned timeline.<\/p><p><i>Adopt Copilot suggestions without changes if the code compiles and unit tests succeed<\/i> is incorrect because compilation and unit tests do not validate security posture, licensing obligations, or the presence of hardcoded secrets. Relying on those signals alone invites vulnerabilities and compliance issues into production.<\/p><p><i>Turn off telemetry and feedback collection to address privacy concerns<\/i> is incorrect because disabling telemetry does not improve the safety or compliance of the generated code. Responsible adoption focuses on review and scanning to manage risk rather than turning off data collection.<\/p><p><i>Depend on Cloud Armor and VPC Service Controls to offset any insecure code patterns<\/i> is incorrect because these are perimeter and data exfiltration controls. They help with request filtering and service isolation but they do not remediate insecure application logic, injection flaws, or license violations introduced by the code itself.<\/p><p><b>Exam Tip<\/b><\/p><p>When a scenario mentions generative code headed to production, favor options that add <i>human review<\/i> and <i>security and license gates<\/i> in the pipeline over options that rely on perimeter controls or simple test success.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/code-security\/code-scanning\/automatically-scanning-your-code-for-vulnerabilities-and-errors\/about-code-scanning\">https:\/\/docs.github.com\/en\/code-security\/code-scanning\/automatically-scanning-your-code-for-vulnerabilities-and-errors\/about-code-scanning<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/code-security\/supply-chain-security\/understanding-your-software-supply-chain\/about-dependency-review\">https:\/\/docs.github.com\/en\/code-security\/supply-chain-security\/understanding-your-software-supply-chain\/about-dependency-review<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/code-security\/supply-chain-security\/understanding-your-software-supply-chain\/configuring-dependency-review\">https:\/\/docs.github.com\/en\/code-security\/supply-chain-security\/understanding-your-software-supply-chain\/configuring-dependency-review<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/code-security\/secret-scanning\/about-secret-scanning\">https:\/\/docs.github.com\/en\/code-security\/secret-scanning\/about-secret-scanning<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/armor\">https:\/\/cloud.google.com\/armor<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/vpc-service-controls\/docs\/overview\">https:\/\/cloud.google.com\/vpc-service-controls\/docs\/overview<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Adopt Copilot suggestions without changes if the code compiles and unit tests succeed",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Turn off telemetry and feedback collection to address privacy concerns",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Depend on Cloud Armor and VPC Service Controls to offset any insecure code patterns",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Perform code review and run security and license checks on Copilot generated code before promotion to production",
+                "correct": true,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "7",
+        "questionId": "",
+        "query": "Your team at example.com uses GitHub Copilot in a monorepo and notices that its completions frequently mirror widely used idioms from well known libraries and frameworks. How can the dominance of &quot;most seen&quot; examples in the training data shape the suggestions and what kinds of problems could that create?",
+        "answer": "<p>The correct option is <b>Copilot tends to favor patterns it has encountered most often, which can be a poor fit for unusual or innovative code needs<\/b>.<\/p><p>This is how probabilistic code models behave because they learn from large corpora and generate what is most likely given the prompt and context. In a monorepo that mixes many services and frameworks this tendency pulls suggestions toward familiar idioms and widely used libraries. That can overshadow project specific abstractions or architectural choices and it can nudge the team toward the status quo rather than the approach that best serves the unique requirement.<\/p><p>This bias can create several problems. It can produce code that looks reasonable yet misaligns with your performance constraints or security posture or style guidelines. It can encourage common but suboptimal patterns and it can propagate outdated approaches that were prevalent in the training data. It can also reduce exploration of innovative designs because the assistant keeps steering back to the most seen solutions.<\/p><p><i>Using Cloud Code enforces project conventions so Copilot suggestions are immune to training data bias<\/i> is incorrect because enforcing conventions or templates does not change how the model was trained. Such tools can shape structure and configuration in your project yet the assistant can still favor widely seen examples over specialized needs.<\/p><p><i>The model always produces novel solutions and does not rely on prior examples<\/i> is incorrect because the assistant is trained on existing code and predicts likely continuations from that distribution. It often recombines known patterns and novelty is not guaranteed.<\/p><p><i>Frequently observed patterns guarantee the most optimal and efficient code for any context<\/i> is incorrect because popularity does not equal optimality. The best solution depends on constraints such as runtime, memory, security, and maintainability and the most common pattern can be a poor choice in a specific context.<\/p><p><b>Exam Tip<\/b><\/p><p>Look for absolute words like <i>always<\/i>, <i>guarantee<\/i>, or claims of immunity because they often signal an incorrect choice. Favor answers that acknowledge how learned distributions bias suggestions and evaluate fit for the given context.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/copilot\/about-github-copilot\/how-github-copilot-works\">How GitHub Copilot works<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/copilot\/about-github-copilot\/what-is-github-copilot\">What is GitHub Copilot<\/a><\/li><li><a href=\"https:\/\/openai.com\/research\/codex\">OpenAI Codex<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Using Cloud Code enforces project conventions so Copilot suggestions are immune to training data bias",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "The model always produces novel solutions and does not rely on prior examples",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Copilot tends to favor patterns it has encountered most often, which can be a poor fit for unusual or innovative code needs",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Frequently observed patterns guarantee the most optimal and efficient code for any context",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    }
+]

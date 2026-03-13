@@ -1,0 +1,902 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "Z9NF6Ml4Rm7o8urxiuZT",
+        "timestamp": "2021-10-24 18:48:00",
+        "discussion": [
+          {
+            "timestamp": "1651345140.0",
+            "poster": "NXD",
+            "comment_id": "470902",
+            "upvote_count": "16",
+            "content": "B\n\nhttps://cloud.google.com/vpc/docs/flow-logs#log-sampling"
+          },
+          {
+            "poster": "JonathanSJ",
+            "timestamp": "1689369900.0",
+            "content": "Selected Answer: B\nB. Enable VPC Flow Logs on the production VPC network frontend and backend subnets only with a sample volume scale of 1.0.\n\nVPC flow logs are a feature that allows you to capture network traffic data in your VPC network. To ensure that all network traffic is captured for analysis, you should enable VPC flow logs on the production VPC network frontend and backend subnets with a sample volume scale of 1.0. This will capture all network traffic data, including the potentially malicious process, for further analysis.\nOption A. Enable VPC Flow Logs on the production VPC network frontend and backend subnets only with a sample volume scale of 0.5 is not adequate, as it captures only half of the network traffic, there is a chance that the logs of the malicious process are not captured.\nOption C and D, Enable VPC Flow Logs on the testing and production VPC network frontend and backend subnets with a volume scale of 0.5/1.0. Apply changes in testing before production, is not necessary, it's important to have the logs in production environment to detect and mitigate the problem.",
+            "upvote_count": "9",
+            "comment_id": "776019"
+          },
+          {
+            "poster": "jomonkp",
+            "timestamp": "1717319280.0",
+            "content": "Selected Answer: B\nOption B",
+            "upvote_count": "1",
+            "comment_id": "1086095"
+          },
+          {
+            "poster": "maxdanny",
+            "timestamp": "1715682840.0",
+            "content": "Selected Answer: B\nB: enabling VPC Flow Logs on the production VPC network frontend and backend subnets only with a sample volume scale of 1.0. This means that all traffic will be logged, ensuring that all network traffic is captured for analysis.",
+            "upvote_count": "1",
+            "comment_id": "1070366"
+          },
+          {
+            "timestamp": "1696899180.0",
+            "poster": "anshad666",
+            "comment_id": "865912",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nApp Engine grants the Error Reporting Writer role by default. The Error Reporting library for Python can be used without needing to explicitly provide credentials. Error Reporting is automatically enabled for App Engine flexible environment applications. No additional setup is required"
+          },
+          {
+            "comment_id": "804243",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nin real project background, first we should keep the consistency of configuration between test env and prod env. second, we should apply changes in testing before production.",
+            "comments": [
+              {
+                "poster": "Feliphus",
+                "timestamp": "1718902800.0",
+                "upvote_count": "1",
+                "content": "That is true, but the statement says the problem is only in the production frontend servers, maybe you are not going to find the malicious process in the testing frontend servers",
+                "comment_id": "1101863"
+              }
+            ],
+            "timestamp": "1691659620.0",
+            "poster": "hello_aws"
+          },
+          {
+            "content": "Selected Answer: B\nquestion saying test envs can be eliminated",
+            "upvote_count": "3",
+            "comment_id": "736145",
+            "poster": "WhyIronMan",
+            "timestamp": "1685978340.0"
+          },
+          {
+            "poster": "ramzez4815",
+            "timestamp": "1679373000.0",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nCorrect answer is B",
+            "comment_id": "674721"
+          },
+          {
+            "content": "Selected Answer: B\nSubmitted B",
+            "upvote_count": "2",
+            "comment_id": "599140",
+            "poster": "Ananda",
+            "timestamp": "1668016920.0"
+          },
+          {
+            "comment_id": "563839",
+            "upvote_count": "1",
+            "content": "B is better that A because you are filtering 1:20 instead of 1:10 and the malicious process generates very low traffic",
+            "timestamp": "1662702840.0",
+            "poster": "ric79"
+          },
+          {
+            "poster": "Sekierer",
+            "timestamp": "1658290860.0",
+            "content": "Selected Answer: B\nAns: B",
+            "upvote_count": "1",
+            "comment_id": "528182"
+          },
+          {
+            "comments": [
+              {
+                "content": "Most people rated D, sure that is better, but it will require re-deployment other than just changing the instance type. If a company doesn't have the capacity or resources to setup D, B is the quickly way to improve SLI. At the end of the day customer first, then you focus on how to do D or move things to serverless like Cloud Run",
+                "upvote_count": "1",
+                "comment_id": "1133389",
+                "poster": "4246cd7",
+                "timestamp": "1722080700.0"
+              }
+            ],
+            "upvote_count": "6",
+            "content": "The Answer for this is B",
+            "comment_id": "469163",
+            "poster": "Suraj2611",
+            "timestamp": "1651139220.0"
+          },
+          {
+            "comment_id": "467056",
+            "upvote_count": "2",
+            "content": "i think Answer: D",
+            "comments": [
+              {
+                "timestamp": "1653261300.0",
+                "poster": "muk5658",
+                "comment_id": "484677",
+                "content": "Question clearly says only in Production they suspect, so we can eliminate the C and D options.",
+                "upvote_count": "3"
+              },
+              {
+                "comment_id": "469808",
+                "upvote_count": "4",
+                "content": "if there isnt problem in test environment why log it",
+                "timestamp": "1651243200.0",
+                "poster": "giammydell"
+              }
+            ],
+            "timestamp": "1650818880.0",
+            "poster": "Alaaelanwr"
+          }
+        ],
+        "unix_timestamp": 1635094080,
+        "answer": "B",
+        "topic": "1",
+        "answers_community": [
+          "B (90%)",
+          "10%"
+        ],
+        "isMC": true,
+        "answer_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/64619-exam-professional-cloud-devops-engineer-topic-1-question-52/",
+        "question_images": [],
+        "answer_description": "",
+        "question_text": "You are running a real-time gaming application on Compute Engine that has a production and testing environment. Each environment has their own Virtual Private\nCloud (VPC) network. The application frontend and backend servers are located on different subnets in the environment's VPC. You suspect there is a malicious process communicating intermittently in your production frontend servers. You want to ensure that network traffic is captured for analysis. What should you do?",
+        "answer_ET": "B",
+        "question_id": 151,
+        "exam_id": 7,
+        "choices": {
+          "D": "Enable VPC Flow Logs on the testing and production VPC network frontend and backend subnets with a volume scale of 1.0. Apply changes in testing before production.",
+          "C": "Enable VPC Flow Logs on the testing and production VPC network frontend and backend subnets with a volume scale of 0.5. Apply changes in testing before production.",
+          "B": "Enable VPC Flow Logs on the production VPC network frontend and backend subnets only with a sample volume scale of 1.0.",
+          "A": "Enable VPC Flow Logs on the production VPC network frontend and backend subnets only with a sample volume scale of 0.5."
+        }
+      },
+      {
+        "id": "Zfdefht2zgx9EOEhsvCg",
+        "exam_id": 7,
+        "choices": {
+          "C": "Store the Terraform code in a Cloud Storage bucket using object versioning. Give access to the bucket to every team member so they can download the files.",
+          "D": "Store the Terraform code in a shared Google Drive folder so it syncs automatically to every team member's computer. Organize files with a naming convention that identifies each new version.",
+          "A": "Store the Terraform code in a version-control system. Establish procedures for pushing new versions and merging with the master.",
+          "B": "Store the Terraform code in a network shared folder with child folders for each version release. Ensure that everyone works on different files."
+        },
+        "question_id": 152,
+        "answer_ET": "A",
+        "answer_description": "",
+        "question_text": "Your team of Infrastructure DevOps Engineers is growing, and you are starting to use Terraform to manage infrastructure. You need a way to implement code versioning and to share code with other team members. What should you do?",
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/64821-exam-professional-cloud-devops-engineer-topic-1-question-53/",
+        "answer_images": [],
+        "isMC": true,
+        "answers_community": [
+          "A (100%)"
+        ],
+        "topic": "1",
+        "answer": "A",
+        "timestamp": "2021-10-26 18:27:00",
+        "unix_timestamp": 1635265620,
+        "discussion": [
+          {
+            "upvote_count": "15",
+            "content": "A for sure",
+            "comment_id": "469809",
+            "poster": "giammydell",
+            "timestamp": "1651243320.0"
+          },
+          {
+            "poster": "alpha_canary",
+            "timestamp": "1722683460.0",
+            "content": "Selected Answer: A\nhttps://developer.hashicorp.com/terraform/cloud-docs/recommended-practices/part3.3#4-create-workspaces\nversion-control systems like GitLab, GitHub, BitBucket, etc is the obvious choice,\n\nB, C, D are ridiculous",
+            "upvote_count": "3",
+            "comment_id": "1139250"
+          },
+          {
+            "comment_id": "1086098",
+            "content": "Selected Answer: A\nOption A",
+            "upvote_count": "2",
+            "timestamp": "1717319340.0",
+            "poster": "jomonkp"
+          },
+          {
+            "timestamp": "1714468500.0",
+            "poster": "pk1001",
+            "comment_id": "1057587",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nversion-control system like Git"
+          },
+          {
+            "poster": "raghu09",
+            "timestamp": "1695704760.0",
+            "content": "Selected Answer: A\nVersion Control is the preferred way",
+            "upvote_count": "1",
+            "comment_id": "850735"
+          },
+          {
+            "poster": "WhyIronMan",
+            "timestamp": "1685978760.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nA - Always use git",
+            "comment_id": "736154"
+          },
+          {
+            "comment_id": "653800",
+            "upvote_count": "2",
+            "content": "For option C & D, downloading not at all recommended.\nFor option B, hectic process\nSo option A is the correct answer",
+            "timestamp": "1677564360.0",
+            "poster": "meeku16"
+          },
+          {
+            "upvote_count": "1",
+            "content": "A is the correct Answer!",
+            "comment_id": "533184",
+            "poster": "jagadeeshs",
+            "timestamp": "1658856660.0"
+          },
+          {
+            "comment_id": "528184",
+            "content": "Selected Answer: A\nA for sure",
+            "upvote_count": "3",
+            "timestamp": "1658290980.0",
+            "poster": "Sekierer"
+          },
+          {
+            "timestamp": "1651139280.0",
+            "poster": "Suraj2611",
+            "comment_id": "469165",
+            "content": "A is the guaranteed ans",
+            "upvote_count": "2"
+          },
+          {
+            "poster": "TNT87",
+            "timestamp": "1651133280.0",
+            "content": "Ans A\nhttps://www.terraform.io/docs/cloud/guides/recommended-practices/part3.3.html",
+            "upvote_count": "4",
+            "comment_id": "469086"
+          },
+          {
+            "poster": "job_search83",
+            "timestamp": "1650990420.0",
+            "upvote_count": "3",
+            "content": "A for sure",
+            "comment_id": "468157"
+          }
+        ]
+      },
+      {
+        "id": "Bif9xw8HT4nwE97AYLjb",
+        "topic": "1",
+        "answers_community": [
+          "A (78%)",
+          "13%",
+          "9%"
+        ],
+        "timestamp": "2021-10-26 18:27:00",
+        "unix_timestamp": 1635265620,
+        "discussion": [
+          {
+            "poster": "KyubiBlaze",
+            "timestamp": "1657947180.0",
+            "comments": [
+              {
+                "poster": "Meyucho",
+                "timestamp": "1718799780.0",
+                "content": "It never says that u are using a VM. What if the service is running on CloudRun? B is the answer",
+                "upvote_count": "1",
+                "comment_id": "1100696"
+              },
+              {
+                "content": "You are assuming the new application is deployed on compute engine though there is no reference in question that says where the application is deployed.",
+                "upvote_count": "3",
+                "comment_id": "681287",
+                "poster": "csrazdan",
+                "timestamp": "1679958240.0"
+              },
+              {
+                "comment_id": "563929",
+                "content": "For \"client libraries\" you mean something like the fluent-logger-python ?",
+                "upvote_count": "1",
+                "timestamp": "1662708840.0",
+                "poster": "ric79"
+              }
+            ],
+            "upvote_count": "13",
+            "content": "Why do you complicate stuff.\nA is the answer.\nWhy not D, because if A is not there D is useless. Question says you are using Stackdriver monitoring, not saying you have an agent installed already. You need the agent to export logs. So first thing you'll always see in the agent is there, and running. Next service account, next client libraries.\nI hope this clears your doubts.",
+            "comment_id": "524689"
+          },
+          {
+            "comments": [
+              {
+                "poster": "JohnnieWalker",
+                "timestamp": "1652863320.0",
+                "content": "The question mention application logs, not only monitoring metrics, so I think \"D\" is correct.\nThe stackdriver agent would only provide metrics of resources. I think you need to setup logging \"client libraries\" on the application in order to have the logs, therefore \"D\". https://cloud.google.com/logging/docs/reference/libraries",
+                "upvote_count": "4",
+                "comment_id": "480614"
+              }
+            ],
+            "content": "D - The question states that you are already using Stackdriver for the GCE instance (assuming the agent is already installed). However, the \"new\" application has issues shipping the logs",
+            "upvote_count": "6",
+            "comment_id": "477883",
+            "poster": "hfudjdn",
+            "timestamp": "1652485200.0"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nNo specific service mentioned, so B is the best match for the question",
+            "comment_id": "1346662",
+            "poster": "muthucts",
+            "timestamp": "1737840180.0"
+          },
+          {
+            "poster": "Meyucho",
+            "timestamp": "1718799720.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nIt never says in which service is running so A does not consider all posibillities. B is the best match",
+            "comment_id": "1100695"
+          },
+          {
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nOption A",
+            "comment_id": "1086101",
+            "poster": "jomonkp",
+            "timestamp": "1717319520.0"
+          },
+          {
+            "poster": "maxdanny",
+            "timestamp": "1715683380.0",
+            "content": "Selected Answer: A\nthe question asks about logs, only answer correct is A, the user already has access to the Stackdriver dashboard",
+            "upvote_count": "1",
+            "comment_id": "1070376"
+          },
+          {
+            "poster": "zanhsieh",
+            "timestamp": "1703806320.0",
+            "content": "Selected Answer: D\nD. Stackdriver agent or Cloud Monitor agent only ships metrics, not log. If opt A change to Ops agent then it will be correct since Ops Agent handles both metrics and log. \nhttps://cloud.google.com/logging/docs/agent/ops-agent/configuration#default\n\"The Ops Agent collects both metrics and logs by default. You can change this default behavior by configuring the Ops Agent.\"\nhttps://cloud.google.com/monitoring/agent/monitoring/installation#:~:text=The%20Ops%20Agent%20collects%20both%20metrics%20and%20logs%20by%20default.%20You%20can%20change%20this%20default%20behavior%20by%20configuring%20the%20Ops%20Agent.",
+            "upvote_count": "2",
+            "comment_id": "937153"
+          },
+          {
+            "comment_id": "776020",
+            "comments": [
+              {
+                "poster": "JonathanSJ",
+                "timestamp": "1689370200.0",
+                "content": "My last message was wrong, this is the good one:\n\nA. Confirm that the Stackdriver agent has been installed in the hosting virtual machine. \n\nTo troubleshoot the issue of logs not appearing on the Stackdriver dashboard, you should first confirm that the Stackdriver agent has been installed in the hosting virtual machine. This is because the agent is responsible for sending the logs from the machine to the Stackdriver service",
+                "upvote_count": "1",
+                "comment_id": "776024"
+              }
+            ],
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nA. Store the Terraform code in a version-control system. Establish procedures for pushing new versions and merging with the master.\n\nUsing a version-control system such as Git, allows you to store different versions of the code and track changes that are made to it. This allows you to easily roll back to a previous version if necessary, and ensures that all team members are working on the same version of the code. It also allows team members to collaborate on the code and merge changes with the master version. This is the most effective way to share code and maintain versioning, as it provides a centralized location for all code and allows for easy collaboration and management of code changes.",
+            "timestamp": "1689370020.0",
+            "poster": "JonathanSJ"
+          },
+          {
+            "timestamp": "1686799980.0",
+            "poster": "hanweiCN",
+            "comment_id": "745719",
+            "upvote_count": "3",
+            "content": "Selected Answer: A\nservice account key does not have permission. service account has permission."
+          },
+          {
+            "timestamp": "1685979240.0",
+            "poster": "WhyIronMan",
+            "comment_id": "736159",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nKey sentences for this question:\n1. You recently deployed a NEW APPLICATION,\n2. If it is a new application you CAN'T assume Stackdriver agent is already installed\n\nB) Wrong this is not a dashboard issue, even do, the first step is check if agent is installed\nC) Wrong, port 25 is used for SMTP server\nD) Wrong, if you are using GCP, VM, wth.."
+          },
+          {
+            "timestamp": "1685889300.0",
+            "poster": "juancambb",
+            "comment_id": "735247",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nI think a lot the best answer is B, because the question not suggest the application is running in compute engine, and if the user has dashboard viewer permissions but no logs viewer permissions the problem mentioned in the question can happen"
+          },
+          {
+            "poster": "ssmb",
+            "timestamp": "1682060220.0",
+            "content": "A should be the most likely correct answer.",
+            "upvote_count": "1",
+            "comment_id": "700584"
+          },
+          {
+            "comment_id": "614639",
+            "content": "Selected Answer: A\nA is the answer ref.: https://cloud.google.com/monitoring/agent/monitoring/troubleshooting#checklist",
+            "upvote_count": "3",
+            "timestamp": "1670695920.0",
+            "poster": "eliC"
+          },
+          {
+            "timestamp": "1662709500.0",
+            "poster": "ric79",
+            "comment_id": "563934",
+            "upvote_count": "1",
+            "content": "I think A\nTroubleshoot legacy monitoring\n- agent installed ed run: ps -ax | grep fluentd\n- logging test is visible?\n- VM API Access scope (ie Full Access scope or Logging Write for logging agent)\n- Service account (if not default is used) or credential key\n- Application Client library installed\n- Exclusion rule exists on Log Router?\n- Firewall rule?"
+          },
+          {
+            "timestamp": "1658291220.0",
+            "poster": "Sekierer",
+            "comment_id": "528185",
+            "upvote_count": "3",
+            "content": "A is correct"
+          },
+          {
+            "upvote_count": "1",
+            "content": "The correct answer is A not D..D is mentioning one wrong thing thats why.\nhttps://cloud.google.com/logging/docs/agent/logging/troubleshooting#try-installing",
+            "comment_id": "509295",
+            "poster": "TNT87",
+            "timestamp": "1656186780.0"
+          },
+          {
+            "upvote_count": "5",
+            "content": "Selected Answer: A\nA and D seems correct. I think D is less correct because since you are hosting on GCP, best practice is to not add a service account to the application itself but instead leverage the native logging capabilities of GCP's offerings like GKE, GCP, etc.",
+            "comment_id": "503737",
+            "poster": "not_thanos",
+            "timestamp": "1655469360.0"
+          },
+          {
+            "comment_id": "495316",
+            "content": "https://cloud.google.com/logging/docs/agent/logging/troubleshooting#verifying_default_service_account_permission\nAns D",
+            "upvote_count": "2",
+            "timestamp": "1654529700.0",
+            "poster": "TNT87"
+          },
+          {
+            "comment_id": "477017",
+            "content": "A is the answer",
+            "upvote_count": "1",
+            "timestamp": "1652360940.0",
+            "poster": "tee_dee26"
+          },
+          {
+            "content": "D. There is no mention about fluentd. So A is incorrect",
+            "upvote_count": "1",
+            "comment_id": "471088",
+            "poster": "Dreamingjin",
+            "timestamp": "1651386900.0"
+          },
+          {
+            "timestamp": "1651345860.0",
+            "poster": "NXD",
+            "comment_id": "470909",
+            "upvote_count": "3",
+            "content": "Both A and D are valid. But the first step should be A. So answer A is better."
+          },
+          {
+            "timestamp": "1651243560.0",
+            "poster": "giammydell",
+            "comment_id": "469811",
+            "content": "why not D, it is about application log. The question seems that stackdriver is already used",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1650990420.0",
+            "poster": "job_search83",
+            "comment_id": "468156",
+            "content": "A\nB is wrong, \"use the Stackdriver dashboard\" no such thing.",
+            "upvote_count": "2"
+          }
+        ],
+        "answer": "A",
+        "answer_images": [],
+        "isMC": true,
+        "answer_description": "",
+        "question_text": "You are using Stackdriver to monitor applications hosted on Google Cloud Platform (GCP). You recently deployed a new application, but its logs are not appearing on the Stackdriver dashboard.\nYou need to troubleshoot the issue. What should you do?",
+        "answer_ET": "A",
+        "url": "https://www.examtopics.com/discussions/google/view/64820-exam-professional-cloud-devops-engineer-topic-1-question-54/",
+        "question_images": [],
+        "exam_id": 7,
+        "choices": {
+          "D": "Confirm that the application is using the required client library and the service account key has proper permissions.",
+          "C": "Confirm that port 25 has been opened in the firewall to allow messages through to Stackdriver.",
+          "B": "Confirm that your account has the proper permissions to use the Stackdriver dashboard.",
+          "A": "Confirm that the Stackdriver agent has been installed in the hosting virtual machine."
+        },
+        "question_id": 153
+      },
+      {
+        "id": "FHggUeip4yl1mrzIwzeu",
+        "question_id": 154,
+        "choices": {
+          "A": "Set up Container Analysis to scan and report Common Vulnerabilities and Exposures.",
+          "B": "Configure the containers in the build pipeline to always update themselves before release.",
+          "D": "Implement static code analysis tooling against the Docker files used to create the containers.",
+          "C": "Reconfigure the existing operating system vulnerability software to exist inside the container."
+        },
+        "exam_id": 7,
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/64822-exam-professional-cloud-devops-engineer-topic-1-question-55/",
+        "answer_description": "",
+        "question_text": "Your organization recently adopted a container-based workflow for application development. Your team develops numerous applications that are deployed continuously through an automated build pipeline to the production environment. A recent security audit alerted your team that the code pushed to production could contain vulnerabilities and that the existing tooling around virtual machine (VM) vulnerabilities no longer applies to the containerized environment. You need to ensure the security and patch level of all code running through the pipeline. What should you do?",
+        "answer_ET": "A",
+        "isMC": true,
+        "answer_images": [],
+        "timestamp": "2021-10-26 18:28:00",
+        "unix_timestamp": 1635265680,
+        "discussion": [
+          {
+            "timestamp": "1667055300.0",
+            "poster": "giammydell",
+            "comment_id": "469812",
+            "upvote_count": "10",
+            "content": "A is correct for me"
+          },
+          {
+            "comment_id": "1086107",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nOption A",
+            "timestamp": "1733138100.0",
+            "poster": "jomonkp"
+          },
+          {
+            "timestamp": "1705275240.0",
+            "poster": "JonathanSJ",
+            "comment_id": "776026",
+            "content": "Selected Answer: A\nA. Set up Container Analysis to scan and report Common Vulnerabilities and Exposures.\n\nTo ensure the security and patch level of all code running through the pipeline, you should set up Container Analysis to scan and report Common Vulnerabilities and Exposures. Container Analysis is a service on GCP that allows you to scan and analyze container images for vulnerabilities, malware and other issues. This will help you identify vulnerabilities in your container images and take appropriate action to address them.",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "736160",
+            "content": "Selected Answer: A\nA) for sure",
+            "upvote_count": "1",
+            "timestamp": "1701797700.0",
+            "poster": "WhyIronMan"
+          },
+          {
+            "timestamp": "1698070920.0",
+            "poster": "zellck",
+            "comment_id": "702251",
+            "content": "Selected Answer: A\nA is the answer.\n\nhttps://cloud.google.com/container-analysis/docs/container-analysis\nContainer Analysis is a service that provides vulnerability scanning and metadata storage for containers.",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1697871420.0",
+            "poster": "ssmb",
+            "comment_id": "700586",
+            "content": "A is correct.",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1695694980.0",
+            "poster": "ramzez4815",
+            "comment_id": "679338",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nCorrect ans is A as per Google's best practices"
+          },
+          {
+            "poster": "kapara",
+            "timestamp": "1691995920.0",
+            "content": "A - correct since this system would have alerted the issue after deployment in stating/dev and before deployment to production. - preventing issues in prod.\nhttps://cloud.google.com/container-analysis/docs/container-analysis\nB - Updates don't prevent vulnerabilities \nC - Not addressing the root cause.\nD - Static code analysis against a Docker file is useless since the code does not reside there.",
+            "upvote_count": "1",
+            "comment_id": "646610"
+          },
+          {
+            "comment_id": "553276",
+            "upvote_count": "3",
+            "content": "Selected Answer: A\nall comments so far agree that A is indeed the answer",
+            "timestamp": "1677014280.0",
+            "poster": "zygomar"
+          },
+          {
+            "timestamp": "1674196080.0",
+            "poster": "Sekierer",
+            "comment_id": "528186",
+            "content": "A is correct",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "468248",
+            "content": "Ans: A",
+            "upvote_count": "3",
+            "timestamp": "1666814880.0",
+            "poster": "Alaaelanwr"
+          },
+          {
+            "poster": "job_search83",
+            "timestamp": "1666801680.0",
+            "content": "should be A",
+            "upvote_count": "3",
+            "comment_id": "468158"
+          }
+        ],
+        "answer": "A",
+        "answers_community": [
+          "A (100%)"
+        ],
+        "topic": "1"
+      },
+      {
+        "id": "YMyTL0xd8pX9x0JMSMp0",
+        "question_text": "You use Cloud Build to build your application. You want to reduce the build time while minimizing cost and development effort. What should you do?",
+        "answer_description": "",
+        "answer_ET": "A",
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/64784-exam-professional-cloud-devops-engineer-topic-1-question-56/",
+        "exam_id": 7,
+        "choices": {
+          "C": "Use multiple smaller build steps to minimize execution time.",
+          "D": "Use larger Cloud Build virtual machines (VMs) by using the machine-type option.",
+          "A": "Use Cloud Storage to cache intermediate artifacts.",
+          "B": "Run multiple Jenkins agents to parallelize the build."
+        },
+        "question_id": 155,
+        "answers_community": [
+          "A (92%)",
+          "8%"
+        ],
+        "topic": "1",
+        "discussion": [
+          {
+            "timestamp": "1650967140.0",
+            "poster": "TNT87",
+            "comment_id": "467960",
+            "upvote_count": "14",
+            "content": "Ans A \nhttps://cloud.google.com/storage/docs/best-practices"
+          },
+          {
+            "timestamp": "1655340480.0",
+            "poster": "bob_builder",
+            "comment_id": "502580",
+            "upvote_count": "8",
+            "content": "A - https://cloud.google.com/build/docs/speeding-up-builds#caching_directories_with_google_cloud_storage"
+          },
+          {
+            "content": "Selected Answer: A\nOption A",
+            "upvote_count": "2",
+            "comment_id": "1086108",
+            "poster": "jomonkp",
+            "timestamp": "1717319880.0"
+          },
+          {
+            "comment_id": "994349",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nDefinitely A\nA. Use Cloud Storage to cache intermediate artifacts.",
+            "timestamp": "1709234760.0",
+            "poster": "calex1"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nhttps://cloud.google.com/blog/products/containers-kubernetes/kubernetes-best-practices-how-and-why-to-build-small-container-images",
+            "comment_id": "927880",
+            "poster": "jeffersonkozak",
+            "timestamp": "1703023500.0"
+          },
+          {
+            "comment_id": "771959",
+            "comments": [
+              {
+                "timestamp": "1719415500.0",
+                "poster": "Feliphus",
+                "comment_id": "1106251",
+                "upvote_count": "1",
+                "content": "I wonder if ans C is the correct, you can find the same answer: Use multiple smaller build steps to minimize execution time in Q-126 as well."
+              }
+            ],
+            "content": "IMO this question / options could be reported incorrectly. \nFor A, according to the doc, we can only store the resulting image in cloud storage, not intermediate layer of the image. To do so, we should use Kaniko cache instead. So A isn't correct.\nFor D, it works but it increases the cost which violates the requirement from the question.",
+            "upvote_count": "1",
+            "timestamp": "1689035040.0",
+            "poster": "Greg123123"
+          },
+          {
+            "poster": "zellck",
+            "timestamp": "1682259480.0",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nA is the answer.\n\nhttps://cloud.google.com/build/docs/optimize-builds/speeding-up-builds#caching_directories_with_google_cloud_storage\nTo increase the speed of a build, reuse the results from a previous build. You can copy the results of a previous build to a Google Cloud Storage bucket, use the results for faster calculation, and then copy the new results back to the bucket.",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "content": "Agree with A",
+                "comment_id": "703489",
+                "poster": "AzureDP900",
+                "timestamp": "1682388060.0"
+              }
+            ],
+            "comment_id": "702247"
+          },
+          {
+            "comment_id": "700588",
+            "content": "Most likely A is correct, even after reading the suggested document at:\nhttps://cloud.google.com/build/docs/speeding-up-builds",
+            "upvote_count": "1",
+            "timestamp": "1682060280.0",
+            "poster": "ssmb"
+          },
+          {
+            "comment_id": "599142",
+            "content": "Selected Answer: A\nSubmitted A",
+            "upvote_count": "2",
+            "timestamp": "1668016980.0",
+            "poster": "Ananda"
+          },
+          {
+            "timestamp": "1656312000.0",
+            "poster": "TNT87",
+            "comment_id": "510138",
+            "content": "Selected Answer: A\nAns A and thats cheap and fast",
+            "upvote_count": "3"
+          },
+          {
+            "timestamp": "1656231720.0",
+            "poster": "TNT87",
+            "comment_id": "509549",
+            "upvote_count": "1",
+            "content": "minimising costs...high virtual machines are expensive"
+          },
+          {
+            "timestamp": "1654572480.0",
+            "poster": "TNT87",
+            "comment_id": "495633",
+            "content": "lets correct something fellows ok. A is not ok, why, we can ok only use intermediate artifacts in Kaniko cache, not in Cloud storage, in cloud storage we use results not intermediate artifacts \"You can copy the results of a previous build to a Google Cloud Storage bucket, use the results for faster calculation, and then copy the new results back to the bucket.\" go re-read the best practices and you will see what im talking about, then this leaves D as the correct answer.\nhttps://cloud.google.com/build/docs/speeding-up-builds",
+            "upvote_count": "3",
+            "comments": [
+              {
+                "poster": "KyubiBlaze",
+                "timestamp": "1657947600.0",
+                "upvote_count": "4",
+                "content": "A is correct choice.\nWhy D is not correct, because even if you break steps into small chunks, you are just increasing the number of steps, and not solving the actual problem of reducing execution time. If step 1 takes 5min it will take 5min, if you break it down into three steps, combined Step 1+2+3 = 5min again, and they don't run in parallel. What did you solve? Nothing.\nIf you cache ie. store intermediate artefacts in cloud storage, you do not need to recompile it in next steps, saves time and cost.",
+                "comment_id": "524693"
+              },
+              {
+                "timestamp": "1686167280.0",
+                "poster": "leandrojpg",
+                "comment_id": "738417",
+                "comments": [
+                  {
+                    "timestamp": "1686167280.0",
+                    "poster": "leandrojpg",
+                    "comment_id": "738418",
+                    "upvote_count": "1",
+                    "content": "if you question and point out the error, don't just give your answer so you help the discussion"
+                  },
+                  {
+                    "comment_id": "738419",
+                    "upvote_count": "1",
+                    "content": "sorry not see ans",
+                    "timestamp": "1686167340.0",
+                    "poster": "leandrojpg"
+                  }
+                ],
+                "content": "if you question and point out the error, don't just give your answer so you help the discussion",
+                "upvote_count": "1"
+              }
+            ]
+          },
+          {
+            "comments": [
+              {
+                "poster": "TNT87",
+                "timestamp": "1654571940.0",
+                "content": "in as much as D is correct A is also mentioned inthe Best practices",
+                "upvote_count": "1",
+                "comment_id": "495627"
+              }
+            ],
+            "upvote_count": "6",
+            "content": "Correct Answer is (D):\n\nUsing custom virtual machine sizes\nIn addition to the standard machine type, Cloud Build provides four high-CPU virtual machine types to run your builds. To increase the speed of your build, select a virtual machine with a higher CPU. Requesting a high-CPU machine may increase the startup time of your build as Cloud Build only starts these machines on demand.\n\nhttps://cloud.google.com/build/docs/speeding-up-builds",
+            "comment_id": "494594",
+            "poster": "ESP_SAP",
+            "timestamp": "1654450320.0"
+          },
+          {
+            "timestamp": "1653412560.0",
+            "poster": "Tire",
+            "comment_id": "486199",
+            "comments": [
+              {
+                "timestamp": "1654617540.0",
+                "poster": "TNT87",
+                "comment_id": "496226",
+                "upvote_count": "1",
+                "content": "results not intermediate artifacts, ok"
+              }
+            ],
+            "content": "Selected Answer: A\nCaching directories with Google Cloud Storage\nTo increase the speed of a build, reuse the results from a previous build. You can copy the results of a previous build to a Google Cloud Storage bucket, use the results for faster calculation, and then copy the new results back to the bucket. Use this method when your build takes a long time and produces a small number of files that does not take time to copy to and from Google Cloud Storage.",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "484682",
+            "content": "Both A and D are valid options, but if we look in the question they are asking to Minimize Cost - Larger Compute Instances comes at price. \nSo I will go with A (Caching from GCS bucket)",
+            "upvote_count": "3",
+            "timestamp": "1653262020.0",
+            "poster": "muk5658"
+          },
+          {
+            "content": "Ans is A",
+            "upvote_count": "1",
+            "comment_id": "476039",
+            "poster": "Manh",
+            "timestamp": "1652246460.0"
+          },
+          {
+            "upvote_count": "3",
+            "content": "A\nhttps://cloud.google.com/build/docs/speeding-up-builds",
+            "comment_id": "474703",
+            "poster": "Shasha1",
+            "timestamp": "1652080860.0"
+          },
+          {
+            "timestamp": "1651721160.0",
+            "poster": "MBA_1",
+            "comment_id": "472880",
+            "comments": [
+              {
+                "comment_id": "472881",
+                "upvote_count": "1",
+                "content": "Sorry, I meant D is the answer",
+                "timestamp": "1651721160.0",
+                "poster": "MBA_1"
+              },
+              {
+                "timestamp": "1652246400.0",
+                "poster": "Manh",
+                "comment_id": "476036",
+                "comments": [],
+                "content": "both A and D seems correct",
+                "upvote_count": "1"
+              }
+            ],
+            "upvote_count": "1",
+            "content": "A is not correct . From the Link shared -https://cloud.google.com/build/docs/speeding-up-builds - Cloud Build is to store previous builds and not intermediate. For Intermediate the ask is to use Kaniko.\n\nIf you scroll down. - you can find -- \"To increase the speed of your build, select a virtual machine with a higher CPU. Requesting a high-CPU machine may increase the startup time of your build as Cloud Build only starts these machines on demand.\"\n\nAnd hence C is the answer"
+          },
+          {
+            "poster": "TNT87",
+            "timestamp": "1651657800.0",
+            "content": "Anyone writing the exam soon, lets collaborate and discuss , get th right answers for all these, anyone willing?",
+            "upvote_count": "1",
+            "comment_id": "472509"
+          },
+          {
+            "poster": "WakandaF",
+            "timestamp": "1651074480.0",
+            "upvote_count": "1",
+            "content": "Why not C?",
+            "comments": [
+              {
+                "poster": "NXD",
+                "timestamp": "1651346520.0",
+                "upvote_count": "1",
+                "content": "C is correct only if these steps in parallel.\nBecause we don't know if they could be run in parallel, A is better.",
+                "comment_id": "470917"
+              }
+            ],
+            "comment_id": "468729"
+          },
+          {
+            "upvote_count": "5",
+            "content": "A, caching, https://cloud.google.com/build/docs/speeding-up-builds",
+            "comments": [
+              {
+                "timestamp": "1651894020.0",
+                "poster": "MF2C",
+                "comment_id": "473751",
+                "upvote_count": "2",
+                "content": "A caching"
+              }
+            ],
+            "comment_id": "468160",
+            "poster": "job_search83",
+            "timestamp": "1650990600.0"
+          }
+        ],
+        "unix_timestamp": 1635242340,
+        "timestamp": "2021-10-26 11:59:00",
+        "answer": "A",
+        "answer_images": [],
+        "isMC": true
+      }
+    ],
+    "exam": {
+      "provider": "Google",
+      "id": 7,
+      "lastUpdated": "05 Aug 2025",
+      "isBeta": false,
+      "numberOfQuestions": 202,
+      "isMCOnly": true,
+      "name": "Professional Cloud DevOps Engineer",
+      "isImplemented": true
+    },
+    "currentPage": 31
+  },
+  "__N_SSP": true
+}

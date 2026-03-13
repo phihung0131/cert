@@ -1,0 +1,277 @@
+[
+    {
+        "qid": "3s",
+        "questionId": "",
+        "query": "In the Actions view, which filter displays only runs that were triggered by pull request events?",
+        "answer": "<p>The correct option is <b>Event<\/b>.<\/p><p>In the Actions view, the <b>Event<\/b> filter lets you narrow runs by the GitHub event that triggered them. If you choose the pull_request event then the list will show only runs that were started by pull request activity.<\/p><p><i>Branch<\/i> is incorrect because it filters runs by the source or target branch name and not by the triggering event, so it cannot isolate pull request triggered runs across all branches.<\/p><p><i>Workflow<\/i> is incorrect because it filters by the specific workflow file or workflow name and not by the event that triggered the runs.<\/p><p><b>Exam Tip<\/b><\/p><p>Look for wording that says runs are <i>triggered<\/i> by something. That usually points to the <i>Event<\/i> filter rather than filters that target branches or specific workflow files.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/actions\/monitoring-and-troubleshooting-workflows\/using-the-visualization-ui\">https:\/\/docs.github.com\/en\/actions\/monitoring-and-troubleshooting-workflows\/using-the-visualization-ui<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/monitoring-and-troubleshooting-workflows\/viewing-workflow-run-history\">https:\/\/docs.github.com\/en\/actions\/monitoring-and-troubleshooting-workflows\/viewing-workflow-run-history<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-workflows\/events-that-trigger-workflows\">https:\/\/docs.github.com\/en\/actions\/using-workflows\/events-that-trigger-workflows<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Branch",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Workflow",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Event",
+                "correct": true,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "4",
+        "questionId": "",
+        "query": "A development team at BrightRiver Analytics is setting up GitHub Actions to build and test a GCP service and they want minimal maintenance with quick onboarding. In which situation should they choose GitHub-hosted runners?",
+        "answer": "<p>The correct option is <b>when they prefer GitHub to provision and scale ephemeral runners for CI with no extra setup<\/b>.<\/p><p>This choice matches a team that wants minimal maintenance and fast onboarding because GitHub spins up ephemeral virtual machines on demand, preinstalls common tooling, and updates the images automatically. It scales with workload concurrency without any infrastructure management and provides a clean environment for each job which reduces drift and setup time.<\/p><p><i>when they want every job to execute only on a developer&apos;s laptop<\/i> is incorrect because GitHub-hosted runners execute in GitHub&apos;s cloud infrastructure rather than on a developer machine. If jobs must run only on local hardware then a self-hosted runner on that laptop would be required instead.<\/p><p><i>when they must apply a custom hardened image and strict network egress rules for each runner<\/i> is incorrect because GitHub-hosted runners use standard images that you cannot fully customize and you cannot enforce per runner operating system hardening or fine grained egress controls in the same way you can with self-hosted infrastructure.<\/p><p><i>when they require root access and complete control of the runner environment for compliance<\/i> is incorrect because while GitHub-hosted Linux runners allow sudo in workflows you do not get full control over the operating system, networking, or lifecycle. Compliance needs that demand complete control are better met with self-hosted runners.<\/p><p><b>Exam Tip<\/b><\/p><p>Look for phrases like <i>minimal maintenance<\/i> and <i>quick onboarding<\/i> to point to GitHub-hosted runners, while needs for a <i>custom image<\/i>, tight <i>egress control<\/i>, or strict <i>root access<\/i> usually indicate self-hosted runners.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/actions\/using-github-hosted-runners\/about-github-hosted-runners\">https:\/\/docs.github.com\/actions\/using-github-hosted-runners\/about-github-hosted-runners<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/actions\/using-github-hosted-runners\/specifications-for-github-hosted-runners\">https:\/\/docs.github.com\/actions\/using-github-hosted-runners\/specifications-for-github-hosted-runners<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/actions\/using-self-hosted-runners\/about-self-hosted-runners\">https:\/\/docs.github.com\/actions\/using-self-hosted-runners\/about-self-hosted-runners<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/actions\/security-guides\/security-hardening-for-github-actions\">https:\/\/docs.github.com\/actions\/security-guides\/security-hardening-for-github-actions<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "when they want every job to execute only on a developer&apos;s laptop",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "when they must apply a custom hardened image and strict network egress rules for each runner",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "when they prefer GitHub to provision and scale ephemeral runners for CI with no extra setup",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "when they require root access and complete control of the runner environment for compliance",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "7",
+        "questionId": "",
+        "query": "While troubleshooting a failing workflow at example.com you need to output a debug line to the GitHub Actions job log so that you can trace execution during a run. What should you put inside a shell run step to emit a debug message?",
+        "answer": "<p>The correct option is <b>echo &quot;::debug::starting the bootstrap script&quot;<\/b>.<\/p><p>This uses the GitHub Actions workflow command for debug which is emitted by echo from a shell. It writes a debug line to the job log during the run when step debug logging is enabled. Placing this command in a run step lets you trace execution with a clearly marked debug message.<\/p><p>The option <i>echo &quot;::notice::starting the bootstrap script&quot;<\/i> is not correct because it emits a notice level message rather than a debug message.<\/p><p>The option <i>log ::debug &quot;starting the bootstrap script&quot;<\/i> is not correct because log is not a valid way to invoke GitHub Actions workflow commands in a shell and the runner expects the echo syntax.<\/p><p>The option <i>Set ACTIONS_STEP_DEBUG to true in repository secrets<\/i> is not correct for what to place inside a run step. That configuration enables step debug logging for a workflow run but it does not itself output a message and it is set outside the step.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question asks for a command in a run step remember that GitHub Actions workflow commands use <i>echo<\/i> with the double colon syntax. Distinguish between <i>debug<\/i> and <i>notice<\/i> messages and check whether step debug logging must be enabled to reveal debug lines.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-workflows\/workflow-commands-for-github-actions\">https:\/\/docs.github.com\/en\/actions\/using-workflows\/workflow-commands-for-github-actions<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/monitoring-and-troubleshooting-workflows\/enabling-debug-logging\">https:\/\/docs.github.com\/en\/actions\/monitoring-and-troubleshooting-workflows\/enabling-debug-logging<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "echo &quot;::notice::starting the bootstrap script&quot;",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "log ::debug &quot;starting the bootstrap script&quot;",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "echo &quot;::debug::starting the bootstrap script&quot;",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Set ACTIONS_STEP_DEBUG to true in repository secrets",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "10",
+        "questionId": "",
+        "query": "At Brightway FinTech your engineering teams maintain many GitHub Actions workflows that share composite actions and shell scripts across dozens of repositories. You want to make components easier to find and to manage when teams publish updates or need to retire older versions. Which file and folder naming strategy will best support collaboration and lifecycle management?",
+        "answer": "<p>The correct option is <b>Implement and enforce a company wide naming standard that encodes component type purpose and version<\/b>. This approach makes components easy to discover across many repositories and it clarifies which versions are current and which are retired.<\/p><p>A consistent naming standard lets everyone find the right composite actions, reusable workflows, and scripts quickly because names share predictable tokens for type and purpose. Including an explicit semantic version in the file or folder name makes lifecycle tasks straightforward since teams can publish a new version alongside the previous one and then deprecate the older entry after consumers migrate. When combined with clear directory placement such as keeping actions, workflows, and scripts in well known locations the convention becomes a reliable index for humans and also supports automation that scans for components and versions.<\/p><p>This strategy aligns with GitHub guidance to version actions and to reuse workflows in a structured way. Teams can tag releases for actions while the folder and file names communicate version and intent in the repository tree which improves review, discovery, and change management over time.<\/p><p><i>Rely on repository topics and code search for discovery instead of standardizing names<\/i> is not sufficient because topics and search do not encode lifecycle or version and they are not enforceable across teams which leads to inconsistent results and missed deprecations.<\/p><p><i>Allow each product team to define its own naming pattern for reusable components<\/i> fragments the ecosystem and prevents reliable discovery and governance since variations in style and terminology make it hard to compare or automate across repositories.<\/p><p><i>Use short random strings or acronyms to keep file and folder names brief<\/i> reduces clarity and makes discovery and maintenance harder because names lack type, purpose, and version which are essential for collaboration and lifecycle management.<\/p><p><b>Exam Tip<\/b><\/p><p>Look for options that improve <i>discoverability<\/i> and <i>version clarity<\/i> across many repositories. Standardized naming that encodes type purpose and version usually beats ad hoc search or team specific patterns.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/actions\/creating-actions\/best-practices-for-creating-actions\">https:\/\/docs.github.com\/en\/actions\/creating-actions\/best-practices-for-creating-actions<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/creating-actions\/creating-a-composite-action\">https:\/\/docs.github.com\/en\/actions\/creating-actions\/creating-a-composite-action<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-workflows\/reusing-workflows\">https:\/\/docs.github.com\/en\/actions\/using-workflows\/reusing-workflows<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/creating-actions\/about-actions#using-release-management-for-actions\">https:\/\/docs.github.com\/en\/actions\/creating-actions\/about-actions#using-release-management-for-actions<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/search-github\/github-code-search\/about-github-code-search\">https:\/\/docs.github.com\/en\/search-github\/github-code-search\/about-github-code-search<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Rely on repository topics and code search for discovery instead of standardizing names",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Allow each product team to define its own naming pattern for reusable components",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Use short random strings or acronyms to keep file and folder names brief",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Implement and enforce a company wide naming standard that encodes component type purpose and version",
+                "correct": true,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "6",
+        "questionId": "",
+        "query": "A DevOps group at Northwind Outfitters wants to run GitHub Actions jobs on Google Compute Engine as self hosted runners rather than using GitHub hosted runners. What primary benefit would self hosted runners provide in this setup?",
+        "answer": "<p>The correct option is <b>The ability to tailor the runner&apos;s operating system, hardware, and installed tools to their specific jobs<\/b>.<\/p><p>Running jobs on self hosted runners in Google Compute Engine gives the team full control over the environment that executes their workflows. They can choose the operating system image and machine type, attach GPUs if needed, preinstall specific toolchains and dependencies, and configure networking and caching so jobs start faster and behave consistently across runs. This customization is the primary advantage when you move from GitHub hosted to your own infrastructure.<\/p><p><i>Cloud Build<\/i> is a separate Google service for building and deploying software and it is not a benefit of using GitHub Actions self hosted runners. Hosting runners on Compute Engine does not change GitHub Actions into <i>Cloud Build<\/i> and it does not require it.<\/p><p><i>Deeper integration with GitHub Marketplace actions<\/i> is not provided by self hosted runners because Marketplace actions work the same regardless of where the runner is hosted. You get the same catalog and the same integration on both GitHub hosted and self hosted environments.<\/p><p><i>Unlimited compute capacity for workflows without quotas<\/i> is incorrect because you remain subject to GitHub concurrency and usage limits and also to your Google Cloud project quotas and regional capacity. Self hosted runners shift capacity management to your infrastructure but they do not remove limits.<\/p><p><b>Exam Tip<\/b><\/p><p>When comparing GitHub hosted and self hosted runners look for benefits tied to <i>environment customization<\/i> and <i>control<\/i> rather than claims about <i>deeper integrations<\/i> or removal of <i>quotas<\/i>.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/actions\/hosting-your-own-runners\/about-self-hosted-runners\">About self-hosted runners<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/hosting-your-own-runners\/adding-self-hosted-runners\">Adding self-hosted runners<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/learn-github-actions\/usage-limits-billing-and-administration\">GitHub Actions usage limits<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/quotas\">Compute Engine quotas<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/build\/docs\/overview\">Cloud Build overview<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Cloud Build",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Deeper integration with GitHub Marketplace actions",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "The ability to tailor the runner&apos;s operating system, hardware, and installed tools to their specific jobs",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Unlimited compute capacity for workflows without quotas",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "1s",
+        "questionId": "",
+        "query": "Which method should you use to schedule a GitHub Actions workflow to run automatically at 03:15 UTC each night?",
+        "answer": "<p>The correct option is <b>Define schedule in on with cron<\/b>.<\/p><p>You should configure the workflow to trigger on a schedule by adding a cron expression under the on section of the workflow file. For a nightly run at three fifteen UTC you use the cron expression 15 3 * * * which GitHub Actions interprets in UTC. This will run automatically each night without any manual action.<\/p><p><i>Use Cloud Scheduler with repository_dispatch<\/i> is not appropriate because it requires an external service to post a custom event and GitHub Actions already provides a native schedule trigger for this use case.<\/p><p><i>Run manually with workflow_dispatch<\/i> is incorrect because it only runs when a person triggers it and it does not run on its own at a specific time.<\/p><p><i>Use workflow_run to chain from another workflow<\/i> is incorrect because it depends on another workflow finishing and it does not provide a time based schedule.<\/p><p><b>Exam Tip<\/b><\/p><p>Confirm whether the schedule uses <i>UTC<\/i> and remember that GitHub Actions cron places the <i>minute<\/i> before the <i>hour<\/i>. Convert local times to UTC and map them to the five field cron format.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-workflows\/events-that-trigger-workflows#schedule\">https:\/\/docs.github.com\/en\/actions\/using-workflows\/events-that-trigger-workflows#schedule<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-workflows\/workflow-syntax-for-github-actions#schedule\">https:\/\/docs.github.com\/en\/actions\/using-workflows\/workflow-syntax-for-github-actions#schedule<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-workflows\/events-that-trigger-workflows#workflow_dispatch\">https:\/\/docs.github.com\/en\/actions\/using-workflows\/events-that-trigger-workflows#workflow_dispatch<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-workflows\/events-that-trigger-workflows#repository_dispatch\">https:\/\/docs.github.com\/en\/actions\/using-workflows\/events-that-trigger-workflows#repository_dispatch<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-workflows\/events-that-trigger-workflows#workflow_run\">https:\/\/docs.github.com\/en\/actions\/using-workflows\/events-that-trigger-workflows#workflow_run<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Use Cloud Scheduler with repository_dispatch",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Run manually with workflow_dispatch",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Define schedule in on with cron",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Use workflow_run to chain from another workflow",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "5s",
+        "questionId": "",
+        "query": "In GitHub Actions, which feature allows you to target specific self-hosted runners for jobs without naming individual runners?",
+        "answer": "<p>The correct option is <b>runner labels<\/b> because they allow you to target a class of self hosted runners by shared labels so you do not need to identify any single machine.<\/p><p>This feature works by assigning one or more labels to each self hosted runner so that the job configuration can request a label and GitHub will match any available runner that has it. This approach scales well as you can add or remove machines without changing workflow files and it keeps selection based on capabilities rather than specific hosts.<\/p><p><i>environments<\/i> focus on deployment rules, approvals, and secrets management and they do not control which specific runners execute a job through the job runner specification.<\/p><p><i>matrix strategy<\/i> creates multiple job variants from a set of parameters and it does not determine which machines are selected to run those jobs.<\/p><p><i>runner groups<\/i> are used to organize and scope access to self hosted runners for repositories or organizations and they do not select runners for an individual job which is done through labels.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question hints at targeting groups of self hosted machines without naming hosts, think about <i>labels<\/i>. If the wording emphasizes access control, that points to <i>groups<\/i>, and if it emphasizes approvals or secrets, that points to <i>environments<\/i>.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/actions\/hosting-your-own-runners\/using-labels-with-self-hosted-runners\">https:\/\/docs.github.com\/actions\/hosting-your-own-runners\/using-labels-with-self-hosted-runners<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/actions\/hosting-your-own-runners\/about-self-hosted-runners\">https:\/\/docs.github.com\/actions\/hosting-your-own-runners\/about-self-hosted-runners<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/actions\/hosting-your-own-runners\/managing-groups-of-self-hosted-runners\">https:\/\/docs.github.com\/actions\/hosting-your-own-runners\/managing-groups-of-self-hosted-runners<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/actions\/using-jobs\/using-a-matrix-for-your-jobs\">https:\/\/docs.github.com\/actions\/using-jobs\/using-a-matrix-for-your-jobs<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/actions\/deployment\/targeting-different-environments\/using-environments-for-deployment\">https:\/\/docs.github.com\/actions\/deployment\/targeting-different-environments\/using-environments-for-deployment<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "environments",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "runner labels",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "matrix strategy",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "runner groups",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "9s",
+        "questionId": "",
+        "query": "In a GitHub Actions status badge URL, how can you limit the badge to show only workflow runs triggered by the push event?",
+        "answer": "<p>The correct option is <b>Add ?event=push to the badge URL<\/b>.<\/p><p>Adding the event query parameter with the value push filters the status badge to display only runs that were triggered by the push event. This change affects only the badge output and does not modify the workflow configuration. You can also pair this with the branch parameter if you need to show results for a specific branch.<\/p><p><i>GitHub Pages<\/i> is unrelated because it is a static site hosting feature and it does not control how an Actions badge is filtered by event.<\/p><p><i>Use the branch name as the event parameter in the badge URL<\/i> is incorrect because the event parameter expects an event type such as push. Branch selection is done with the branch parameter and not through the event parameter.<\/p><p><i>Change the on section of the workflow file to only include the push trigger<\/i> would restrict when the workflow runs, yet it does not address filtering the existing badge using its URL. The question asks for a badge URL change rather than a workflow configuration change.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question asks about filtering a badge, look for URL query parameters such as <i>event<\/i> and <i>branch<\/i>. If the filter is about triggers, choose <i>event=push<\/i> rather than changing the workflow file.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/actions\/monitoring-and-troubleshooting-workflows\/adding-a-workflow-status-badge\">https:\/\/docs.github.com\/en\/actions\/monitoring-and-troubleshooting-workflows\/adding-a-workflow-status-badge<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-workflows\/events-that-trigger-workflows\">https:\/\/docs.github.com\/en\/actions\/using-workflows\/events-that-trigger-workflows<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "GitHub Pages",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Add ?event=push to the badge URL",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Use the branch name as the event parameter in the badge URL",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Change the on section of the workflow file to only include the push trigger",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "8",
+        "questionId": "",
+        "query": "Priya maintains a GitHub repository for Maple Harbor and she needs to locate the YAML files that define the automation for GitHub Actions within the repo. In what part of the repository should she look to find those workflow files?",
+        "answer": "<p>The correct option is <b>the .github\/workflows folder in the repository<\/b>.<\/p><p>GitHub Actions only discovers workflow definitions when the YAML files are placed in this directory in the repository. Using this location ensures that the platform automatically loads and runs the workflows. You can have multiple files with either the .yml or .yaml extension in that folder.<\/p><p><i>the repository Settings Actions page on GitHub<\/i> is used to configure policies and permissions for Actions and it does not store or define workflow YAML files.<\/p><p><i>the README.md file in the repository root<\/i> is for documentation and it is not executed by GitHub Actions and it cannot define automation workflows.<\/p><p><i>Cloud Build<\/i> is a Google Cloud continuous integration service and it is unrelated to GitHub Actions and it does not host workflow files for a GitHub repository.<\/p><p><b>Exam Tip<\/b><\/p><p>When asked where GitHub Actions workflows live, look for the <i>.github\/workflows<\/i> path and confirm the files are <i>YAML<\/i> in the repository rather than in settings or external services.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/actions\/using-workflows\/about-workflows\">https:\/\/docs.github.com\/en\/actions\/using-workflows\/about-workflows<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/quickstart\">https:\/\/docs.github.com\/en\/actions\/quickstart<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "the repository Settings Actions page on GitHub",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "the .github\/workflows folder in the repository",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "the README.md file in the repository root",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Cloud Build",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "2",
+        "questionId": "",
+        "query": "At scrumtuous.com you created a reusable GitHub action that spins up a Docker based staging environment for validating pull requests. The action relies on several inputs and you want teams outside your company to reuse it. How should you share this action widely while keeping a clear contract for consumers?",
+        "answer": "<p>The correct option is <b>Make the repository public, define inputs outputs and environment variables in action metadata, and list the action on GitHub Marketplace<\/b>.<\/p><p>This is correct because a public repository is required so that external teams can access the action. Defining the interface in the action metadata file gives consumers a clear and enforceable contract through declared inputs and outputs and any environment variables the action sets or expects. Listing on GitHub Marketplace makes the action discoverable and encourages versioned consumption through tags or releases which is the recommended way to share actions broadly outside your organization.<\/p><p><i>Make the repository public, define inputs outputs and environment variables, and document usage only in the README<\/i> is not sufficient because a README explains usage but it does not define a strict interface. Consumers rely on action metadata to validate inputs and to understand outputs and Marketplace listing further improves discoverability and trust.<\/p><p><i>Make the repository public, define inputs outputs and environment variables, and publish only the Docker image to Google Artifact Registry<\/i> is not appropriate because GitHub Actions are consumed from repositories and versions rather than only from an external container registry. Publishing only an image removes the action wrapper and metadata that define the contract and it prevents easy discovery and Marketplace listing.<\/p><p><i>Keep the repository private, define inputs and outputs, and tag a release for collaborators to consume<\/i> does not meet the requirement to share the action widely since a private repository blocks access for teams outside your company even if you tag releases.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question asks about broad reuse of a GitHub Action look for a combination of a public repository a clear interface in <i>metadata<\/i> and publication on the <i>Marketplace<\/i> rather than relying only on a README or an external image registry.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/docs.github.com\/en\/actions\/creating-actions\/metadata-syntax-for-github-actions\">https:\/\/docs.github.com\/en\/actions\/creating-actions\/metadata-syntax-for-github-actions<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/creating-actions\/publishing-actions-in-github-marketplace\">https:\/\/docs.github.com\/en\/actions\/creating-actions\/publishing-actions-in-github-marketplace<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/creating-actions\/about-custom-actions#using-release-management-for-actions\">https:\/\/docs.github.com\/en\/actions\/creating-actions\/about-custom-actions#using-release-management-for-actions<\/a><\/li><li><a href=\"https:\/\/docs.github.com\/en\/actions\/creating-actions\/creating-a-docker-container-action\">https:\/\/docs.github.com\/en\/actions\/creating-actions\/creating-a-docker-container-action<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Make the repository public, define inputs outputs and environment variables, and document usage only in the README",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Make the repository public, define inputs outputs and environment variables, and publish only the Docker image to Google Artifact Registry",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Make the repository public, define inputs outputs and environment variables in action metadata, and list the action on GitHub Marketplace",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Keep the repository private, define inputs and outputs, and tag a release for collaborators to consume",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    }
+]

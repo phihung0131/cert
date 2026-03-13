@@ -1,0 +1,209 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "Szynxmp5D0smA6iOnWaA",
+        "exam_id": 7,
+        "answer_ET": "D",
+        "discussion": [
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nD. Deploy the service by using Spot VMs.",
+            "comment_id": "1409857",
+            "timestamp": "1742865360.0",
+            "poster": "kitaharazyl"
+          }
+        ],
+        "answer": "D",
+        "answers_community": [
+          "D (100%)"
+        ],
+        "timestamp": "2025-03-25 02:16:00",
+        "question_id": 91,
+        "unix_timestamp": 1742865360,
+        "answer_description": "",
+        "question_text": "You work for a company that offers a free photo processing application. You are designing the infrastructure for the backend service that processes the photos. The service:\n• Uses Cloud Storage to store both unprocessed and processed photos.\n• Can resume processing photos in the event of a failure.\n• Is not suitable for containerization.\n\nThere is no SLO for the time taken to process a photo. You need to choose the most cost-effective solution for running the service. What should you do?",
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/169792-exam-professional-cloud-devops-engineer-topic-1-question-180/",
+        "isMC": true,
+        "topic": "1",
+        "choices": {
+          "C": "Deploy the service by using GKE.",
+          "D": "Deploy the service by using Spot VMs.",
+          "B": "Deploy the service by using standard VMs with a 3-year committed use discount.",
+          "A": "Deploy the service by using Cloud Run."
+        },
+        "answer_images": []
+      },
+      {
+        "id": "tUY84u2UyTlxjP6hUkmU",
+        "timestamp": "2025-03-25 02:21:00",
+        "question_id": 92,
+        "unix_timestamp": 1742865660,
+        "exam_id": 7,
+        "answer_ET": "D",
+        "discussion": [
+          {
+            "upvote_count": "1",
+            "comment_id": "1582420",
+            "content": "Selected Answer: D\nThis option directly addresses both availability and latency SLOs using SLIs.\n Specifies using Cloud Monitoring to track and alert on SLO violations.\n While it does not restate the exact numbers, it is the only option that matches the approach you need: define SLOs for both metrics, use SLIs, and monitor/alert with Cloud Monitoring.",
+            "timestamp": "1751452380.0",
+            "poster": "maurer"
+          },
+          {
+            "timestamp": "1742865660.0",
+            "poster": "kitaharazyl",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nD. Set SLOs for the API by using availability and latency service level indicators. Use Cloud Monitoring to track SLOs and alert on violations.",
+            "comment_id": "1409858"
+          }
+        ],
+        "answer": "D",
+        "answers_community": [
+          "D (100%)"
+        ],
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/169793-exam-professional-cloud-devops-engineer-topic-1-question-181/",
+        "isMC": true,
+        "topic": "1",
+        "choices": {
+          "C": "Set SLOs for 99% availability at 99% and 500 ms latency for 90% of requests. Use Cloud Monitoring to track SLOs and alert on violations.",
+          "D": "Set SLOs for the API by using availability and latency service level indicators. Use Cloud Monitoring to track SLOs and alert on violations.",
+          "B": "Prioritize latency as the only SLO, targeting 100 ms for 99% of requests.",
+          "A": "Configure Cloud Monitoring to send alerts when average API latency exceeds 150 ms or the error rate surpasses 0.1%."
+        },
+        "answer_images": [],
+        "answer_description": "",
+        "question_text": "You manage a critical API running on Cloud Run that serves an average of 10,000 requests per minute. You need to define service level objectives (SLOs) for availability and latency to ensure that the API meets user expectations, which include 99.9% availability and a maximum latency of 200 milliseconds for 95% of requests. You also need to ensure these SLOs are actively monitored and measured. What should you do?"
+      },
+      {
+        "id": "v4vDsycGsaKBrPKuFWyQ",
+        "topic": "1",
+        "choices": {
+          "C": "Add the database username and password to Secret Manager. When running the schema migration script, retrieve the username and password from Secret Manager.",
+          "D": "Add the database username and encrypted password to the application configuration file. Use these credentials in Cloud Build to execute the schema migration script.",
+          "B": "Create a service account that has permission to access the database. Configure Cloud Build to use this service account and execute the schema migration script in a private pool.",
+          "A": "Set up a Cloud Build private pool to access the database through a static external IP address. Configure the database to only allow connections from this IP address. Execute the schema migration script in the private pool."
+        },
+        "answer_images": [],
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/169794-exam-professional-cloud-devops-engineer-topic-1-question-182/",
+        "isMC": true,
+        "answer_description": "",
+        "question_text": "You are running a web application that connects to an AlloyDB cluster by using a private IP address in your default VPC. You need to run a database schema migration in your CI/CD pipeline by using Cloud Build before deploying a new version of your application. You want to follow Google-recommended security practices. What should you do?",
+        "unix_timestamp": 1742866080,
+        "timestamp": "2025-03-25 02:28:00",
+        "question_id": 93,
+        "exam_id": 7,
+        "answer_ET": "B",
+        "discussion": [
+          {
+            "comment_id": "1409859",
+            "content": "Selected Answer: B\nB. Create a service account that has permission to access the database. Configure Cloud Build to use this service account and execute the schema migration script in a private pool.",
+            "upvote_count": "1",
+            "timestamp": "1742866080.0",
+            "poster": "kitaharazyl"
+          }
+        ],
+        "answer": "B",
+        "answers_community": [
+          "B (100%)"
+        ]
+      },
+      {
+        "id": "rnh1RZmkYAYJOXnJErWx",
+        "answer_description": "",
+        "question_text": "You use Artifact Registry to store container images built with Cloud Build. You need to ensure that all existing and new images are continuously scanned for vulnerabilities. You also want to track who pushed each image to the registry. What should you do?",
+        "isMC": true,
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/169795-exam-professional-cloud-devops-engineer-topic-1-question-183/",
+        "answer_images": [],
+        "choices": {
+          "D": "Configure Artifact Registry to automatically trigger vulnerability scans for new image tags, and view scan results. Use Cloud Audit Logs to track image tag creation events.",
+          "C": "Configure Artifact Registry to automatically re-scan images daily. Enable Cloud Audit Logs to track these scans, and use Logs Explorer to identify vulnerabilities.",
+          "A": "Configure Artifact Registry to automatically scan new images and periodically re-scan all images. Use Cloud Audit Logs to track image uploads and identify the user who pushed each image.",
+          "B": "Configure Artifact Registry to send vulnerability scan results to a Cloud Storage bucket. Use a separate script to parse results and notify a security team."
+        },
+        "topic": "1",
+        "answers_community": [
+          "A (100%)"
+        ],
+        "discussion": [
+          {
+            "timestamp": "1751451300.0",
+            "poster": "maurer",
+            "content": "Selected Answer: A\nThis option directly addresses both requirements: continuous scanning (including existing and new images) and tracking who pushed each image using Cloud Audit Logs.",
+            "comment_id": "1582417",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1742866200.0",
+            "poster": "kitaharazyl",
+            "comment_id": "1409860",
+            "content": "Selected Answer: A\nA. Configure Artifact Registry to automatically scan new images and periodically re-scan all images. Use Cloud Audit Logs to track image uploads and identify the user who pushed each image.",
+            "upvote_count": "1"
+          }
+        ],
+        "answer": "A",
+        "exam_id": 7,
+        "answer_ET": "A",
+        "question_id": 94,
+        "timestamp": "2025-03-25 02:30:00",
+        "unix_timestamp": 1742866200
+      },
+      {
+        "id": "cJVMw4mbBlTQEZOIWJ04",
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/169796-exam-professional-cloud-devops-engineer-topic-1-question-184/",
+        "isMC": true,
+        "choices": {
+          "A": "Update the node pool to use a machine type with more memory.",
+          "B": "Increase the maximum number of nodes in the node pool.",
+          "D": "Increase the memory resource limit of the microservice.",
+          "C": "Increase the maximum replica limit of the Horizontal Pod Autoscaler."
+        },
+        "answer_images": [],
+        "topic": "1",
+        "answer_description": "",
+        "question_text": "You manage a retail website for your company. The website consists of several microservices running in a GKE Standard node pool with node autoscaling enabled. Each microservice has resource limits and a Horizontal Pod Autoscaler configured. During a busy period, you receive alerts for one of the microservices. When you check the Pods, half of them have the status OOMKilled, and the number of Pods is at the minimum autoscaling limit. You need to resolve the issue. What should you do?",
+        "question_id": 95,
+        "timestamp": "2025-03-25 05:49:00",
+        "unix_timestamp": 1742878140,
+        "answers_community": [
+          "D (100%)"
+        ],
+        "exam_id": 7,
+        "answer_ET": "D",
+        "discussion": [
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nThis directly addresses the OOMKilled issue by allowing the Pods to use more memory, preventing them from being terminated for exceeding their limits.",
+            "comment_id": "1582416",
+            "timestamp": "1751451180.0",
+            "poster": "maurer"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1409887",
+            "content": "Selected Answer: D\nD. Increase the memory resource limit of the microservice.",
+            "timestamp": "1742878140.0",
+            "poster": "kitaharazyl"
+          }
+        ],
+        "answer": "D"
+      }
+    ],
+    "exam": {
+      "isImplemented": true,
+      "numberOfQuestions": 202,
+      "isMCOnly": true,
+      "isBeta": false,
+      "lastUpdated": "05 Aug 2025",
+      "id": 7,
+      "provider": "Google",
+      "name": "Professional Cloud DevOps Engineer"
+    },
+    "currentPage": 19
+  },
+  "__N_SSP": true
+}

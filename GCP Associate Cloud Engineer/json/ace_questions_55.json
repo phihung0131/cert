@@ -1,0 +1,2087 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "Vkd6RwQc0jULjdufaHAW",
+        "unix_timestamp": 1593400440,
+        "answer": "B",
+        "question_text": "You are building an application that will run in your data center. The application will use Google Cloud Platform (GCP) services like AutoML. You created a service account that has appropriate access to AutoML. You need to enable authentication to the APIs from your on-premises environment. What should you do?",
+        "question_id": 271,
+        "exam_id": 1,
+        "discussion": [
+          {
+            "content": "Correct answer should be (B):\n\nTo use a service account outside of Google Cloud, such as on other platforms or on-premises, you must first establish the identity of the service account. Public/private key pairs provide a secure way of accomplishing this goal.\n\nhttps://cloud.google.com/iam/docs/creating-managing-service-account-keys",
+            "poster": "ESP_SAP",
+            "upvote_count": "55",
+            "timestamp": "1629170520.0",
+            "comment_id": "159592"
+          },
+          {
+            "timestamp": "1708472280.0",
+            "comment_id": "816024",
+            "content": "Selected Answer: B\nThe recommended approach for enabling authentication from an on-premises environment to Google Cloud Platform (GCP) services like AutoML is to use a service account and generate a JSON key file for the service account. This key file can then be used to authenticate and authorize API calls from your on-premises environment to GCP.\n\nTherefore, the correct answer is B. Use gcloud to create a key file for the service account that has appropriate permissions.",
+            "poster": "Buruguduystunstugudunstuy",
+            "upvote_count": "7"
+          },
+          {
+            "upvote_count": "3",
+            "poster": "85c887f",
+            "content": "Selected Answer: A\nCorrect answer should be A. \"Use service account credentials\", so here \"credentials\" indicate that we will use JSON key file in our on-premises application, and it is a correct way to authenticate from on-premises to APIs. The B option just says how to create this file, and it misses the next step for what to do next to achieve an authentication. In option A and B we will have the same JSON key file, but only option A contains full way to accomplish the task.",
+            "comment_id": "1410239",
+            "timestamp": "1742961540.0"
+          },
+          {
+            "upvote_count": "4",
+            "content": "Selected Answer: B\nB\nAs per the documentation: https://cloud.google.com/iam/docs/keys-create-delete#creating",
+            "poster": "thewalker",
+            "comment_id": "1078161",
+            "timestamp": "1732345680.0"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "BAofBK",
+            "content": "The correct answer is B",
+            "timestamp": "1730886600.0",
+            "comment_id": "1063707"
+          },
+          {
+            "comment_id": "1043706",
+            "timestamp": "1728938160.0",
+            "content": "A. Use service account credentials in your on-premises application.\n\nExplanation:\n\n Service accounts are the recommended way to authenticate your application and authorize it to access GCP services.\n You can create and use service account credentials to authenticate your application running in your on-premises environment and access GCP services like AutoML.\n\nOption B (using gcloud to create a key file for the service account) is a valid approach to generate credentials for a service account, but using those credentials in your application is essential, which aligns with option A.\n\nOptions C and D are not directly related to enabling authentication for on-premises applications using service account credentials. Setting up direct interconnect (option C) is about networking, and granting permissions to a user account (option D) is not the standard approach for authenticating an application running on-premises to GCP services",
+            "poster": "drinkwater",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "996583",
+            "timestamp": "1725252780.0",
+            "content": "Selected Answer: B\nB is the correct answer, as to access the out side the google cloud , you need the key",
+            "poster": "Captain1212",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nA. Use service account credentials in your on-premises application.\n\nTo enable authentication to GCP services from your on-premises environment, you can use service account credentials in your on-premises application. This involves creating a service account that has appropriate access to the required GCP services, downloading the service account key file, and using the key file to authenticate the API requests in your on-premises application. This is a secure way to authenticate to GCP services as it does not require direct access to your GCP project or credentials from your on-premises environment.",
+            "poster": "Bobbybash",
+            "comments": [
+              {
+                "timestamp": "1708471980.0",
+                "comment_id": "816018",
+                "content": "Cloud Security/Auditor doesn't like Answer \"A\". Using service account credentials in your on-premises application could be a security risk if the credentials are compromised. If the key file is stolen or leaked, an attacker could use it to access your GCP resources, potentially causing data breaches, service disruptions, or financial losses.\n\nI would select Answer \"B\". Use gcloud to create a key file for the service account that has appropriate permissions and let Security Auditor stay away from my back. Never-ending \"You cannot do this, you cannot do that\" on Answer A.",
+                "poster": "Buruguduystunstugudunstuy",
+                "upvote_count": "3"
+              }
+            ],
+            "comment_id": "807088",
+            "timestamp": "1707801360.0"
+          },
+          {
+            "content": "Selected Answer: B\nB it is.",
+            "poster": "cslince",
+            "upvote_count": "1",
+            "comment_id": "737138",
+            "timestamp": "1701888540.0"
+          },
+          {
+            "comment_id": "728640",
+            "timestamp": "1701121980.0",
+            "content": "Selected Answer: B\nB it is.",
+            "poster": "mvk2022",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Selected Answer: B\nCorrect answer should be (B):",
+            "poster": "Kopy",
+            "upvote_count": "1",
+            "timestamp": "1699223220.0",
+            "comment_id": "712032"
+          },
+          {
+            "upvote_count": "4",
+            "content": "B is right\nTo use a service account from outside of Google Cloud, such as on other platforms or on-premises, you must first establish the identity of the service account. Public/private key pairs provide a secure way of accomplishing this goal. When you create a service account key, the public portion is stored on Google Cloud, while the private portion is available only to you. For more information about public/private key pairs, see Service account keys.",
+            "poster": "AzureDP900",
+            "comment_id": "621112",
+            "timestamp": "1687537380.0"
+          },
+          {
+            "timestamp": "1685873520.0",
+            "comment_id": "611378",
+            "content": "Go for B",
+            "poster": "haroldbenites",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "521960",
+            "timestamp": "1673508900.0",
+            "upvote_count": "1",
+            "poster": "NoniGeorge",
+            "content": "Selected Answer: B\nEven thought A and B seem to be doing the same thing the best practice is to create a key so B is the right answer \n!"
+          },
+          {
+            "comment_id": "482477",
+            "timestamp": "1668944880.0",
+            "poster": "vishnukumartr",
+            "content": "B. Use gcloud to create a key file for the service account that has appropriate permissions.",
+            "upvote_count": "3"
+          },
+          {
+            "upvote_count": "3",
+            "poster": "shawnkkk",
+            "content": "B. Use gcloud to create a key file for the service account that has appropriate permissions.",
+            "comment_id": "481823",
+            "timestamp": "1668869940.0"
+          },
+          {
+            "poster": "Vivekvkt123",
+            "comments": [
+              {
+                "timestamp": "1668942900.0",
+                "comment_id": "482441",
+                "upvote_count": "1",
+                "content": "A is not really telling you the steps to accomplish the task, it's only telling you the result of it (creating a SA with sufficient permissions and then use Console / gcloud to create a JSON token for it)",
+                "poster": "jabrrJ68w02ond1"
+              }
+            ],
+            "content": "Why not A? Aren't A and B getting the same key file?",
+            "upvote_count": "3",
+            "comment_id": "451743",
+            "timestamp": "1664183340.0"
+          },
+          {
+            "upvote_count": "3",
+            "poster": "sunilw",
+            "content": "B is correct.\n\nCreating service account keys\nTo use a service account from outside of Google Cloud, such as on other platforms or on-premises, you must first establish the identity of the service account. Public/private key pairs provide a secure way of accomplishing this goal. When you create a service account key, the public portion is stored on Google Cloud, while the private portion is available only to you. For more information about public/private key pairs, see Service account keys.",
+            "timestamp": "1656729960.0",
+            "comment_id": "396493"
+          },
+          {
+            "upvote_count": "1",
+            "content": "B is correct",
+            "poster": "arsh1916",
+            "comment_id": "362192",
+            "timestamp": "1653052560.0"
+          },
+          {
+            "upvote_count": "1",
+            "content": "B is correct as a 1st step...the key file is to be referenced in the env variable GOOGLE_APPLICATION_CREDENTIALS which would then provide access to on-prem application using ADC library",
+            "poster": "mcaromit",
+            "timestamp": "1652340300.0",
+            "comment_id": "355361"
+          },
+          {
+            "timestamp": "1645869060.0",
+            "comment_id": "299667",
+            "upvote_count": "1",
+            "poster": "nliaustemac",
+            "content": "B. is the correct answer:\n Use gcloud to create a key file for the service account that has appropriate permissions."
+          },
+          {
+            "timestamp": "1645566120.0",
+            "comment_id": "296973",
+            "upvote_count": "2",
+            "poster": "GCP_Student1",
+            "content": "B. Use gcloud to create a key file for the service account that has appropriate permissions."
+          },
+          {
+            "upvote_count": "2",
+            "content": "I think it is B. I have seen other variations on this question where the scenario specifies that the on-premise has no internet, in which case interconnect is required. \n\nThis question does NOT specify, and since it is using API connection (so HTTP) it must have internet so the JSON key should be fine in answer B.",
+            "poster": "lutoa",
+            "timestamp": "1644164520.0",
+            "comment_id": "284947"
+          },
+          {
+            "upvote_count": "1",
+            "content": "B. Use gcloud to create a key file for the service account that has appropriate permissions.",
+            "poster": "DucSiu",
+            "timestamp": "1643681580.0",
+            "comment_id": "280920"
+          },
+          {
+            "upvote_count": "1",
+            "content": "D. In the cluster's definition in Deployment Manager, add a metadata that has kube-system as key and the DaemonSet manifest as value.",
+            "poster": "DucSiu",
+            "comment_id": "280919",
+            "timestamp": "1643681520.0"
+          },
+          {
+            "content": "B - Use gcloud to create a key file for the service account that has appropriate permissions.",
+            "poster": "victory108",
+            "upvote_count": "1",
+            "comment_id": "275167",
+            "timestamp": "1643018160.0"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "DucSiu",
+            "content": "B = 100%",
+            "comment_id": "272636",
+            "timestamp": "1642749180.0"
+          },
+          {
+            "poster": "Bhagirathi",
+            "content": "B = 100%",
+            "upvote_count": "1",
+            "comment_id": "237018",
+            "timestamp": "1638857820.0"
+          },
+          {
+            "content": "• B. Use gcloud to create a key file for the service account that has appropriate permissions.",
+            "poster": "swatititame",
+            "upvote_count": "1",
+            "timestamp": "1637150700.0",
+            "comment_id": "221026"
+          },
+          {
+            "timestamp": "1635302760.0",
+            "comment_id": "206813",
+            "content": "B, should use key file",
+            "poster": "nwk",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "3",
+            "content": "B. Use gcloud to create a key file for the service account that has appropriate permissions.",
+            "poster": "glam",
+            "timestamp": "1633843260.0",
+            "comment_id": "197104"
+          },
+          {
+            "timestamp": "1629080940.0",
+            "comment_id": "158954",
+            "upvote_count": "1",
+            "content": "The answer is B:\nAccessing private data on behalf of a service account outside Google Cloud environments Service account key\nYou need to create a service account, and download its private key as a JSON file. You need to pass the file to Google Cloud Client Libraries, so they can generate the service account credentials at runtime.",
+            "poster": "francisco_guerra"
+          },
+          {
+            "upvote_count": "3",
+            "content": "The Answer is B.\nhttps://cloud.google.com/anthos/gke/docs/on-prem/how-to/service-accounts#create_service_accounts\nThis section shows how to create the service accounts that you need to install and use GKE on-prem. It also shows how to create JSON key files for your service accounts and how to grant the appropriate IAM roles to your service accounts.",
+            "poster": "XRiddlerX",
+            "comments": [
+              {
+                "upvote_count": "3",
+                "comments": [
+                  {
+                    "timestamp": "1630862580.0",
+                    "comment_id": "174106",
+                    "upvote_count": "3",
+                    "content": "I think that B is the right answer for the same reason.\nMy mental map is: B resolve the requirement, and yes, C is a prerequisite for B, but only C doesn't solve the scenery.",
+                    "poster": "Ale1973"
+                  }
+                ],
+                "content": "After reading this again, yes B is a need but only AFTER the Interconnect is setup. I'm changing my answer to C.",
+                "poster": "XRiddlerX",
+                "timestamp": "1628835660.0",
+                "comment_id": "157026"
+              }
+            ],
+            "comment_id": "154468",
+            "timestamp": "1628596080.0"
+          },
+          {
+            "content": "I Opt for B as per: https://cloud.google.com/docs/authentication#strategies",
+            "poster": "filco72",
+            "upvote_count": "3",
+            "timestamp": "1628530020.0",
+            "comment_id": "153861"
+          },
+          {
+            "upvote_count": "4",
+            "poster": "gtlranjan",
+            "content": "B is true",
+            "timestamp": "1625368320.0",
+            "comment_id": "125913"
+          },
+          {
+            "poster": "DarioFama23",
+            "content": "i think C",
+            "comments": [
+              {
+                "comment_id": "297088",
+                "timestamp": "1645582260.0",
+                "poster": "nitinz",
+                "content": "Wow, just for this small thing make interconnect? B will do the job just fine.",
+                "upvote_count": "1"
+              },
+              {
+                "poster": "spudleymcdudley",
+                "content": "Nobody else does. It's B",
+                "upvote_count": "18",
+                "timestamp": "1625226900.0",
+                "comment_id": "124985"
+              }
+            ],
+            "upvote_count": "2",
+            "comment_id": "122790",
+            "timestamp": "1624972620.0"
+          }
+        ],
+        "timestamp": "2020-06-29 05:14:00",
+        "answer_ET": "B",
+        "answers_community": [
+          "B (76%)",
+          "A (24%)"
+        ],
+        "answer_description": "",
+        "isMC": true,
+        "choices": {
+          "D": "Go to the IAM & admin console, grant a user account permissions similar to the service account permissions, and use this user account for authentication from your data center.",
+          "C": "Set up direct interconnect between your data center and Google Cloud Platform to enable authentication for your on-premises applications.",
+          "A": "Use service account credentials in your on-premises application.",
+          "B": "Use gcloud to create a key file for the service account that has appropriate permissions."
+        },
+        "url": "https://www.examtopics.com/discussions/google/view/24342-exam-associate-cloud-engineer-topic-1-question-70-discussion/",
+        "answer_images": [],
+        "question_images": [],
+        "topic": "1"
+      },
+      {
+        "id": "iAOYPmjbVVeMn9iav44K",
+        "question_text": "You are using Container Registry to centrally store your company's container images in a separate project. In another project, you want to create a Google\nKubernetes Engine (GKE) cluster. You want to ensure that Kubernetes can download images from Container Registry. What should you do?",
+        "question_id": 272,
+        "unix_timestamp": 1591362300,
+        "answer": "A",
+        "answer_ET": "A",
+        "exam_id": 1,
+        "discussion": [
+          {
+            "comment_id": "159601",
+            "timestamp": "1597635300.0",
+            "upvote_count": "64",
+            "content": "Correct Answer (A):\nIAM permissions\nIAM permissions determine who can access resources. All users, service accounts, and other identities that interact with Container Registry must have the appropriate Cloud Storage permissions.\n\nBy default, Google Cloud use default service accounts to interact with resources within the same project. For example, the Cloud Build service account can both push and pull images when Container Registry is in the same project.\n\nYou must configure or modify permissions yourself if:\n\nYou are using a service account in one project to access Container Registry in a different project\nYou are using a default service account with read-only access to storage, but you want to both pull and push images\nYou are using a custom service account to interact with Container Registry\n\nhttps://cloud.google.com/container-registry/docs/access-control",
+            "poster": "ESP_SAP"
+          },
+          {
+            "upvote_count": "21",
+            "content": "A is correct...\nContainer Registry uses Cloud Storage buckets as the underlying storage for container images. You control access to your images by granting appropriate Cloud Storage permissions to a user, group, service account, or other identity.\n\nIf the service account needs to access Container Registry in another project, you must grant the required permissions in the project with Container Registry.\n\nReference:\nhttps://cloud.google.com/container-registry/docs/access-control#permissions",
+            "poster": "XRiddlerX",
+            "comment_id": "156665",
+            "timestamp": "1597253940.0"
+          },
+          {
+            "content": "Selected Answer: A\nContainer Registry stores images in Cloud Storage buckets under gcr.io, us.gcr.io, etc.\nGKE nodes need permission to pull images from this registry.",
+            "poster": "gseva",
+            "upvote_count": "1",
+            "timestamp": "1739650800.0",
+            "comment_id": "1357029"
+          },
+          {
+            "timestamp": "1727094360.0",
+            "comment_id": "1288108",
+            "content": "Selected Answer: A\nA is correct",
+            "poster": "Enamfrancis",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "content": "As per https://cloud.google.com/container-registry/docs/access-control.\n\nContainer Registry is deprecated and scheduled for shutdown. After May 15, 2024, Artifact Registry will host images for the gcr.io domain in Google Cloud projects without previous Container Registry usage. After March 18, 2025, Container Registry will be shut down.\n\nArtifact Registry is the recommended service for container image storage and management on Google Cloud.",
+            "poster": "omunoz",
+            "comment_id": "1212159",
+            "timestamp": "1715814480.0"
+          },
+          {
+            "comment_id": "996588",
+            "timestamp": "1693630920.0",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nA is the correct answer , as granting this role allow to download the image",
+            "poster": "Captain1212"
+          },
+          {
+            "comment_id": "868913",
+            "timestamp": "1681342980.0",
+            "content": "Selected Answer: A\nGrating Storage Object Viewer IAM Role to the service account used by Kubernetes nodes allow the nodes to download the images from Container registry.",
+            "poster": "sakdip66",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1676937060.0",
+            "comment_id": "816036",
+            "upvote_count": "5",
+            "content": "Selected Answer: A\nAnswer A. In the project where the images are stored, grant the Storage Object Viewer IAM role to the service account used by the Kubernetes nodes.\n\nTo ensure that Kubernetes can download container images from Container Registry, you need to grant the necessary permissions to the service account used by the Kubernetes nodes. In this case, you would need to grant the Storage Object Viewer IAM role to the service account used by the Kubernetes nodes in the project where the images are stored. This role allows the service account to read objects from Cloud Storage buckets, including the container images in Container Registry.",
+            "poster": "Buruguduystunstugudunstuy"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nDefinitely A seems more practical and accurate.",
+            "poster": "jrisl1991",
+            "comment_id": "791990",
+            "timestamp": "1675020540.0"
+          },
+          {
+            "timestamp": "1665821640.0",
+            "comment_id": "695274",
+            "content": "CORRET ANS is A",
+            "poster": "GaneshSurwase",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Answer A is correct.\nStorage Object Viewer (roles/storage.objectViewer) -- Grant the role on the registry storage bucket.\nhttps://cloud.google.com/container-registry/docs/access-control",
+            "poster": "ravip12345",
+            "timestamp": "1662900480.0",
+            "comment_id": "666134"
+          },
+          {
+            "comment_id": "621114",
+            "timestamp": "1656001500.0",
+            "content": "Storage Object viewer is enough, A is right.",
+            "poster": "AzureDP900",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1654338240.0",
+            "comment_id": "611380",
+            "poster": "haroldbenites",
+            "content": "Go for A.\nthe option A is specific with the role that will be used. In GCP , the recommendations is using the specific permission. The others options not are specific and are not correct .",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nhttps://cloud.google.com/container-registry/docs/access-control",
+            "poster": "somenick",
+            "comment_id": "569741",
+            "timestamp": "1647523200.0"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "luciorifa",
+            "content": "Selected Answer: A\nA is the correct answe because it follows google recommended practices to grant permissions to service accounts, also the object viewer is the appropiate role for the GKE to pull the image",
+            "timestamp": "1645467480.0",
+            "comment_id": "553088"
+          },
+          {
+            "timestamp": "1644273060.0",
+            "comment_id": "542726",
+            "upvote_count": "1",
+            "poster": "jdx000",
+            "content": "Selected Answer: A\nA is the most obvious"
+          },
+          {
+            "comment_id": "533069",
+            "timestamp": "1643215620.0",
+            "content": "A should be correct \nhttps://cloud.google.com/container-registry/docs/pushing-and-pulling#pulling_images_from_a_registry\nhttps://cloud.google.com/storage/docs/access-control/iam-roles#standard-roles",
+            "poster": "ArunTaneja",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "521961",
+            "timestamp": "1641973320.0",
+            "poster": "NoniGeorge",
+            "content": "It's A as you need Storage Object Viewer IAM role in order to have access to the images!",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1641651180.0",
+            "comment_id": "519573",
+            "upvote_count": "1",
+            "comments": [
+              {
+                "timestamp": "1670841840.0",
+                "comment_id": "742673",
+                "content": "What??",
+                "poster": "Anirudha077",
+                "upvote_count": "1"
+              },
+              {
+                "upvote_count": "2",
+                "content": "Selected Answer: R \"as in\" RONG. LOL!",
+                "poster": "Buruguduystunstugudunstuy",
+                "comment_id": "816033",
+                "timestamp": "1676936880.0"
+              }
+            ],
+            "poster": "DiegoCG",
+            "content": "ES A Y PÚNTO"
+          },
+          {
+            "timestamp": "1638709680.0",
+            "comment_id": "494341",
+            "upvote_count": "1",
+            "content": "Option A:\nPulling images from a registry\nPulling an image requires the Storage Object Viewer for the registry storage bucket, or a role with the same permissions.\n\nTo pull from Container Registry, use the command:\ndocker pull HOSTNAME/PROJECT-ID/IMAGE:TAG\n\nhttps://cloud.google.com/container-registry/docs/pushing-and-pulling",
+            "poster": "Pret"
+          },
+          {
+            "content": "C is correct answer: imagePullSecrets is use for pulling images from the private registry.",
+            "poster": "PradeepPen",
+            "upvote_count": "2",
+            "timestamp": "1638381600.0",
+            "comment_id": "491853"
+          },
+          {
+            "timestamp": "1637409060.0",
+            "comment_id": "482481",
+            "upvote_count": "1",
+            "poster": "vishnukumartr",
+            "content": "A. In the project where the images are stored, grant the Storage Object Viewer IAM role to the service account used by the Kubernetes nodes."
+          },
+          {
+            "poster": "shawnkkk",
+            "content": "A. In the project where the images are stored, grant the Storage Object Viewer IAM role to the service account used by the Kubernetes nodes.",
+            "upvote_count": "1",
+            "timestamp": "1637334000.0",
+            "comment_id": "481825"
+          },
+          {
+            "comment_id": "463037",
+            "timestamp": "1634385720.0",
+            "poster": "Zesn",
+            "content": "How A is correct?? \nStorage Object Viewer IAM role can only view or list the object. Here the ask is to pull the image. Must be C",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "content": "sorry Ignore this comment.",
+                "poster": "Zesn",
+                "timestamp": "1634386200.0",
+                "comment_id": "463053"
+              }
+            ],
+            "upvote_count": "2"
+          },
+          {
+            "poster": "erikamrqz",
+            "content": "Answer is A: Pulling an image requires the Storage Object Viewer for the registry storage bucket, or a role with the same permissions.\n\nhttps://cloud.google.com/container-registry/docs/pushing-and-pulling",
+            "upvote_count": "1",
+            "comment_id": "453101",
+            "timestamp": "1632811440.0"
+          },
+          {
+            "content": "A looks more sensible option",
+            "poster": "viswanand",
+            "upvote_count": "1",
+            "comment_id": "363437",
+            "timestamp": "1621661640.0"
+          },
+          {
+            "comment_id": "355872",
+            "timestamp": "1620866760.0",
+            "upvote_count": "1",
+            "content": "A is correct",
+            "poster": "mcaromit"
+          },
+          {
+            "comment_id": "347341",
+            "timestamp": "1619919540.0",
+            "upvote_count": "1",
+            "content": "C should be the answer. It is the correct procedure to pull images from gcr in another project.",
+            "poster": "ssgcp"
+          },
+          {
+            "content": "vote for 'A'\n\nC - does not mention which access provided?",
+            "poster": "sumanshu",
+            "upvote_count": "1",
+            "timestamp": "1615931280.0",
+            "comment_id": "312758"
+          },
+          {
+            "poster": "jackycc",
+            "content": "https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/\nI guess its C",
+            "upvote_count": "2",
+            "timestamp": "1615665480.0",
+            "comment_id": "309955"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "GCP_Student1",
+            "content": "A. In the project where the images are stored, grant the Storage Object Viewer IAM role to the service account used by the Kubernetes nodes.",
+            "comment_id": "306559",
+            "timestamp": "1615308960.0"
+          },
+          {
+            "timestamp": "1614474720.0",
+            "comment_id": "300532",
+            "poster": "AGHPE",
+            "content": "Storage Object Viewer to pull images only\nStorage Object Admin to push and pull images\n\nA is correct!",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "299669",
+            "timestamp": "1614333540.0",
+            "content": "A. is the correct answer:\n In the project where the images are stored, grant the Storage Object Viewer IAM role to the service account used by the Kubernetes nodes.",
+            "poster": "nliaustemac",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "DucSiu",
+            "content": "A. In the project where the images are stored, grant the Storage Object Viewer IAM role to the service account used by the Kubernetes nodes.",
+            "comment_id": "280929",
+            "timestamp": "1612146900.0"
+          },
+          {
+            "comment_id": "274510",
+            "timestamp": "1611399600.0",
+            "upvote_count": "2",
+            "poster": "guid1984",
+            "content": "Answer is A, please read it here https://cloud.google.com/container-registry/docs/using-with-google-cloud-platform"
+          },
+          {
+            "comment_id": "267575",
+            "timestamp": "1610679840.0",
+            "poster": "nherrerab",
+            "content": "A is correct.",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1607322300.0",
+            "comment_id": "237024",
+            "upvote_count": "2",
+            "content": "A to choose<",
+            "poster": "Bhagirathi"
+          },
+          {
+            "poster": "Bhagirathi",
+            "content": "why this page carries some answer and you guys find a new one?\n\nwhat shall we understand finally ? for me it only confusions",
+            "upvote_count": "4",
+            "comment_id": "224902",
+            "timestamp": "1606042440.0"
+          },
+          {
+            "poster": "ayj",
+            "content": "A\nIf the VM and Container Registry are in separate projects\nYou must grant the service account with IAM permissions to access the storage bucket used by Container Registry.\n\nhttps://cloud.google.com/container-registry/docs/access-control#integration",
+            "upvote_count": "2",
+            "comment_id": "221938",
+            "timestamp": "1605708480.0"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "swatititame",
+            "content": "• A. In the project where the images are stored, grant the Storage Object Viewer IAM role to the service account used by the Kubernetes nodes.",
+            "timestamp": "1605616740.0",
+            "comment_id": "221047"
+          },
+          {
+            "comment_id": "206815",
+            "timestamp": "1603774200.0",
+            "poster": "nwk",
+            "content": "Vote A\nhttps://cloud.google.com/container-registry/docs/access-control#grant-bucket",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "197857",
+            "timestamp": "1602435180.0",
+            "poster": "cpd",
+            "content": "PULL---> Object viewer\nPUSH --> Storage Admin",
+            "upvote_count": "3"
+          },
+          {
+            "timestamp": "1602312300.0",
+            "comment_id": "197118",
+            "upvote_count": "3",
+            "content": "A. In the project where the images are stored, grant the Storage Object Viewer IAM role to the service account used by the Kubernetes nodes.",
+            "poster": "glam"
+          },
+          {
+            "timestamp": "1600772040.0",
+            "comment_id": "184341",
+            "poster": "GopinathM",
+            "content": "A is correct\n\nFrom the menu that appears, fill the Members field with the email addresses of users needing permission, separated by commas. This email address can be one of the following:\n\na Google account (for example, someone@example.com)\nA Google group (for example, my-developer-team@googlegroups.com)\nan IAM service account\nthe Compute Engine default service account of another project. This account is used by the Google Kubernetes Engine to pull container images clusters by default. It is in the form PROJECT-NUMBER-compute@developer.gserviceaccount.com, where PROJECT-NUMBER is the Google Cloud project number of the project that is running the Google Kubernetes Engine cluster.\nFrom the Select a role drop-down menu, select the Storage category, and then select the appropriate permission.\n\nStorage Object Viewer to pull images only\nStorage Object Admin to push and pull images\nClick Add.",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "147502",
+            "timestamp": "1596122400.0",
+            "upvote_count": "1",
+            "comments": [
+              {
+                "timestamp": "1596302640.0",
+                "comment_id": "148674",
+                "upvote_count": "3",
+                "content": "C is wrong. ImagePullSecrets has nothing to do with pulling images from a container registry. A is the only possible answer",
+                "poster": "someoneinthecloud",
+                "comments": [
+                  {
+                    "comment_id": "148677",
+                    "timestamp": "1596302820.0",
+                    "content": "https://cloud.google.com/container-registry/docs/access-control",
+                    "poster": "someoneinthecloud",
+                    "upvote_count": "2"
+                  }
+                ]
+              }
+            ],
+            "content": "this was very tricky to answer. It required a lot of research. \nThe correct answer is C\nhttps://blog.container-solutions.com/using-google-container-registry-with-kubernetes",
+            "poster": "Verve"
+          },
+          {
+            "comment_id": "146688",
+            "timestamp": "1596042360.0",
+            "upvote_count": "2",
+            "comments": [
+              {
+                "timestamp": "1597340460.0",
+                "comment_id": "157531",
+                "content": "I will take it back, A is the right answer because the service account will pull the image from the container image",
+                "poster": "Hjameel",
+                "upvote_count": "4"
+              }
+            ],
+            "content": "Storage Object Viewer to pull images only\nStorage Object Admin to push and pull images\nOption A is a wrong answer because you need to push not pull the image, C said the service account in the project of the container image and it has a viewer role, not in the project of K8. \nthe closed answer is C",
+            "poster": "Hjameel"
+          },
+          {
+            "upvote_count": "8",
+            "poster": "svram",
+            "content": "Its A. Read the docs\n\nhttps://cloud.google.com/container-registry/docs/access-control",
+            "timestamp": "1594214760.0",
+            "comment_id": "129785"
+          },
+          {
+            "upvote_count": "7",
+            "poster": "spudleymcdudley",
+            "comments": [
+              {
+                "content": "'C' doesn't make sense as Google moved all the access into IAM and access scopes. Process is verbose and pointless",
+                "poster": "spudleymcdudley",
+                "upvote_count": "2",
+                "timestamp": "1593691620.0",
+                "comment_id": "124996"
+              },
+              {
+                "content": "'D' would only work inside one of the projects, the other isn't mantioned",
+                "poster": "spudleymcdudley",
+                "upvote_count": "2",
+                "comment_id": "124995",
+                "timestamp": "1593691560.0"
+              }
+            ],
+            "content": "Suspect 'A' is correct given this: \"If the cluster is in a different project or if the VMs in the cluster use a different service account, you must grant the service account the appropriate permissions to access the storage bucket used by Container Registry.\" & \"For the service account used by Compute Engine VMs, including VMs in Google Kubernetes Engine clusters, access is based on both Cloud IAM permissions and storage access scopes.\" - https://cloud.google.com/container-registry/docs/using-with-google-cloud-platform",
+            "comment_id": "124994",
+            "timestamp": "1593691440.0"
+          },
+          {
+            "timestamp": "1592630220.0",
+            "comment_id": "114438",
+            "poster": "Ciumela",
+            "content": "I think option A too",
+            "upvote_count": "4"
+          },
+          {
+            "upvote_count": "7",
+            "poster": "kishoredeena",
+            "content": "I think Option A is the right answer",
+            "timestamp": "1592120400.0",
+            "comment_id": "109945"
+          },
+          {
+            "timestamp": "1592094000.0",
+            "comment_id": "109790",
+            "poster": "Gurnoor",
+            "content": "C is the correct answer - https://medium.com/@michaelmorrissey/using-cross-project-gcr-images-in-gke-1ddc36de3d42",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1591363740.0",
+            "comment_id": "103168",
+            "upvote_count": "2",
+            "poster": "dan80",
+            "comments": [
+              {
+                "comment_id": "107060",
+                "timestamp": "1591812180.0",
+                "poster": "dan80",
+                "content": "i take it back , https://cloud.google.com/container-registry/docs/using-with-google-cloud-platform - C is correct",
+                "upvote_count": "1"
+              }
+            ],
+            "content": "B is correct - https://cloud.google.com/ai-platform/pipelines/docs/configure-gke-cluster"
+          }
+        ],
+        "timestamp": "2020-06-05 15:05:00",
+        "answer_description": "",
+        "answers_community": [
+          "A (100%)"
+        ],
+        "url": "https://www.examtopics.com/discussions/google/view/22192-exam-associate-cloud-engineer-topic-1-question-71-discussion/",
+        "answer_images": [],
+        "topic": "1",
+        "question_images": [],
+        "isMC": true,
+        "choices": {
+          "C": "Create a service account, and give it access to Cloud Storage. Create a P12 key for this service account and use it as an imagePullSecrets in Kubernetes.",
+          "A": "In the project where the images are stored, grant the Storage Object Viewer IAM role to the service account used by the Kubernetes nodes.",
+          "B": "When you create the GKE cluster, choose the Allow full access to all Cloud APIs option under 'Access scopes'.",
+          "D": "Configure the ACLs on each image in Cloud Storage to give read-only access to the default Compute Engine service account."
+        }
+      },
+      {
+        "id": "1nUnF4cCn4YciaEG1pRw",
+        "unix_timestamp": 1591912740,
+        "answer": "C",
+        "question_text": "You deployed a new application inside your Google Kubernetes Engine cluster using the YAML file specified below.\n//IMG//\n\nYou check the status of the deployed pods and notice that one of them is still in PENDING status:\n//IMG//\n\nYou want to find out why the pod is stuck in pending status. What should you do?",
+        "question_id": 273,
+        "exam_id": 1,
+        "discussion": [
+          {
+            "upvote_count": "31",
+            "content": "It's C - https://kubernetes.io/docs/tasks/debug-application-cluster/debug-application/#debugging-pods",
+            "poster": "spudleymcdudley",
+            "comment_id": "125003",
+            "timestamp": "1625227980.0"
+          },
+          {
+            "comments": [
+              {
+                "upvote_count": "3",
+                "poster": "sidharthwader",
+                "content": "What u said is incorrect you can view pod's log even in pending state.\nkubectl logs <pon-name> -n <namespace>",
+                "comment_id": "398211",
+                "timestamp": "1656930120.0"
+              }
+            ],
+            "poster": "someoneinthecloud",
+            "content": "Answer is C - You can't view logs of a pod that isn't deployed, so D is incorrect.\nC allows you to check the pod deployment messages and look for errors",
+            "upvote_count": "24",
+            "comment_id": "133139",
+            "timestamp": "1626112980.0"
+          },
+          {
+            "content": "Selected Answer: C\nC is correct, as its help you to check the error",
+            "poster": "Captain1212",
+            "upvote_count": "2",
+            "comment_id": "996590",
+            "timestamp": "1725253440.0"
+          },
+          {
+            "content": "Selected Answer: C\nAnswer C. Review details of myapp-deployment-58ddbbb995-lp86m Pod and check for warning messages.\n\nTo find out why a pod is stuck in pending status, you can review the details of the pod and check for any warning messages. Answer C is the correct answer because it suggests reviewing the details of the specific pod that is stuck in pending status. You can use the kubectl describe pod <pod-name> command to view detailed information about the pod, including any warning messages that might indicate why the pod is not scheduled.",
+            "poster": "Buruguduystunstugudunstuy",
+            "upvote_count": "3",
+            "comment_id": "816044",
+            "timestamp": "1708473840.0"
+          },
+          {
+            "comment_id": "770054",
+            "timestamp": "1704778200.0",
+            "content": "D : we first check logs",
+            "poster": "AKSHAT09jain",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1700378520.0",
+            "comment_id": "721829",
+            "poster": "Zoze",
+            "content": "Selected Answer: C\nI vote C; because if we imagine that we will go to a main menu that display the errors of the all deployment object as hole, we will surely navigate thin to the pod menu ! so the C option will direct take us to the second menu.",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1696501920.0",
+            "comment_id": "686775",
+            "content": "C is correct,\nDebugging Pods\nThe first step in debugging a Pod is taking a look at it. Check the current state of the Pod and recent events with the following command:\n\nkubectl describe pods ${POD_NAME}",
+            "poster": "Charumathi",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "666266",
+            "timestamp": "1694449260.0",
+            "content": "Selected Answer: C\nDefinitely",
+            "poster": "Letahrgicbeagle",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nI guess it's B. its deployment that creates the pod and it has the information why it is not able to create. it shows the information if you describe the deployment ( kubectl describe deployment )",
+            "poster": "Dheeraj1986",
+            "comment_id": "646871",
+            "timestamp": "1692032640.0"
+          },
+          {
+            "comment_id": "643408",
+            "timestamp": "1691329560.0",
+            "content": "Selected Answer: C\nAnswer is C",
+            "poster": "abirroy",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "RanjithK",
+            "content": "Selected Answer: C\nAnswer is C",
+            "timestamp": "1688307480.0",
+            "comment_id": "626184"
+          },
+          {
+            "comment_id": "621116",
+            "timestamp": "1687537620.0",
+            "upvote_count": "1",
+            "content": "C is right",
+            "poster": "AzureDP900"
+          },
+          {
+            "timestamp": "1685874540.0",
+            "comment_id": "611382",
+            "upvote_count": "1",
+            "content": "Go for C",
+            "poster": "haroldbenites"
+          },
+          {
+            "comment_id": "551614",
+            "timestamp": "1676877660.0",
+            "upvote_count": "1",
+            "poster": "sharmaishu",
+            "content": "C is the correct answer: The first step in debugging a Pod is taking a look at it. Check the current state of the Pod and recent events with the following command:\n\nkubectl describe pods ${POD_NAME}\nhttps://kubernetes.io/docs/tasks/debug-application-cluster/debug-application/"
+          },
+          {
+            "comment_id": "551612",
+            "timestamp": "1676877480.0",
+            "upvote_count": "2",
+            "poster": "sharmaishu",
+            "content": "C is the correct answer.\nIf a Pod is stuck in Pending it means that it can not be scheduled onto a node. Generally this is because there are insufficient resources of one type or another that prevent scheduling. Look at the output of the kubectl describe ... command above. There should be messages from the scheduler about why it can not schedule your Pod.\nhttps://kubernetes.io/docs/tasks/debug-application-cluster/debug-application/"
+          },
+          {
+            "content": "C. Review details of myapp-deployment-58ddbbb995-lp86m Pod and check for warning messages.",
+            "poster": "vishnukumartr",
+            "upvote_count": "1",
+            "timestamp": "1668945300.0",
+            "comment_id": "482482"
+          },
+          {
+            "poster": "shawnkkk",
+            "content": "C. Review details of myapp-deployment-58ddbbb995-lp86m Pod and check for warning messages.",
+            "upvote_count": "2",
+            "timestamp": "1668870060.0",
+            "comment_id": "481826"
+          },
+          {
+            "timestamp": "1668834660.0",
+            "comment_id": "481348",
+            "content": "C is correct . As the pod is not running it can't able to send logs .\nso D is wrong",
+            "poster": "AshisKumar",
+            "upvote_count": "2"
+          },
+          {
+            "content": "Why not D.",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "content": "You can't view logs of a pod that isn't deployed",
+                "poster": "associatecloudexamuser",
+                "comment_id": "404055",
+                "timestamp": "1657550460.0"
+              }
+            ],
+            "poster": "latislal",
+            "upvote_count": "1",
+            "timestamp": "1657264920.0",
+            "comment_id": "401629"
+          },
+          {
+            "poster": "mcaromit",
+            "content": "C is correct",
+            "upvote_count": "1",
+            "comment_id": "355873",
+            "timestamp": "1652402940.0"
+          },
+          {
+            "content": "vote for 'C'\n\nhttps://kubernetes.io/docs/tasks/debug-application-cluster/debug-application/",
+            "poster": "sumanshu",
+            "upvote_count": "2",
+            "timestamp": "1647467580.0",
+            "comment_id": "312761"
+          },
+          {
+            "content": "C. Review details of myapp-deployment-58ddbbb995-lp86m Pod and check for warning messages.",
+            "poster": "GCP_Student1",
+            "upvote_count": "3",
+            "timestamp": "1646845620.0",
+            "comment_id": "306565"
+          },
+          {
+            "comment_id": "299674",
+            "timestamp": "1645870020.0",
+            "upvote_count": "1",
+            "poster": "nliaustemac",
+            "content": "C. is the correct answer:\nReview details of myapp-deployment-58ddbbb995-lp86m Pod and check for warning messages."
+          },
+          {
+            "content": "D. View logs of the container in myapp-deployment-58ddbbb995-lp86m pod and check for warning messages.",
+            "poster": "DucSiu",
+            "upvote_count": "1",
+            "comment_id": "280930",
+            "timestamp": "1643682960.0"
+          },
+          {
+            "upvote_count": "1",
+            "content": "who is going with D ? and why ?",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "poster": "Rothmansua",
+                "content": "Because with the Pod in the Pending state there are no logs available yet most probably.",
+                "timestamp": "1665901380.0",
+                "comment_id": "462901"
+              }
+            ],
+            "poster": "Bhagirathi",
+            "comment_id": "224903",
+            "timestamp": "1637578620.0"
+          },
+          {
+            "comment_id": "221054",
+            "timestamp": "1637152980.0",
+            "content": "• C. Review details of myapp-deployment-58ddbbb995-lp86m Pod and check for warning messages.",
+            "poster": "swatititame",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "197124",
+            "timestamp": "1633849080.0",
+            "upvote_count": "5",
+            "poster": "glam",
+            "content": "C. Review details of myapp-deployment-58ddbbb995-lp86m Pod and check for warning messages."
+          },
+          {
+            "upvote_count": "2",
+            "poster": "raj231",
+            "content": "Option C is correct as option D just says View.. but Option C has Review the logs...",
+            "comment_id": "183330",
+            "timestamp": "1632181920.0"
+          },
+          {
+            "upvote_count": "1",
+            "comments": [
+              {
+                "timestamp": "1636539300.0",
+                "comment_id": "216506",
+                "upvote_count": "4",
+                "content": "Are you even reading the links you provide? Its about Anthos on Cloud Run, it doesn't metter its back-ended with Kubernetes.",
+                "poster": "Eshkrkrkr"
+              }
+            ],
+            "poster": "mwwoodm",
+            "content": "The reference given in the answer (https://cloud.google.com/run/docs/gke/troubleshooting) does indicate that C is the correct troubleshooting action: \"Choose one and use the following command to see detailed information for its status. Some useful fields are conditions and containerStatuses: kubectl get pod POD-NAME -o yaml\"",
+            "comment_id": "177073",
+            "timestamp": "1631273880.0"
+          },
+          {
+            "content": "I would go with the answer \"C\" If a Pod is stuck in Pending it means that it can not be scheduled onto a node. Generally this is because there are insufficient resources of one type or another that prevent scheduling. Look at the output of the kubectl describe ... command above.\nhttps://kubernetes.io/docs/tasks/debug-application-cluster/debug-application/#my-pod-stays-pending",
+            "poster": "SSPC",
+            "upvote_count": "4",
+            "comment_id": "162193",
+            "timestamp": "1629459600.0"
+          },
+          {
+            "upvote_count": "7",
+            "content": "The answer is B\nA (incorrect) - The service object has nothing to do with the pod in a pending status\nB (correct) - If a Pod is stuck in Pending it means that it can not be scheduled onto a node. Generally this is because there are insufficient resources of one type or another that prevent scheduling. Look at the output of the kubectl describe deployment. There should be messages from the scheduler about why it can not schedule your pod. \nC (incorrect) - Since the pod has not been scheduled there will be nothing in the logs for the pod/container.\nD (incorrect) - Since the pods has not been schedule there will be nothing in the container log.\n\nhttps://kubernetes.io/docs/tasks/debug-application-cluster/debug-application/#my-pod-stays-pending",
+            "poster": "XRiddlerX",
+            "comments": [
+              {
+                "poster": "Eshkrkrkr",
+                "content": "The qustion don't ask us to check the logs! You want to find out why the pod is stuck, that's all. Following the link you've gave: \"kubectl describe ... command. There should be messages from the scheduler about why it can not schedule your pod.\" - Answer is C.",
+                "upvote_count": "5",
+                "timestamp": "1636454340.0",
+                "comment_id": "215859"
+              },
+              {
+                "timestamp": "1633849020.0",
+                "comment_id": "197123",
+                "poster": "glam",
+                "content": "You have described 'C' as 'B'.",
+                "upvote_count": "4"
+              }
+            ],
+            "timestamp": "1628597460.0",
+            "comment_id": "154484"
+          },
+          {
+            "timestamp": "1627063740.0",
+            "comment_id": "142219",
+            "upvote_count": "7",
+            "poster": "samvegas",
+            "content": "Its C; kubectl get pods and then kubectl describe pod <pod Name>.\n\nhttps://kubernetes.io/docs/tasks/debug-application-cluster/debug-application-introspection/"
+          },
+          {
+            "timestamp": "1625369340.0",
+            "comment_id": "125917",
+            "content": "Answer is D",
+            "poster": "gtlranjan",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "content": "for me D too",
+            "poster": "Ciumela",
+            "comments": [
+              {
+                "poster": "Rothmansua",
+                "content": "No logs in Pending state yet",
+                "upvote_count": "1",
+                "timestamp": "1665901440.0",
+                "comment_id": "462902"
+              }
+            ],
+            "comment_id": "114599",
+            "timestamp": "1624176960.0"
+          },
+          {
+            "poster": "umangsingh123",
+            "comments": [
+              {
+                "content": "How Can we view container logs if pod are in pending state?",
+                "poster": "jskumar",
+                "upvote_count": "9",
+                "timestamp": "1625321160.0",
+                "comment_id": "125599"
+              }
+            ],
+            "content": "It should be D",
+            "upvote_count": "1",
+            "comment_id": "108109",
+            "timestamp": "1623448740.0"
+          }
+        ],
+        "timestamp": "2020-06-11 23:59:00",
+        "answer_ET": "C",
+        "answers_community": [
+          "C (90%)",
+          "10%"
+        ],
+        "answer_description": "",
+        "isMC": true,
+        "choices": {
+          "B": "Review details of the myapp-deployment Deployment object and check for error messages.",
+          "A": "Review details of the myapp-service Service object and check for error messages.",
+          "C": "Review details of myapp-deployment-58ddbbb995-lp86m Pod and check for warning messages.",
+          "D": "View logs of the container in myapp-deployment-58ddbbb995-lp86m pod and check for warning messages."
+        },
+        "url": "https://www.examtopics.com/discussions/google/view/22899-exam-associate-cloud-engineer-topic-1-question-72-discussion/",
+        "answer_images": [],
+        "question_images": [
+          "https://www.examtopics.com/assets/media/exam-media/04338/0003900001.png",
+          "https://www.examtopics.com/assets/media/exam-media/04338/0003900002.png"
+        ],
+        "topic": "1"
+      },
+      {
+        "id": "hvjZM81tR6GkzEqTVnpO",
+        "exam_id": 1,
+        "discussion": [
+          {
+            "timestamp": "1607028300.0",
+            "comment_id": "101827",
+            "upvote_count": "63",
+            "poster": "John_Iam",
+            "comments": [
+              {
+                "comments": [
+                  {
+                    "comment_id": "352893",
+                    "timestamp": "1636454340.0",
+                    "poster": "lxgywil",
+                    "content": "Oh yes? Then what about this link (for non-beta command)?\nhttps://cloud.google.com/sdk/gcloud/reference/compute/reset-windows-password\n\n\"If the Windows account does not exist, this command will cause the account to be created and the password for that new account will be returned.\"\n\nThe answer is obviously B. Just test it and it'll become very clear",
+                    "upvote_count": "7"
+                  },
+                  {
+                    "poster": "dan80",
+                    "content": "nobody talk on reset the password but how to access the Windows - best way - Service Account",
+                    "comments": [
+                      {
+                        "upvote_count": "1",
+                        "content": "Service accounts shouldn't be used for RDP , they are used to machine authentication with services.",
+                        "poster": "KerolesKhalil",
+                        "comments": [
+                          {
+                            "timestamp": "1701769380.0",
+                            "comment_id": "915186",
+                            "content": "Also how you will RDP with Service account and private key\nYou need username and password , it is not ssh",
+                            "poster": "KerolesKhalil",
+                            "upvote_count": "1"
+                          }
+                        ],
+                        "comment_id": "915185",
+                        "timestamp": "1701769380.0"
+                      }
+                    ],
+                    "upvote_count": "1",
+                    "comment_id": "103181",
+                    "timestamp": "1607183280.0"
+                  }
+                ],
+                "content": "did you even look at the link you provide ? it clearly say gcloud beta compute reset-windows-password my-instance and not gcloud compute reset-windows-password. D is correct - https://cloud.google.com/iam/docs/creating-managing-service-account-keys",
+                "poster": "dan80",
+                "upvote_count": "4",
+                "timestamp": "1607183160.0",
+                "comment_id": "103180"
+              },
+              {
+                "upvote_count": "5",
+                "poster": "voler",
+                "content": "Yes! \"If the Windows account does not exist, this command will cause the account to be created and the password for that new account will be returned.\"",
+                "comment_id": "120377",
+                "timestamp": "1608981960.0"
+              },
+              {
+                "comment_id": "155854",
+                "timestamp": "1613084400.0",
+                "upvote_count": "4",
+                "poster": "ragu123",
+                "content": "Correct answer is B.\ngcloud beta compute reset-windows-password allows a user to reset and retrieve a password for a Windows virtual machine instance. If the Windows account does not exist, this command will cause the account to be created and the password for that new account will be returned."
+              }
+            ],
+            "content": "Correct Answer is B. \nB. After the VM has been created, use gcloud compute reset-windows-password to retrieve the login credentials for the VM.\n\nhttps://cloud.google.com/sdk/gcloud/reference/beta/compute/reset-windows-password"
+          },
+          {
+            "timestamp": "1692570780.0",
+            "comment_id": "816056",
+            "upvote_count": "8",
+            "content": "Selected Answer: B\nCORRECT:\nAnswer B. After the VM has been created, use gcloud compute reset-windows-password to retrieve the login credentials for the VM.\n\nINCORRECT:\nAnswer A is not correct because Google Account credentials cannot be used to log in to Windows VMs.\n\nAnswer C is not correct because metadata can be used to specify some settings for a VM, but the 'windows-password' metadata key is not used for specifying the login password for a Windows VM.\n\nAnswer D is not correct because the JSON private key for the default Compute Engine service account is not used for logging in to a Windows VM.",
+            "poster": "Buruguduystunstugudunstuy"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "Sakshi1221",
+            "content": "Why this website has published all incorrect answers",
+            "comment_id": "1092308",
+            "timestamp": "1717994820.0"
+          },
+          {
+            "timestamp": "1714983000.0",
+            "comment_id": "1063721",
+            "content": "The correct answer is B.",
+            "poster": "BAofBK",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "content": "what is rdp meaning please ?",
+            "comments": [
+              {
+                "poster": "lagx",
+                "content": "remote desktop protocal used to connect and login into windows machine, similar to ssh protocal for linux machine",
+                "upvote_count": "1",
+                "timestamp": "1724523840.0",
+                "comment_id": "1158139"
+              }
+            ],
+            "poster": "dataSoftNinja",
+            "comment_id": "1063131",
+            "timestamp": "1714921860.0"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nYes , B is the corrrect answer",
+            "poster": "Captain1212",
+            "comment_id": "996592",
+            "timestamp": "1709363220.0"
+          },
+          {
+            "timestamp": "1697155500.0",
+            "comment_id": "868921",
+            "content": "Selected Answer: B\nafter creating Windows VM on COmpute Engine it has a local user account as well. This acct is used to login to the VM via RDP. If you forget the password you can use gcloud compute reset-windows-password to reset it. This command generates a new password and sets it for the user account on the VM.",
+            "poster": "sakdip66",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "Partha117",
+            "content": "Selected Answer: B\nCorrect option B",
+            "upvote_count": "1",
+            "comment_id": "848166",
+            "timestamp": "1695463920.0"
+          },
+          {
+            "timestamp": "1695321360.0",
+            "comment_id": "846325",
+            "poster": "smanoj85",
+            "content": "Option B is correct. After creating a Windows VM instance on Compute Engine, you need to use the gcloud compute reset-windows-password command to retrieve the login credentials for the VM. This command generates a new Windows password and displays it in the output of the command. You can then use this password to log in to the VM via RDP.\n\nOption A is incorrect because logging in to the VM using your Google Account credentials is not a supported method for Windows VM instances.\n\nOption C is also incorrect because 'windows-password' is not a recognized metadata key for Windows VM instances.\n\nOption D is incorrect because you cannot use the JSON private key for the default Compute Engine service account to log in to a Windows VM instance via RDP.",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nCorrect Answer is B.\nB. After the VM has been created, use gcloud compute reset-windows-password to retrieve the login credentials for the VM",
+            "poster": "cslince",
+            "timestamp": "1686153960.0",
+            "comment_id": "738195"
+          },
+          {
+            "content": "Selected Answer: B\nAfter the VM has been created, use gcloud compute reset-windows-password to retrieve the login credentials for the VM.",
+            "poster": "ale_brd_111",
+            "upvote_count": "1",
+            "comment_id": "670949",
+            "timestamp": "1678989300.0"
+          },
+          {
+            "comment_id": "621118",
+            "timestamp": "1671820080.0",
+            "poster": "AzureDP900",
+            "content": "B is perfect for this question..",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1670159280.0",
+            "comment_id": "611388",
+            "content": "Go for B\nhttps://cloud.google.com/sdk/gcloud/reference/compute/reset-windows-password",
+            "poster": "haroldbenites",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1669629780.0",
+            "comment_id": "608303",
+            "poster": "Himadhar1997",
+            "content": "B is correct \nafter VM creating , you can reset the password",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "Harbeeb",
+            "content": "Selected Answer: B\nAfter the VM has been created, use gcloud compute reset-windows-password to retrieve the login credentials for the VM",
+            "upvote_count": "2",
+            "timestamp": "1668094140.0",
+            "comment_id": "599609"
+          },
+          {
+            "content": "Selected Answer: B\nb is currect",
+            "poster": "dinesh198728",
+            "upvote_count": "1",
+            "timestamp": "1663302360.0",
+            "comment_id": "568806"
+          },
+          {
+            "timestamp": "1661098920.0",
+            "comment_id": "553095",
+            "upvote_count": "1",
+            "poster": "luciorifa",
+            "content": "Selected Answer: B\nB is the correct answer, the command is the correct one"
+          },
+          {
+            "timestamp": "1659398520.0",
+            "comment_id": "538312",
+            "poster": "ttttttttt",
+            "content": "Test. Yyyyy",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "518709",
+            "timestamp": "1657153080.0",
+            "upvote_count": "1",
+            "poster": "xianpxian",
+            "content": "Yes, It's B"
+          },
+          {
+            "timestamp": "1656510960.0",
+            "comment_id": "512360",
+            "content": "Selected Answer: B\nCorrect Answer is B. Tested it.",
+            "poster": "Zufair",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "512358",
+            "timestamp": "1656510900.0",
+            "upvote_count": "1",
+            "content": "Correct Answer is B . \nTested it .",
+            "poster": "Zufair"
+          },
+          {
+            "content": "B. After the VM has been created, use gcloud compute reset-windows-password to retrieve the login credentials for the VM.",
+            "poster": "vishnukumartr",
+            "upvote_count": "1",
+            "timestamp": "1653040560.0",
+            "comment_id": "482483"
+          },
+          {
+            "comment_id": "481828",
+            "timestamp": "1652965320.0",
+            "content": "B. After the VM has been created, use gcloud compute reset-windows-password to retrieve the login credentials for the VM.",
+            "poster": "shawnkkk",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "460538",
+            "timestamp": "1649674680.0",
+            "upvote_count": "1",
+            "poster": "dttncl",
+            "content": "Answer is B.\n\nSteps are clearly stated here:\nhttps://cloud.google.com/compute/docs/instances/windows/generating-credentials#gcloud"
+          },
+          {
+            "timestamp": "1640484960.0",
+            "comment_id": "390821",
+            "content": "Answer B\nhttps://cloud.google.com/compute/docs/quickstart-windows",
+            "poster": "PriyaGCP",
+            "upvote_count": "3"
+          },
+          {
+            "comment_id": "364924",
+            "timestamp": "1637698620.0",
+            "upvote_count": "2",
+            "poster": "alperenhasan",
+            "content": "folks B is correct. you can try on console google cloud."
+          },
+          {
+            "content": "B is correct",
+            "poster": "mcaromit",
+            "upvote_count": "2",
+            "comment_id": "355874",
+            "timestamp": "1636771860.0"
+          },
+          {
+            "poster": "jahnu",
+            "content": "B is correct in GCP we use only login username and password",
+            "upvote_count": "2",
+            "comment_id": "341397",
+            "timestamp": "1634967900.0"
+          },
+          {
+            "upvote_count": "2",
+            "content": "B only.",
+            "poster": "Linus11",
+            "comment_id": "324990",
+            "timestamp": "1632999120.0"
+          },
+          {
+            "upvote_count": "3",
+            "poster": "j1c4b",
+            "content": "Correct Answer is B.\nWindows Server instances use password authentication instead of SSH authentication. To prevent unauthorized access to new Windows instances, Compute Engine requires that you generate a new Windows password for that instance before you connect to it.",
+            "comment_id": "320624",
+            "timestamp": "1632605940.0"
+          },
+          {
+            "comment_id": "318256",
+            "timestamp": "1632409140.0",
+            "content": "B is correct answer https://cloud.google.com/compute/docs/instances/windows/creating-passwords-for-windows-instances",
+            "poster": "Rabbitfur",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "X100",
+            "content": "B as windows password needs to be set even if done from console\nhttps://cloud.google.com/compute/docs/quickstart-windows",
+            "timestamp": "1631867520.0",
+            "comment_id": "313140"
+          },
+          {
+            "comment_id": "309673",
+            "timestamp": "1631528520.0",
+            "upvote_count": "1",
+            "poster": "pentium2000",
+            "content": "The answer is B. A, C and D doesn't make any sense."
+          },
+          {
+            "comment_id": "306570",
+            "timestamp": "1631200560.0",
+            "content": "B. After the VM has been created, use gcloud compute reset-windows-password to retrieve the login credentials for the VM.",
+            "poster": "GCP_Student1",
+            "upvote_count": "4"
+          },
+          {
+            "poster": "EABDAJA",
+            "content": "B is correct.",
+            "upvote_count": "1",
+            "comment_id": "305906",
+            "timestamp": "1631122200.0"
+          },
+          {
+            "timestamp": "1631005260.0",
+            "comment_id": "305081",
+            "poster": "victory108",
+            "content": "B - After the VM has been created, use gcloud compute reset-windows-password to retrieve the login credentials for the VM.",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1630682760.0",
+            "comment_id": "302770",
+            "upvote_count": "1",
+            "poster": "Rimjith",
+            "content": "For me the correct answer is D\nhttps://cloud.google.com/compute/docs/instances/windows/automate-pw-generation#python\n\nOption B says to use \"reset-windows-password\" to retrieve the login credentials for the VM.\nWe wont be able to \"retrieve\" credentials we will be able to reset and create new credentials.\nBut from the JASON private key we can decrypt the correct password",
+            "comments": [
+              {
+                "timestamp": "1644543660.0",
+                "comment_id": "423035",
+                "upvote_count": "1",
+                "content": "The question is not asking about getting current credentials.\nIs asking about Make sure you can RDP to the instance. So B is correct. \nWould you use the service account to RDP?",
+                "poster": "pas77"
+              }
+            ]
+          },
+          {
+            "upvote_count": "1",
+            "poster": "badetoye",
+            "content": "@John_lam is absolutely correct. gcloud compute reset-windows-password \"INSTANCE_NAME\". this will generate a new credential details. you can as well change the zone of the VM.",
+            "timestamp": "1629965160.0",
+            "comment_id": "299673"
+          },
+          {
+            "timestamp": "1627778760.0",
+            "comment_id": "280934",
+            "upvote_count": "1",
+            "poster": "DucSiu",
+            "content": "B. After the VM has been created, use gcloud compute reset-windows-password to retrieve the login credentials for the VM."
+          },
+          {
+            "comment_id": "267928",
+            "timestamp": "1626346980.0",
+            "poster": "nherrerab",
+            "content": "D is correct.",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "Bhagirathi",
+            "content": "shall we go with B ?",
+            "upvote_count": "2",
+            "comment_id": "237029",
+            "timestamp": "1623040620.0"
+          },
+          {
+            "comment_id": "221058",
+            "timestamp": "1621248420.0",
+            "poster": "swatititame",
+            "content": "B. After the VM has been created, use gcloud compute reset-windows-password to retrieve the login credentials for the VM.",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "212685",
+            "timestamp": "1620123900.0",
+            "poster": "ritzheg",
+            "content": "https://cloud.google.com/compute/docs/instances/windows/creating-passwords-for-windows-instances#gcloud\nB. is the correct answer",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "206817",
+            "timestamp": "1619491980.0",
+            "upvote_count": "4",
+            "poster": "nwk",
+            "content": "(B)\nhttps://cloud.google.com/compute/docs/instances/windows/creating-passwords-for-windows-instances"
+          },
+          {
+            "upvote_count": "4",
+            "poster": "glam",
+            "content": "B. After the VM has been created, use gcloud compute reset-windows-password to retrieve the login credentials for the VM.",
+            "comment_id": "199675",
+            "timestamp": "1618393560.0"
+          },
+          {
+            "upvote_count": "1",
+            "content": "I'm going with D.\nA - will fail because the credentials are wrong\nB - is wrong because there is no login (like the question wants), only a password reset\nC - is wrong because metadata is not the place for storing passwords\nD - is the only option that is possible",
+            "comments": [
+              {
+                "timestamp": "1625061000.0",
+                "comment_id": "255715",
+                "poster": "magistrum",
+                "content": "json doesn't have anything to do with the windows admin account",
+                "comments": [
+                  {
+                    "poster": "pas77",
+                    "content": "I agree. Is asking about RDP to an instance.",
+                    "upvote_count": "1",
+                    "comment_id": "423036",
+                    "timestamp": "1644543720.0"
+                  }
+                ],
+                "upvote_count": "1"
+              }
+            ],
+            "poster": "JJ_ME",
+            "comment_id": "195877",
+            "timestamp": "1617871080.0"
+          },
+          {
+            "comment_id": "142222",
+            "timestamp": "1611432720.0",
+            "upvote_count": "4",
+            "poster": "samvegas",
+            "content": "Answer is B\n-- Get Image list\ngcloud compute images list --project windows-cloud --no-standard-images\nGet Details:\ngcloud compute images describe [IMAGE_NAME] --project windows-cloud\n\n-Create Windows VM\ngcloud compute instances create instance-1 --zone=us-central1-a --image=windows-server-2012-r2-dc-v20200609 --image-project=windows-cloud --boot-disk-size=50GB --boot-disk-type=pd-standard\n\nCheck Status of Windows VM - Ready or not\ngcloud compute instances get-serial-port-output <> --zone us-central1-a\n\nReset Windows Password\ngcloud compute reset-windows-password instance-name"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "szakaria",
+            "content": "B is correct. https://cloud.google.com/compute/docs/instances/windows/creating-passwords-for-windows-instances#gcloud",
+            "comment_id": "129429",
+            "timestamp": "1610085360.0"
+          },
+          {
+            "comment_id": "125922",
+            "timestamp": "1609738800.0",
+            "upvote_count": "1",
+            "poster": "gtlranjan",
+            "content": "D is the correct one"
+          },
+          {
+            "poster": "jskumar",
+            "content": "Correct option should be B",
+            "upvote_count": "3",
+            "comment_id": "125601",
+            "timestamp": "1609690500.0"
+          },
+          {
+            "content": "Use the gcloud compute reset-windows-password command to create a new account and password or reset the existing account password for the logged in user:",
+            "poster": "yasuke",
+            "upvote_count": "3",
+            "timestamp": "1608773580.0",
+            "comment_id": "117912"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "Ciumela",
+            "content": "the correct answer is B - https://cloud.google.com/compute/docs/quickstart-windows",
+            "timestamp": "1608460680.0",
+            "comment_id": "114615"
+          },
+          {
+            "comment_id": "110968",
+            "timestamp": "1608058020.0",
+            "upvote_count": "2",
+            "content": "I would go with Answer B, generate the password and connect with the RDP Clent. https://cloud.google.com/compute/docs/instances/windows/automate-pw-generation",
+            "poster": "nithinpb180"
+          }
+        ],
+        "timestamp": "2020-06-03 20:45:00",
+        "answer_ET": "B",
+        "unix_timestamp": 1591209900,
+        "answer": "B",
+        "question_text": "You are setting up a Windows VM on Compute Engine and want to make sure you can log in to the VM via RDP. What should you do?",
+        "question_id": 274,
+        "isMC": true,
+        "choices": {
+          "B": "After the VM has been created, use gcloud compute reset-windows-password to retrieve the login credentials for the VM.",
+          "A": "After the VM has been created, use your Google Account credentials to log in into the VM.",
+          "C": "When creating the VM, add metadata to the instance using 'windows-password' as the key and a password as the value.",
+          "D": "After the VM has been created, download the JSON private key for the default Compute Engine service account. Use the credentials in the JSON file to log in to the VM."
+        },
+        "url": "https://www.examtopics.com/discussions/google/view/22023-exam-associate-cloud-engineer-topic-1-question-73-discussion/",
+        "answer_images": [],
+        "topic": "1",
+        "question_images": [],
+        "answers_community": [
+          "B (100%)"
+        ],
+        "answer_description": ""
+      },
+      {
+        "id": "QATU57h7dSBvFf3yUPjh",
+        "discussion": [
+          {
+            "comment_id": "106710",
+            "timestamp": "1607604000.0",
+            "content": "A correct one",
+            "comments": [
+              {
+                "content": "For further evidence... https://cloud.google.com/compute/docs/instances/managing-instance-access",
+                "poster": "spudleymcdudley",
+                "upvote_count": "8",
+                "comment_id": "125009",
+                "timestamp": "1609597200.0"
+              },
+              {
+                "timestamp": "1608058320.0",
+                "comment_id": "110973",
+                "upvote_count": "3",
+                "content": "Agree with that",
+                "poster": "nithinpb180"
+              }
+            ],
+            "poster": "poogcp",
+            "upvote_count": "46"
+          },
+          {
+            "upvote_count": "11",
+            "poster": "student002",
+            "comments": [
+              {
+                "timestamp": "1669104240.0",
+                "comment_id": "605195",
+                "upvote_count": "6",
+                "content": "Note the sentence \"Set metadata to enable-oslogin=true for the instance.\" This means the metadata for oslogin has been set to that particular instance only, and not for all.",
+                "poster": "akshaychavan7"
+              },
+              {
+                "content": "clearly, question say \"the only ressource they need to access in this project\" \nas you said, all ressources will be available if we set the role",
+                "poster": "bgallet",
+                "comments": [
+                  {
+                    "upvote_count": "3",
+                    "poster": "jrisl1991",
+                    "content": "That's not necessarily true - https://cloud.google.com/compute/docs/oslogin/set-up-oslogin. The doc says \"If you want enable OS Login for all VMs in a project, set the metadata at the project-level. If you want to enable OS Login for a single VM, set the metadata at the instance-level.\" \n\nThat means you can do it at the instance level, so there shouldn't be a problem with following A.",
+                    "comment_id": "792022",
+                    "timestamp": "1690653840.0"
+                  }
+                ],
+                "upvote_count": "2",
+                "timestamp": "1655095560.0",
+                "comment_id": "500417"
+              },
+              {
+                "upvote_count": "1",
+                "content": "I'm convinced with this logic",
+                "poster": "magistrum",
+                "comment_id": "255729",
+                "timestamp": "1625062020.0"
+              }
+            ],
+            "content": "Pure from logic thinking: A can't be right. If the group get access to that instance with enable-oslogin=true, then they could have access to every instance that has enable-oslogin=true. Or do I miss something?",
+            "comment_id": "203705",
+            "timestamp": "1619008620.0"
+          },
+          {
+            "upvote_count": "5",
+            "content": "Selected Answer: A\nOS Login Feature:\n\nOS Login is a feature in GCP that manages SSH access to your Compute Engine instances using IAM (Identity and Access Management) roles. When OS Login is enabled, it allows you to use IAM roles to grant or revoke SSH access to your instances, which can be more secure and manageable than traditional SSH key management.\nEnabling OS Login:\n\nSetting the instance metadata enable-oslogin=true enables the OS Login feature on that specific Compute Engine instance.\nWhen OS Login is enabled, traditional SSH keys defined in the project or instance metadata are ignored, and the instance instead relies on IAM roles for SSH access.",
+            "poster": "Cynthia2023",
+            "timestamp": "1719700500.0",
+            "comment_id": "1110163"
+          },
+          {
+            "upvote_count": "3",
+            "content": "Selected Answer: A\nA is correct as , it gives the only specific access",
+            "poster": "Captain1212",
+            "comment_id": "996593",
+            "timestamp": "1709363400.0"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nhttps://cloud.google.com/compute/docs/oslogin/set-up-oslogin",
+            "poster": "KerolesKhalil",
+            "timestamp": "1701769920.0",
+            "comment_id": "915195"
+          },
+          {
+            "content": "Selected Answer: A\nEnabling OSLogin allow user to login to Google Cloud credentials to authenticate to instance, instead of SSH key.\nGranting 'compute.osLogin' to the dev1 lets them login using OSLogin to the resourcee\n\nBD are incorrect because \"block project-wide SSH keys\" is an advance security features taht is used for high secured environment where more granular control over SSH us required\n\nC is hassle because it manually ditribute keys to each user in Dev1 which is time consuming",
+            "poster": "sakdip66",
+            "upvote_count": "1",
+            "comment_id": "868935",
+            "timestamp": "1697156640.0"
+          },
+          {
+            "comment_id": "816182",
+            "timestamp": "1692583980.0",
+            "upvote_count": "3",
+            "content": "Selected Answer: A\nAnswer B is incorrect because setting the service account to no service account has no impact on SSH access to the VM instance.\n\nAnswer C is incorrect because generating an SSH key for each user in the dev1 group and distributing them is cumbersome and not scalable, especially if you have many users.\n\nAnswer D is incorrect because generating a single SSH key and distributing it to multiple users undermines security, as it means any of the users in possession of the key can access the VM instance.",
+            "poster": "Buruguduystunstugudunstuy"
+          },
+          {
+            "comment_id": "792059",
+            "timestamp": "1690657020.0",
+            "content": "In my opinion A would be best, but they have to use this and only this 1 instance. You don't know if any other instances has this metadata set up - if they do, dev1 team has also access to this instances, what invalidates the answer. To make sure they are using only this 1 instance, I'd say D.",
+            "poster": "FeaRoX",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "769284",
+            "timestamp": "1688804880.0",
+            "poster": "alex000",
+            "content": "Selected Answer: C\nThe dev1 users should be able to connect only to this VM instance",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1686189720.0",
+            "comment_id": "738605",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nA correct one",
+            "poster": "cslince"
+          },
+          {
+            "upvote_count": "2",
+            "content": "A is the correct answer\nGranting OS Login IAM roles\nAfter you enable OS Login on one or more instances in your project, those VMs accept connections only from user accounts that have the necessary IAM roles in your project or organization.\n\nroles/compute.osLogin, which doesn't grant administrator permissions",
+            "poster": "Charumathi",
+            "comment_id": "686796",
+            "timestamp": "1680692340.0"
+          },
+          {
+            "upvote_count": "3",
+            "content": "had this question today",
+            "poster": "Cornholio_LMC",
+            "timestamp": "1679682360.0",
+            "comment_id": "677993"
+          },
+          {
+            "content": "Selected Answer: A\nAnswer is A",
+            "poster": "RanjithK",
+            "upvote_count": "1",
+            "timestamp": "1672676400.0",
+            "comment_id": "626185"
+          },
+          {
+            "poster": "AzureDP900",
+            "content": "A is correct..",
+            "upvote_count": "1",
+            "timestamp": "1671820200.0",
+            "comment_id": "621119"
+          },
+          {
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nFor further evidence... https://cloud.google.com/compute/docs/instances/managing-instance-access",
+            "poster": "LaxmanTiwari",
+            "comment_id": "606051",
+            "timestamp": "1669211940.0"
+          },
+          {
+            "timestamp": "1668046800.0",
+            "comment_id": "599335",
+            "poster": "pfabio",
+            "content": "Selected Answer: A\nA is correct and recommended option.\nD is incorrect because block project-wide restrict access to this instance, evidence: https://cloud.google.com/compute/docs/connect/restrict-ssh-keyshttps://cloud.google.com/compute/docs/connect/restrict-ssh-keys",
+            "upvote_count": "1"
+          },
+          {
+            "content": "D. Enable block project wide keys for the instance. Generate an SSH key and associate the key with that instance. Distribute the key to dev1 users and direct them to use their third-party tools to connect.",
+            "poster": "juliusali",
+            "upvote_count": "1",
+            "timestamp": "1666970520.0",
+            "comment_id": "593908"
+          },
+          {
+            "timestamp": "1663426680.0",
+            "comment_id": "569961",
+            "content": "Selected Answer: A\nA is the correct answer. It is recommended by Google at here https://cloud.google.com/compute/docs/instances/connecting-advanced#linux-and-macos",
+            "poster": "somenick",
+            "upvote_count": "2"
+          },
+          {
+            "content": "Selected Answer: A\nA is the correct answer",
+            "poster": "luciorifa",
+            "upvote_count": "1",
+            "timestamp": "1661098980.0",
+            "comment_id": "553097"
+          },
+          {
+            "timestamp": "1657373520.0",
+            "comment_id": "520294",
+            "poster": "ElenaL",
+            "content": "Selected Answer: A\nA is correct",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "vishnukumartr",
+            "content": "A. Set metadata to enable-oslogin=true for the instance. Grant the dev1 group the compute.osLogin role. Direct them to use the Cloud Shell to ssh to that instance.",
+            "upvote_count": "3",
+            "timestamp": "1653040680.0",
+            "comment_id": "482485"
+          },
+          {
+            "upvote_count": "3",
+            "content": "Selected Answer: A\nA. Set metadata to enable-oslogin=true for the instance. Grant the dev1 group the compute.osLogin role. Direct them to use the Cloud Shell to ssh to that instance.",
+            "poster": "shawnkkk",
+            "timestamp": "1652965320.0",
+            "comment_id": "481830"
+          },
+          {
+            "comment_id": "460873",
+            "timestamp": "1649732280.0",
+            "upvote_count": "1",
+            "content": "A is the correct answer",
+            "poster": "Icemen"
+          },
+          {
+            "poster": "jxzhjq",
+            "content": "A is correct\nhttps://cloud.google.com/compute/docs/instances/managing-instance-access",
+            "upvote_count": "1",
+            "comment_id": "423513",
+            "timestamp": "1644666060.0"
+          },
+          {
+            "timestamp": "1644495720.0",
+            "comment_id": "422632",
+            "upvote_count": "4",
+            "content": "A is correct .\nYou can grant roles/compute.osLogin instance access roles at the instance level by using the gcloud compute instances add-iam-policy-binding command.\nhttps://cloud.google.com/compute/docs/instances/managing-instance-access#grant-iam-roles",
+            "poster": "Ruyal"
+          },
+          {
+            "content": "A is the correct answer. It is recommended by Google at here https://cloud.google.com/compute/docs/instances/connecting-advanced#linux-and-macos",
+            "poster": "squishy_fishy",
+            "upvote_count": "4",
+            "comment_id": "371415",
+            "timestamp": "1638317760.0"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "mcaromit",
+            "content": "A is correct",
+            "comment_id": "355875",
+            "timestamp": "1636772040.0"
+          },
+          {
+            "content": "A is the most apt one.",
+            "poster": "Linus11",
+            "upvote_count": "1",
+            "timestamp": "1632999300.0",
+            "comment_id": "324991"
+          },
+          {
+            "timestamp": "1631884440.0",
+            "comment_id": "313385",
+            "poster": "drizzydroo",
+            "content": "Has anyone actually tested A? I gave one of my test accounts the same role as in the answer and enablesd oslogin. Yet when i try to access through cloud shell it doesnt let me ssh in. Error says I am missing 'compute.projects.get' even when i run the correct command with proejct id and compute zone",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "313147",
+            "timestamp": "1631868120.0",
+            "upvote_count": "1",
+            "content": "A because oslogin is the preferred method for access because it allows IAM policies to be used.",
+            "poster": "X100"
+          },
+          {
+            "poster": "GCP_Student1",
+            "content": "A. Set metadata to enable-oslogin=true for the instance. Grant the dev1 group the compute.osLogin role. Direct them to use the Cloud Shell to ssh to that instance.",
+            "upvote_count": "2",
+            "timestamp": "1631200920.0",
+            "comment_id": "306571"
+          },
+          {
+            "content": "A is correct.\n\nNEVER EVER DISTRIBUTE private keys or generate SSH KEYS for others.\n\nThis automatically excludes two answers (C + D), it has to be A because B talks about service accounts which has nothing to do with dev group needing to SSH to the instance.",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "content": "totally agree with you and your logical raisoning",
+                "poster": "hicham",
+                "comment_id": "298923",
+                "timestamp": "1629879120.0"
+              }
+            ],
+            "poster": "lutoa",
+            "upvote_count": "8",
+            "timestamp": "1628267460.0",
+            "comment_id": "285024"
+          },
+          {
+            "content": "A. Set metadata to enable-oslogin=true for the instance. Grant the dev1 group the compute.osLogin role. Direct them to use the Cloud Shell to ssh to that instance.",
+            "poster": "DucSiu",
+            "upvote_count": "2",
+            "comment_id": "280935",
+            "timestamp": "1627778760.0"
+          },
+          {
+            "comment_id": "274498",
+            "timestamp": "1627029300.0",
+            "comments": [
+              {
+                "comment_id": "297126",
+                "timestamp": "1629681900.0",
+                "content": "os.login is preferred method and recommended by Google. Hence A.",
+                "poster": "nitinz",
+                "upvote_count": "1"
+              }
+            ],
+            "poster": "victory108",
+            "content": "D - Enable block project wide keys for the instance. Generate an SSH key and associate the key with that instance. Distribute the key to dev1 users and direct them to use their third-party tools to connect.",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "3",
+            "poster": "swayam",
+            "content": "it should be \"D\" - Allow or block project-wide public SSH keys: Use this metadata value to block or allow project-wide public SSH keys on a specific instance. By default, an instance accepts all project-wide public SSH keys. Block project-wide public SSH keys if you want to restrict the instance to only users with instance-level public SSH keys. Refer - https://cloud.google.com/compute/docs/instances/adding-removing-ssh-keys",
+            "timestamp": "1624355460.0",
+            "comment_id": "250068"
+          },
+          {
+            "upvote_count": "4",
+            "content": "A should be best one ??",
+            "poster": "Bhagirathi",
+            "timestamp": "1623041040.0",
+            "comment_id": "237034"
+          },
+          {
+            "upvote_count": "1",
+            "content": "what shall I choose ?",
+            "poster": "Bhagirathi",
+            "timestamp": "1621674420.0",
+            "comment_id": "224906"
+          },
+          {
+            "poster": "swatititame",
+            "content": "• A. Set metadata to enable-oslogin=true for the instance. Grant the dev1 group the compute.osLogin role. Direct them to use the Cloud Shell to ssh to that instance.",
+            "upvote_count": "2",
+            "timestamp": "1621249200.0",
+            "comment_id": "221071"
+          },
+          {
+            "comment_id": "215340",
+            "timestamp": "1620481080.0",
+            "content": "third party tool options are usually incorrect",
+            "poster": "gh999l",
+            "upvote_count": "1"
+          },
+          {
+            "content": "I think the question is trying to get at D \"Block project-wide public SSH keys if you want to restrict the instance to only users with instance-level public SSH keys.\", but think A would be a much nicer solution. Google ambiguous question at its finest!",
+            "poster": "ayj",
+            "upvote_count": "3",
+            "comment_id": "211929",
+            "timestamp": "1620039540.0"
+          },
+          {
+            "content": "A correct one",
+            "poster": "nmohapatra87",
+            "upvote_count": "1",
+            "comment_id": "211668",
+            "timestamp": "1620003180.0"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Vote A\nhttps://cloud.google.com/compute/docs/instances/managing-instance-access",
+            "poster": "nwk",
+            "timestamp": "1619493120.0",
+            "comment_id": "206823"
+          },
+          {
+            "content": "A. Set metadata to enable-oslogin=true for the instance. Grant the dev1 group the compute.osLogin role. Direct them to use the Cloud Shell to ssh to that instance.",
+            "poster": "glam",
+            "upvote_count": "4",
+            "timestamp": "1618393800.0",
+            "comment_id": "199677"
+          },
+          {
+            "content": "Seems that Google recommends OS login over keys when it's feasible: \"In most scenarios, we recommend using OS Login. The OS Login feature lets you use Compute Engine IAM roles to manage SSH access to Linux instances.\" https://cloud.google.com/compute/docs/instances/access-overview#oslogin",
+            "poster": "mwwoodm",
+            "upvote_count": "3",
+            "comment_id": "177342",
+            "timestamp": "1615422900.0"
+          },
+          {
+            "comments": [
+              {
+                "comment_id": "148680",
+                "timestamp": "1612208340.0",
+                "content": "Not safe to share keys to users. Option A is simpler and it doesn't enforce double login. They're logging in to GCP once. Then, they're automatically granted access to the VM using cloud shell, they just need to ssh to it. No need to performa a re-authentication of any kind.",
+                "poster": "someoneinthecloud",
+                "upvote_count": "5"
+              },
+              {
+                "comment_id": "196300",
+                "timestamp": "1617909300.0",
+                "upvote_count": "2",
+                "poster": "JJ_ME",
+                "content": "I agree with Option D.\nThe steps outlined in A and B are not complete. OS Login should be reviewed (or approved) by an Organization admin. If the VM uses a service account (which Google recommends) then the iam.serviceAccountUser role is also required.\nRef: https://cloud.google.com/compute/docs/instances/managing-instance-access#grant-iam-roles"
+              }
+            ],
+            "poster": "samvegas",
+            "content": "If you saying A is correct, then you are asking the users to login twice - once to the Cloud Console and then again to the instance. If using Keys, then no need to login to Cloud Console. You can use the key and ssh to the terminal using PUTTY.\nD is correct as you can associate the key to Instance level (public key) and with Private Key users can login .",
+            "upvote_count": "4",
+            "comment_id": "142230",
+            "timestamp": "1611433320.0"
+          },
+          {
+            "timestamp": "1608922260.0",
+            "comment_id": "119631",
+            "upvote_count": "5",
+            "poster": "cloudenthu01",
+            "content": "answer: A\ncompute.oslogin provides users in dev1 group access to login using their login credentials only when enable-oslogin is set True at Project/Instance level metadata."
+          }
+        ],
+        "timestamp": "2020-06-10 12:40:00",
+        "exam_id": 1,
+        "answer_ET": "A",
+        "unix_timestamp": 1591785600,
+        "answer": "A",
+        "question_id": 275,
+        "question_text": "You want to configure an SSH connection to a single Compute Engine instance for users in the dev1 group. This instance is the only resource in this particular\nGoogle Cloud Platform project that the dev1 users should be able to connect to. What should you do?",
+        "isMC": true,
+        "choices": {
+          "B": "Set metadata to enable-oslogin=true for the instance. Set the service account to no service account for that instance. Direct them to use the Cloud Shell to ssh to that instance.",
+          "A": "Set metadata to enable-oslogin=true for the instance. Grant the dev1 group the compute.osLogin role. Direct them to use the Cloud Shell to ssh to that instance.",
+          "C": "Enable block project wide keys for the instance. Generate an SSH key for each user in the dev1 group. Distribute the keys to dev1 users and direct them to use their third-party tools to connect.",
+          "D": "Enable block project wide keys for the instance. Generate an SSH key and associate the key with that instance. Distribute the key to dev1 users and direct them to use their third-party tools to connect."
+        },
+        "topic": "1",
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/22730-exam-associate-cloud-engineer-topic-1-question-74-discussion/",
+        "answer_images": [],
+        "answers_community": [
+          "A (96%)",
+          "4%"
+        ],
+        "answer_description": ""
+      }
+    ],
+    "exam": {
+      "provider": "Google",
+      "isMCOnly": true,
+      "id": 1,
+      "numberOfQuestions": 302,
+      "isImplemented": true,
+      "name": "Associate Cloud Engineer",
+      "lastUpdated": "05 Aug 2025",
+      "isBeta": false
+    },
+    "currentPage": 55
+  },
+  "__N_SSP": true
+}

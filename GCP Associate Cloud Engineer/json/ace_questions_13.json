@@ -1,0 +1,1188 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "l4JWc7pGJAdoRbqOIHKS",
+        "answer_images": [],
+        "topic": "1",
+        "answers_community": [
+          "B (100%)"
+        ],
+        "url": "https://www.examtopics.com/discussions/google/view/28353-exam-associate-cloud-engineer-topic-1-question-153/",
+        "exam_id": 1,
+        "timestamp": "2020-08-13 02:55:00",
+        "question_images": [],
+        "question_id": 61,
+        "isMC": true,
+        "answer_description": "",
+        "choices": {
+          "D": "Use Dataflow as a batch job, and configure the bucket as a data source.",
+          "C": "Use Google Kubernetes Engine and configure a CronJob to trigger the application using Pub/Sub.",
+          "A": "Use App Engine and configure Cloud Scheduler to trigger the application using Pub/Sub.",
+          "B": "Use Cloud Functions and configure the bucket as a trigger resource."
+        },
+        "question_text": "You have created a code snippet that should be triggered whenever a new file is uploaded to a Cloud Storage bucket. You want to deploy this code snippet. What should you do?",
+        "unix_timestamp": 1597280100,
+        "answer": "B",
+        "discussion": [
+          {
+            "timestamp": "1614027000.0",
+            "comment_id": "163834",
+            "poster": "ESP_SAP",
+            "content": "Correct Answer is (B):\n\nGoogle Cloud Storage Triggers\nCloud Functions can respond to change notifications emerging from Google Cloud Storage. These notifications can be configured to trigger in response to various events inside a bucket—object creation, deletion, archiving and metadata updates.\n\nNote: Cloud Functions can only be triggered by Cloud Storage buckets in the same Google Cloud Platform project.\nEvent types\nCloud Storage events used by Cloud Functions are based on Cloud Pub/Sub Notifications for Google Cloud Storage and can be configured in a similar way.\n\nSupported trigger type values are:\n\ngoogle.storage.object.finalize\n\ngoogle.storage.object.delete\n\ngoogle.storage.object.archive\n\ngoogle.storage.object.metadataUpdate\n\nObject Finalize\nTrigger type value: google.storage.object.finalize\n\nThis event is sent when a new object is created (or an existing object is overwritten, and a new generation of that object is created) in the bucket.\n\nhttps://cloud.google.com/functions/docs/calling/storage#event_types",
+            "upvote_count": "42"
+          },
+          {
+            "timestamp": "1613184900.0",
+            "comment_id": "156844",
+            "content": "The answer is B",
+            "poster": "francisco_guerra",
+            "comments": [
+              {
+                "comment_id": "157980",
+                "timestamp": "1613301840.0",
+                "content": "Sure B? Please you could share the link with the Google documentation",
+                "poster": "SSPC",
+                "comments": [
+                  {
+                    "upvote_count": "3",
+                    "comment_id": "176017",
+                    "timestamp": "1615228560.0",
+                    "content": "https://cloud.google.com/functions/docs/calling/storage",
+                    "poster": "Ale1973"
+                  }
+                ],
+                "upvote_count": "1"
+              }
+            ],
+            "upvote_count": "19"
+          },
+          {
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nGoogle Cloud Functions supports several types of triggers, allowing you to run your functions in response to various events in the Google Cloud environment or via HTTP requests. \n1. HTTP Triggers:\n• HTTP triggers allow your Cloud Function to be invoked via standard HTTP requests. These are useful for building APIs, webhooks, and other services that are accessible over the internet or within your internal network.\n2. Cloud Pub/Sub Triggers:\n• Cloud Functions can be triggered by messages published to Cloud Pub/Sub topics. This is useful for asynchronous event-driven architectures and integrating with systems that publish events to Pub/Sub.",
+            "poster": "Cynthia2023",
+            "timestamp": "1719864840.0",
+            "comment_id": "1111465",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "comments": [
+                  {
+                    "comment_id": "1111467",
+                    "timestamp": "1719864900.0",
+                    "content": "6. Firebase Authentication Triggers:\n• Functions can react to Firebase Authentication events, such as user creation, deletion, or attribute updates. These triggers are useful for custom user management workflows and integration with external systems.\n7. Google Analytics for Firebase Triggers:\n• These triggers enable functions to respond to Analytics events collected by Firebase, useful for custom event processing and integrations.\n8. Scheduled (Cron) Triggers:\n• Cloud Scheduler can be used to trigger functions on a time-based schedule (cron). This is ideal for running batch jobs, regular clean-ups, or other scheduled tasks.",
+                    "poster": "Cynthia2023",
+                    "upvote_count": "1"
+                  }
+                ],
+                "content": "3. Cloud Storage Triggers:\n• Functions can respond to changes in Google Cloud Storage, such as creating, deleting, or updating objects. This is helpful for processing uploaded files, data backups, and more.\n4. Firestore Triggers:\n• These triggers allow functions to execute in response to changes in Google Cloud Firestore data, including document creation, updates, and deletions. They are useful for syncing Firestore data with other data stores, or for handling real-time data updates.\n5. Firebase Realtime Database Triggers:\n• Cloud Functions can be triggered by changes in Firebase Realtime Database. This is similar to Firestore triggers but specific to Firebase's Realtime Database service.",
+                "poster": "Cynthia2023",
+                "comment_id": "1111466",
+                "timestamp": "1719864900.0"
+              }
+            ]
+          },
+          {
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nUse \"Object finalized\" event of the Cloud Storage bucket as trigger for the Cloud Functions.\nhttps://cloud.google.com/functions/docs/calling/storage",
+            "poster": "scanner2",
+            "comment_id": "1000521",
+            "timestamp": "1709729880.0"
+          },
+          {
+            "poster": "Captain1212",
+            "content": "Selected Answer: B\nB seems the correct option, as we can use the cloud functions as per our requirement for the cloud storage bucket..",
+            "timestamp": "1709622540.0",
+            "comment_id": "999065",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "648774",
+            "timestamp": "1676796600.0",
+            "content": "Selected Answer: B\nThe answer is B",
+            "poster": "Angel_99",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "AzureDP900",
+            "content": "B is correct, it is required on demand when upload happens",
+            "timestamp": "1671882000.0",
+            "comment_id": "621541"
+          },
+          {
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nThe answer is B",
+            "poster": "arvsrv",
+            "comment_id": "530736",
+            "timestamp": "1658592960.0"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "Surat",
+            "content": "I vote for B",
+            "timestamp": "1657337040.0",
+            "comment_id": "519922"
+          },
+          {
+            "comment_id": "482396",
+            "timestamp": "1653034020.0",
+            "content": "Selected Answer: B\nVote For B",
+            "poster": "alaahakim",
+            "upvote_count": "4"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1648319640.0",
+            "comment_id": "451946",
+            "poster": "vamgcp",
+            "content": "Correct Answer is B - Use Cloud Functions and configure the bucket as a trigger resource."
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "384647",
+            "timestamp": "1639820160.0",
+            "content": "Question asks:\nYou want to deploy this code snippet. What should you do?\nTo me, none of the answers is relevant to DEPLOYMENT - they all are about how you get the trigger to run ...",
+            "poster": "Zimcruza"
+          },
+          {
+            "poster": "GoCloud",
+            "content": "vote for B",
+            "timestamp": "1632084300.0",
+            "comment_id": "315206",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "314893",
+            "timestamp": "1632049860.0",
+            "content": "I think is B",
+            "poster": "marialix87",
+            "upvote_count": "3"
+          },
+          {
+            "timestamp": "1631630820.0",
+            "comment_id": "310682",
+            "poster": "GCP_Student1",
+            "content": "B. Use Cloud Functions and configure the bucket as a trigger resource.",
+            "upvote_count": "3"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "289211",
+            "timestamp": "1628801340.0",
+            "content": "Answer is B, app engine is for applications, in this case it’s just a code snippet which cloud functions is more suitable",
+            "poster": "lutoa"
+          },
+          {
+            "content": "B - Use Cloud Functions and configure the bucket as a trigger resource.",
+            "poster": "victory108",
+            "comment_id": "283409",
+            "timestamp": "1628071140.0",
+            "upvote_count": "3"
+          },
+          {
+            "timestamp": "1621855980.0",
+            "comment_id": "226693",
+            "poster": "Bhagirathi",
+            "content": "Most of you suggest B.\n\nsomeone chosed A - I will choose B",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1621681260.0",
+            "comment_id": "224966",
+            "poster": "swatititame",
+            "content": "• B. Use Cloud Functions and configure the bucket as a trigger resource."
+          },
+          {
+            "poster": "ritzheg",
+            "content": "B.\nhttps://cloud.google.com/functions/docs/tutorials/storage#objectives",
+            "timestamp": "1620209040.0",
+            "comment_id": "213394",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "196995",
+            "timestamp": "1618003620.0",
+            "poster": "JJ_ME",
+            "content": "I think A.\nYou can send notifications to any Pub/Sub topic in any project for which you have sufficient permissions.\nhttps://cloud.google.com/storage/docs/pubsub-notifications#overview\n\nCloud Functions - Note that your bucket must reside in the same project as Cloud Functions\nhttps://cloud.google.com/storage/docs/pubsub-notifications#other_notification_options\n\nWithout knowing if the Storage bucket is in the same project as Cloud Functions, one must use Pub/Sub as the preferred option.",
+            "comments": [
+              {
+                "poster": "obeythefist",
+                "content": "How are you going to get App Engine to run a code snippet? App engine is for containers.",
+                "timestamp": "1661660940.0",
+                "comment_id": "557898",
+                "upvote_count": "1"
+              },
+              {
+                "comment_id": "462298",
+                "timestamp": "1649980200.0",
+                "content": "I go with A and this is why https://cloud.google.com/scheduler/docs/tut-pub-sub",
+                "poster": "aamirahal",
+                "upvote_count": "1"
+              }
+            ],
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "RockAJ",
+            "content": "B for me",
+            "timestamp": "1617682380.0",
+            "comment_id": "193933"
+          },
+          {
+            "poster": "technicalguru",
+            "content": "Agreed with B",
+            "timestamp": "1614001620.0",
+            "comment_id": "163571",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Yes B is correct",
+            "poster": "SSPC",
+            "comment_id": "160114",
+            "timestamp": "1613580300.0",
+            "upvote_count": "2"
+          }
+        ],
+        "answer_ET": "B"
+      },
+      {
+        "id": "IkTvVg3xvOYYjqqxA9qp",
+        "topic": "1",
+        "answer_images": [],
+        "timestamp": "2020-08-11 16:34:00",
+        "exam_id": 1,
+        "url": "https://www.examtopics.com/discussions/google/view/28130-exam-associate-cloud-engineer-topic-1-question-154/",
+        "answers_community": [
+          "B (100%)"
+        ],
+        "question_text": "You have been asked to set up Object Lifecycle Management for objects stored in storage buckets. The objects are written once and accessed frequently for 30 days. After 30 days, the objects are not read again unless there is a special need. The objects should be kept for three years, and you need to minimize cost.\nWhat should you do?",
+        "unix_timestamp": 1597156440,
+        "choices": {
+          "D": "Set up a policy that uses Standard storage for 30 days, then moves to Coldline for one year, and then moves to Archive storage for two years.",
+          "C": "Set up a policy that uses Nearline storage for 30 days, then moves the Coldline for one year, and then moves to Archive storage for two years.",
+          "A": "Set up a policy that uses Nearline storage for 30 days and then moves to Archive storage for three years.",
+          "B": "Set up a policy that uses Standard storage for 30 days and then moves to Archive storage for three years."
+        },
+        "isMC": true,
+        "answer_description": "",
+        "question_id": 62,
+        "question_images": [],
+        "discussion": [
+          {
+            "comment_id": "163848",
+            "timestamp": "1614028020.0",
+            "poster": "ESP_SAP",
+            "content": "Correct Answer is (B):\n \nThe key to understand the requirement is : \"The objects are written once and accessed frequently for 30 days\" \nStandard Storage\nStandard Storage is best for data that is frequently accessed (\"hot\" data) and/or stored for only brief periods of time.\n\nArchive Storage\nArchive Storage is the lowest-cost, highly durable storage service for data archiving, online backup, and disaster recovery. Unlike the \"coldest\" storage services offered by other Cloud providers, your data is available within milliseconds, not hours or days. Archive Storage is the best choice for data that you plan to access less than once a year.\n\nhttps://cloud.google.com/storage/docs/storage-classes#standard",
+            "comments": [
+              {
+                "poster": "naveedpk00",
+                "content": "What if we chose option D to minimize the cost as asked in the question? What do you think?",
+                "timestamp": "1615638240.0",
+                "comment_id": "178651",
+                "comments": [
+                  {
+                    "timestamp": "1618589280.0",
+                    "comment_id": "201136",
+                    "poster": "gcper",
+                    "content": "It doesn't minimize the costs. Check the costs of coldline vs archival",
+                    "upvote_count": "5"
+                  }
+                ],
+                "upvote_count": "1"
+              }
+            ],
+            "upvote_count": "54"
+          },
+          {
+            "upvote_count": "15",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "timestamp": "1613157060.0",
+                "comment_id": "156640",
+                "poster": "pepepy",
+                "content": "The object should be kept for three years, and you need to minimize cost, after 30 days it will be moved to archive, ans A",
+                "comments": [
+                  {
+                    "upvote_count": "6",
+                    "timestamp": "1613157120.0",
+                    "comment_id": "156641",
+                    "poster": "pepepy",
+                    "content": "Sorry you are right accessed frequently for 30 days, its B"
+                  }
+                ]
+              }
+            ],
+            "poster": "SSPC",
+            "content": "I think the correct one is B. Because Nearline has a 30-day minimum storage duration.\nhttps://cloud.google.com/storage/docs/storage-classes",
+            "comment_id": "155563",
+            "timestamp": "1613061240.0"
+          },
+          {
+            "poster": "Tanidanindo",
+            "content": "Selected Answer: B\nThe objects are written once and accessed frequently for 30 days. Then rarely accessed.",
+            "timestamp": "1721612940.0",
+            "comment_id": "1128314",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "Jin1206t",
+            "content": "Selected Answer: B\nB is the correct answer",
+            "timestamp": "1715490120.0",
+            "comment_id": "1068336",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "scanner2",
+            "content": "Selected Answer: B\nKey terms frequently accessed for 30 days -> Standard storage class.\nNot accessed unless special need for 3 years -> Archive storage class.",
+            "timestamp": "1709730060.0",
+            "comment_id": "1000523",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1709622780.0",
+            "comment_id": "999067",
+            "poster": "Captain1212",
+            "content": "Selected Answer: B\nB is the correct answer, as the data for first 30 days in accessed frequently so for it we can use the standard , and after it to minimize the cost we can use the archive storage for 3 years"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "ashtonez",
+            "content": "Answer is B, we cannot select A because data is accedesed frequently and nearline only allows access once per month (you can access more incurring in aditional cost but being not a cost optimized selection)",
+            "timestamp": "1694335800.0",
+            "comment_id": "834866"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "774042",
+            "timestamp": "1689209160.0",
+            "content": "Answer is A: there is a retrieval fee for data access from nearline. Please check https://cloud.google.com/storage/docs/storage-classes. So Standard storage is the cheaper option",
+            "poster": "thaliath"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "Charumathi",
+            "content": "Selected Answer: B\nB is the correct Answer,\nFrequently accessed data 'Hot Data' should be stored in Standard Storage for 30 days, \nThen this can be moved to Archive after 30 days for period of three years which is accessed only when a special need arises, to reduce cost.",
+            "timestamp": "1681011180.0",
+            "comment_id": "689895"
+          },
+          {
+            "upvote_count": "2",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "content": "Nearline storage is a low-cost, highly durable storage service for storing infrequently accessed data. Nearline storage is a better choice than Standard storage in scenarios where slightly lower availability, a 30-day minimum storage duration, and costs for data access are acceptable trade-offs for lowered at-rest storage costs.",
+                "poster": "taiyi078",
+                "comment_id": "623865",
+                "timestamp": "1672225620.0"
+              }
+            ],
+            "content": "https://cloud.google.com/storage/docs/storage-classes#nearline\n\nNearline storage is ideal for data you plan to read or modify on average once per month or less. For example, if you want to continuously add files to Cloud Storage and plan to access those files once a month for analysis, Nearline storage is a great choice.\n\nNearline storage is also appropriate for data backup, long-tail multimedia content, and data archiving. Note, however, that for data accessed less frequently than once a quarter, Coldline storage or Archive storage are more cost-effective, as they offer lower storage costs.",
+            "poster": "taiyi078",
+            "timestamp": "1672225560.0",
+            "comment_id": "623864"
+          },
+          {
+            "upvote_count": "1",
+            "comments": [
+              {
+                "comments": [
+                  {
+                    "upvote_count": "1",
+                    "content": "Is B right or D?",
+                    "poster": "Shweta2jun",
+                    "comment_id": "884152",
+                    "timestamp": "1698574200.0"
+                  }
+                ],
+                "comment_id": "622243",
+                "timestamp": "1672002240.0",
+                "content": "I am changing it to D. Set up a policy that uses Standard storage for 30 days, then moves to Coldline for one year, and then moves to Archive storage for two years.",
+                "poster": "AzureDP900",
+                "upvote_count": "2"
+              }
+            ],
+            "poster": "AzureDP900",
+            "content": "B is right",
+            "comment_id": "621542",
+            "timestamp": "1671882180.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1662965760.0",
+            "comment_id": "565994",
+            "poster": "pluiedust",
+            "content": "Selected Answer: B\nB for sure"
+          },
+          {
+            "upvote_count": "4",
+            "poster": "SleepyHitman",
+            "content": "Selected Answer: B\nThe answer is: B\n\nStandard storage description:\nhttps://cloud.google.com/storage/docs/storage-classes#:~:text=Standard%20Storage%20is%20best%20for%20data%20that%20is%20frequently%20accessed%20(%22hot%22%20data)%20and/or%20stored%20for%20only%20brief%20periods%20of%20time.\n \nNearline storage imp description:\nhttps://cloud.google.com/storage/docs/storage-classes#:~:text=storage%20service%20for-,storing%20infrequently%20accessed%20data.,-Nearline%20Storage%20is\n \nPricing for frequent access:\nhttps://cloud.google.com/storage/pricing#:~:text=Free%20operations-,Standard%20Storage,Free,-Coldline%20Storage",
+            "timestamp": "1658624280.0",
+            "comment_id": "531016"
+          },
+          {
+            "timestamp": "1657338060.0",
+            "comment_id": "519932",
+            "poster": "Surat",
+            "content": "Standard – Frequently access and short period\nNearline - Low cost, highly durable for infrequent data access, lower availability\nColdline –Very low cost, highly durable for infrequently accessed, 90 days minimum storage \nArchive - Lowest cost, highly durable for archiving, backup and DR, lower availability \nI will also go for B",
+            "upvote_count": "4"
+          },
+          {
+            "poster": "fazalmf",
+            "content": "B. Set up a policy that uses Standard storage for 30 days and then moves to Archive storage for three years. \n _ clearly mentioned data access frequently for 30days and then object not read again until special need ( archive suitable).",
+            "timestamp": "1655902560.0",
+            "comment_id": "507185",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nIf you access frequently in Nearline, it will cost you more. There is no retrieval cost for Standard. So for frequently accessed object, go with standard. Also in Standard, there is no minimum period to store the object, so don't get confused by 30 days. Ans is B.",
+            "poster": "Naren080914",
+            "comment_id": "506983",
+            "timestamp": "1655887920.0"
+          },
+          {
+            "timestamp": "1653034080.0",
+            "comment_id": "482397",
+            "poster": "alaahakim",
+            "content": "Vote For B",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "382400",
+            "timestamp": "1639559160.0",
+            "poster": "AD_0525",
+            "content": "Answer should be D. object will be frequently access for first 30 days. cost of data access from standard storage is less than Nearline. Then after 30 days the objects can be moved to archive.",
+            "comments": [
+              {
+                "upvote_count": "2",
+                "timestamp": "1639559220.0",
+                "comment_id": "382401",
+                "poster": "AD_0525",
+                "content": "Typo, answer should e B. Description remains the same."
+              }
+            ],
+            "upvote_count": "2"
+          },
+          {
+            "poster": "jahnu",
+            "content": "My Answer is B. why because Nearline Storage is a low-cost, highly durable storage service for storing infrequently accessed data. so we use standard storage for frequent access.",
+            "timestamp": "1635066240.0",
+            "comment_id": "341916",
+            "upvote_count": "1"
+          },
+          {
+            "content": "B, Standard since they frequently access the for 30 days and after that rarely accessed and you need to reduce cost so Archive",
+            "poster": "kopper2019",
+            "comment_id": "337744",
+            "timestamp": "1634495460.0",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "312963",
+            "timestamp": "1631850720.0",
+            "content": "B is my answer after 30 day no read again ,so put in archive is the way to min cost",
+            "poster": "pondai"
+          },
+          {
+            "content": "B for sure",
+            "poster": "Devgela",
+            "comment_id": "311956",
+            "timestamp": "1631754420.0",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "content": "I will go with B",
+            "poster": "neerajgoyal",
+            "comment_id": "304993",
+            "timestamp": "1630993860.0"
+          },
+          {
+            "comment_id": "301007",
+            "timestamp": "1630181100.0",
+            "content": "B. Set up a policy that uses Standard storage for 30 days and then moves to Archive storage for three years.",
+            "poster": "GCP_Student1",
+            "upvote_count": "2"
+          },
+          {
+            "content": "I think B is the correct. https://cloud.google.com/storage/docs/storage-classes\nStandard Storage is best for data that is frequently accessed (\"hot\" data) and/or stored for only brief periods of time.\nNearline Storage is ideal for data you plan to read or modify on average once per month or less.\nArchive Storage is the lowest-cost, highly durable storage service for data archiving",
+            "poster": "JackGlemins",
+            "comment_id": "297927",
+            "timestamp": "1629770220.0",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1623317880.0",
+            "comment_id": "240060",
+            "poster": "Faraz2",
+            "content": "bhai B hy"
+          },
+          {
+            "upvote_count": "1",
+            "content": "B. Set up a policy that uses Standard storage for 30 days and then moves to Archive storage for three years.",
+            "poster": "swatititame",
+            "comment_id": "224974",
+            "timestamp": "1621682220.0"
+          },
+          {
+            "upvote_count": "1",
+            "content": "The correct answer is D. The cost would be really high after 3years when you decide to move to archive.",
+            "poster": "adeyemi5700",
+            "comment_id": "198592",
+            "timestamp": "1618247760.0"
+          },
+          {
+            "poster": "JJ_ME",
+            "content": "I think A.\nThe question is about minimizing costs.\n\nThe objects are written ONCE and accessed frequently for 30 days.\nNearline has a minimum storage duration of 30 days, so it can be used in this scenario. Nearline storage costs are half the price of Standard. Multiply that by 30 days and that is quite a bit of savings.\nCosts for accessing objects in Standard and Nearline are the same. \nWriting the object ONCE in Nearline will higher than in Standard.\nOverall, the pricing is better for Nearline to Standard.\n\nhttps://cloud.google.com/storage/docs/storage-classes#available_storage_classes\nhttps://cloud.google.com/storage/pricing",
+            "comment_id": "197010",
+            "timestamp": "1618005360.0",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "poster": "Rom0817",
+                "content": "take note of \"accessed frequently for 30 days\" so standard storage to archive. B",
+                "timestamp": "1639825680.0",
+                "comment_id": "384707"
+              }
+            ],
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "193935",
+            "timestamp": "1617682500.0",
+            "content": "B for me",
+            "poster": "RockAJ"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "186624",
+            "timestamp": "1616637780.0",
+            "content": "Undoubtedly its B , as it clear asks we need to use the file frequently for 30 days which means standard and after 30 days we dont need it. So archive class is the best.",
+            "poster": "muk5658"
+          },
+          {
+            "poster": "rakshak",
+            "content": "Can someone explain what Archive storage is? \n\nI taught the only storage classes where Standard(Reginal and multi-regional), Nearline and cold line",
+            "comment_id": "177898",
+            "timestamp": "1615509420.0",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "comment_id": "178870",
+                "timestamp": "1615665840.0",
+                "content": "seems that google changed it, now STANDARD = regional and multiregional, NEARLINE = the same (for 1 access per mont at most), COLDLINE changed (now is for 1 access per quarter at most ) and ARCHIVE STORAGE is like the former COLDLINE ( 1 access per year at most)\nhttps://cloud.google.com/storage/docs/storage-classes#standard",
+                "poster": "xtian2900"
+              }
+            ],
+            "upvote_count": "1"
+          },
+          {
+            "comments": [
+              {
+                "upvote_count": "4",
+                "timestamp": "1614064500.0",
+                "comment_id": "164133",
+                "poster": "arpitmehra0",
+                "content": "Sorry..i mean \"B\" is my answer"
+              }
+            ],
+            "timestamp": "1614064380.0",
+            "comment_id": "164131",
+            "content": "\"A\" is my answer.\nNearline Storage has minimum retention period of 30 days but the objects stored are only for backup or data access once a month. Standard storage should be used for frequently accessed data.",
+            "poster": "arpitmehra0",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "163665",
+            "timestamp": "1614009300.0",
+            "content": "It says \"accessed frequently\", so should be Standard instead of nearline storage. In Nearline you pay per transaction so it could be even more expensive than Standard in this scenario.\n\n\"Standard Storage is best for data that is frequently accessed (\"hot\" data) and/or stored for only brief periods of time.\"\n\nI go with A",
+            "poster": "juliandm"
+          },
+          {
+            "content": "\"B\" is the answer, objects are accessed frequently for 30-day",
+            "poster": "MohammedGhouse",
+            "comment_id": "156662",
+            "timestamp": "1613158560.0",
+            "upvote_count": "7"
+          }
+        ],
+        "answer_ET": "B",
+        "answer": "B"
+      },
+      {
+        "id": "Xi9tyGdUx6uztrA43wBS",
+        "answer": "D",
+        "discussion": [
+          {
+            "comment_id": "163852",
+            "timestamp": "1614028620.0",
+            "content": "Correct Answer is (D):\n\nLogged information\nWithin Cloud Audit Logs, there are two types of logs:\n\nAdmin Activity logs: Entries for operations that modify the configuration or metadata of a project, bucket, or object.\n\nData Access logs: Entries for operations that modify objects or read a project, bucket, or object. There are several sub-types of data access logs:\n\nADMIN_READ: Entries for operations that read the configuration or metadata of a project, bucket, or object.\n\nDATA_READ: Entries for operations that read an object.\n\nDATA_WRITE: Entries for operations that create or modify an object.\n\nhttps://cloud.google.com/storage/docs/audit-logs#types",
+            "poster": "ESP_SAP",
+            "upvote_count": "32"
+          },
+          {
+            "upvote_count": "19",
+            "comments": [
+              {
+                "upvote_count": "6",
+                "content": "Yes D is the correct",
+                "poster": "SSPC",
+                "comment_id": "157964",
+                "timestamp": "1613300400.0"
+              }
+            ],
+            "poster": "francisco_guerra",
+            "content": "D is the correct one",
+            "comment_id": "156846",
+            "timestamp": "1613185020.0"
+          },
+          {
+            "upvote_count": "3",
+            "poster": "PiperMe",
+            "content": "D is the best answer:\n- Data Access audit logs are specifically designed to track Google Cloud API operations related to data, including reads from Cloud Storage buckets.\n- These logs include details about the user or service account making the request, the time, and the specific data resource accessed.\n- Having this audit trail is essential for demonstrating adherence to regulations around sensitive data handling.\nWhy Others Aren't as Ideal:\nA: Identity-Aware Proxy (IAP): IAP focuses on controlling access to web apps behind firewalls but doesn't inherently log all data read operations.\nB: Data Loss Prevention (DLP): DLP is excellent for identifying sensitive data within your bucket but doesn't provide a continuous audit log of every access.\nC: Restricting Access: While limiting access is a security best practice, it doesn't address the legal requirement to log every read operation.",
+            "timestamp": "1724867880.0",
+            "comment_id": "1161962"
+          },
+          {
+            "content": "Selected Answer: D\nEnable Data access audit logs for Cloud storage bucket\nhttps://cloud.google.com/storage/docs/audit-logging",
+            "poster": "scanner2",
+            "comment_id": "1000525",
+            "timestamp": "1709730180.0",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1709622840.0",
+            "comment_id": "999068",
+            "poster": "Captain1212",
+            "content": "Selected Answer: D\nD is the correct answer"
+          },
+          {
+            "timestamp": "1685124120.0",
+            "comment_id": "727793",
+            "poster": "calm_fox",
+            "content": "Selected Answer: D\nOnly logical option",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "AzureDP900",
+            "content": "D is right for this use case",
+            "timestamp": "1671882300.0",
+            "comment_id": "621544"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1668536100.0",
+            "comment_id": "602182",
+            "poster": "Akash7",
+            "content": "D is correct as Data Access logs pertaining to Cloud Storage operations are not recorded by default. You have to enable them ...\nhttps://cloud.google.com/storage/docs/audit-logging"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "591129",
+            "timestamp": "1666624260.0",
+            "content": "Selected Answer: D\nI think it's D",
+            "poster": "wael_tn"
+          },
+          {
+            "upvote_count": "2",
+            "content": "I also vote for D",
+            "poster": "Surat",
+            "comment_id": "519937",
+            "timestamp": "1657338180.0"
+          },
+          {
+            "content": "D is the correct Answer",
+            "poster": "Vinoth9289",
+            "comment_id": "433085",
+            "timestamp": "1645973460.0",
+            "upvote_count": "2"
+          },
+          {
+            "comments": [
+              {
+                "comment_id": "416054",
+                "timestamp": "1643363040.0",
+                "content": "the question doesn't ask you to manage or understand sensitive data :\n\" you need to be able to record all requests that read any of the stored data\"",
+                "poster": "YAS007",
+                "upvote_count": "3"
+              }
+            ],
+            "comment_id": "364685",
+            "timestamp": "1637688000.0",
+            "poster": "WakandaF",
+            "content": "seems that B is the right!\n\nCloud Data Loss Prevention (DLP) helps you to understand and manage such sensitive data. It provides fast, scalable classification and redaction for sensitive data elements. Using the Data Loss Prevention API and Cloud Functions, you can automatically scan this data before it is uploaded to the shared storage bucket.",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1631521200.0",
+            "comment_id": "309620",
+            "poster": "victory108",
+            "content": "D - Enable Data Access audit logs for the Cloud Storage API.",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "306329",
+            "timestamp": "1631178180.0",
+            "content": "D is correct",
+            "poster": "EABDAJA"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1630181160.0",
+            "comment_id": "301008",
+            "poster": "GCP_Student1",
+            "content": "D. Enable Data Access audit logs for the Cloud Storage API."
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "224976",
+            "timestamp": "1621682280.0",
+            "content": "• D. Enable Data Access audit logs for the Cloud Storage API.",
+            "poster": "swatititame"
+          },
+          {
+            "poster": "RockAJ",
+            "content": "Ans is D",
+            "timestamp": "1617682680.0",
+            "comment_id": "193938",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "2",
+            "content": "agree with D",
+            "poster": "pepepy",
+            "comment_id": "158363",
+            "timestamp": "1613352180.0"
+          }
+        ],
+        "answer_ET": "D",
+        "question_images": [],
+        "isMC": true,
+        "answer_description": "",
+        "question_id": 63,
+        "choices": {
+          "D": "Enable Data Access audit logs for the Cloud Storage API.",
+          "C": "Allow only a single Service Account access to read the data.",
+          "B": "Scan the bucket using the Data Loss Prevention API.",
+          "A": "Enable the Identity Aware Proxy API on the project."
+        },
+        "unix_timestamp": 1597280220,
+        "question_text": "You are storing sensitive information in a Cloud Storage bucket. For legal reasons, you need to be able to record all requests that read any of the stored data. You want to make sure you comply with these requirements. What should you do?",
+        "answers_community": [
+          "D (100%)"
+        ],
+        "url": "https://www.examtopics.com/discussions/google/view/28354-exam-associate-cloud-engineer-topic-1-question-155/",
+        "timestamp": "2020-08-13 02:57:00",
+        "exam_id": 1,
+        "answer_images": [],
+        "topic": "1"
+      },
+      {
+        "id": "G8uBc2ZCgLumOOOoilxQ",
+        "question_id": 64,
+        "answer_description": "",
+        "isMC": true,
+        "question_images": [],
+        "unix_timestamp": 1597307160,
+        "question_text": "You are the team lead of a group of 10 developers. You provided each developer with an individual Google Cloud Project that they can use as their personal sandbox to experiment with different Google Cloud solutions. You want to be notified if any of the developers are spending above $500 per month on their sandbox environment. What should you do?",
+        "choices": {
+          "A": "Create a single budget for all projects and configure budget alerts on this budget.",
+          "B": "Create a separate billing account per sandbox project and enable BigQuery billing exports. Create a Data Studio dashboard to plot the spending per billing account.",
+          "C": "Create a budget per project and configure budget alerts on all of these budgets.",
+          "D": "Create a single billing account for all sandbox projects and enable BigQuery billing exports. Create a Data Studio dashboard to plot the spending per project."
+        },
+        "answer": "C",
+        "discussion": [
+          {
+            "comments": [
+              {
+                "comment_id": "543907",
+                "timestamp": "1644423240.0",
+                "content": "You're the only answer I take seriously \"Thumbs up\"",
+                "poster": "dang1986",
+                "upvote_count": "3"
+              },
+              {
+                "timestamp": "1659614820.0",
+                "comment_id": "642381",
+                "poster": "bobthebuilder55110",
+                "content": "wait a minute, why not A ?\nAs you said that \n\" In the Projects field, select one or more projects that you want to apply the budget alert to. To apply the budget alert to all the projects in the Cloud Billing account, choose Select all. \"\nAs per this I should be able to create single budget for all the projects and should be able to set alert on that, why create separate budget for all 10 projects ?",
+                "comments": [
+                  {
+                    "upvote_count": "2",
+                    "content": "It will be a combined budget that's why it's C",
+                    "poster": "Priyanka109",
+                    "comment_id": "683530",
+                    "timestamp": "1664538960.0"
+                  }
+                ],
+                "upvote_count": "1"
+              }
+            ],
+            "timestamp": "1598124240.0",
+            "comment_id": "163855",
+            "content": "Correct Answer is (C):\n\nSet budgets and budget alerts\nOverview\nAvoid surprises on your bill by creating Cloud Billing budgets to monitor all of your Google Cloud charges in one place. A budget enables you to track your actual Google Cloud spend against your planned spend. After you've set a budget amount, you set budget alert threshold rules that are used to trigger email notifications. Budget alert emails help you stay informed about how your spend is tracking against your budget.\n\n2. Set budget scope\nSet the budget Scope and then click Next.\n\nIn the Projects field, select one or more projects that you want to apply the budget alert to. To apply the budget alert to all the projects in the Cloud Billing account, choose Select all.\n\nhttps://cloud.google.com/billing/docs/how-to/budgets#budget-scop",
+            "poster": "ESP_SAP",
+            "upvote_count": "49"
+          },
+          {
+            "poster": "Hjameel",
+            "content": "I think C is the best answer.",
+            "timestamp": "1597858080.0",
+            "comment_id": "161709",
+            "upvote_count": "10"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1295459",
+            "timestamp": "1728544560.0",
+            "content": "Selected Answer: C\nC",
+            "poster": "denno22"
+          },
+          {
+            "timestamp": "1721983020.0",
+            "comment_id": "1255595",
+            "poster": "yehia2221",
+            "content": "Agree, anwser C, as there is no a common billing account mentioned in the question, we need to create a budget by project.",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "1111471",
+            "timestamp": "1704148260.0",
+            "content": "Selected Answer: C\nThe scope of a budget in GCP can be defined at different levels:\n1. Project-Level Budget:\n2. Billing Account-Level Budget:\n3. Specific Services or Labels:\n• GCP allows you to create budgets for specific services (like Compute Engine, Cloud Storage, etc.) or resources labeled with specific labels within a project or billing account. This level of granularity is useful for tracking costs associated with particular services or resource categories.\n4. Credits and Other Filters:\n• When setting up a budget, you can include or exclude certain types of costs, such as credits, discounts, or taxes, depending on your monitoring needs.",
+            "poster": "Cynthia2023"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "999070",
+            "timestamp": "1693891020.0",
+            "content": "Selected Answer: C\nC is the correct answer, because question demands that which project goes over the 500 per month, to check that you need to create the budget per project",
+            "poster": "Captain1212"
+          },
+          {
+            "poster": "Kopy",
+            "content": "Selected Answer: C\nCorrect Answer is (C):",
+            "timestamp": "1668364860.0",
+            "comment_id": "717458",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1660895160.0",
+            "comment_id": "648799",
+            "poster": "Angel_99",
+            "content": "Selected Answer: C\nKey is anyone goes above $500 means it requires project level",
+            "upvote_count": "2"
+          },
+          {
+            "poster": "AzureDP900",
+            "content": "Key is anyone goes above $500 means it requires project level so C is right",
+            "timestamp": "1656064800.0",
+            "comment_id": "621552",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "591127",
+            "timestamp": "1650812880.0",
+            "content": "Selected Answer: C\nClearly C is the answer",
+            "poster": "wael_tn"
+          },
+          {
+            "content": "Does anyone knows Data Studio can be alert to email?If it can't I'll pick C",
+            "poster": "pondai",
+            "comment_id": "312972",
+            "timestamp": "1615961340.0",
+            "upvote_count": "5"
+          },
+          {
+            "comment_id": "301048",
+            "timestamp": "1614560160.0",
+            "content": "C. Create a budget per project and configure budget alerts on all of these budgets.",
+            "poster": "GCP_Student1",
+            "upvote_count": "4"
+          },
+          {
+            "poster": "andregrjp",
+            "content": "I believe is A because of this...\nProjects: In the Projects field, select one or more projects that you want to apply the budget alert to. To apply the budget alert to all of the projects in the Cloud Billing account, choose Select all.\n\n Some costs are not related to a project, such as the costs of subscriptions or Support costs.\n In the budget's project scope, in the list of projects you can filter on, [Charges not specific to a project] is not an option you can select.\n If you choose Select all, then the costs in all projects, including Charges not specific to a project, are included in the budget and cost trend chart cost calculations.\n If you select one or more projects - but not all projects - then the Charges not specific to a project are not included in the budget and cost trend chart cost calculations.\n You can view your costs that are not related to a project in the billing reports. Using the projects filter in the reports page, you can select and view [Charges not specific to a project].\n\nURL: https://cloud.google.com/billing/docs/how-to/budgets",
+            "comment_id": "282693",
+            "timestamp": "1612354200.0",
+            "comments": [
+              {
+                "upvote_count": "5",
+                "timestamp": "1638957360.0",
+                "comment_id": "496708",
+                "poster": "Ridhanya",
+                "content": "but how will you know who crossed the limit. what if the summation of their usage exceeds 500? the corresponding alert would be a false alarm"
+              }
+            ],
+            "upvote_count": "3"
+          },
+          {
+            "poster": "Bhagirathi",
+            "content": "which one correct?",
+            "timestamp": "1606225260.0",
+            "comment_id": "226699",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "swatititame",
+            "content": "• C. Create a budget per project and configure budget alerts on all of these budgets.",
+            "timestamp": "1606051140.0",
+            "comment_id": "224978"
+          },
+          {
+            "content": "is C, not A\nwith A, i guess if you create a single budget for all projects, together they can easily beat the $500 mark and you need to know if \"one deveoper' did it.\nso one budget per project is the solution.",
+            "poster": "xtian2900",
+            "comment_id": "178878",
+            "timestamp": "1600021440.0",
+            "upvote_count": "4"
+          },
+          {
+            "upvote_count": "2",
+            "content": "You want to be notified if any of the developers are spending above $500 per month on their sandbox environment, so Answer is C",
+            "poster": "pepepy",
+            "comment_id": "172942",
+            "timestamp": "1599170640.0"
+          },
+          {
+            "timestamp": "1597844820.0",
+            "comment_id": "161537",
+            "poster": "tothecloud",
+            "content": "C is correct",
+            "upvote_count": "4"
+          },
+          {
+            "comment_id": "160111",
+            "timestamp": "1597674900.0",
+            "content": "Do you think \"C\" is correct?",
+            "poster": "SSPC",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "157439",
+            "timestamp": "1597331040.0",
+            "poster": "SSPC",
+            "content": "A budget per project?",
+            "comments": [
+              {
+                "upvote_count": "3",
+                "poster": "Ale1973",
+                "content": "Yes, when you are creating a budget, the budget can be scoped to focus on a specific set of resources (Projects, Products or Labels)",
+                "timestamp": "1599583320.0",
+                "comment_id": "176021"
+              }
+            ],
+            "upvote_count": "1"
+          }
+        ],
+        "answer_ET": "C",
+        "answer_images": [],
+        "topic": "1",
+        "answers_community": [
+          "C (100%)"
+        ],
+        "exam_id": 1,
+        "timestamp": "2020-08-13 10:26:00",
+        "url": "https://www.examtopics.com/discussions/google/view/28436-exam-associate-cloud-engineer-topic-1-question-156/"
+      },
+      {
+        "id": "tjVcM08v7bBBuQDHqnnc",
+        "answer_ET": "B",
+        "discussion": [
+          {
+            "upvote_count": "45",
+            "timestamp": "1629660420.0",
+            "comment_id": "163860",
+            "content": "Correct Answer is (B):\n\nPreventing Accidental VM Deletion\nThis document describes how to protect specific VM instances from deletion by setting the deletionProtection property on an Instance resource. To learn more about VM instances, read the Instances documentation.\n\nAs part of your workload, there might be certain VM instances that are critical to running your application or services, such as an instance running a SQL server, a server used as a license manager, and so on. These VM instances might need to stay running indefinitely so you need a way to protect these VMs from being deleted.\n\nBy setting the deletionProtection flag, a VM instance can be protected from accidental deletion. If a user attempts to delete a VM instance for which you have set the deletionProtection flag, the request fails. Only a user that has been granted a role with compute.instances.create permission can reset the flag to allow the resource to be deleted.\n\nhttps://cloud.google.com/compute/docs/instances/preventing-accidental-vm-deletion",
+            "poster": "ESP_SAP",
+            "comments": [
+              {
+                "content": "Mr.ESP_SAP, your answers are on the spot and I look forward to your notes on all the questions first.. Appreciate your effort and support for this cloud community.. :)",
+                "poster": "Naree",
+                "comment_id": "943962",
+                "timestamp": "1720198020.0",
+                "upvote_count": "6"
+              }
+            ]
+          },
+          {
+            "upvote_count": "11",
+            "content": "\"B\" is the answer",
+            "poster": "MohammedGhouse",
+            "comment_id": "156667",
+            "timestamp": "1628790000.0"
+          },
+          {
+            "upvote_count": "3",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "comment_id": "1079234",
+                "timestamp": "1732449000.0",
+                "content": "Enabling delete protection helps safeguard your instances from accidental deletion. This means that even if someone attempts to delete the instance through the console or API, they will receive an error, preventing accidental deletion. It acts as an additional layer of protection to avoid critical mistakes.",
+                "poster": "mufuuuu"
+              }
+            ],
+            "timestamp": "1732448940.0",
+            "comment_id": "1079233",
+            "content": "Selected Answer: B\nB. Enable delete protection on the instance.",
+            "poster": "mufuuuu"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1725623640.0",
+            "comment_id": "1000563",
+            "poster": "scanner2",
+            "content": "Selected Answer: B\nhttps://cloud.google.com/compute/docs/instances/preventing-accidental-vm-deletion"
+          },
+          {
+            "timestamp": "1725513600.0",
+            "comment_id": "999075",
+            "poster": "Captain1212",
+            "content": "Selected Answer: B\nB is the correct answer , as it helps to prevent critical instance to get deleted",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "content": "This is straight forward question, enable delete protection. B is right",
+            "poster": "AzureDP900",
+            "comment_id": "621554",
+            "timestamp": "1687600920.0"
+          },
+          {
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nPreventing Accidental VM Deletion\nThis document describes how to protect specific VM instances from deletion by setting the deletionProtection property on an Instance resource. To learn more about VM instances, read the Instances documentation.",
+            "poster": "Himadhar1997",
+            "comment_id": "608644",
+            "timestamp": "1685339880.0"
+          },
+          {
+            "poster": "Surat",
+            "content": "B seems right option",
+            "timestamp": "1673243400.0",
+            "comment_id": "519942",
+            "upvote_count": "3"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "kped21",
+            "content": "B - on VM Enable delete protection",
+            "timestamp": "1672966200.0",
+            "comment_id": "517886"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1670917560.0",
+            "comment_id": "500439",
+            "poster": "jaffarali",
+            "content": "Selected Answer: B\nAnswer is B. there is an Option in VM instance while creating"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "422440",
+            "timestamp": "1660104060.0",
+            "content": "Option A would not prevent , It can be used only after the damage is done. Hence B",
+            "poster": "Sreedharveluru"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1649276040.0",
+            "comment_id": "329902",
+            "poster": "NARWAL",
+            "content": "B should be the answer."
+          },
+          {
+            "poster": "GCP_Student1",
+            "content": "B. Enable delete protection on the instance.",
+            "timestamp": "1645152840.0",
+            "comment_id": "293034",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "Lomy",
+            "content": "B\nThe ans is B",
+            "timestamp": "1645029120.0",
+            "comment_id": "291924"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "193940",
+            "timestamp": "1633494060.0",
+            "content": "B for me",
+            "poster": "RockAJ"
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "186627",
+            "timestamp": "1632528300.0",
+            "content": "Correct Answer is 'B'",
+            "poster": "muk5658"
+          },
+          {
+            "content": "B is correct answer. https://cloud.google.com/compute/docs/instances/preventing-accidental-vm-deletion",
+            "poster": "SSPC",
+            "comment_id": "157084",
+            "timestamp": "1628839500.0",
+            "upvote_count": "5"
+          },
+          {
+            "poster": "francisco_guerra",
+            "content": "I think is B",
+            "timestamp": "1628816280.0",
+            "comment_id": "156848",
+            "upvote_count": "3"
+          }
+        ],
+        "answer": "B",
+        "question_text": "You are deploying a production application on Compute Engine. You want to prevent anyone from accidentally destroying the instance by clicking the wrong button. What should you do?",
+        "unix_timestamp": 1597254000,
+        "choices": {
+          "A": "Disable the flag ג€Delete boot disk when instance is deleted.ג€",
+          "B": "Enable delete protection on the instance.",
+          "D": "Enable Preemptibility on the instance.",
+          "C": "Disable Automatic restart on the instance."
+        },
+        "isMC": true,
+        "answer_description": "",
+        "question_id": 65,
+        "question_images": [],
+        "exam_id": 1,
+        "timestamp": "2020-08-12 19:40:00",
+        "url": "https://www.examtopics.com/discussions/google/view/28327-exam-associate-cloud-engineer-topic-1-question-157/",
+        "answers_community": [
+          "B (100%)"
+        ],
+        "topic": "1",
+        "answer_images": []
+      }
+    ],
+    "exam": {
+      "isBeta": false,
+      "isImplemented": true,
+      "lastUpdated": "05 Aug 2025",
+      "name": "Associate Cloud Engineer",
+      "numberOfQuestions": 302,
+      "provider": "Google",
+      "id": 1,
+      "isMCOnly": true
+    },
+    "currentPage": 13
+  },
+  "__N_SSP": true
+}

@@ -1,0 +1,1778 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "bykIQNhvza4NAlgTgbdn",
+        "answer_description": "",
+        "answer": "B",
+        "exam_id": 32,
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/99756-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer_images": [],
+        "unix_timestamp": 1676703060,
+        "question_id": 231,
+        "discussion": [
+          {
+            "timestamp": "1698603600.0",
+            "comment_id": "884503",
+            "upvote_count": "9",
+            "poster": "kruasan",
+            "content": "Selected Answer: B\nThis solution satisfies the needs in the most secure manner:\n• An IAM role provides temporary credentials to the Lambda function to access AWS resources. The function does not have persistent credentials. \n• The IAM policy grants least privilege access by specifying read access only to the specific S3 bucket needed. Access is not granted to all S3 buckets.\n• If the Lambda function is compromised, the attacker would only gain access to the one specified S3 bucket. They would not receive broad access to resources.",
+            "comments": [
+              {
+                "timestamp": "1698603600.0",
+                "comment_id": "884504",
+                "poster": "kruasan",
+                "upvote_count": "4",
+                "content": "The other options are less secure:\nA. A bucket policy grants open access to a resource. It is a less granular way to provide access and grants more privilege than needed.\nC. Embedding access keys in code is extremely insecure and against best practices. The keys provide full access and are at major risk of compromise if the code leaks.\nD. Granting access to all S3 buckets provides far too much privilege if only one bucket needs access. It greatly expands the impact if compromised."
+              }
+            ]
+          },
+          {
+            "poster": "Rido4good",
+            "upvote_count": "1",
+            "content": "Has anyone passed this exam, choosing the wrong answers from ExamTopics? or what's the reason for the confusion???",
+            "timestamp": "1721353320.0",
+            "comment_id": "1126399"
+          },
+          {
+            "content": "Selected Answer: B\nB is correct.",
+            "poster": "bbgun891404021",
+            "upvote_count": "3",
+            "comment_id": "1114326",
+            "timestamp": "1720156320.0"
+          },
+          {
+            "comment_id": "1028804",
+            "timestamp": "1712661360.0",
+            "content": "Answer=B",
+            "poster": "TMabs",
+            "upvote_count": "2"
+          },
+          {
+            "poster": "antropaws",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nB is correct.",
+            "timestamp": "1700984400.0",
+            "comment_id": "907086"
+          },
+          {
+            "timestamp": "1697079000.0",
+            "comment_id": "867851",
+            "poster": "Dr_Chomp",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nyou dont want to grant access to all S3 buckets (which is answer D) - only the one identified (so answer A)"
+          },
+          {
+            "content": "Selected Answer: B\nB is only for one bucket and you want to use Role based security here.",
+            "poster": "Steve_4542636",
+            "upvote_count": "2",
+            "comment_id": "827396",
+            "timestamp": "1693678800.0"
+          },
+          {
+            "timestamp": "1692744900.0",
+            "comment_id": "818606",
+            "upvote_count": "1",
+            "poster": "Ja13",
+            "content": "Selected Answer: B\nC, it says MOST secure manner, so only to one bucket"
+          },
+          {
+            "poster": "Joxtat",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nhttps://docs.aws.amazon.com/lambda/latest/dg/lambda-permissions.html",
+            "timestamp": "1692637380.0",
+            "comment_id": "817033"
+          },
+          {
+            "content": "Selected Answer: B\nThis is the most secure and recommended way to provide an AWS Lambda function with access to an S3 bucket. It involves creating an IAM role that the Lambda function assumes, and attaching an IAM policy to the role that grants the necessary permissions to read from the S3 bucket.",
+            "upvote_count": "4",
+            "poster": "kpato87",
+            "comment_id": "812983",
+            "timestamp": "1692356880.0"
+          },
+          {
+            "content": "Selected Answer: B\nB. Least of privilege",
+            "poster": "Joan111edu",
+            "upvote_count": "3",
+            "comment_id": "812737",
+            "timestamp": "1692334260.0"
+          }
+        ],
+        "isMC": true,
+        "answers_community": [
+          "B (100%)"
+        ],
+        "topic": "1",
+        "question_text": "A company has an AWS Lambda function that needs read access to an Amazon S3 bucket that is located in the same AWS account.\n\nWhich solution will meet these requirements in the MOST secure manner?",
+        "choices": {
+          "C": "Embed an access key and a secret key in the Lambda function’s code to grant the required IAM permissions for read access to the S3 bucket.",
+          "D": "Apply an IAM role to the Lambda function. Apply an IAM policy to the role to grant read access to all S3 buckets in the account.",
+          "A": "Apply an S3 bucket policy that grants read access to the S3 bucket.",
+          "B": "Apply an IAM role to the Lambda function. Apply an IAM policy to the role to grant read access to the S3 bucket."
+        },
+        "timestamp": "2023-02-18 07:51:00",
+        "answer_ET": "B"
+      },
+      {
+        "id": "quMGEQp69ZAYLlXkwjqW",
+        "unix_timestamp": 1665411540,
+        "question_id": 232,
+        "discussion": [
+          {
+            "comments": [
+              {
+                "poster": "awashenko",
+                "upvote_count": "4",
+                "content": "I also agree A after reading this link.",
+                "timestamp": "1696275060.0",
+                "comment_id": "1023411"
+              },
+              {
+                "timestamp": "1698160740.0",
+                "comment_id": "1052999",
+                "upvote_count": "10",
+                "poster": "bnagaraja9099",
+                "content": "A - Global Accelerator is a good fit for non-HTTP use cases, such as gaming (UDP), IoT (MQTT), or Voice over IP, as well as for HTTP use cases that specifically require static IP addresses or deterministic, fast regional failover. Both services integrate with AWS Shield for DDoS protection.",
+                "comments": [
+                  {
+                    "poster": "TilTil",
+                    "upvote_count": "2",
+                    "content": "This is the best case for A to be an answer. Cloudfront is great but for HTTP use cases.",
+                    "timestamp": "1710475260.0",
+                    "comment_id": "1174028"
+                  }
+                ]
+              },
+              {
+                "timestamp": "1666935000.0",
+                "comment_id": "706158",
+                "upvote_count": "7",
+                "poster": "BoboChow",
+                "content": "Thank you for your link, it make me consolidate A.",
+                "comments": [
+                  {
+                    "upvote_count": "2",
+                    "poster": "bullrem",
+                    "content": "This option does not meet the requirements because AWS Global Accelerator is only used to route traffic to the optimal AWS Region, it does not provide automatic failover between regions.",
+                    "comments": [
+                      {
+                        "content": "Instant regional failover: AWS Global Accelerator automatically checks the health of your applications and routes user traffic only to healthy application endpoints. If the health status changes or you make configuration updates, AWS Global Accelerator reacts instantaneously to route your users to the next available endpoint.",
+                        "poster": "sachin",
+                        "upvote_count": "10",
+                        "comment_id": "825603",
+                        "timestamp": "1677655500.0"
+                      }
+                    ],
+                    "timestamp": "1674083280.0",
+                    "comment_id": "780515"
+                  }
+                ]
+              },
+              {
+                "content": "Thank you, the link also helps me to know the differences between Global Acc and CloudFront.",
+                "poster": "ElaineRan",
+                "upvote_count": "4",
+                "comment_id": "968126",
+                "timestamp": "1690808220.0"
+              },
+              {
+                "timestamp": "1698590940.0",
+                "comment_id": "1056889",
+                "poster": "tavy",
+                "upvote_count": "4",
+                "comments": [
+                  {
+                    "poster": "boooliyooo",
+                    "upvote_count": "2",
+                    "content": "as an AWS Global Accelerator endpoint",
+                    "timestamp": "1703821080.0",
+                    "comment_id": "1108301"
+                  }
+                ],
+                "content": "ok but answer A does not mention service Global Accelerator, it mentions the NLB would act like one. Not sure if the wording is wrong or not.\n' Deploy a Network Load Balancer (NLB) and an associated target group. Associate the target group with the Auto Scaling group. Use the NLB as an AWS Global Accelerator endpoint in each Region. ' - keyword use NLB 'as an'"
+              }
+            ],
+            "content": "Selected Answer: A\nagree with A,\nGlobal Accelerator has automatic failover and is perfect for this scenario with VoIP\nhttps://aws.amazon.com/global-accelerator/faqs/",
+            "poster": "Six_Fingered_Jose",
+            "upvote_count": "64",
+            "comment_id": "703159",
+            "timestamp": "1666624920.0"
+          },
+          {
+            "poster": "mouhannadhaj",
+            "upvote_count": "41",
+            "content": "Selected Answer: A\nCloudFront uses Edge Locations to cache content while Global Accelerator uses Edge Locations to find an optimal pathway to the nearest regional endpoint. CloudFront is designed to handle HTTP protocol meanwhile Global Accelerator is best used for both HTTP and non-HTTP protocols such as TCP and UDP. so i think A is a better answer",
+            "timestamp": "1667583240.0",
+            "comment_id": "711284"
+          },
+          {
+            "comment_id": "1584287",
+            "timestamp": "1751934240.0",
+            "content": "Selected Answer: A\nGlobal Accelerator = UDP",
+            "poster": "jucejara",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "1582483",
+            "timestamp": "1751465580.0",
+            "content": "Selected Answer: A\nUse AWS Global Accelerator with NLB endpoints in each Region for low-latency, highly available, and UDP-compatible routing — the best fit for a global, real-time VoIP service.",
+            "upvote_count": "1",
+            "poster": "Clouddon"
+          },
+          {
+            "poster": "LEEOscar",
+            "upvote_count": "3",
+            "content": "Selected Answer: A\nUDP Support:\nUDP traffic (used by VoIP) is not supported by Application Load Balancer (ALB).\n\nNetwork Load Balancer (NLB) does support UDP, making NLB the correct choice.\nLowest latency routing:\nAWS Global Accelerator is designed to route traffic to the AWS Region with the lowest latency.\n\nIt uses the AWS global network for optimal performance, which is better than Route 53 latency-based routing.",
+            "timestamp": "1747377780.0",
+            "comment_id": "1569282"
+          },
+          {
+            "comment_id": "1561902",
+            "timestamp": "1745059080.0",
+            "content": "Selected Answer: A\nUDP - User Datagram Protocol (UDP) is a transport layer protocol used for sending messages (datagrams) between applications over a network. UDP is part of the Internet Protocol (IP) suite and is defined by Internet Engineering Task Force (IETF) standards in RFC 768.",
+            "poster": "Juju66",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "1351770",
+            "timestamp": "1738744860.0",
+            "content": "Selected Answer: A\nC is not correct, because Network Loadbalancer is already integrated with Route 53.",
+            "upvote_count": "1",
+            "poster": "lubomir.tomecek"
+          },
+          {
+            "comments": [
+              {
+                "upvote_count": "2",
+                "poster": "adamatic",
+                "content": "oh i see, ALB is for HTTP/HTTPS",
+                "timestamp": "1738595160.0",
+                "comment_id": "1350950"
+              }
+            ],
+            "content": "Selected Answer: A\ni full understand this is a use case for global accelerator but can anyone tell me why you need a NLB over an ALB here?",
+            "poster": "adamatic",
+            "upvote_count": "1",
+            "comment_id": "1350938",
+            "timestamp": "1738594380.0"
+          },
+          {
+            "timestamp": "1737953460.0",
+            "comment_id": "1347239",
+            "upvote_count": "1",
+            "poster": "AfricanCloudGuru",
+            "content": "Selected Answer: A\nThe Nature of the application VoIP needs NLB and Global Accelerator + an auto scalling"
+          },
+          {
+            "content": "Selected Answer: A\ncloudfront doenst provide autoatic failover",
+            "upvote_count": "1",
+            "poster": "ylanzzz",
+            "comment_id": "1336044",
+            "timestamp": "1735913640.0"
+          },
+          {
+            "comment_id": "1334261",
+            "timestamp": "1735577220.0",
+            "content": "Selected Answer: A\nNLB is suitable for UDP and global accelerator is also suitable for UDP.",
+            "poster": "satyaammm",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "AbhishekCloudEngg",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nThe correct answer is A: Deploy a Network Load Balancer (NLB) and an associated target group. Associate the target group with the Auto Scaling group. Use the NLB as an AWS Global Accelerator endpoint in each Region.\nKey reasons:\n\nNLB supports UDP protocol (required for VoIP), while ALB only handles HTTP/HTTPS\nGlobal Accelerator provides:\n\nAutomatic routing to lowest latency region\nBuilt-in cross-region failover\nOptimized network performance via AWS global network",
+            "timestamp": "1735132860.0",
+            "comment_id": "1331548"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "minhhieu_tech_1",
+            "content": "Selected Answer: A\nCloudfront is not support UDP Protocol. So maybe C answer isnt correct.",
+            "timestamp": "1733824860.0",
+            "comment_id": "1324477"
+          },
+          {
+            "timestamp": "1732003380.0",
+            "comment_id": "1314509",
+            "upvote_count": "1",
+            "poster": "EzKkk",
+            "content": "Selected Answer: C\nI think this is not a very well written one. What we need:\n1, Network Service that handles latency based policy and cross region failover -> Route53\n2, A component that route traffic to ASG that are compatible with UDP -> Network Load Balancer."
+          },
+          {
+            "poster": "Bobby3",
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nAws GA is most suitable for https.",
+            "timestamp": "1722998220.0",
+            "comment_id": "1261914"
+          },
+          {
+            "timestamp": "1720887360.0",
+            "comment_id": "1247376",
+            "upvote_count": "2",
+            "poster": "bishtr3",
+            "content": "A : UDP so NLB and Global Accelerator reduces the number of hops by providing packets to travel over congestion free AWS global network.\nGlobal Accelerator supported end point : ALB,NLB,EC2 & Elastic IP address"
+          },
+          {
+            "timestamp": "1719553440.0",
+            "comment_id": "1238557",
+            "poster": "jatric",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nyou can configure a Network Load Balancer (NLB) in each AWS Region to address your on-premises endpoints. Then you can register the NLBs as endpoints in your AWS Global Accelerator configuration.\n\nhttps://aws.amazon.com/global-accelerator/faqs/"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "ManikRoy",
+            "content": "Selected Answer: A\nUDP Connection :- So NLB \nRouting to region having lowest latency and also with Automated failover, Also non-HTTP use cases, such as gaming (UDP), or Voice over IP - Global Accelerator",
+            "timestamp": "1711464960.0",
+            "comment_id": "1183405"
+          },
+          {
+            "comment_id": "1182916",
+            "timestamp": "1711418340.0",
+            "content": "A is correct because Accelerator endpoint usefull more than route53",
+            "upvote_count": "3",
+            "poster": "TruthWS"
+          },
+          {
+            "comment_id": "1182599",
+            "timestamp": "1711380600.0",
+            "content": "Selected Answer: A\nCorrect as Global accelerator is most preferred for TCP and UDP",
+            "poster": "biggybear",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1711380540.0",
+            "comment_id": "1182597",
+            "upvote_count": "1",
+            "poster": "biggybear",
+            "content": "A ia correct"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "Kanagarajd",
+            "content": "Selected Answer: A\nA is right answer, key words VoIP, UDP connection, automatic failover between region.",
+            "timestamp": "1709467860.0",
+            "comment_id": "1164753"
+          },
+          {
+            "content": "One of the major benefits of AWS Global Accelerator is\nInstant regional failover: AWS Global Accelerator automatically checks the health of your applications and routes user traffic only to healthy application endpoints. If the health status changes or you make configuration updates, AWS Global Accelerator reacts instantaneously to route your users to the next available endpoint.\n\nhttps://aws.amazon.com/global-accelerator/faqs/",
+            "poster": "Naveena_Devanga",
+            "upvote_count": "3",
+            "comment_id": "1150031",
+            "timestamp": "1707906060.0"
+          },
+          {
+            "poster": "mn2013",
+            "upvote_count": "2",
+            "content": "Agree with C. As i understand NLB cannot be used as AWS Global accelerator endpoint. It has to be ALB or ELB.",
+            "timestamp": "1706060580.0",
+            "comment_id": "1130139"
+          },
+          {
+            "poster": "awsgeek75",
+            "upvote_count": "4",
+            "content": "Selected Answer: A\nIts UDP so ALB is not applicable here which means BD are wrong\nC using CF that uses latency record as origin? Makes no sense\nB NLB autoscaling and AWS GA is best used for lower latency and scaling.\n\nRecommended read: https://aws.amazon.com/blogs/networking-and-content-delivery/well-architecting-online-applications-with-cloudfront-and-aws-global-accelerator/",
+            "timestamp": "1705184400.0",
+            "comment_id": "1122079"
+          },
+          {
+            "poster": "A_jaa",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nAnswer-A",
+            "timestamp": "1705149540.0",
+            "comment_id": "1121643"
+          },
+          {
+            "poster": "mohamedsambo",
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nhttps://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html",
+            "timestamp": "1704559200.0",
+            "comment_id": "1115310"
+          },
+          {
+            "timestamp": "1704173280.0",
+            "comment_id": "1111611",
+            "poster": "hellomememe",
+            "upvote_count": "2",
+            "comments": [
+              {
+                "timestamp": "1708436820.0",
+                "comment_id": "1154753",
+                "poster": "TheFivePips",
+                "upvote_count": "6",
+                "content": "It IS NLB. You cannot trust the \"official\" answers. I am not even sure why they bother giving them\n\nApplication Load Balancer:\n-Web applications with layer 7 routing (HTTP/HTTPS)\n-Microservices architectures (e.g. Docker containers)\n-Lambda targets\n\nNetwork Load Balancer:\n-TCP and UDP based applications\n-Ultra low latency\n-Static IP addresses\n-VPC endpoint services"
+              }
+            ],
+            "content": "Why ALB, not NLB?"
+          },
+          {
+            "comment_id": "1104650",
+            "timestamp": "1703427600.0",
+            "content": "\"The company needs to route users to the Region with the lowest latency. The company also needs automated failover between Regions.\" IMO both A and C would meet both requirements. The main difference is that with A, the IP address stays the same - in case of failover, it would be routed to a different entry point. With C, the different endpoint have different IP addresses, and in case of failover, DNS would return the IP address of a different entry point. Thus failover might take longer with C, but again, the stem does not mention that failover must be fast ...",
+            "poster": "pentium75",
+            "upvote_count": "3"
+          },
+          {
+            "upvote_count": "12",
+            "poster": "ansagr",
+            "content": "Selected Answer: C\nOption A suggests using an NLB and associating it with an Auto Scaling group, then using the NLB as an AWS Global Accelerator endpoint in each Region. While this can provide low-latency access, AWS Global Accelerator primarily focuses on improving the availability and fault tolerance of applications. It directs traffic over the AWS global network to optimize the path to the application, but it may not necessarily route traffic based on the lowest latency.\n\nIn contrast, Option C involves using Amazon Route 53 for latency-based routing, which allows you to direct users to the Region with the lowest latency. This aligns more closely with the requirement of routing users to the Region with the lowest latency. Therefore, Option C is a better fit for the specified use case.",
+            "comments": [
+              {
+                "content": "I agree with you, as a networking engineer, I would go with the R53 latency-based entries. I don't know why people are still choosing A, this is not an application based question, rather a networking based question.\n\nI work with VoIP within my DataCenters as well, everyone of my network architect colleagues agreed with Option C.",
+                "comments": [
+                  {
+                    "comments": [
+                      {
+                        "comment_id": "1314513",
+                        "timestamp": "1732003740.0",
+                        "content": "I think you misunderstand what CF actually is. The traffic flow as follow:\nUser -> CF Edge Location -> Forward traffic to Route53 latency entry directly -> NLB -> ASG\nCF is used for distribution, not just CDN.",
+                        "poster": "EzKkk",
+                        "upvote_count": "1"
+                      }
+                    ],
+                    "content": "Option C used CloudFront which is caching and why do you need caching for a VoIP traffic? CF for Option C is the reason we should choose A.\n\nOption A is correct",
+                    "poster": "nanban",
+                    "upvote_count": "2",
+                    "comment_id": "1241133",
+                    "timestamp": "1719976500.0"
+                  }
+                ],
+                "upvote_count": "4",
+                "poster": "yonwick",
+                "comment_id": "1117177",
+                "timestamp": "1704769140.0"
+              }
+            ],
+            "timestamp": "1701988860.0",
+            "comment_id": "1090647"
+          },
+          {
+            "content": "CloudFront uses Edge Locations to cache content while Global Accelerator uses Edge Locations to find an optimal pathway to the nearest regional endpoint. CloudFront is designed to handle HTTP protocol meanwhile Global Accelerator is best used for both HTTP and non-HTTP protocols such as TCP and UDP. so i think A is a better answer",
+            "poster": "Ruffyit",
+            "upvote_count": "3",
+            "comment_id": "1054647",
+            "timestamp": "1698328860.0"
+          },
+          {
+            "comments": [
+              {
+                "timestamp": "1698590880.0",
+                "comment_id": "1056888",
+                "upvote_count": "2",
+                "poster": "tavy",
+                "content": "A does not mention the global accelerator service? It mention to make NLB act like one, not to use one. Kind of tricky I think\n' Deploy a Network Load Balancer (NLB) and an associated target group. Associate the target group with the Auto Scaling group. Use the NLB as an AWS Global Accelerator endpoint in each Region. '",
+                "comments": [
+                  {
+                    "upvote_count": "1",
+                    "poster": "pentium75",
+                    "content": "It says that the NLB would act as a Global Accelerator ENDPOINT. This indicates that you'd also use Global Accelerator. And then it makes sense.",
+                    "timestamp": "1703427240.0",
+                    "comment_id": "1104646"
+                  }
+                ]
+              }
+            ],
+            "content": "Selected Answer: A\nKeywords: UDP, VoIP, low latency.\nhttps://aws.amazon.com/global-accelerator/faqs/",
+            "poster": "rlamberti",
+            "upvote_count": "2",
+            "comment_id": "1045324",
+            "timestamp": "1697495220.0"
+          },
+          {
+            "timestamp": "1695868380.0",
+            "comment_id": "1019338",
+            "poster": "rainiverse",
+            "upvote_count": "1",
+            "comments": [
+              {
+                "content": "AWS Global Accelerator supports region failover. This means that if an endpoint in one AWS Region becomes unavailable, Global Accelerator will automatically route traffic to healthy endpoints in other Regions. This can help to improve the availability and performance of your applications.",
+                "upvote_count": "1",
+                "poster": "smdrouiss",
+                "comment_id": "1084937",
+                "timestamp": "1701404820.0"
+              }
+            ],
+            "content": "Selected Answer: C\nTo route users to the Region with the lowest latency and enable automated failover between Regions, the company should choose Option C. This option involves deploying a Network Load Balancer (NLB) and an associated target group, associating the target group with the Auto Scaling group, creating an Amazon Route 53 latency record that points to aliases for each NLB, and creating an Amazon CloudFront distribution that uses the latency record as an origin.\n\nOption A is not the best choice because using an NLB as an AWS Global Accelerator endpoint in each Region does not provide automated failover between Regions.\n\nOption B is also not ideal because using an Application Load Balancer (ALB) as an AWS Global Accelerator endpoint in each Region does not provide automated failover between Regions."
+          },
+          {
+            "timestamp": "1693732080.0",
+            "comment_id": "997480",
+            "poster": "midriss",
+            "upvote_count": "1",
+            "content": "Option A suggests using Network Load Balancers (NLB) and AWS Global Accelerator, which can provide lower-latency routing, but it does not inherently support automated failover between Regions."
+          },
+          {
+            "comment_id": "983218",
+            "timestamp": "1692247320.0",
+            "content": "Selected answer: A\nGlobal Accelerator is a good fit for non-HTTP use cases, such as gaming (UDP), IoT (MQTT), or Voice over IP, as well as for HTTP use cases that specifically require static IP addresses or deterministic, fast regional failover. Both services integrate with AWS Shield for DDoS protection.",
+            "poster": "pavlinux",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1692137880.0",
+            "comment_id": "982030",
+            "poster": "Raggz",
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nExplanation:\nTo route users to the Region with the lowest latency, we can use Amazon Route 53 latency-based routing with health checks. We can deploy a Network Load Balancer (NLB) associated with the Auto Scaling group and create an Amazon Route 53 latency record that points to aliases for each NLB. To enable automated failover between Regions, we can configure Route 53 with failover routing policy. With failover routing policy, active-active or active-passive configurations can be configured between the Regions. Lastly, we can create an Amazon CloudFront distribution that uses the latency record as an origin which will improve the delivery performance of content to the end-users."
+          },
+          {
+            "content": "Selected Answer: C\nAs much as I see A as a viable option, I would say C is the best option. Note that option A leverages the global accelerator to improve \"PERFORMANCE\". I would argue that performance and latency may not be the exact same thing. Subsequently, NLB operates at a regional level, which makes option A seems that there are no load balancers operating globally. With Route 53 to manage these latencies globally, and cloudfront, I would definitely say that option C is the more suitable option.",
+            "comments": [
+              {
+                "comment_id": "1232593",
+                "timestamp": "1718741100.0",
+                "content": "They may not be the same, but global accelerator handles \"both\" as mentioned in the FAQ (https://aws.amazon.com/global-accelerator/faqs/):\n--\nQ. What performance improvement does AWS Global Accelerator provide?\n \nA: AWS Global Accelerator utilizes the Amazon global network, allowing you to improve the performance of your applications by lowering first byte latency (the round trip time for a packet to go from a client to your endpoint and back again) and jitter (the variation of latency), and increasing throughput (amount of data transferred in a second) as compared to the public internet.\n--\nMy beef with the R53 solution is that it only solves the latency issue from user to NLB (i.e. you still have the general internet in between). The global accelerator solution will route the request to the nearest edge location, and thus maximizing travel inside the AWS network or minimizing travel over the general internet. It is therefore a better solution from the latency perspective.",
+                "upvote_count": "1",
+                "poster": "Duckydoo"
+              }
+            ],
+            "upvote_count": "3",
+            "poster": "nafeez7950",
+            "comment_id": "977306",
+            "timestamp": "1691645640.0"
+          },
+          {
+            "content": "Selected Answer: A\nTCP and UDP = Global accelerator and Network Load Balancer",
+            "upvote_count": "1",
+            "poster": "TariqKipkemei",
+            "comment_id": "970717",
+            "timestamp": "1691034540.0"
+          },
+          {
+            "content": "Selected Answer: C\nThe correct answer is C.\n\n Deploy a Network Load Balancer (NLB) and an associated target group\n\nAn NLB is a good choice for a VoIP service because it can route traffic to the Region with the lowest latency. An NLB also provides load balancing and fault tolerance for your VoIP service.\n\n Associate the target group with the Auto Scaling group\n\nAn Auto Scaling group can automatically scale your VoIP service up or down based on demand. This ensures that you have the right number of EC2 instances running to handle the load.\n\n Create an Amazon Route 53 latency record that points to aliases for each NLB\n\nA latency record in Amazon Route 53 routes traffic to the NLB that has the lowest latency. This ensures that your VoIP calls are routed to the Region with the lowest latency.\n\n Create an Amazon CloudFront distribution that uses the latency record as an origin\n\nAmazon CloudFront is a content delivery network (CDN) that can deliver your VoIP traffic closer to your users. This can improve the performance of your VoIP service.",
+            "poster": "Guru4Cloud",
+            "upvote_count": "3",
+            "comment_id": "958634",
+            "timestamp": "1689952980.0"
+          },
+          {
+            "timestamp": "1689537900.0",
+            "comment_id": "953600",
+            "poster": "miki111",
+            "upvote_count": "1",
+            "content": "Option A is the right answer for this."
+          },
+          {
+            "content": "Selected Answer: A\nUDP protocol and integration with cloudfront? it is a kind of trap in this question.\nmy answer is A",
+            "upvote_count": "2",
+            "poster": "karloscetina007",
+            "comment_id": "942856",
+            "timestamp": "1688480460.0"
+          },
+          {
+            "poster": "cookieMr",
+            "upvote_count": "3",
+            "content": "Selected Answer: A\nOption A, which suggests deploying a Network Load Balancer (NLB) and using it as an AWS Global Accelerator endpoint in each Region, does provide automated failover between Regions.\n\nWhen using AWS Global Accelerator, it automatically routes traffic to the closest AWS edge location based on latency and network conditions. In case of a failure in one Region, AWS Global Accelerator will automatically reroute traffic to the healthy endpoints in another Region, providing automated failover.\n\nSo, option A does meet the requirement for automated failover between Regions, in addition to routing users to the Region with the lowest latency using AWS Global Accelerator.",
+            "timestamp": "1687082160.0",
+            "comment_id": "926603"
+          },
+          {
+            "timestamp": "1685450940.0",
+            "comment_id": "910246",
+            "poster": "danielklein09",
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nIf the answer is A, how exactly we can accomplish this: \"route users to the Region with the lowest latency\""
+          },
+          {
+            "timestamp": "1684294800.0",
+            "comment_id": "899719",
+            "upvote_count": "2",
+            "poster": "luisgu",
+            "content": "Selected Answer: A\nUDP --> NLB --> A or C.\nI believe C is not an option because you cannot set up a route 53 record as a cloudfront origin: https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_Origin.html"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "Abrar2022",
+            "content": "Instant regional failover: AWS Global Accelerator automatically checks the health of your applications and routes user traffic only to healthy application endpoints. If the health status changes or you make configuration updates, AWS Global Accelerator reacts instantaneously to route your users to the next available endpoint.",
+            "timestamp": "1684045080.0",
+            "comment_id": "897306"
+          },
+          {
+            "content": "To keep it as simple as possible:\nUDP? -> NLB\nFailover? -> Global Accelerator. It has \"Instant regional failover\" which can be found explained here under \"benefits\"\nhttps://aws.amazon.com/global-accelerator/faqs/",
+            "upvote_count": "3",
+            "poster": "pbpally",
+            "comment_id": "891051",
+            "timestamp": "1683411180.0"
+          },
+          {
+            "timestamp": "1683052380.0",
+            "comment_id": "887793",
+            "poster": "AlaTaftaf",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nThis is the answer of ChatGPT \"Option A is the best solution that meets the requirements of routing users to the Region with the lowest latency and providing automated failover between Regions for the company's Voice over Internet Protocol (VoIP) service that uses UDP connections.\n\nExplanation:\nOption A is the best solution as it deploys a Network Load Balancer (NLB) and an associated target group, and associates the target group with the Auto Scaling group. The NLB can be used as an AWS Global Accelerator endpoint in each Region, allowing users to be routed to the Region with the lowest latency. Additionally, the NLB can automatically failover between Regions to ensure service availability.\n\nOption B is not the best solution as an Application Load Balancer (ALB) is designed for HTTP/HTTPS traffic and may not be suitable for the company's VoIP service that uses UDP connections.\""
+          },
+          {
+            "timestamp": "1680477180.0",
+            "comment_id": "859400",
+            "poster": "gx2222",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nOption A is the best solution for this scenario.\n\nDeploying a Network Load Balancer (NLB) and using it as an AWS Global Accelerator endpoint in each Region will ensure that traffic is automatically routed to the Region with the lowest latency. This solution also provides automated failover between Regions. NLB is designed to handle high UDP traffic volumes and provide low latency, making it a good choice for a VoIP service that uses UDP connections."
+          },
+          {
+            "comment_id": "858621",
+            "timestamp": "1680422280.0",
+            "content": "Selected Answer: A\nKey words:\nUPD - NLB\nfailover - AWS global accelerator",
+            "poster": "channn",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "linux_admin",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nAWS Global Accelerator is a service that improves the availability and performance of applications running in multiple AWS Regions or across multiple AWS accounts. It allows clients to be routed to the optimal AWS endpoint based on the proximity to the edge location that has the lowest latency.\n\nHere's a high-level overview of how AWS Global Accelerator works:\n\nA client sends a request to an AWS Global Accelerator endpoint that resolves to a static IP address.\nAWS Global Accelerator determines the optimal AWS endpoint for the client based on the proximity of the edge location to the client and the health of the endpoints in the AWS Regions.\nThe client is then routed to the optimal endpoint for their request, which could be an Elastic IP address, an Amazon EC2 instance, or an Amazon Elastic Load Balancer.\nIf an endpoint becomes unhealthy, AWS Global Accelerator detects it and automatically redirects traffic to healthy endpoints.",
+            "timestamp": "1680263940.0",
+            "comment_id": "857017"
+          },
+          {
+            "poster": "linux_admin",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nOption A would be the best solution to meet the company's requirements of routing users to the Region with the lowest latency and enabling automated failover between Regions.\n\nDeploying a Network Load Balancer (NLB) and an associated target group would allow the company to distribute traffic to the EC2 instances in the Auto Scaling group based on the UDP protocol. By using the NLB as an AWS Global Accelerator endpoint in each Region, traffic can be automatically routed to the Region with the lowest latency.",
+            "timestamp": "1680263760.0",
+            "comment_id": "857013"
+          },
+          {
+            "content": "Answer is A, Cloudfront can be discounted as it is not for UDP traffic",
+            "poster": "thepix17",
+            "upvote_count": "1",
+            "comment_id": "823917",
+            "timestamp": "1677513660.0"
+          },
+          {
+            "content": "Amazon Route 53 Latency Record: Supports failover across Regions, enabling traffic to be routed to another Region if the primary Region becomes unavailable. NLB as an AWS Global Accelerator Endpoint: Supports failover within a Region, enabling traffic to be distributed to other targets if one or more targets become unavailable.The first approach can provide better end-user latency and high availability, but at the cost of additional complexity and cost. The second approach provides a simpler and more streamlined solution, but may not be as effective in reducing end-user latency or providing failover support.",
+            "poster": "TECHNOWARRIOR",
+            "upvote_count": "1",
+            "comment_id": "814892",
+            "timestamp": "1676875260.0"
+          },
+          {
+            "poster": "TECHNOWARRIOR",
+            "upvote_count": "1",
+            "content": "Amazon Route 53 Latency Record: Supports failover across Regions, enabling traffic to be routed to another Region if the primary Region becomes unavailable. NLB as an AWS Global Accelerator Endpoint: Supports failover within a Region, enabling traffic to be distributed to other targets if one or more targets become unavailable.",
+            "timestamp": "1676874120.0",
+            "comment_id": "814880"
+          },
+          {
+            "comment_id": "804854",
+            "timestamp": "1676070720.0",
+            "content": "Answer is C. Deploy a Network Load Balancer (NLB) and an associated target group. Associate the target group with the Auto Scaling group. Create an Amazon Route 53 latency record that points to aliases for each NLB. Create an Amazon CloudFront distribution that uses the latency record as an origin.",
+            "poster": "harirkmusa",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Selected Answer: A\nA. Global accelerator will connect all regions, it has low latency and failover.",
+            "poster": "Ello2023",
+            "upvote_count": "1",
+            "comment_id": "804204",
+            "timestamp": "1676023560.0"
+          },
+          {
+            "content": "Answer A: Clearly explained AWS Global Accelerator used for RTC decreases latency and delivers greater Performance\n\nhttps://aws.amazon.com/blogs/networking-and-content-delivery/improving-real-time-communication-rtc-client-experience-with-aws-global-accelerator/",
+            "upvote_count": "1",
+            "poster": "Deepak_k",
+            "comment_id": "803769",
+            "timestamp": "1675984680.0"
+          },
+          {
+            "content": "Selected Answer: C\nOption A, Deploying a Network Load Balancer (NLB) with an associated target group and using it as an AWS Global Accelerator endpoint in each Region, would not meet the requirements for routing users to the Region with the lowest latency. AWS Global Accelerator routes users to the Region with the closest AWS Region, but it does not route users to the Region with the lowest latency. To route users to the Region with the lowest latency, the solution needs to use Amazon Route 53 latency records, which direct users to the Region with the lowest latency based on latency measurements.\n\nTherefore, Option C, Deploying a Network Load Balancer (NLB) with an associated target group, and creating an Amazon Route 53 latency record that points to aliases for each NLB, would be the best solution to meet the requirements of routing users to the Region with the lowest latency and automating failover between Regions.",
+            "upvote_count": "1",
+            "poster": "remand",
+            "comment_id": "793601",
+            "timestamp": "1675136700.0"
+          },
+          {
+            "timestamp": "1674473820.0",
+            "comment_id": "785297",
+            "poster": "oguz11",
+            "upvote_count": "1",
+            "content": "Answer is A for chatGPT;\n\nNetwork Load Balancer (NLB) can handle UDP traffic and also it can route traffic to the region with the lowest latency by using the Global Accelerator feature, it uses the Global Accelerator to route traffic to the best performing endpoint based on health and geographic location.\nUsing an Auto Scaling group ensures that the service can scale as necessary, and also NLB provides automatic failover between regions.\nAWS Global Accelerator directs traffic to the optimal AWS region for a given client, improving the performance and availability of applications."
+          },
+          {
+            "poster": "gangadharprakash",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nagree with A",
+            "timestamp": "1672380900.0",
+            "comment_id": "761711"
+          },
+          {
+            "timestamp": "1672204020.0",
+            "comment_id": "759375",
+            "poster": "Nandan747",
+            "upvote_count": "4",
+            "content": "Selected Answer: A\n2 Distinct things that should pivot you towards choosing A rather than C.\n1. VoIP UDP traffic- CLoudFront is not meant for this, it is for delivering static/dynamic content. GA is more suited for this.\n2. Automatic regional failover- it is one of the key features of GA(GLobal Accelerator)."
+          },
+          {
+            "timestamp": "1672058520.0",
+            "comment_id": "757402",
+            "upvote_count": "1",
+            "poster": "Zerotn3",
+            "content": "The company needs to route users to the Region with the lowest latency => I think C"
+          },
+          {
+            "content": "Selected Answer: A\nUDP protocol = NLB",
+            "poster": "pazabal",
+            "upvote_count": "2",
+            "comment_id": "750970",
+            "timestamp": "1671545220.0"
+          },
+          {
+            "content": "Selected Answer: A\nA. Deploy a Network Load Balancer (NLB) and an associated target group. Associate the target group with the Auto Scaling group. Use the NLB as an AWS Global Accelerator endpoint in each Region.\n\nThis solution will meet the requirements because the Network Load Balancer is able to route traffic to the lowest latency Region using the Global Accelerator. The Auto Scaling group will provide automated failover between Regions if an instance goes down. The NLB is also able to handle UDP connections, which is necessary for the VoIP service.",
+            "upvote_count": "4",
+            "poster": "Buruguduystunstugudunstuy",
+            "comment_id": "750410",
+            "timestamp": "1671503340.0"
+          },
+          {
+            "upvote_count": "7",
+            "poster": "Nandan747",
+            "content": "Selected Answer: A\nWe can drop B and D as they refer to using ALB and it should be clear that you cannot use ALB with anything other than HTTP/HTTPs.\nComing to using CF or Global Accelerator. CF moves your content closer to your location i.e,. CACHED whereas GA moves your AWS Network closer to your location. So you can eliminate the option that uses CF and go for GA.",
+            "timestamp": "1671436620.0",
+            "comment_id": "749602"
+          },
+          {
+            "content": "I am more with C since route 53 has a routing policy based on lactency.\nWhy I don't think it is A is because even though global accelerator can reduce latency, from my understanding we need to have an NLB in each region whereas as written in A, it is like we are going to use only one NLB",
+            "upvote_count": "4",
+            "poster": "studis",
+            "comment_id": "748783",
+            "timestamp": "1671362640.0"
+          },
+          {
+            "poster": "yoben84",
+            "upvote_count": "3",
+            "content": "route 53 and global acceletaor support UDP. the trick is not there. Latency is better resolved by route 53 as explained by this article : https://binx.io/2021/11/17/latency-based-routing-in-aws/\nfailover based latency is more well supported by route 53 and seems to not be a native feature of global accelerator",
+            "timestamp": "1671245880.0",
+            "comment_id": "747732"
+          },
+          {
+            "comments": [
+              {
+                "poster": "Deepak_k",
+                "upvote_count": "1",
+                "content": "Answer A: Global Accelerator reduces latency: \nhttps://aws.amazon.com/blogs/networking-and-content-delivery/improving-real-time-communication-rtc-client-experience-with-aws-global-accelerator/",
+                "timestamp": "1675984740.0",
+                "comment_id": "803770"
+              }
+            ],
+            "content": "Answer should be C, as option A is good for \"AWS Global Accelerator always routes user traffic to the optimal endpoint based on performance\" not for low latency.",
+            "poster": "Skforuall",
+            "upvote_count": "1",
+            "comment_id": "745832",
+            "timestamp": "1671091260.0"
+          },
+          {
+            "content": "Selected Answer: A\nyou can configure a Network Load Balancer (NLB) in each AWS Region to address your on-premises endpoints. Then you can register the NLBs as endpoints in your AWS Global Accelerator configuration.\nhttps://aws.amazon.com/global-accelerator/faqs/",
+            "upvote_count": "1",
+            "poster": "prethesh",
+            "comment_id": "741676",
+            "timestamp": "1670761560.0"
+          },
+          {
+            "upvote_count": "4",
+            "poster": "benaws",
+            "content": "Selected Answer: C\nOnly C addresses the latency requirement",
+            "timestamp": "1670677740.0",
+            "comment_id": "740989"
+          },
+          {
+            "timestamp": "1670332020.0",
+            "comment_id": "736825",
+            "upvote_count": "1",
+            "poster": "langiac",
+            "content": "Selected Answer: A\nGlobal Accelerator"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "AbhiJo",
+            "content": "Selected Answer: A\nA is correct for UDP, voip scenario.",
+            "timestamp": "1670088240.0",
+            "comment_id": "734593"
+          },
+          {
+            "poster": "Wpcorgan",
+            "upvote_count": "2",
+            "content": "A is correct",
+            "timestamp": "1669035540.0",
+            "comment_id": "723502"
+          },
+          {
+            "timestamp": "1668413160.0",
+            "comment_id": "717784",
+            "upvote_count": "1",
+            "poster": "grzeev",
+            "content": "Selected Answer: A\nhttps://youtu.be/GAxrPQ3ycsQ"
+          },
+          {
+            "timestamp": "1668385740.0",
+            "comment_id": "717590",
+            "poster": "htangga",
+            "upvote_count": "5",
+            "comments": [],
+            "content": "Selected Answer: C\nC is correct answer: Because \"The company needs to route users to the Region with the lowest latency\", in this case, route53 is needed to do so"
+          },
+          {
+            "comment_id": "715893",
+            "timestamp": "1668157860.0",
+            "content": "Selected Answer: A\nGlobal accelerator good fit for non-HTTP uses case, such as gaming UDP, Void over IP, IoT (MQTT)",
+            "upvote_count": "1",
+            "poster": "vn_thanhtung"
+          },
+          {
+            "timestamp": "1668126240.0",
+            "comment_id": "715636",
+            "poster": "AbhiJo",
+            "upvote_count": "4",
+            "content": "Global Accelerator is a good fit for non-HTTP use cases, such as gaming (UDP), IoT (MQTT), or Voice over IP, as well as for HTTP use cases that specifically require static IP addresses or deterministic, fast regional failover"
+          },
+          {
+            "content": "Selected Answer: A\nFailover and fault tolerance - https://aws.amazon.com/es/global-accelerator/faqs/",
+            "poster": "17Master",
+            "upvote_count": "1",
+            "comment_id": "708097",
+            "timestamp": "1667176380.0"
+          },
+          {
+            "upvote_count": "3",
+            "poster": "raffaello44",
+            "content": "Selected Answer: A\nnot C because Route53 points to NLB but it should point to the Cloudfront.",
+            "timestamp": "1666951560.0",
+            "comment_id": "706339"
+          },
+          {
+            "content": "Selected Answer: C\nTraffic must be routed with lower latency and deployments running in multiple regions. So its C",
+            "poster": "ManoAni",
+            "upvote_count": "3",
+            "comment_id": "704887",
+            "timestamp": "1666804860.0"
+          },
+          {
+            "comment_id": "704323",
+            "timestamp": "1666750260.0",
+            "content": "Selected Answer: A\n\"C\" is very similar to the correct answer, it even sounds good to use Route 53, but it is VoIP not media that is going to be streamed, so cloudFront helps you rule out \"C\".\nCorrect answer A\"\"",
+            "poster": "iCcma",
+            "upvote_count": "4"
+          },
+          {
+            "poster": "sensei705",
+            "upvote_count": "1",
+            "content": "A is the correct answer as global accelarator performs automatic failover and due to only having 2 anycast IPs it automatically directs users to the closest region (edge location)",
+            "timestamp": "1666548600.0",
+            "comment_id": "702378"
+          },
+          {
+            "poster": "GameDad09",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nA is the correct one.",
+            "timestamp": "1666106700.0",
+            "comment_id": "698320"
+          },
+          {
+            "poster": "Valero_",
+            "upvote_count": "3",
+            "content": "Selected Answer: C\nThe question indicates that \"The company needs to route users to the Region with the lowest latency. The company also needs automated failover between Regions.\", so in my opinion, the only answer best fits here is C because of Route 53.\nBut I'm not sure about the CloudFront distribution setting.",
+            "timestamp": "1665831120.0",
+            "comment_id": "695348"
+          },
+          {
+            "poster": "KVK16",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nHTTP /HTTPS - ALB ; TCP and UDP - NLB;\nLowest latency routing and more throughput. Also supports failover, uses Anycast Ip addressing - Global Accelerator \nCaching at Egde Locations - Cloutfront",
+            "timestamp": "1665809760.0",
+            "comment_id": "695195"
+          },
+          {
+            "timestamp": "1665800460.0",
+            "comment_id": "695128",
+            "poster": "Rachness",
+            "upvote_count": "2",
+            "content": "WS Global Accelerator automatically checks the health of your applications and routes user traffic only to healthy application endpoints. If the health status changes or you make configuration updates, AWS Global Accelerator reacts instantaneously to route your users to the next available endpoint. https://aws.amazon.com/global-accelerator/faqs/"
+          },
+          {
+            "comment_id": "695102",
+            "timestamp": "1665798420.0",
+            "content": "Definitely A",
+            "poster": "ninjawrz",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "tubtab",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\naaaaaaaaaaaaaaaaa",
+            "timestamp": "1665660480.0",
+            "comment_id": "693831"
+          },
+          {
+            "content": "Selected Answer: C\nanswer is C: ALB does not support UDP connections, A doesn't have any failover (Route53 provides failover).",
+            "comments": [
+              {
+                "timestamp": "1675984920.0",
+                "comment_id": "803777",
+                "upvote_count": "1",
+                "poster": "Deepak_k",
+                "content": "Answer : A\n\nBenefits of AWS Global Accelerator\nGlobal Accelerator provides two static IP addresses for each accelerator. These IP addresses are anycast and are advertised globally via AWS edge locations. Using accelerators that you configure, Global Accelerator routes TCP or UDP traffic to the application endpoints (such as Amazon EC2 instances, Application Load Balancers, Network Load Balancers, or Elastic IP addresses), and improves the latency, jitter, packet loss and throughput performance of your users’ traffic. Test the performance benefits from \n\nhttps://aws.amazon.com/blogs/networking-and-content-delivery/improving-real-time-communication-rtc-client-experience-with-aws-global-accelerator/"
+              }
+            ],
+            "upvote_count": "3",
+            "poster": "Sinaneos",
+            "comment_id": "693750",
+            "timestamp": "1665650940.0"
+          },
+          {
+            "poster": "masetromain",
+            "upvote_count": "4",
+            "comments": [
+              {
+                "content": "point is route53",
+                "poster": "mattlai",
+                "upvote_count": "1",
+                "comment_id": "693490",
+                "timestamp": "1665623400.0"
+              }
+            ],
+            "content": "Selected Answer: A\nGood answer is A: a ALB doesn't support UDP. Cloudfront is not used for communication in real time it's juste a CDN.\n\nhttps://aws.amazon.com/fr/blogs/networking-and-content-delivery/improving-real-time-communication-rtc-client-experience-with-aws-global-accelerator/",
+            "timestamp": "1665556200.0",
+            "comment_id": "692765"
+          },
+          {
+            "content": "Selected Answer: A\ni think a",
+            "poster": "tubtab",
+            "upvote_count": "1",
+            "comment_id": "692693",
+            "timestamp": "1665553860.0"
+          },
+          {
+            "timestamp": "1665553440.0",
+            "comment_id": "692686",
+            "upvote_count": "1",
+            "poster": "BoboChow",
+            "content": "Selected Answer: A\nI think Accelerator+NLB is right. But I'm also wondering how it can provide fault tolerence.",
+            "comments": [
+              {
+                "content": "I change my mind, I would choose C, maybe it can provide automatic failover based on latency",
+                "poster": "BoboChow",
+                "upvote_count": "2",
+                "comment_id": "692689",
+                "timestamp": "1665553680.0"
+              }
+            ]
+          },
+          {
+            "upvote_count": "1",
+            "poster": "hanhdroid",
+            "content": "Selected Answer: B\nI would say B as AWS Global Accelerator is more adapted to VoIP and UDP applications",
+            "comments": [
+              {
+                "comment_id": "692403",
+                "timestamp": "1665520500.0",
+                "content": "Wrong. Application Load Balancer doesn't support UDP !",
+                "comments": [
+                  {
+                    "upvote_count": "1",
+                    "poster": "hanhdroid",
+                    "content": "my bad yes, use NLB",
+                    "timestamp": "1665645960.0",
+                    "comment_id": "693694"
+                  }
+                ],
+                "upvote_count": "1",
+                "poster": "brushek"
+              }
+            ],
+            "timestamp": "1665411540.0",
+            "comment_id": "691242"
+          }
+        ],
+        "answer_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/85029-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer": "A",
+        "exam_id": 32,
+        "question_images": [],
+        "answer_description": "",
+        "answer_ET": "A",
+        "timestamp": "2022-10-10 16:19:00",
+        "topic": "1",
+        "question_text": "A company provides a Voice over Internet Protocol (VoIP) service that uses UDP connections. The service consists of Amazon EC2 instances that run in an Auto Scaling group. The company has deployments across multiple AWS Regions.\nThe company needs to route users to the Region with the lowest latency. The company also needs automated failover between Regions.\nWhich solution will meet these requirements?",
+        "choices": {
+          "B": "Deploy an Application Load Balancer (ALB) and an associated target group. Associate the target group with the Auto Scaling group. Use the ALB as an AWS Global Accelerator endpoint in each Region.",
+          "C": "Deploy a Network Load Balancer (NLB) and an associated target group. Associate the target group with the Auto Scaling group. Create an Amazon Route 53 latency record that points to aliases for each NLB. Create an Amazon CloudFront distribution that uses the latency record as an origin.",
+          "A": "Deploy a Network Load Balancer (NLB) and an associated target group. Associate the target group with the Auto Scaling group. Use the NLB as an AWS Global Accelerator endpoint in each Region.",
+          "D": "Deploy an Application Load Balancer (ALB) and an associated target group. Associate the target group with the Auto Scaling group. Create an Amazon Route 53 weighted record that points to aliases for each ALB. Deploy an Amazon CloudFront distribution that uses the weighted record as an origin."
+        },
+        "isMC": true,
+        "answers_community": [
+          "A (81%)",
+          "Other"
+        ]
+      },
+      {
+        "id": "ernqu4EDkY21Lapp5sGP",
+        "unix_timestamp": 1676859720,
+        "discussion": [
+          {
+            "content": "Selected Answer: C\nThere is a little trap here, because in the way this question is asked, both B and C are true since we don't know if it's production or not.\n\nIn a production environment C is absolutely forbidden and B is the good solution, we even have questions in this dump about this case.\n\nIn a dev environment spot instances are good if you don't care about stability so C can be a good answer.\n\nSince this question is all about cost, let's go for the stingy rat solution, spot instances are cheaper, so C is correct.",
+            "upvote_count": "15",
+            "poster": "Mikado211",
+            "comment_id": "1091034",
+            "timestamp": "1702036680.0"
+          },
+          {
+            "content": "Selected Answer: C\nBy using a mix of On-Demand Instances and Spot Instances, the company can leverage the cost-effectiveness of Spot Instances for parts of their workload while ensuring the availability and reliability of On-Demand Instances for critical components. This approach allows for cost optimization without sacrificing performance or reliability.",
+            "upvote_count": "8",
+            "poster": "Uzbekistan",
+            "comment_id": "1184771",
+            "timestamp": "1711630560.0"
+          },
+          {
+            "poster": "ExamGuru727",
+            "upvote_count": "3",
+            "content": "Selected Answer: C\nOn-demand + spot for additional capacity will save costs.",
+            "timestamp": "1711214580.0",
+            "comment_id": "1181054"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "thewalker",
+            "content": "Selected Answer: B\nOn-Demand.",
+            "timestamp": "1706800500.0",
+            "comment_id": "1137725"
+          },
+          {
+            "timestamp": "1702275180.0",
+            "comment_id": "1093137",
+            "upvote_count": "1",
+            "poster": "Krishhhh",
+            "content": "Any one have dumps"
+          },
+          {
+            "timestamp": "1698491460.0",
+            "comment_id": "1056138",
+            "upvote_count": "5",
+            "poster": "beginnercloud",
+            "content": "Selected Answer: C\nIt's about COST, not operational efficiency for this question :) C is correct"
+          },
+          {
+            "timestamp": "1696314360.0",
+            "comment_id": "1023664",
+            "poster": "TariqKipkemei",
+            "upvote_count": "5",
+            "content": "Selected Answer: C\nA mix of On-Demand Instances to handle baseline workload and Spot Instances to handle excess workload."
+          },
+          {
+            "comment_id": "1012270",
+            "timestamp": "1695211440.0",
+            "content": "Exam topic is not free anymore. Anyone has free access ?",
+            "comments": [
+              {
+                "comments": [
+                  {
+                    "upvote_count": "2",
+                    "poster": "AWSSURI",
+                    "content": "Now its upto question 250 and im pretty sure one day they will ask 100 dollars for all of 900 questions",
+                    "timestamp": "1724808840.0",
+                    "comment_id": "1273736"
+                  }
+                ],
+                "content": "Free up to question 400, from 401 you have to pay",
+                "poster": "Kaula",
+                "upvote_count": "1",
+                "comment_id": "1186784",
+                "timestamp": "1711888980.0"
+              },
+              {
+                "timestamp": "1696550220.0",
+                "comment_id": "1026045",
+                "upvote_count": "3",
+                "poster": "soewailin",
+                "content": "for now though, I have still access."
+              }
+            ],
+            "upvote_count": "1",
+            "poster": "Kt"
+          },
+          {
+            "comment_id": "981998",
+            "timestamp": "1692135120.0",
+            "content": "Selected Answer: C\nBy combining On-Demand Instances for steady-state workloads or critical components and Spot Instances for less critical or burstable workloads, you can achieve a balance between cost savings and performance. This strategy allows you to optimize costs without making a long-term commitment, as Spot Instances provide cost savings without the need for upfront payments or long-term contracts.",
+            "upvote_count": "4",
+            "poster": "Damdom"
+          },
+          {
+            "content": "Selected Answer: C\nIt's about COST, not operational efficiency for this question.",
+            "poster": "Abrar2022",
+            "upvote_count": "4",
+            "comment_id": "912570",
+            "timestamp": "1685685960.0"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "kraken21",
+            "content": "Selected Answer: C\nAutoscaling with ALB / scale up on demand using on demand and spot instance combination makes sense. Reserved will not fit the no-long term commitment clause.",
+            "timestamp": "1680298800.0",
+            "comment_id": "857442"
+          },
+          {
+            "comment_id": "848989",
+            "timestamp": "1679635620.0",
+            "content": "Selected Answer: C\nWithout commitment....Spot instances",
+            "upvote_count": "2",
+            "poster": "WherecanIstart"
+          },
+          {
+            "timestamp": "1678743960.0",
+            "comment_id": "838345",
+            "poster": "cegama543",
+            "upvote_count": "3",
+            "comments": [
+              {
+                "content": "First, the question is about cost, cost, cost. Second, answer C is \"a mix of on-demand and spot instances\"; they could still use on-demand if spot is not available.",
+                "poster": "pentium75",
+                "upvote_count": "3",
+                "comment_id": "1108639",
+                "timestamp": "1703849820.0"
+              }
+            ],
+            "content": "Selected Answer: B\nIf the company wants to optimize cost savings without making a long-term commitment, then using only On-Demand Instances may not be the most cost-effective option. Spot Instances can be significantly cheaper than On-Demand Instances, but they come with the risk of being interrupted if the Spot price increases above your bid price. If the company is willing to accept this risk, a mix of On-Demand Instances and Spot Instances may be the best option to optimize cost savings while maintaining the desired level of scalability.\n\nHowever, if the company wants the most predictable pricing and does not want to risk instance interruption, then using only On-Demand Instances is a good choice. It ultimately depends on the company's priorities and risk tolerance."
+          },
+          {
+            "timestamp": "1677788700.0",
+            "comment_id": "827398",
+            "upvote_count": "2",
+            "poster": "Steve_4542636",
+            "content": "Selected Answer: C\nIt's about COST, not operational efficiency for this question."
+          },
+          {
+            "comment_id": "818521",
+            "timestamp": "1677106920.0",
+            "content": "Selected Answer: C\nShould be C",
+            "upvote_count": "2",
+            "poster": "Samuel03"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "bdp123",
+            "content": "Selected Answer: C\nhttps://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-mixed-instances-groups.html",
+            "timestamp": "1676999340.0",
+            "comment_id": "816900"
+          },
+          {
+            "content": "Selected Answer: C\nC - WEB apps , mostly Stateless , and ASG support OnDemand and Spot mix , in fact , you can prioritize to have Ondemand , before it uses Spot > https://docs.aws.amazon.com/autoscaling/ec2/userguide/launch-template-spot-instances.html",
+            "upvote_count": "2",
+            "poster": "AlmeroSenior",
+            "comment_id": "816725",
+            "timestamp": "1676992860.0"
+          },
+          {
+            "content": "Selected Answer: C\nAnswer : C. A mix of On-Demand Instances and Spot Instances",
+            "poster": "designmood22",
+            "upvote_count": "2",
+            "comment_id": "816693",
+            "timestamp": "1676991180.0"
+          },
+          {
+            "content": "Selected Answer: C\nTo optimize cost savings without making a long-term commitment, a mix of On-Demand Instances and Spot Instances would be the best EC2 instance purchasing option to recommend.\nBy combining On-Demand and Spot Instances, the company can take advantage of the cost savings offered by Spot Instances during periods of low demand while maintaining the reliability and stability of On-Demand Instances during periods of high demand. This provides a cost-effective solution that can scale with user demand without making a long-term commitment.",
+            "poster": "LuckyAro",
+            "upvote_count": "2",
+            "comment_id": "816264",
+            "timestamp": "1676958840.0"
+          },
+          {
+            "content": "In this scenario, a mix of On-Demand Instances and Spot Instances is the most cost-effective option, as it can provide significant cost savings while maintaining application availability. The Auto Scaling group can be configured to launch Spot Instances when the demand is high and On-Demand Instances when demand is low or when Spot Instances are not available. This approach provides a balance between cost savings and reliability.",
+            "upvote_count": "5",
+            "poster": "NolaHOla",
+            "comment_id": "815451",
+            "timestamp": "1676906700.0"
+          },
+          {
+            "upvote_count": "4",
+            "poster": "minglu",
+            "content": "In my opinion, it is C, on demand instances and spot instances can be in a single auto scaling group.",
+            "timestamp": "1676859720.0",
+            "comment_id": "814745"
+          }
+        ],
+        "question_id": 233,
+        "answer_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/100006-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer": "C",
+        "question_images": [],
+        "exam_id": 32,
+        "answer_description": "",
+        "answer_ET": "C",
+        "timestamp": "2023-02-20 03:22:00",
+        "topic": "1",
+        "question_text": "A company hosts a web application on multiple Amazon EC2 instances. The EC2 instances are in an Auto Scaling group that scales in response to user demand. The company wants to optimize cost savings without making a long-term commitment.\n\nWhich EC2 instance purchasing option should a solutions architect recommend to meet these requirements?",
+        "choices": {
+          "B": "On-Demand Instances only",
+          "D": "A mix of On-Demand Instances and Reserved Instances",
+          "A": "Dedicated Instances only",
+          "C": "A mix of On-Demand Instances and Spot Instances"
+        },
+        "isMC": true,
+        "answers_community": [
+          "C (94%)",
+          "6%"
+        ]
+      },
+      {
+        "id": "P74xEEsn3mznkSQX2YDl",
+        "topic": "1",
+        "question_text": "A media company uses Amazon CloudFront for its publicly available streaming video content. The company wants to secure the video content that is hosted in Amazon S3 by controlling who has access. Some of the company’s users are using a custom HTTP client that does not support cookies. Some of the company’s users are unable to change the hardcoded URLs that they are using for access.\n\nWhich services or methods will meet these requirements with the LEAST impact to the users? (Choose two.)",
+        "choices": {
+          "D": "JSON Web Token (JWT)",
+          "A": "Signed cookies",
+          "E": "AWS Secrets Manager",
+          "C": "AWS AppSync",
+          "B": "Signed URLs"
+        },
+        "answers_community": [
+          "AB (89%)",
+          "9%"
+        ],
+        "isMC": true,
+        "answer_ET": "AB",
+        "timestamp": "2023-02-18 15:51:00",
+        "answer": "AB",
+        "question_images": [],
+        "exam_id": 32,
+        "answer_description": "",
+        "unix_timestamp": 1676731860,
+        "question_id": 234,
+        "discussion": [
+          {
+            "content": "Selected Answer: AB\nI thought that option A was totally wrong, because the question mentions \"HTTP client does not support cookies\". However it is right, along with option B. Check the link bellow, first paragraph. \nhttps://aws.amazon.com/blogs/media/secure-content-using-cloudfront-functions/",
+            "comments": [
+              {
+                "poster": "Steve_4542636",
+                "upvote_count": "11",
+                "comments": [
+                  {
+                    "timestamp": "1713660180.0",
+                    "comment_id": "1049195",
+                    "poster": "AAAWrekng",
+                    "upvote_count": "6",
+                    "content": "LOL, like the old question, in my hand I have 2 coins, and they equal 15 cents, one of them is not a nickel. What are the coins"
+                  }
+                ],
+                "content": "Thanks for this! What a tricky question. If the client doesn't support cookies, THEN they use the signed S3 Urls.",
+                "timestamp": "1693679400.0",
+                "comment_id": "827406"
+              },
+              {
+                "timestamp": "1725549300.0",
+                "comment_id": "1166639",
+                "poster": "bujuman",
+                "upvote_count": "3",
+                "content": "Plus, Customers can choose to use either one or both, depending on the use case.\nThanks for this share !"
+              }
+            ],
+            "upvote_count": "29",
+            "poster": "leoattf",
+            "comment_id": "818276",
+            "timestamp": "1692724440.0"
+          },
+          {
+            "content": "B. Signed URLs - This method allows the media company to control who can access the video content by creating a time-limited URL with a cryptographic signature. This URL can be distributed to the users who are unable to change the hardcoded URLs they are using for access, and they can access the content without needing to support cookies.\n\nD. JSON Web Token (JWT) - This method allows the media company to control who can access the video content by creating a secure token that contains user authentication and authorization information. This token can be distributed to the users who are using a custom HTTP client that does not support cookies. The users can include this token in their requests to access the content without needing to support cookies.\n\nTherefore, options B and D are the correct answers.\n\nOption A (Signed cookies) would not work for users who are using a custom HTTP client that does not support cookies. Option C (AWS AppSync) is not relevant to the requirement of securing video content. Option E (AWS Secrets Manager) is a service used for storing and retrieving secrets, which is not relevant to the requirement of securing video content.",
+            "comments": [
+              {
+                "timestamp": "1719654060.0",
+                "comment_id": "1108641",
+                "poster": "pentium75",
+                "upvote_count": "2",
+                "content": "So you want to 'distribute the signed URL to the users who are unable to change the hardcoded URL'?"
+              },
+              {
+                "comment_id": "1048213",
+                "timestamp": "1713554460.0",
+                "content": "This is the response of chatgpt isnt it ? Pay attention ! it doesn't always give the right answer",
+                "poster": "ONS_KH",
+                "upvote_count": "5"
+              }
+            ],
+            "upvote_count": "21",
+            "poster": "johnmcclane78",
+            "comment_id": "829961",
+            "timestamp": "1693915920.0"
+          },
+          {
+            "content": "Selected Answer: AB\nA: AWS Signed Cookie: A temporary access token stored in the browser that allows access to multiple protected files (like a whole video library) without changing the URLs. This can be used for the clients that can't change their hardcoded URL.\n\nB: AWS Signed URL: A temporary, secure link to access a specific file (like a video) on CloudFront or S3. Only users with this special URL can access the content. This can be used for the clients that have. custom clients which don't support cookies.\n\nUsing both methods, both type of clients will experience no impact.",
+            "poster": "JeffreyOomen",
+            "upvote_count": "1",
+            "comment_id": "1577657",
+            "timestamp": "1749963780.0"
+          },
+          {
+            "timestamp": "1738714440.0",
+            "comment_id": "1351617",
+            "upvote_count": "1",
+            "poster": "Dantecito",
+            "content": "Selected Answer: AB\nSigned cookies, signed URLs, and JSON web token (JWT) are Amazon Cloudfront authentication methods. But as the question says with the least possible impact for users, I would go with AB since D requires using Lambda@Edge and I suppose it has more impact to the users than the first two."
+          },
+          {
+            "upvote_count": "1",
+            "poster": "Uzbekistan",
+            "content": "Selected Answer: BD\nB. Signed URLs: Signed URLs allow you to control access to your content in CloudFront by providing URLs that are valid only for a specified duration. This means users can access the content using the same URLs they have hardcoded, without the need for cookies or special client support.\n\nD. JSON Web Token (JWT): JSON Web Tokens (JWTs) can be used to control access to resources by embedding authentication and authorization information in the token itself. Users can include the JWT in the request headers, allowing access to be controlled without relying on cookies. This approach doesn't require changes to hardcoded URLs and can be integrated into custom HTTP clients.",
+            "timestamp": "1727522220.0",
+            "comment_id": "1184780"
+          },
+          {
+            "content": "Selected Answer: AB\na little tricky but you have to \"control\" access, ok dont support cookies, so put signed cookies.",
+            "poster": "lostmagnet001",
+            "upvote_count": "2",
+            "comment_id": "1142555",
+            "timestamp": "1722967680.0"
+          },
+          {
+            "content": "so how many marks do you get if you get 1 wrong",
+            "upvote_count": "5",
+            "poster": "ray320x",
+            "comment_id": "1139890",
+            "timestamp": "1722751320.0"
+          },
+          {
+            "upvote_count": "6",
+            "poster": "awsgeek75",
+            "content": "Selected Answer: AB\nIf you have gotten this far and got THIS trick question right then you are going to make it! Good Luck!",
+            "timestamp": "1721251380.0",
+            "comment_id": "1125415"
+          },
+          {
+            "poster": "pentium75",
+            "upvote_count": "16",
+            "content": "Selected Answer: AB\n'SOME are using a client that does not support cookies' -> use signed URLs\n'SOME are unable to change the hardcoded URLs' -> used signed cookies",
+            "timestamp": "1719654180.0",
+            "comment_id": "1108643"
+          },
+          {
+            "content": "Selected Answer: AB\nSigned URLs and signed cookies are the most suitable options. They can effectively address the requirements of both users with custom HTTP clients and those with hardcoded URLs.",
+            "upvote_count": "2",
+            "poster": "ale_brd_111",
+            "comment_id": "1106159",
+            "timestamp": "1719409860.0"
+          },
+          {
+            "poster": "prabhjot",
+            "upvote_count": "1",
+            "content": "B & E - B. Signed URLs: This allows you to generate time-limited URLs with a signature that grants temporary access to specific resources in your S3 bucket. It doesn't rely on cookies and can be generated for users without requiring any changes to their HTTP client or hardcoded URLs. This method provides fine-grained control over access to your content.\n\nE. AWS Secrets Manager: While AWS Secrets Manager can be useful for managing and rotating secrets, it is not directly related to securing S3 content in the context of the question. It's not one of the primary methods for securing access to S3 objects.",
+            "timestamp": "1712300400.0",
+            "comment_id": "1025343"
+          },
+          {
+            "poster": "TariqKipkemei",
+            "upvote_count": "4",
+            "content": "Selected Answer: AB\nTo secure streaming video content from Amazon CloudFront, two methods are available: signed cookies or signed URLs. Customers can choose to use either one or both, depending on the use case.",
+            "timestamp": "1712126220.0",
+            "comment_id": "1023675"
+          },
+          {
+            "timestamp": "1710702060.0",
+            "comment_id": "1009967",
+            "poster": "tabbyDolly",
+            "upvote_count": "2",
+            "content": "AB - https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html"
+          },
+          {
+            "comment_id": "999771",
+            "timestamp": "1709668380.0",
+            "comments": [
+              {
+                "upvote_count": "2",
+                "poster": "Guru4Cloud",
+                "content": "No good\nSigned cookies require client support and may impact users.\n\nAWS AppSync and Secrets Manager do not help address the specific access requirements.\n\nGood\n\n\nSo Signed URLs and JWTs allow securing access to S3 content with minimal impact to users, meeting the requirements.",
+                "timestamp": "1709668440.0",
+                "comment_id": "999772"
+              }
+            ],
+            "content": "Selected Answer: BD\nB and D are the correct options for meeting the requirements with the least impact to users.\n\nSigned URLs allow access to individual objects in Amazon S3 for a specified time period without requiring cookies. This allows the custom HTTP client users to access content.\n\nJSON Web Tokens (JWT) allow users to get temporary access tokens that can be passed in requests. This allows users with hardcoded URLs to access content without updating URLs.",
+            "poster": "Guru4Cloud",
+            "upvote_count": "3"
+          },
+          {
+            "timestamp": "1707319620.0",
+            "comment_id": "974735",
+            "poster": "riccardoto",
+            "upvote_count": "2",
+            "content": "Selected Answer: BD\nI understand why many users here are voting AB, but in my opinion BD is more correct.\nUsing JWT or signed urls will work both for users that cannot use cookies or cannot change the url."
+          },
+          {
+            "content": "Selected Answer: AB\nit's correct",
+            "poster": "katetel",
+            "upvote_count": "2",
+            "comment_id": "955483",
+            "timestamp": "1705591800.0"
+          },
+          {
+            "timestamp": "1703149560.0",
+            "comment_id": "929144",
+            "poster": "MrAWSAssociate",
+            "upvote_count": "2",
+            "content": "Selected Answer: CE\nThese are the right answers!"
+          },
+          {
+            "content": "Selected Answer: AB\n\"Some of the company’s users\" does not support cookies, then they'll use Signed URLs.\n\"Some of the company’s users\" are unable to change the hardcoded URLs, then they'll use Signed cookies.",
+            "upvote_count": "5",
+            "poster": "DrWatson",
+            "comment_id": "913016",
+            "timestamp": "1701552120.0"
+          },
+          {
+            "poster": "kruasan",
+            "upvote_count": "5",
+            "comments": [
+              {
+                "comment_id": "1106156",
+                "timestamp": "1719409800.0",
+                "content": "Nicely put",
+                "upvote_count": "1",
+                "poster": "ale_brd_111"
+              },
+              {
+                "comment_id": "884509",
+                "timestamp": "1698604620.0",
+                "content": "C. AWS AppSync - This is for building data-driven apps with real-time and offline capabilities. It does not directly help with securing streaming content.\nD. JSON Web Token (JWT) - Although JWTs can be used for authorization, they would require the client to get a token and validate/check access on the server for each request. This does not work for hardcoded URLs and minimizes impact.\nE. AWS Secrets Manager - This service is for managing secrets, not for controlling access to resources. It would not meet the requirements.",
+                "poster": "kruasan",
+                "upvote_count": "3"
+              }
+            ],
+            "content": "Selected Answer: AB\nSigned cookies would allow the media company to authorize access to related content (like HLS video segments) with a single signature, minimizing implementation overhead. This works for users that can support cookies.\nSigned URLs would allow the media company to sign each URL individually to control access, supporting users that cannot use cookies. By embedding the signature in the URL, existing hardcoded URLs would not need to change.",
+            "timestamp": "1698604560.0",
+            "comment_id": "884508"
+          },
+          {
+            "comment_id": "874181",
+            "timestamp": "1697671380.0",
+            "content": "A. Signed cookies: CloudFront signed cookies allow you to control who can access your content when you don't want to change your current URLs.\nhttps://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-cookies.html\n\nB. Signed URLs: This method allows the media company to control who can access the video content by creating a time-limited URL with a cryptographic signature.",
+            "upvote_count": "2",
+            "poster": "Shrestwt"
+          },
+          {
+            "upvote_count": "3",
+            "poster": "ahilan26",
+            "content": "Selected Answer: AB\nhttps://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-choosing-signed-urls-cookies.html",
+            "timestamp": "1696833300.0",
+            "comment_id": "865322"
+          },
+          {
+            "timestamp": "1694718240.0",
+            "comment_id": "839288",
+            "upvote_count": "6",
+            "poster": "CapJackSparrow",
+            "content": "Some of the company’s users are using a custom HTTP client that does not support cookies.\n**Singned URLS\n\n Some of the company’s users are unable to change the hardcoded URLs that they are using for access. **Signed cookies"
+          },
+          {
+            "content": "Selected Answer: AB\nhttps://aws.amazon.com/vi/blogs/media/awse-protecting-your-media-assets-with-token-authentication/\nJSON Web Token (JWT) need using with Lambda@Edge",
+            "upvote_count": "5",
+            "poster": "TungPham",
+            "comment_id": "826814",
+            "timestamp": "1693649160.0"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "HaineHess",
+            "content": "Selected Answer: BD\nb d seems good",
+            "timestamp": "1693575240.0",
+            "comment_id": "826032"
+          },
+          {
+            "poster": "bdp123",
+            "upvote_count": "2",
+            "comments": [
+              {
+                "timestamp": "1697126280.0",
+                "comment_id": "868521",
+                "upvote_count": "1",
+                "poster": "FFO",
+                "content": "AB is wrong, your point that cookies are disabled eliminates the use of signed cookies. The hard coding eliminates the use of signed URLs. so AB totally eliminated. read the article further not just the first few lines, the read up signed URLs"
+              }
+            ],
+            "content": "Selected Answer: AB\nIt says some use a custom HTTP client that does not support cookies - those will use signed URLs which has precedence over cookies\nhttps://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-choosing-signed-urls-cookies.html",
+            "timestamp": "1692718740.0",
+            "comment_id": "818121"
+          },
+          {
+            "comment_id": "817751",
+            "timestamp": "1692695400.0",
+            "content": "Selected Answer: BD\nB, D\nPresigned URL uses the GET Parameter. That is, authentication is performed using Query String. The string containing Query String is a URI, not a URL. Therefore, B can be the answer.\nThe authentication method using JWT Token may use HTTP Header. This is not using cookies. Therefore, D can be the answer.\nPlease understand even if the sentence is awkward. I am not an English speaker.",
+            "poster": "pagom",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "ChrisG1454",
+            "content": "Using Appsync is possible\nhttps://stackoverflow.com/questions/48495338/how-to-upload-file-to-aws-s3-using-aws-appsync",
+            "timestamp": "1692612060.0",
+            "comment_id": "816516"
+          },
+          {
+            "poster": "LuckyAro",
+            "upvote_count": "1",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "poster": "TungPham",
+                "content": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-choosing-signed-urls-cookies.html",
+                "timestamp": "1693649460.0",
+                "comment_id": "826826"
+              }
+            ],
+            "content": "Selected Answer: BD\nB. Signed URLs: Signed URLs provide access to specific objects in Amazon S3 and can be generated with an expiration time, which means that the URL will only be valid for a specific period. This method does not require the use of cookies or changes to the hardcoded URLs used by some of the users.\n\nD. JSON Web Token (JWT): JWT is a method for securely transmitting information between parties as a JSON object. It can be used to authenticate users and control access to resources, including streaming video content hosted in Amazon S3. This method does not require the use of cookies, and it can be used with custom HTTP clients that support header-based authentication.\n\nTherefore, the media company can use Signed URLs and JWT to control access to their streaming video content hosted in Amazon S3, without impacting the users who are unable to change the hardcoded URLs they are using or those using a custom HTTP client that does not support cookies.",
+            "timestamp": "1692590580.0",
+            "comment_id": "816272"
+          },
+          {
+            "timestamp": "1692538020.0",
+            "comment_id": "815453",
+            "upvote_count": "2",
+            "poster": "NolaHOla",
+            "content": "I would go A and B based on the question's description"
+          },
+          {
+            "comment_id": "815365",
+            "timestamp": "1692534300.0",
+            "content": "Selected Answer: AB\nSigned URLs are URLs that grant temporary access to an S3 object. They include a signature that verifies the authenticity of the request, as well as an expiration date that limits the time during which the URL is valid. This solution will work for users who are using custom HTTP clients that do not support cookies.\n\nSigned cookies are similar to signed URLs, but they use cookies to grant temporary access to S3 objects. This solution will work for users who are unable to change the hardcoded URLs that they are using for access.",
+            "poster": "everfly",
+            "upvote_count": "4"
+          },
+          {
+            "content": "The question says \"custom HTTP client that does not support cookies\". Then how can A be the answer ??",
+            "poster": "Neha999",
+            "upvote_count": "2",
+            "comment_id": "814068",
+            "timestamp": "1692441540.0"
+          },
+          {
+            "comment_id": "813197",
+            "timestamp": "1692365280.0",
+            "content": "A and B",
+            "upvote_count": "2",
+            "poster": "cloudbusting"
+          },
+          {
+            "comment_id": "813195",
+            "timestamp": "1692365160.0",
+            "content": "Syned URL and cookies",
+            "upvote_count": "1",
+            "poster": "cloudbusting"
+          },
+          {
+            "timestamp": "1692363060.0",
+            "comment_id": "813126",
+            "poster": "NolaHOla",
+            "upvote_count": "2",
+            "content": "I would go for A,B given the question's description"
+          }
+        ],
+        "answer_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/99831-exam-aws-certified-solutions-architect-associate-saa-c03/"
+      },
+      {
+        "id": "Cam5ZdbKuw0TtKR3JxAM",
+        "answer_description": "",
+        "answer": "AB",
+        "exam_id": 32,
+        "question_images": [],
+        "answer_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/99834-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "unix_timestamp": 1676731980,
+        "discussion": [
+          {
+            "comment_id": "827413",
+            "timestamp": "1693679880.0",
+            "content": "Selected Answer: AB\nOK, for B I did some research, https://docs.aws.amazon.com/glue/latest/dg/add-job-streaming.html\n\n\"You can create streaming extract, transform, and load (ETL) jobs that run continuously, consume data from streaming sources like Amazon Kinesis Data Streams, Apache Kafka, and Amazon Managed Streaming for Apache Kafka (Amazon MSK). The jobs cleanse and transform the data, and then load the results into Amazon S3 data lakes or JDBC data stores.\"",
+            "upvote_count": "16",
+            "poster": "Steve_4542636"
+          },
+          {
+            "timestamp": "1696838040.0",
+            "comment_id": "865352",
+            "upvote_count": "8",
+            "poster": "Paras043",
+            "content": "But how can you transform data using kinesis data analytics ??",
+            "comments": [
+              {
+                "content": "See https://aws.amazon.com/kinesis/data-analytics/faqs/?nc=sn&loc=6",
+                "upvote_count": "3",
+                "poster": "luisgu",
+                "comment_id": "891451",
+                "timestamp": "1699373700.0"
+              }
+            ]
+          },
+          {
+            "upvote_count": "5",
+            "poster": "awsgeek75",
+            "content": "Selected Answer: AB\nJust because C is not going to work a DE use RDS so totally illogical\n\nA & B seem to have redundant streaming, transformation and query steps so not sure if these are the right choices but CDE are completely wrong anyway!",
+            "timestamp": "1721251680.0",
+            "comment_id": "1125420"
+          },
+          {
+            "upvote_count": "5",
+            "poster": "farnamjam",
+            "content": "For A didn't know that Kinesis Analytics can transform the data as well:\nAmazon Kinesis Data Analytics provides built-in functions to filter, aggregate, and transform streaming data for advanced analytics. It processes streaming data with sub-second latencies, enabling you to analyze and respond to incoming data and streaming events in real time.",
+            "timestamp": "1719708120.0",
+            "comment_id": "1109347"
+          },
+          {
+            "upvote_count": "3",
+            "poster": "pentium75",
+            "content": "Selected Answer: AB\n\"Use SQL to query the transformed data\" [which is in S3] requires Athena, thus D and E are out. DMS is nonsense here thus C is out.",
+            "timestamp": "1719654780.0",
+            "comment_id": "1108646"
+          },
+          {
+            "timestamp": "1717486020.0",
+            "comment_id": "1087491",
+            "poster": "MiniYang",
+            "upvote_count": "2",
+            "comments": [
+              {
+                "content": "Because you can't \"use the Amazon RDS query editor to query .. data from S3\"",
+                "upvote_count": "2",
+                "poster": "pentium75",
+                "comment_id": "1108645",
+                "timestamp": "1719654660.0"
+              }
+            ],
+            "content": "why E is not right choise?"
+          },
+          {
+            "comment_id": "1023683",
+            "timestamp": "1712126520.0",
+            "content": "Selected Answer: AB\noptions A and B will meet these requirements.",
+            "poster": "TariqKipkemei",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "999767",
+            "timestamp": "1709668140.0",
+            "content": "Selected Answer: AB\nA and B are correct.\n\nA uses Kinesis Data Streams for streaming, Kinesis Data Analytics for transformation, Kinesis Data Firehose for writing to S3, and Athena for SQL queries on S3 data.\n\nB uses Amazon MSK for streaming, AWS Glue for transformation and writing to S3, and Athena for SQL queries on S3 data.",
+            "poster": "Guru4Cloud",
+            "upvote_count": "3"
+          },
+          {
+            "upvote_count": "3",
+            "poster": "Diqian",
+            "content": "Why E is incorrect?",
+            "comments": [
+              {
+                "poster": "awsgeek75",
+                "upvote_count": "3",
+                "content": "\"Use the Amazon RDS query editor to query the transformed data from Amazon S3.\" is not possible as RDS query editor is for RDS and not for S3",
+                "timestamp": "1721251740.0",
+                "comment_id": "1125421"
+              }
+            ],
+            "timestamp": "1708492980.0",
+            "comment_id": "986184"
+          },
+          {
+            "timestamp": "1697728200.0",
+            "comment_id": "874835",
+            "upvote_count": "3",
+            "poster": "MrCloudy",
+            "content": "Selected Answer: AE\nTo transform real-time streaming data from multiple sources, write it to Amazon S3, and query the transformed data using SQL, the company can use the following solutions: Amazon Kinesis Data Streams, Amazon Kinesis Data Analytics, and Amazon Kinesis Data Firehose. The transformed data can be queried using Amazon Athena. Therefore, options A and E are the correct answers.\n\nOption A is correct because it uses Amazon Kinesis Data Streams to stream data from multiple sources, Amazon Kinesis Data Analytics to transform the data, and Amazon Kinesis Data Firehose to write the data to Amazon S3. Amazon Athena can be used to query the transformed data in Amazon S3.\n\nOption E is also correct because it uses Amazon Kinesis Data Streams to stream data from multiple sources, AWS Glue to transform the data, and Amazon Kinesis Data Firehose to write the data to Amazon S3. Amazon Athena can be used to query the transformed data in Amazon S3.",
+            "comments": [
+              {
+                "content": "Amazon Athena is not in option E",
+                "poster": "sand444",
+                "upvote_count": "8",
+                "comment_id": "1015055",
+                "timestamp": "1711214400.0"
+              }
+            ]
+          },
+          {
+            "content": "Selected Answer: AB\nDMS can move data from DBs to streaming services and cannot natively handle streaming data. Hence A.B makes sense. Also AWS Glue/ETL can handle MSK streaming https://docs.aws.amazon.com/glue/latest/dg/add-job-streaming.html.",
+            "poster": "kraken21",
+            "upvote_count": "3",
+            "comment_id": "857455",
+            "timestamp": "1696112820.0"
+          },
+          {
+            "comment_id": "855401",
+            "timestamp": "1696059840.0",
+            "content": "Selected Answer: AB\nThe solutions that meet the requirements of streaming real-time data, transforming the data before writing to S3, and querying the transformed data using SQL are A and B.\n\nOption C: This option is not ideal for streaming real-time data as AWS DMS is not optimized for real-time data ingestion.\nOption D & E: These option are not recommended as the Amazon RDS query editor is not designed for querying data in S3, and it is not efficient for running complex queries.",
+            "poster": "elearningtakai",
+            "upvote_count": "6"
+          },
+          {
+            "comment_id": "853896",
+            "timestamp": "1695952080.0",
+            "content": "Selected Answer: AB\nThe correct answers are options A & B",
+            "upvote_count": "2",
+            "poster": "gold4otas"
+          },
+          {
+            "content": "may Amazon RDS query editor to query the transformed data from Amazon S3 ?\ni don't think so, plz get link docs to that",
+            "upvote_count": "1",
+            "poster": "TungPham",
+            "comment_id": "825942",
+            "timestamp": "1693570140.0"
+          },
+          {
+            "comment_id": "817307",
+            "timestamp": "1692657180.0",
+            "content": "Why not A & D?",
+            "comments": [],
+            "upvote_count": "1",
+            "poster": "ManOnTheMoon"
+          },
+          {
+            "poster": "LuckyAro",
+            "upvote_count": "2",
+            "content": "Selected Answer: AB\nA and B",
+            "timestamp": "1692632220.0",
+            "comment_id": "816938"
+          },
+          {
+            "comment_id": "816695",
+            "timestamp": "1692622440.0",
+            "content": "Answer is : A & B",
+            "poster": "designmood22",
+            "upvote_count": "2"
+          },
+          {
+            "poster": "rrharris",
+            "upvote_count": "3",
+            "content": "Answer is A and B",
+            "timestamp": "1692374040.0",
+            "comment_id": "813354"
+          },
+          {
+            "poster": "NolaHOla",
+            "upvote_count": "3",
+            "content": "A and B",
+            "timestamp": "1692363180.0",
+            "comment_id": "813135"
+          }
+        ],
+        "question_id": 235,
+        "isMC": true,
+        "answers_community": [
+          "AB (93%)",
+          "7%"
+        ],
+        "topic": "1",
+        "question_text": "A company is preparing a new data platform that will ingest real-time streaming data from multiple sources. The company needs to transform the data before writing the data to Amazon S3. The company needs the ability to use SQL to query the transformed data.\n\nWhich solutions will meet these requirements? (Choose two.)",
+        "choices": {
+          "C": "Use AWS Database Migration Service (AWS DMS) to ingest the data. Use Amazon EMR to transform the data and to write the data to Amazon S3. Use Amazon Athena to query the transformed data from Amazon S3.",
+          "E": "Use Amazon Kinesis Data Streams to stream the data. Use AWS Glue to transform the data. Use Amazon Kinesis Data Firehose to write the data to Amazon S3. Use the Amazon RDS query editor to query the transformed data from Amazon S3.",
+          "B": "Use Amazon Managed Streaming for Apache Kafka (Amazon MSK) to stream the data. Use AWS Glue to transform the data and to write the data to Amazon S3. Use Amazon Athena to query the transformed data from Amazon S3.",
+          "D": "Use Amazon Managed Streaming for Apache Kafka (Amazon MSK) to stream the data. Use Amazon Kinesis Data Analytics to transform the data and to write the data to Amazon S3. Use the Amazon RDS query editor to query the transformed data from Amazon S3.",
+          "A": "Use Amazon Kinesis Data Streams to stream the data. Use Amazon Kinesis Data Analytics to transform the data. Use Amazon Kinesis Data Firehose to write the data to Amazon S3. Use Amazon Athena to query the transformed data from Amazon S3."
+        },
+        "timestamp": "2023-02-18 15:53:00",
+        "answer_ET": "AB"
+      }
+    ],
+    "exam": {
+      "numberOfQuestions": 1019,
+      "isBeta": false,
+      "lastUpdated": "06 Aug 2025",
+      "id": 32,
+      "isMCOnly": true,
+      "name": "AWS Certified Solutions Architect - Associate SAA-C03",
+      "isImplemented": true,
+      "provider": "Amazon"
+    },
+    "currentPage": 47
+  },
+  "__N_SSP": true
+}

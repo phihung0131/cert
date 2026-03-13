@@ -1,0 +1,717 @@
+[
+    {
+        "qid": "30",
+        "questionId": "",
+        "query": "You are the on-call DevOps engineer for the checkout API at mcnz.com and a live incident is causing elevated errors. Your immediate goal is to lessen harm to customers while you work on a fix. What is the most effective action to reduce user impact right now?",
+        "answer": "<p>The correct action is <b>Perform load shedding and redirect traffic from the impaired checkout service to a stable fallback or a cached static response<\/b>. This immediately lowers error rates and protects the backend while you work on the fix, which directly reduces user harm.<\/p><p><b>Load shedding<\/b> is a core reliability practice that prevents an overloaded or failing service from being overwhelmed. By serving a <b>fallback<\/b> such as a cached response or a minimal static success page for noncritical paths, you keep the experience responsive and predictable for users. On GCP you can support this pattern with Cloud Load Balancing failover and Cloud CDN cached content or by routing to a simple healthy backend that returns a known good response. This gives you time to diagnose and remediate without compounding the incident.<\/p><p><i>Increase Cloud Trace sampling to 100 percent to capture more diagnostics during the outage<\/i> is not appropriate for immediate harm reduction. Higher sampling increases overhead and adds little short term protection for users, and it can even worsen latency and error rates under load.<\/p><p><i>Turn off add-on features such as recommendations and in-app chat so the primary checkout path can use more capacity<\/i> may marginally free resources, yet it does not address failures in the core checkout path and may not take effect quickly enough. It lacks the clear and immediate benefit of a deliberate <b>load shedding<\/b> and <b>fallback<\/b> strategy that directly removes pressure from the impaired service.<\/p><p><i>Deploy an untested hotfix straight to production without validation<\/i> is risky and can escalate the outage. Safe deployment practices favor rollback, canarying, or using a <b>fallback<\/b> to stabilize first rather than introducing unvalidated changes during an incident.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question asks for the most effective action during an outage, prioritize options that <i>protect users first<\/i> such as <i>graceful degradation<\/i>, <i>load shedding<\/i>, <i>cached responses<\/i>, or <i>failover<\/i>. Leave deep diagnostics and risky changes until service is stable.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/sre.google\/sre-book\/handling-overload\/\">https:\/\/sre.google\/sre-book\/handling-overload\/<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/load-balancing\/docs\/https#failover\">https:\/\/cloud.google.com\/load-balancing\/docs\/https#failover<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/cdn\/docs\/serving-cached-content\">https:\/\/cloud.google.com\/cdn\/docs\/serving-cached-content<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/trace\/docs\/trace-sampling\">https:\/\/cloud.google.com\/trace\/docs\/trace-sampling<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/architecture\/devops\/devops-incident-management\">https:\/\/cloud.google.com\/architecture\/devops\/devops-incident-management<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Increase Cloud Trace sampling to 100 percent to capture more diagnostics during the outage",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Turn off add-on features such as recommendations and in-app chat so the primary checkout path can use more capacity",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Perform load shedding and redirect traffic from the impaired checkout service to a stable fallback or a cached static response",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Deploy an untested hotfix straight to production without validation",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "13s",
+        "questionId": "",
+        "query": "In a GKE CI or CD pipeline that promotes only images that pass a 45 minute load test, how should you automate Binary Authorization attestations using Google Cloud best practices for signing and identity?",
+        "answer": "<p>The correct option is <b>Use Cloud KMS signing with Workload Identity after tests pass<\/b>.<\/p><p>This approach creates a Binary Authorization attestation using a managed asymmetric key in Cloud KMS and a nonhuman service identity provided through Workload Identity. After the 45 minute load test succeeds, the pipeline calls the Binary Authorization API to sign and store an attestation with the designated attestor. Policy enforcement on the target GKE clusters then admits only images that carry this attestation. This gives you cryptographic integrity, centralized key management, auditability, and clean separation of duties while supporting full automation.<\/p><p>The <b>Cloud KMS signing with Workload Identity after tests pass<\/b> approach aligns with least privilege and avoids long lived credentials. The workload exchanges its Kubernetes service account for a Google service account through Workload Identity, which can be granted only the KMS AsymmetricSign permission and the Binary Authorization attestor permissions. Keys stay in KMS for rotation and monitoring, and the attestation binds test results to the image in a way that the cluster can verify at deploy time.<\/p><p><i>Gate on Artifact Registry labels<\/i> is not sufficient for admission control because labels are mutable metadata and they are not a cryptographic proof of provenance. Binary Authorization does not verify labels at admission time, so this does not enforce the required control.<\/p><p><i>Use Cloud Deploy manual approval<\/i> introduces a human gate that is not cryptographically bound to the image and does not scale for automated promotion after tests. It slows the pipeline and does not provide an attestation that the cluster can verify during admission.<\/p><p><i>Human QA signs with a personal key<\/i> is not a best practice because personal keys are hard to rotate and audit, and they concentrate risk in a human identity. Managed keys in Cloud KMS with a service account identity are preferred for traceability and automated, reliable operations.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question mentions automated promotion with security controls, think about tying test outcomes to an <i>attestor<\/i> that uses a managed <i>Cloud KMS<\/i> key and a nonhuman <i>service account<\/i> through Workload Identity. If the control is not cryptographic or not verified at deploy time, it is likely not the best answer.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/binary-authorization\/docs\/overview\">https:\/\/cloud.google.com\/binary-authorization\/docs\/overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/binary-authorization\/docs\/create-manage-attestations\">https:\/\/cloud.google.com\/binary-authorization\/docs\/create-manage-attestations<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/binary-authorization\/docs\/create-attestors\">https:\/\/cloud.google.com\/binary-authorization\/docs\/create-attestors<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/kubernetes-engine\/docs\/how-to\/workload-identity\">https:\/\/cloud.google.com\/kubernetes-engine\/docs\/how-to\/workload-identity<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/deploy\/docs\/manage-approvals\">https:\/\/cloud.google.com\/deploy\/docs\/manage-approvals<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/artifact-registry\/docs\/metadata#labels\">https:\/\/cloud.google.com\/artifact-registry\/docs\/metadata#labels<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/binary-authorization\/docs\/best-practices\">https:\/\/cloud.google.com\/binary-authorization\/docs\/best-practices<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Gate on Artifact Registry labels",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Use Cloud Deploy manual approval",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Use Cloud KMS signing with Workload Identity after tests pass",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Human QA signs with a personal key",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "31",
+        "questionId": "",
+        "query": "At FuturaBank your platform team runs microservices on Google Cloud and leadership requests SLI driven alerting in Cloud Monitoring. You need an alert that fires if a particular service error ratio breaches a configured threshold during a rolling 10 minute window. What should you configure in the alerting policy to meet this requirement?",
+        "answer": "<p>The correct option is <b>Configure an alerting policy that uses the Error Rate metric with the Aggregated Service Error Rate threshold and set the condition to fire when the rate breaches the defined limit<\/b>. This satisfies the requirement for SLI driven alerting on a service error ratio and you can evaluate it over a rolling ten minute window by setting the alert condition duration to ten minutes.<\/p><p>This configuration uses the service error ratio that Cloud Monitoring computes from requests and errors, which aligns directly to SLI based alerting. By selecting the aggregated service error rate threshold you evaluate the proportion of error responses relative to total requests for the service. Setting the condition duration to ten minutes creates the rolling evaluation window so the policy fires only when the ratio stays above the threshold during that period.<\/p><p><i>Configure an alerting policy that uses a logs based metric from Cloud Logging that counts error entries and alert when the per minute count is above the limit<\/i> is incorrect because it counts errors rather than measuring an error ratio. It is sensitive to traffic volume and does not reflect an SLI, and logs ingestion latency can also skew results.<\/p><p><i>Configure an alerting policy that uses the Request Latency metric with a 95th percentile threshold and trigger when the error rate goes above the limit<\/i> is incorrect because latency percentiles measure performance rather than reliability. A latency metric cannot detect an error ratio breach and mixing a latency threshold with an error rate trigger does not meet the stated requirement.<\/p><p><i>Configure an alerting policy that uses the Request Count metric with a Total Error Requests threshold and trigger when the error count exceeds the limit<\/i> is incorrect because an absolute error count does not represent a ratio. It can produce false positives during high traffic and miss issues during low traffic since the requirement is to alert on an error ratio over time.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question asks for SLI driven alerting, look for ratio based service metrics such as error rate and then apply an evaluation <i>duration<\/i> to create a rolling window. Avoid raw counts or unrelated metrics like latency when the requirement is an error ratio.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/monitoring\/service-monitoring\">https:\/\/cloud.google.com\/monitoring\/service-monitoring<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/monitoring\/service-monitoring\/using-service-metrics\">https:\/\/cloud.google.com\/monitoring\/service-monitoring\/using-service-metrics<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/monitoring\/alerts\">https:\/\/cloud.google.com\/monitoring\/alerts<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Configure an alerting policy that uses a logs based metric from Cloud Logging that counts error entries and alert when the per minute count is above the limit",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Configure an alerting policy that uses the Error Rate metric with the Aggregated Service Error Rate threshold and set the condition to fire when the rate breaches the defined limit",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Configure an alerting policy that uses the Request Latency metric with a 95th percentile threshold and trigger when the error rate goes above the limit",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Configure an alerting policy that uses the Request Count metric with a Total Error Requests threshold and trigger when the error count exceeds the limit",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "35",
+        "questionId": "",
+        "query": "Cobalt News operates a reader-facing service on Google Cloud that includes a browser UI, a stateless REST API, and a Cloud Spanner back end. During traffic surges of about 18000 requests per minute across four regions, responses get slower, and leadership wants to fix performance while also understanding how the experience impacts readers. As the DevOps engineer, what should you implement to both improve performance and evaluate user impact?",
+        "answer": "<p>The correct options are <b>Adopt Cloud Operations Suite with Monitoring Logging and Cloud Trace to track latency errors and SLOs<\/b> and <b>Configure autoscaling for the REST API and front it with Cloud Load Balancing<\/b>.<\/p><p><b>Adopt Cloud Operations Suite with Monitoring Logging and Cloud Trace to track latency errors and SLOs<\/b> gives you the observability needed to evaluate user impact. You can define service level objectives that mirror reader facing goals, watch latency distributions and error rates, and follow traces through the API and database calls to see exactly where time is spent. This lets you quantify the experience during surges and drive improvements with clear evidence.<\/p><p><b>Configure autoscaling for the REST API and front it with Cloud Load Balancing<\/b> addresses the performance side during spikes. Autoscaling adds capacity as request volume grows and the global load balancer routes traffic to healthy backends in the closest regions, which reduces tail latency and maintains throughput across all four regions. Health checks and cross region failover further protect responsiveness when parts of the system are under stress.<\/p><p><i>Turn on Cloud CDN for the REST API<\/i> is not a good fit because API responses are often dynamic and personalized, and many endpoints are not cacheable. A CDN will not help with writes or strongly consistent reads and does not solve upstream service latency.<\/p><p><i>Replace Cloud Spanner with Cloud Functions for all data access<\/i> is incorrect because Cloud Functions is compute and not a database. Replacing Spanner would remove strong consistency and transactional guarantees and would likely add latency by inserting another hop.<\/p><p><i>Use Cloud Profiler to identify hot paths in the API<\/i> can help with CPU and memory optimization at the code level, yet it does not provide request traces or SLO based insight into user impact and it does not scale the service during surges.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question asks to improve performance and also measure user impact, pair <i>scalability<\/i> features such as autoscaling and global load balancing with <i>observability<\/i> tools like Monitoring, Logging, and Trace. Keywords such as <i>SLOs<\/i> and <i>latency<\/i> usually point to Cloud Operations in combination with a scaling strategy.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/products\/operations\">https:\/\/cloud.google.com\/products\/operations<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/monitoring\/service-level-objectives\">https:\/\/cloud.google.com\/monitoring\/service-level-objectives<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/trace\/docs\/overview\">https:\/\/cloud.google.com\/trace\/docs\/overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/logging\/docs\">https:\/\/cloud.google.com\/logging\/docs<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/load-balancing\/docs\/https\">https:\/\/cloud.google.com\/load-balancing\/docs\/https<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/autoscaler\">https:\/\/cloud.google.com\/compute\/docs\/autoscaler<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/cdn\/docs\/when-to-use\">https:\/\/cloud.google.com\/cdn\/docs\/when-to-use<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/profiler\/docs\/overview\">https:\/\/cloud.google.com\/profiler\/docs\/overview<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Turn on Cloud CDN for the REST API",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Adopt Cloud Operations Suite with Monitoring Logging and Cloud Trace to track latency errors and SLOs",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Replace Cloud Spanner with Cloud Functions for all data access",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Configure autoscaling for the REST API and front it with Cloud Load Balancing",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Use Cloud Profiler to identify hot paths in the API",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "28",
+        "questionId": "",
+        "query": "At Pinecrest Media your incident response group requires an on demand clone of the production Google Cloud environment to validate activity whenever a compromise is suspected, and you want to follow Google best practices so the team can receive a consistent replica within 45 minutes whenever they request it, what should you do?",
+        "answer": "<p>The correct option is <b>Create Terraform configurations that define the production infrastructure and apply them to spin up a test replica on demand<\/b>.<\/p><p>Terraform provides declarative infrastructure as code that is version controlled and repeatable, which aligns with Google Cloud best practices for consistent environment cloning. You can define projects, IAM, networks, and services in code and use modules and variables to standardize replication. With CI or automation you can plan and apply quickly and reliably so the incident response team can stand up an identical environment within the requested forty five minutes, then destroy it cleanly when validation is complete.<\/p><p><i>Write bash scripts that call gcloud and REST APIs to provision a copy of the production environment when needed<\/i> is not ideal because imperative scripts are hard to make idempotent and resilient. This approach is brittle, prone to drift and errors, and is less reliable for meeting a strict time objective with consistent results.<\/p><p><i>Use Google Cloud Deployment Manager templates to declare the environment and deploy a duplicate when requested<\/i> can work for declarative provisioning, yet it is not the recommended choice for most new deployments. It has more limited ecosystem support and slower feature coverage compared to Terraform, so it is less aligned with current best practices for fast and consistent environment cloning.<\/p><p><i>Use Cloud Asset Inventory to export a list of production resources and rebuild them manually in the Google Cloud console<\/i> only produces an inventory and it does not provide an automated or declarative way to provision resources. Manual rebuilds are slow and error prone and cannot meet the forty five minute requirement with the needed consistency.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question stresses <i>best practices<\/i>, speed, and a consistent replica, look for a <i>declarative<\/i> infrastructure as code answer. Prefer Terraform over scripts or manual steps because it is <i>repeatable<\/i> and automatable.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/docs\/terraform\">https:\/\/cloud.google.com\/docs\/terraform<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/docs\/terraform\/best-practices\">https:\/\/cloud.google.com\/docs\/terraform\/best-practices<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/deployment-manager\/docs\/overview\">https:\/\/cloud.google.com\/deployment-manager\/docs\/overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/asset-inventory\/docs\/overview\">https:\/\/cloud.google.com\/asset-inventory\/docs\/overview<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Write bash scripts that call gcloud and REST APIs to provision a copy of the production environment when needed",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Use Google Cloud Deployment Manager templates to declare the environment and deploy a duplicate when requested",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Create Terraform configurations that define the production infrastructure and apply them to spin up a test replica on demand",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Use Cloud Asset Inventory to export a list of production resources and rebuild them manually in the Google Cloud console",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "17s",
+        "questionId": "",
+        "query": "Which approach enables automated vulnerability scanning on every Cloud Build and records findings as image metadata in Artifact Registry for traceability?",
+        "answer": "<p>The correct option is <b>Enable Container Analysis and integrate Cloud Build scanning to write findings as image metadata<\/b>.<\/p><p>Container Analysis provides a metadata store for vulnerabilities and other occurrences that are associated with the immutable image digest in Artifact Registry. When you integrate Cloud Build with on demand scanning, each build can scan the produced image and publish the findings as vulnerability occurrences attached to that digest. This gives you automated scanning on every build and durable traceability because the results travel with the image wherever it is promoted.<\/p><p><i>Use Binary Authorization with manual attestations<\/i> is not correct because Binary Authorization enforces deployment policies and relies on attestations that prove provenance or policy compliance. It does not perform vulnerability scanning and it does not write vulnerability data into image metadata in Artifact Registry.<\/p><p><i>Rely on Security Command Center findings instead of build-time scans<\/i> is not correct because Security Command Center aggregates findings across services for monitoring and response. It does not replace build stage scanning and it does not attach findings to the image metadata that is stored with the image digest.<\/p><p><i>Manually scan images in Artifact Registry with an external tool and archive reports in another project<\/i> is not correct because manual steps are not automatically enforced on every Cloud Build. This also stores reports outside the image metadata which breaks direct traceability to the specific image digest.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question emphasizes image <i>metadata<\/i> and the image <i>digest<\/i> and scanning on <i>every build<\/i>, look for Container Analysis or Artifact Analysis with Cloud Build integration rather than post deployment tools.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/container-analysis\/docs\/overview\">https:\/\/cloud.google.com\/container-analysis\/docs\/overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/container-analysis\/docs\/occurrences\">https:\/\/cloud.google.com\/container-analysis\/docs\/occurrences<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/artifact-analysis\/docs\/overview\">https:\/\/cloud.google.com\/artifact-analysis\/docs\/overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/artifact-analysis\/docs\/on-demand-scanning\">https:\/\/cloud.google.com\/artifact-analysis\/docs\/on-demand-scanning<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/binary-authorization\/docs\/overview\">https:\/\/cloud.google.com\/binary-authorization\/docs\/overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/security-command-center\/docs\/concepts-overview\">https:\/\/cloud.google.com\/security-command-center\/docs\/concepts-overview<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Use Binary Authorization with manual attestations",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Rely on Security Command Center findings instead of build-time scans",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Enable Container Analysis and integrate Cloud Build scanning to write findings as image metadata",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Manually scan images in Artifact Registry with an external tool and archive reports in another project",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "27",
+        "questionId": "",
+        "query": "You are the DevOps engineer for FerroCart, an ecommerce startup, and your checkout service runs on Google Kubernetes Engine. A recent disruption pushed your 99.5 percent availability SLO out of compliance for 25 minutes and customers experienced timeouts. What actions should you take to quickly reduce impact while also improving how you manage similar incidents in the future?",
+        "answer": "<p>The correct choices are <b>Enable autoscaling to raise the replica count of the impacted Deployment so traffic is spread and availability improves<\/b> and <b>Produce a blameless postmortem that documents root cause and defines concrete follow-up tasks to prevent recurrence<\/b>.<\/p><p>Using <b>autoscaling<\/b> on the affected Deployment is the fastest way to reduce customer impact because adding replicas spreads traffic and reduces timeouts without changing code. In GKE you can use the Horizontal Pod Autoscaler to react to load and you can also temporarily scale up manually while you fine tune the policy. This approach is reversible and low risk which makes it appropriate during an incident.<\/p><p>Creating a <b>blameless postmortem<\/b> strengthens your future response because it captures the timeline and root cause and it drives concrete action items such as fixes to code infrastructure or runbooks. It also improves observability and alerting and helps ensure SLOs and burn rate alerts are tuned so similar issues are detected and mitigated earlier.<\/p><p><i>Push an emergency rolling update in production with an image that has not passed validation in order to try a quick fix<\/i> is wrong because shipping an unvalidated image during an outage increases risk and can prolong or worsen the incident. Safer mitigations use known good versions and reversible changes such as scaling or traffic shaping.<\/p><p><i>Initiate a canary rollout that uses the identical image and configuration as production to try to isolate the fault<\/i> will not help because a canary with the same version and settings cannot isolate a problem since it behaves the same as production. A canary only provides signal when it changes something such as a new image or configuration and that is not appropriate until you have a validated fix.<\/p><p><i>Wire application alerts through Pub\/Sub to notify the on-call responder whenever the app writes an error log entry<\/i> creates noisy and unstructured alerts and bypasses standard alerting practices. Use Cloud Monitoring alerting policies with metrics or SLO burn rate alerts so responders get actionable and rate limited notifications.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question asks for mitigation and improvement together choose one <i>immediate<\/i> action that reduces customer impact and one <i>long-term<\/i> action that improves reliability. Prefer reversible changes and validated fixes and avoid introducing unvalidated code during an incident.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/kubernetes-engine\/docs\/how-to\/scaling-apps\">https:\/\/cloud.google.com\/kubernetes-engine\/docs\/how-to\/scaling-apps<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/service-health\/docs\/alert-slos\">https:\/\/cloud.google.com\/service-health\/docs\/alert-slos<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/monitoring\/alerts\">https:\/\/cloud.google.com\/monitoring\/alerts<\/a><\/li><li><a href=\"https:\/\/sre.google\/sre-book\/postmortem-culture\/\">https:\/\/sre.google\/sre-book\/postmortem-culture\/<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/blog\/products\/management-tools\/blameless-postmortems-and-a-culture-of-reliability\">https:\/\/cloud.google.com\/blog\/products\/management-tools\/blameless-postmortems-and-a-culture-of-reliability<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Push an emergency rolling update in production with an image that has not passed validation in order to try a quick fix",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Enable autoscaling to raise the replica count of the impacted Deployment so traffic is spread and availability improves",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Initiate a canary rollout that uses the identical image and configuration as production to try to isolate the fault",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Wire application alerts through Pub\/Sub to notify the on-call responder whenever the app writes an error log entry",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Produce a blameless postmortem that documents root cause and defines concrete follow-up tasks to prevent recurrence",
+                "correct": true,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "19s",
+        "questionId": "",
+        "query": "Which Google Cloud solution provides a scalable centralized backend for Prometheus that aggregates metrics across many GKE clusters while preserving existing Prometheus workflows?",
+        "answer": "<p>The correct option is <b>Managed Service for Prometheus on GCP<\/b>.<\/p><p><b>Managed Service for Prometheus on GCP<\/b> provides a horizontally scalable and centralized backend that ingests Prometheus metrics from many GKE clusters and stores them in a managed time series system. It preserves existing Prometheus workflows because you keep using PromQL, standard exporters, scrape configurations, recording rules, and alerting patterns while gaining a Google managed control plane and storage. You can query the data with PromQL in Cloud Monitoring or through Grafana and you reduce operational overhead while improving multi cluster aggregation and reliability.<\/p><p><i>Enable Cloud Operations for GKE workload metrics<\/i> turns on Cloud Monitoring and Logging integrations for your clusters but it does not give you a Prometheus compatible centralized backend that aggregates metrics across many clusters while keeping native Prometheus rules and queries intact. It focuses on Cloud Monitoring metrics collection rather than a full Prometheus workflow.<\/p><p><i>Build a hierarchical Prometheus federation topology<\/i> can aggregate metrics but it is a self managed approach that increases complexity and operational burden. It is not a Google Cloud managed solution and does not provide the scalable centralized managed backend that the question asks for.<\/p><p><i>Cloud Monitoring metric scopes<\/i> let you view and aggregate Cloud Monitoring metrics across multiple projects but they are not a Prometheus backend and they do not preserve native Prometheus scraping, rules, and alerting workflows.<\/p><p><b>Exam Tip<\/b><\/p><p>Watch for phrases like <i>preserve Prometheus workflows<\/i> and <i>many GKE clusters<\/i>. These point to the Google managed Prometheus offering rather than Cloud Monitoring features like <i>metric scopes<\/i> or basic operations enablement.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/monitoring\/kubernetes\/managed-prometheus\">https:\/\/cloud.google.com\/monitoring\/kubernetes\/managed-prometheus<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/monitoring\/kubernetes\/managed-prometheus\/concepts-architecture\">https:\/\/cloud.google.com\/monitoring\/kubernetes\/managed-prometheus\/concepts-architecture<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/monitoring\/kubernetes-engine\">https:\/\/cloud.google.com\/monitoring\/kubernetes-engine<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/monitoring\/workspaces\/metrics-scopes\">https:\/\/cloud.google.com\/monitoring\/workspaces\/metrics-scopes<\/a><\/li><li><a href=\"https:\/\/prometheus.io\/docs\/prometheus\/latest\/federation\/\">https:\/\/prometheus.io\/docs\/prometheus\/latest\/federation\/<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Enable Cloud Operations for GKE workload metrics",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Managed Service for Prometheus on GCP",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Build a hierarchical Prometheus federation topology",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Cloud Monitoring metric scopes",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "11s",
+        "questionId": "",
+        "query": "In a centralized Cloud Logging project that aggregates logs from multiple projects, how can each team view only its own project logs while the site reliability team can view all logs with minimal cost and overhead?",
+        "answer": "<p>The correct option is <b>Use per team log views with project filters in the central logging project and grant SRE the _AllLogs view<\/b>.<\/p><p>Per team <b>log views<\/b> let you restrict which log entries in a bucket a principal can see by applying an inclusion filter. You create a view for each team in the centralized project and filter on the team\u2019s project or other identifying metadata. You then grant the team access to that view so they can only see matching entries in the Logs Explorer. For the site reliability team you grant access to the special <b>_AllLogs view<\/b> so they can see every log entry in the bucket. This approach keeps a single copy of the data in one bucket which minimizes cost and reduces operational overhead because you manage a small number of views and IAM bindings instead of multiple storage targets or exports.<\/p><p><i>Create per team log buckets and route logs using sinks, then manage IAM on each bucket<\/i> is not ideal because it multiplies buckets and sinks, increases storage and retention management, and raises cost and operational burden. The question asks for minimal cost and overhead which views achieve without duplicating data.<\/p><p><i>Export logs with aggregated sinks to separate BigQuery datasets for each team<\/i> is unnecessary for the viewing requirement and it adds cost for BigQuery storage and queries. It also introduces latency and more components to manage compared to using built in views in Cloud Logging.<\/p><p><i>Define custom IAM roles in each source project and give SRE Logging Viewer in the central project<\/i> does not solve per team scoping in the centralized bucket. Access to aggregated logs is controlled in the central project at the bucket and view level, so custom roles in source projects do not enforce the needed visibility boundaries.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question asks for centralized logs with team specific visibility and <i>minimal cost<\/i>, prefer <i>log views<\/i> with IAM on the views rather than adding new buckets or exporting to other systems. Watch for the special <i>_AllLogs<\/i> view for broad access.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/logging\/docs\/routing\/overview\">https:\/\/cloud.google.com\/logging\/docs\/routing\/overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/logging\/docs\/buckets#views\">https:\/\/cloud.google.com\/logging\/docs\/buckets#views<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/logging\/docs\/access-control\">https:\/\/cloud.google.com\/logging\/docs\/access-control<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/logging\/docs\/export\/aggregated_sinks\">https:\/\/cloud.google.com\/logging\/docs\/export\/aggregated_sinks<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/logging\/docs\/export\">https:\/\/cloud.google.com\/logging\/docs\/export<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Create per team log buckets and route logs using sinks, then manage IAM on each bucket",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Use per team log views with project filters in the central logging project and grant SRE the _AllLogs view",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Export logs with aggregated sinks to separate BigQuery datasets for each team",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Define custom IAM roles in each source project and give SRE Logging Viewer in the central project",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "32",
+        "questionId": "",
+        "query": "Riverton Analytics is standardizing on containers in Google Cloud and needs a fully managed repository for both container images and Helm charts. The team requires native integration with Google Kubernetes Engine and Cloud Run as well as support for VPC Service Controls and IAM across three projects. Which solution should they implement?",
+        "answer": "<p>The correct option is <b>Use Artifact Registry with OCI repositories for images and Helm charts<\/b>.<\/p><p>Artifact Registry is a fully managed service that supports Docker and OCI artifacts which includes Helm charts using the OCI workflow. It integrates natively with Google Kubernetes Engine and Cloud Run. It provides centralized IAM for fine grained permissions across projects and is supported by VPC Service Controls to help reduce data exfiltration risk.<\/p><p><i>Run an open source registry in GKE with strict RBAC controls<\/i> is not fully managed and introduces operational overhead for scaling, patching, and high availability. It lacks native Cloud Run integration and you would have to engineer perimeter level protections yourself which does not meet the requirement for VPC Service Controls support.<\/p><p><i>Configure Docker to use a Cloud Storage driver that targets a bucket in your organization<\/i> does not provide a first class container or Helm repository. It lacks native integration with GKE and Cloud Run and does not offer repository level metadata and workflows that are expected from a managed artifact service.<\/p><p><i>Push container images to Container Registry and store Helm charts in Cloud Storage<\/i> splits artifacts across services and does not provide a single managed repository for both images and charts. In addition, Container Registry is deprecated in favor of Artifact Registry which makes this approach less likely to appear as correct on newer exams.<\/p><p><b>Exam Tip<\/b><\/p><p>When you see requirements for one repository that is <i>fully managed<\/i>, supports <i>native integration<\/i> with GKE and Cloud Run, and enforces <i>VPC Service Controls<\/i> with IAM across projects, map that to Artifact Registry with OCI support.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/artifact-registry\/docs\/overview\">https:\/\/cloud.google.com\/artifact-registry\/docs\/overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/artifact-registry\/docs\/integrate-google-cloud\">https:\/\/cloud.google.com\/artifact-registry\/docs\/integrate-google-cloud<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/artifact-registry\/docs\/helm\/run-helm-commands\">https:\/\/cloud.google.com\/artifact-registry\/docs\/helm\/run-helm-commands<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/vpc-service-controls\/docs\/supported-products\">https:\/\/cloud.google.com\/vpc-service-controls\/docs\/supported-products<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/artifact-registry\/docs\/transition\/transition-from-gcr\">https:\/\/cloud.google.com\/artifact-registry\/docs\/transition\/transition-from-gcr<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Run an open source registry in GKE with strict RBAC controls",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Use Artifact Registry with OCI repositories for images and Helm charts",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Configure Docker to use a Cloud Storage driver that targets a bucket in your organization",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Push container images to Container Registry and store Helm charts in Cloud Storage",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "34",
+        "questionId": "",
+        "query": "Your team at a media startup wants to lower Google Cloud compute costs. After reviewing alternatives you decide to run preemptible VM instances that can be reclaimed by the platform at any time within 24 hours. For what kind of workload are preemptible VMs a suitable choice?",
+        "answer": "<p>The correct choice is <b>A GPU accelerated batch video transcoding job that reads from and writes to Cloud Storage<\/b>. This type of batch processing is interruption tolerant and can restart without user impact, and it keeps data in durable storage rather than on the VM.<\/p><p><b>The batch transcoding job<\/b> is well suited to preemptible instances because the platform can reclaim VMs at any time within 24 hours. Work can be divided into small independent tasks that checkpoint progress and read from or write to Cloud Storage, so a preemption does not lose work. GPU acceleration benefits from significant cost savings on preemptible GPUs while overall throughput is preserved by running many workers and retrying tasks as needed.<\/p><p><i>A customer facing ecommerce website on example.com<\/i> is not a good fit because it requires consistent availability and user session continuity. Unexpected terminations would drop traffic and harm reliability and user experience.<\/p><p><i>A clustered in memory caching tier that keeps hot data in RAM<\/i> is unsuitable because preemptions would evict hot data and remove nodes unexpectedly, which increases latency and cache misses. The churn undermines cache effectiveness and can negate any cost savings.<\/p><p><i>A distributed eventually consistent NoSQL database that relies on quorum for writes<\/i> is a poor match because quorum based systems depend on stable membership to accept writes. Frequent unexpected terminations risk losing quorum and can cause write unavailability or lengthy recovery.<\/p><p><b>Exam Tip<\/b><\/p><p>Look for workloads that are <i>interruptible<\/i>, <i>stateless batch<\/i>, and store progress in <i>durable storage<\/i> like Cloud Storage. Avoid options that require high availability, steady quorum, or in memory state that would be lost on termination.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/instances\/preemptible\">https:\/\/cloud.google.com\/compute\/docs\/instances\/preemptible<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/instances\/spot\">https:\/\/cloud.google.com\/compute\/docs\/instances\/spot<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/gpus#preemptible\">https:\/\/cloud.google.com\/compute\/docs\/gpus#preemptible<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "A customer facing ecommerce website on example.com",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "A clustered in memory caching tier that keeps hot data in RAM",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "A GPU accelerated batch video transcoding job that reads from and writes to Cloud Storage",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "A distributed eventually consistent NoSQL database that relies on quorum for writes",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "23",
+        "questionId": "",
+        "query": "You manage networking for BrightSkies Analytics where two GKE clusters run in separate projects on different VPC networks named vpc-omega and vpc-sigma, and engineers report that nodes in west-cluster cannot reach nodes in central-cluster. You believe a network policy or routing configuration is at fault, yet you only have viewer access and cannot execute commands on pods or nodes. You need to pinpoint the exact network layer where reachability fails so what should you do?",
+        "answer": "<p>The correct option is <b>Run Connectivity Tests in Network Intelligence Center between node IPs of the two clusters<\/b>.<\/p><p><b>Connectivity Tests<\/b> lets you verify reachability between the node IPs across projects and VPC networks and it reveals the hop by hop path and the exact layer where traffic is dropped. It evaluates firewall rules, routes, VPC peering and other control plane configurations. It also requires no shell access to pods or nodes which aligns with your viewer only access and the need to isolate the failure point precisely.<\/p><p><i>Use a debug container to run traceroute in both clusters and compare the hop where traffic stops<\/i> is not viable because you do not have permissions to run commands inside pods. This approach depends on data plane access that you do not have and traceroute can be misleading in cloud environments where control plane policies block or filter packets.<\/p><p><i>Enable VPC Flow Logs in both VPCs and filter for denied or dropped connections between the clusters<\/i> can provide flow metadata but it does not map the end to end path or analyze specific firewalls, routes or peering to pinpoint where reachability fails. It also requires enabling logging and waiting for data which is not immediate and may not be possible with viewer only access.<\/p><p><i>Deploy a toolbox container on a node in west-cluster to inspect routes toward central-cluster<\/i> requires privileged access to nodes that you do not have. Even if you could run it, it would only show local routes and would not analyze inter VPC connectivity or policy effects across projects.<\/p><p><b>Exam Tip<\/b><\/p><p>If the question limits you to <i>viewer only<\/i> access, favor <i>control plane<\/i> tools in the console that analyze configuration rather than commands inside pods or VMs. Connectivity analysis features can reveal the exact layer such as firewall or routing where traffic is dropped.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/network-intelligence-center\/docs\/connectivity-tests\/concept-connectivity-tests\">https:\/\/cloud.google.com\/network-intelligence-center\/docs\/connectivity-tests\/concept-connectivity-tests<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/network-intelligence-center\/docs\/connectivity-tests\/how-to\">https:\/\/cloud.google.com\/network-intelligence-center\/docs\/connectivity-tests\/how-to<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/vpc\/docs\/flow-logs\">https:\/\/cloud.google.com\/vpc\/docs\/flow-logs<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Use a debug container to run traceroute in both clusters and compare the hop where traffic stops",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Run Connectivity Tests in Network Intelligence Center between node IPs of the two clusters",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Enable VPC Flow Logs in both VPCs and filter for denied or dropped connections between the clusters",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Deploy a toolbox container on a node in west-cluster to inspect routes toward central-cluster",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "22",
+        "questionId": "",
+        "query": "Your team at a logistics startup is reviewing VPC Flow Logs for a Google Cloud VPC, and you notice that connections to a newly created Compute Engine VM are not appearing even though other VMs are logging as expected. You need to find the most likely configuration issue that explains why those flows are missing. What should you check?",
+        "answer": "<p>The correct choice is <b>Verify that VPC Flow Logs are enabled on the subnet where the VM resides<\/b>.<\/p><p>Flow Logs are configured at the subnetwork level in Google Cloud. If a new VM is placed in a subnet that does not have Flow Logs enabled, then no entries will be generated for that VM even while other VMs in different subnets continue to log as expected. Enabling the feature on the specific subnet is required for any traffic from instances in that subnet to appear in Cloud Logging.<\/p><p><i>Confirm that the VPC Flow Logs aggregation interval is configured to 10 minutes<\/i> is incorrect because the aggregation interval only controls how often flow data is aggregated and delivered. It affects latency and granularity rather than whether logs are produced at all.<\/p><p><i>Verify that the VM&apos;s service account has the Logs Writer role<\/i> is incorrect because VPC Flow Logs are generated by the VPC networking service and published to Cloud Logging by Google managed infrastructure. They do not rely on the VM&apos;s service account permissions to write the logs.<\/p><p><i>Confirm that the logging level is set to ERROR<\/i> is incorrect because VPC Flow Logs do not use a configurable logging level that would prevent their creation. Severity settings in viewers or sinks can filter what you see, yet they do not stop the platform from generating the logs.<\/p><p><b>Exam Tip<\/b><\/p><p>When some VMs show VPC Flow Logs and others do not, first check the subnet settings because Flow Logs are enabled <i>per subnetwork<\/i> and not on individual VMs.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/vpc\/docs\/flow-logs\">https:\/\/cloud.google.com\/vpc\/docs\/flow-logs<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/vpc\/docs\/using-flow-logs\">https:\/\/cloud.google.com\/vpc\/docs\/using-flow-logs<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/vpc\/docs\/flow-logs#configurable_params\">https:\/\/cloud.google.com\/vpc\/docs\/flow-logs#configurable_params<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/logging\/docs\/basic-concepts#severity\">https:\/\/cloud.google.com\/logging\/docs\/basic-concepts#severity<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Confirm that the VPC Flow Logs aggregation interval is configured to 10 minutes",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Verify that the VM&apos;s service account has the Logs Writer role",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Verify that VPC Flow Logs are enabled on the subnet where the VM resides",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Confirm that the logging level is set to ERROR",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "15s",
+        "questionId": "",
+        "query": "Which GKE configuration automatically scales Pods based on metrics and also adjusts node count to meet demand while minimizing idle capacity?",
+        "answer": "<p>The correct option is <b>HPA plus cluster autoscaler<\/b>.<\/p><p>This pairing satisfies both parts of the requirement. The Horizontal Pod Autoscaler scales Pod replicas based on metrics such as CPU utilization or custom metrics so workloads can grow or shrink as demand changes. The cluster autoscaler then adjusts the node count by adding nodes when Pods are unschedulable and removing underutilized nodes when demand drops, which helps minimize idle capacity.<\/p><p><i>HPA with static node pool<\/i> scales Pods based on metrics but cannot add nodes when the cluster lacks capacity, so Pods may remain pending and idle capacity is not actively reduced.<\/p><p><i>GKE Autopilot<\/i> manages nodes for you and optimizes infrastructure, yet it does not automatically scale replicas based on metrics without an HPA, so on its own it does not fulfill both requirements in the question.<\/p><p><i>Node Auto Provisioning only<\/i> can rightsize and create node pools to meet resource needs, but it does not scale the number of Pod replicas based on metrics, so it does not provide full end to end autoscaling.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question requires both Pod scaling on <i>metrics<\/i> and elastic <i>nodes<\/i>, look for a combination of HPA and a cluster level autoscaler. Managed modes can optimize nodes but you still need HPA for replica scaling.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/horizontalpodautoscaler\">https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/horizontalpodautoscaler<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/cluster-autoscaler\">https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/cluster-autoscaler<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/node-auto-provisioning\">https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/node-auto-provisioning<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/autopilot-overview\">https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/autopilot-overview<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "HPA with static node pool",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "HPA plus cluster autoscaler",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "GKE Autopilot",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Node Auto Provisioning only",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "24s",
+        "questionId": "",
+        "query": "Which approach ensures Artifact Registry images are tagged with the Git release version such as &quot;v3.5.9&quot; so deployments can target that exact version?",
+        "answer": "<p>The correct answer is <b>Tag image in Cloud Build with the Git release version<\/b>.<\/p><p>This works because Cloud Build can trigger on a Git tag and it provides the tag value to the build. You can use that value to build and push the container image to Artifact Registry with a tag like v3.5.9. This ensures the repository contains an image tag that exactly matches the Git release so your deployment configs can reference that tag directly.<\/p><p><i>Cloud Deploy Git tag mapping<\/i> is incorrect because Cloud Deploy does not map Git tags to image tags and it does not create tags in Artifact Registry. It expects you to provide the image reference that was already built and tagged upstream.<\/p><p><i>Artifact Registry tag immutability for releases<\/i> is incorrect because immutability settings do not create tags or align them with Git release versions. Even if you restrict retagging, you still need a build process to tag the image with the Git release name.<\/p><p><i>Deploy by image digest recorded in the Git release<\/i> is incorrect for this requirement because using digests targets an immutable image but it does not result in an Artifact Registry tag that matches the Git release version. The question asks to ensure a tag like v3.5.9 exists and can be targeted.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question asks to make image tags match Git releases, think about Cloud Build triggers on tag events and use the available variable for the tag name. If the question emphasizes <i>immutability<\/i> or reproducibility, consider referencing the image by <i>digest<\/i> instead of by tag.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/build\/docs\/configuring-builds\/substitute-variable-values\">https:\/\/cloud.google.com\/build\/docs\/configuring-builds\/substitute-variable-values<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/build\/docs\/automate-builds\/create-manage-triggers\">https:\/\/cloud.google.com\/build\/docs\/automate-builds\/create-manage-triggers<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/build\/docs\/building\/build-containers\">https:\/\/cloud.google.com\/build\/docs\/building\/build-containers<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/artifact-registry\/docs\/docker\/manage-images\">https:\/\/cloud.google.com\/artifact-registry\/docs\/docker\/manage-images<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/deploy\/docs\/concepts\/release\">https:\/\/cloud.google.com\/deploy\/docs\/concepts\/release<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/container-images#image_references\">https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/container-images#image_references<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Cloud Deploy Git tag mapping",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Artifact Registry tag immutability for releases",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Tag image in Cloud Build with the Git release version",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Deploy by image digest recorded in the Git release",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "18",
+        "questionId": "",
+        "query": "Riverwave, a fintech startup, runs a stateful service on Google Kubernetes Engine that uses regional persistent disks across three zones. The service maintains three replicas and the team cannot accept any planned maintenance that would cause more than one replica to be unavailable at the same time. You must ensure that upgrades and other voluntary disruptions do not lead to downtime for this workload. What should you implement?",
+        "answer": "<p>The correct option is <b>Create a PodDisruptionBudget that limits disruptions to one replica by setting maxUnavailable to 1<\/b>. This ensures that during upgrades and other voluntary disruptions at most one replica is evicted at a time so at least two replicas remain available and the service continues to run.<\/p><p>A <b>PodDisruptionBudget<\/b> instructs GKE to respect availability targets for voluntary disruptions such as node maintenance, upgrades, or draining. With three replicas, setting maxUnavailable to 1 guarantees that at least two pods stay running while nodes are upgraded or cordoned and drained. This directly matches the requirement to avoid downtime for a stateful workload that cannot tolerate more than one replica being unavailable at once.<\/p><p><i>Use a StorageClass that provisions regional persistent disks for the StatefulSet<\/i> is insufficient. Regional persistent disks protect data availability across zones but they do not control eviction behavior or limit how many pods can be disrupted at the same time during maintenance.<\/p><p><i>Configure node pool surge upgrades with maxUnavailable set to 0 and maxSurge set to 1<\/i> manages the pace of node upgrades but does not guarantee per workload disruption limits. Without a <b>PodDisruptionBudget<\/b> multiple replicas can still be evicted concurrently across nodes during planned maintenance.<\/p><p><i>Enable Node Auto-Repair on the cluster<\/i> focuses on recovering unhealthy nodes and improving node reliability. It does not control voluntary disruptions during planned maintenance and it does not set limits on how many replicas of a workload can be unavailable.<\/p><p><b>Exam Tip<\/b><\/p><p>When you see requirements tied to <i>voluntary disruptions<\/i> or <i>planned maintenance<\/i> and a specific limit on unavailable replicas, map the numbers to a <i>PodDisruptionBudget<\/i> and choose <i>maxUnavailable<\/i> or <i>minAvailable<\/i> to match the goal.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/pod-disruption-budgets\">https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/pod-disruption-budgets<\/a><\/li><li><a href=\"https:\/\/kubernetes.io\/docs\/tasks\/run-application\/configure-pdb\/\">https:\/\/kubernetes.io\/docs\/tasks\/run-application\/configure-pdb\/<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/kubernetes-engine\/docs\/how-to\/node-pool-upgrade#surge_upgrade\">https:\/\/cloud.google.com\/kubernetes-engine\/docs\/how-to\/node-pool-upgrade#surge_upgrade<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/kubernetes-engine\/docs\/how-to\/node-auto-repair\">https:\/\/cloud.google.com\/kubernetes-engine\/docs\/how-to\/node-auto-repair<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/kubernetes-engine\/docs\/how-to\/persistent-volumes\/regional-pd\">https:\/\/cloud.google.com\/kubernetes-engine\/docs\/how-to\/persistent-volumes\/regional-pd<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Use a StorageClass that provisions regional persistent disks for the StatefulSet",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Configure node pool surge upgrades with maxUnavailable set to 0 and maxSurge set to 1",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Enable Node Auto-Repair on the cluster",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Create a PodDisruptionBudget that limits disruptions to one replica by setting maxUnavailable to 1",
+                "correct": true,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "16",
+        "questionId": "",
+        "query": "At Northwind Outfitters your microservices run on a fleet of Compute Engine virtual machines and the machines sometimes show brief bursts of memory usage that rise above 88% then drop back to normal within two minutes. You are getting too many alerts from these short spikes and you want alerts to fire only when memory remains above 88% for at least 15 minutes. How should you configure the alerting policy in Cloud Monitoring to reduce the noise?",
+        "answer": "<p>The correct option is <b>Configure an alert on the memory utilization time series in Cloud Monitoring with a 15 minute rolling window and a threshold of 88%<\/b>.<\/p><p>This approach uses a metric based alert on the VM memory utilization time series and sets the condition to evaluate over a 15 minute window. By requiring the series to stay above 88 percent for the whole evaluation period you filter out brief two minute spikes and only alert when sustained pressure occurs. In Cloud Monitoring you achieve this by configuring the condition to trigger when the metric is above 88 percent for 15 minutes so short lived bursts do not fire.<\/p><p><i>Create an alerting policy on a log-based metric and set a 15 minute rolling window with a mean threshold of 88%<\/i> is not appropriate because log based metrics count or extract fields from logs rather than measure resource utilization. Memory utilization is a metric time series and should be alerted on directly which avoids gaps and inaccuracies that come from relying on logs.<\/p><p><i>Use a Cloud Function to watch VM logs and send an alert only if memory utilization remains high for more than 15 minutes<\/i> adds unnecessary complexity and depends on logs that may not capture accurate memory levels. Cloud Monitoring alerting policies already provide a native way to require that a threshold be met for a specified duration.<\/p><p><i>Define a service SLO that tracks memory utilization and alert on a 15 minute burn rate above 88%<\/i> is not correct because SLOs and burn rate alerts are designed for service level indicators such as latency and error rates. They are not intended for infrastructure metrics like VM memory usage.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question mentions suppressing alerts during brief spikes look for the Monitoring setting that requires a threshold to be met for a <i>duration<\/i> or over a rolling window. Prefer native metric based policies instead of custom log pipelines or functions.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/monitoring\/alerts\/using-alerting\">https:\/\/cloud.google.com\/monitoring\/alerts\/using-alerting<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/monitoring\/alerts\/metrics-create\">https:\/\/cloud.google.com\/monitoring\/alerts\/metrics-create<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/monitoring\/alerts\/concepts-alerts#duration\">https:\/\/cloud.google.com\/monitoring\/alerts\/concepts-alerts#duration<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/monitoring\/api\/metrics_gcp#gcp-compute\">https:\/\/cloud.google.com\/monitoring\/api\/metrics_gcp#gcp-compute<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Create an alerting policy on a log-based metric and set a 15 minute rolling window with a mean threshold of 88%",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Use a Cloud Function to watch VM logs and send an alert only if memory utilization remains high for more than 15 minutes",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Configure an alert on the memory utilization time series in Cloud Monitoring with a 15 minute rolling window and a threshold of 88%",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Define a service SLO that tracks memory utilization and alert on a 15 minute burn rate above 88%",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "21s",
+        "questionId": "",
+        "query": "During an SRE incident, which roles should be established first to coordinate mitigation and deliver clear stakeholder communications?",
+        "answer": "<p>The correct options are <b>Incident Communications Lead<\/b> and <b>Incident Operations Lead<\/b>.<\/p><p>The <b>Incident Communications Lead<\/b> is established early so there is a single voice that coordinates timely and accurate updates to executives, customers, and internal stakeholders. The <b>communications lead<\/b> ensures messages are consistent, audience appropriate, and aligned with the evolving technical status, which prevents confusion and reduces duplicate inquiries that could distract responders.<\/p><p>The <b>Incident Operations Lead<\/b> is created at the outset to drive mitigation. The <b>operations lead<\/b> directs responders, sets immediate priorities, coordinates execution of runbooks, and adapts the plan as new information emerges. This role keeps everyone focused on restoring service and shortens time to recovery.<\/p><p><i>Incident Scribe<\/i> is valuable for capturing timelines and decisions, yet it does not coordinate mitigation or stakeholder messaging and therefore is not the first role to establish when speed and clarity are critical.<\/p><p><i>Engineering Lead for Root Cause Investigation<\/i> focuses on deeper analysis and post-incident understanding. Root cause work is important but it follows stabilization, so this is not the role to establish first during an active incident.<\/p><p><i>Cloud Monitoring<\/i> is a tooling and observability product rather than an incident role. While instrumentation supports responders, tools do not replace the coordination and communication responsibilities that require human leadership.<\/p><p><b>Exam Tip<\/b><\/p><p>Identify the roles that drive <i>mitigation<\/i> and <i>communication<\/i> first. If an option describes a <i>tool<\/i> or a role focused on <i>root cause<\/i> rather than stabilization, it is less likely to be the correct early incident role.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/sre.google\/sre-book\/incident-response\/\">https:\/\/sre.google\/sre-book\/incident-response\/<\/a><\/li><li><a href=\"https:\/\/sre.google\/sre-book\/managing-incidents\/\">https:\/\/sre.google\/sre-book\/managing-incidents\/<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/architecture\/framework\/reliability\/incident-response\">https:\/\/cloud.google.com\/architecture\/framework\/reliability\/incident-response<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/monitoring\/docs\">https:\/\/cloud.google.com\/monitoring\/docs<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Incident Scribe",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Incident Communications Lead",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Engineering Lead for Root Cause Investigation",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Incident Operations Lead",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Cloud Monitoring",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "33",
+        "questionId": "",
+        "query": "An analytics team at BluePeak Retail processes large clickstream batches each evening for about two hours using roughly 300 Compute Engine instances. The jobs tolerate interruption and do not have strict deadlines, and leadership wants to cut costs as much as possible. What approach in Google Cloud will best optimize resource use while managing preemptible VM interruptions?",
+        "answer": "<p>The correct option is <b>Use managed instance groups with autoscaling and preemptible VMs<\/b>.<\/p><p>This approach fits interruption tolerant batch processing and delivers strong cost savings. A managed instance group keeps the fleet healthy and replaces preempted instances automatically so the job can continue without manual intervention. Autoscaling grows the group to meet the evening workload and then scales back down when processing completes, which optimizes resource use and cost. Spot VMs are the modern equivalent to preemptible VMs and this same pattern works with them as well.<\/p><p>You can tune the autoscaler on CPU or a custom metric from your processing queue so the group reaches the needed scale of roughly 300 instances during the two hour window. When preemptions happen, the group promptly recreates instances and spreads capacity across zones to improve availability, which manages interruptions effectively for this batch job.<\/p><p><i>Use unmanaged instance groups with preemptible VMs and a scheduled script to start instances<\/i> is not ideal because unmanaged groups do not support autoscaling, autohealing, or automatic replacement of preempted instances. This adds fragile custom scripting and operational overhead.<\/p><p><i>Use standard VMs and automate scaling based on the workload demands<\/i> fails the cost objective since standard VMs are priced higher and you would forgo the large discount that interruption tolerant workloads can leverage. External automation also lacks tight integration with instance group health and replacement.<\/p><p><i>Use preemptible VMs and scale resources manually as demand changes<\/i> relies on manual operations, which respond slowly to preemptions and shifting demand and increases the risk of under or over provisioning during the short processing window.<\/p><p><b>Exam Tip<\/b><\/p><p>Scan for workloads that are <i>interruption tolerant<\/i> and focused on <i>cost<\/i>. Map these to managed instance groups with <i>autoscaling<\/i> on Spot or preemptible VMs, and remember that autoscaling plus autohealing is what manages preemptions without manual effort.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/instance-groups\/managed-instance-groups\">https:\/\/cloud.google.com\/compute\/docs\/instance-groups\/managed-instance-groups<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/autoscaler\">https:\/\/cloud.google.com\/compute\/docs\/autoscaler<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/instances\/spot\">https:\/\/cloud.google.com\/compute\/docs\/instances\/spot<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/instances\/preemptible\">https:\/\/cloud.google.com\/compute\/docs\/instances\/preemptible<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Use unmanaged instance groups with preemptible VMs and a scheduled script to start instances",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Use managed instance groups with autoscaling and preemptible VMs",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Use standard VMs and automate scaling based on the workload demands",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Use preemptible VMs and scale resources manually as demand changes",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "25",
+        "questionId": "",
+        "query": "You are responsible for an online ticketing application for mcnz.com that runs on Compute Engine virtual machines in a regional managed instance group across three zones. A high severity security vulnerability has been disclosed and the vendor has issued a patch, and the site must remain available while you roll out the fix. What should you do?",
+        "answer": "<p>The correct answer is <b>Create a new instance template that includes the patch, then perform a canary update on the managed instance group and widen the rollout after monitoring shows stability<\/b>. This uses a new template and a <b>canary update<\/b> so a small subset of instances is updated first while the rest continue serving traffic. You then expand the rollout across the regional group once monitoring confirms stability.<\/p><p>A managed instance group supports rolling and <b>canary updates<\/b> which let you replace instances in controlled batches while health checks and your application metrics ensure that only healthy instances receive production traffic. By baking the fix into a new instance template you get a consistent, repeatable deployment and you can safely progress from canary to full rollout without taking the site down.<\/p><p><i>Use Compute Engine live migration to apply the patch without restarting any virtual machines<\/i> is incorrect because live migration moves running VMs off hosts during maintenance and it does not apply guest operating system or application patches. You still need to roll out updated instances to pick up the vendor fix.<\/p><p><i>Provision a new managed instance group with patched images, attach it to the existing HTTP load balancer, and gradually shift traffic to the new group<\/i> is not the best choice in this scenario. While it can be made to work, it adds operational complexity and requires extra capacity planning and traffic tuning, and the managed instance group already provides built in <b>canary update<\/b> and rolling mechanisms that are purpose built for this task.<\/p><p><i>Block incoming requests at the load balancer, patch all virtual machines, then reopen traffic after the update completes<\/i> is wrong because it creates downtime and the requirement is to keep the site available during the update.<\/p><p><b>Exam Tip<\/b><\/p><p>When an update must maintain <i>availability<\/i> on Compute Engine, look for managed instance group <i>rolling<\/i> or <i>canary<\/i> updates with a new instance template, then expand after monitoring confirms stability.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/instance-groups\/rolling-out-updates-to-managed-instance-groups\">https:\/\/cloud.google.com\/compute\/docs\/instance-groups\/rolling-out-updates-to-managed-instance-groups<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/instance-templates\">https:\/\/cloud.google.com\/compute\/docs\/instance-templates<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/instance-groups\">https:\/\/cloud.google.com\/compute\/docs\/instance-groups<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/instances\/live-migration\">https:\/\/cloud.google.com\/compute\/docs\/instances\/live-migration<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Use Compute Engine live migration to apply the patch without restarting any virtual machines",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Provision a new managed instance group with patched images, attach it to the existing HTTP load balancer, and gradually shift traffic to the new group",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Create a new instance template that includes the patch, then perform a canary update on the managed instance group and widen the rollout after monitoring shows stability",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Block incoming requests at the load balancer, patch all virtual machines, then reopen traffic after the update completes",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "20",
+        "questionId": "",
+        "query": "MapleCraft is moving to containers on Google Cloud within the next 90 days and needs a fully managed repository to store both container images and Helm charts. The platform must integrate cleanly with Google Kubernetes Engine and Cloud Run and it must also support VPC Service Controls and IAM for governance. Which approach should the team choose?",
+        "answer": "<p>The correct choice is <b>Create an Artifact Registry repository that supports both OCI images and Helm charts<\/b>.<\/p><p>This option is fully managed and natively integrates with Google Kubernetes Engine and Cloud Run, which makes builds and deployments straightforward. It supports IAM for fine grained access control and works with VPC Service Controls for stronger data exfiltration protections. It can store OCI container images and Helm charts, and you can host charts either as native Helm repositories or as OCI artifacts which gives flexibility while keeping one managed service for governance.<\/p><p><i>Host images and charts as objects in Cloud Storage buckets<\/i> is not appropriate because Cloud Storage is an object store and not a container registry. It does not provide registry APIs, chart indexing, image metadata, or seamless integration with GKE and Cloud Run.<\/p><p><i>Use Container Registry for storing container images<\/i> does not meet the requirement to store Helm charts and it is also being replaced by Artifact Registry which makes it a poor choice for new workloads on current exams.<\/p><p><i>Run an open source container registry on GKE with strict role based access control<\/i> is not fully managed and adds operational overhead for availability, upgrades, and security. It also does not integrate with VPC Service Controls and is unnecessary when a managed service already satisfies all requirements.<\/p><p><b>Exam Tip<\/b><\/p><p>When you see requirements for a <i>fully managed<\/i> registry with tight <i>IAM<\/i> and <i>VPC Service Controls<\/i> plus first class integration with GKE and Cloud Run, choose <i>Artifact Registry<\/i> rather than self hosting or older services. Watch for clues like support for <i>Helm charts<\/i> which quickly rules out alternatives.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/artifact-registry\/docs\/overview\">https:\/\/cloud.google.com\/artifact-registry\/docs\/overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/artifact-registry\/docs\/helm\/overview\">https:\/\/cloud.google.com\/artifact-registry\/docs\/helm\/overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/artifact-registry\/docs\/helm\/oci\">https:\/\/cloud.google.com\/artifact-registry\/docs\/helm\/oci<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/run\/docs\/deploying\">https:\/\/cloud.google.com\/run\/docs\/deploying<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/vpc-service-controls\/supported-products\">https:\/\/cloud.google.com\/vpc-service-controls\/supported-products<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/container-registry\/docs\/transition\">https:\/\/cloud.google.com\/container-registry\/docs\/transition<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/kubernetes-engine\/docs\/how-to\/container-images#artifact-registry\">https:\/\/cloud.google.com\/kubernetes-engine\/docs\/how-to\/container-images#artifact-registry<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Host images and charts as objects in Cloud Storage buckets",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Use Container Registry for storing container images",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Create an Artifact Registry repository that supports both OCI images and Helm charts",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Run an open source container registry on GKE with strict role based access control",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "12",
+        "questionId": "",
+        "query": "At Lumen Books, a digital publishing platform runs Java microservices on Google Kubernetes Engine. Traffic roughly doubles between 9 AM and 9 PM and then drops overnight. The operations team currently pins each deployment to the late evening peak which leaves many Pods idle during low demand. You want the cluster to automatically run only the necessary number of Pods and nodes as load rises and falls. What should you implement?",
+        "answer": "<p>The correct option is <b>Set up Horizontal Pod Autoscaler for the workloads and enable the cluster autoscaler on the node pools<\/b>.<\/p><p>The <b>Horizontal Pod Autoscaler<\/b> adjusts replica counts for each deployment based on metrics such as CPU utilization or custom metrics so pods scale up during busy hours and scale down overnight. The <b>cluster autoscaler<\/b> increases node pool size when there are pending pods that need capacity and removes underutilized nodes when demand falls. Together this approach right sizes both pods and nodes so the platform runs only what is needed across the daily traffic pattern.<\/p><p><i>Configure Vertical Pod Autoscaler and keep the node pool size fixed<\/i> is incorrect because Vertical Pod Autoscaler changes resource requests and limits for individual pods rather than changing replica counts, and a fixed node pool cannot shrink at night or grow during peaks. It does not meet the requirement to scale both pods and nodes with demand.<\/p><p><i>Enable only the cluster autoscaler and use a high fixed replica count for each service<\/i> is incorrect because the cluster autoscaler does not adjust pod replicas. Services would remain overprovisioned during low demand and waste resources even if the nodes can scale.<\/p><p><i>Configure Horizontal Pod Autoscaler and keep the node pools static<\/i> is incorrect because replicas may scale up beyond available capacity during peak hours which leaves pods pending, and node count would not reduce overnight which fails the goal of minimizing idle nodes.<\/p><p><b>Exam Tip<\/b><\/p><p>When a scenario requires scaling both pods and nodes, match the <i>Horizontal Pod Autoscaler<\/i> for replicas with the <i>cluster autoscaler<\/i> for capacity. Distinguish this from <i>Vertical Pod Autoscaler<\/i> which tunes pod resources but does not change replica counts.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/autoscaling-overview\">https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/autoscaling-overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/horizontalpodautoscaler\">https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/horizontalpodautoscaler<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/cluster-autoscaler\">https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/cluster-autoscaler<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/verticalpodautoscaler\">https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/verticalpodautoscaler<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Configure Vertical Pod Autoscaler and keep the node pool size fixed",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Set up Horizontal Pod Autoscaler for the workloads and enable the cluster autoscaler on the node pools",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Enable only the cluster autoscaler and use a high fixed replica count for each service",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Configure Horizontal Pod Autoscaler and keep the node pools static",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "26s",
+        "questionId": "",
+        "query": "Which steps enable VPC Flow Logs for a subnet and allow viewing the entries and exporting them from Cloud Logging?",
+        "answer": "<p>The correct option is <b>Enable VPC Flow Logs on the subnet with gcloud then create a Cloud Logging sink filtered to flow logs then verify in Logs Explorer<\/b>.<\/p><p>This is correct because VPC Flow Logs are configured at the subnet level. You can enable them using gcloud on the specific subnet, then view the resulting entries in Logs Explorer, and export them by creating a Cloud Logging sink that filters on the VPC Flow Logs log name.<\/p><p><i>Enable VPC Flow Logs on the VPC network in the console then grant the service account Logging Writer then check Logs Explorer<\/i> is incorrect because Flow Logs are not enabled at the VPC network level and granting Logging Writer is not what performs export. Export is accomplished by creating a sink with an appropriate filter.<\/p><p><i>Turn on firewall rules logging then export to BigQuery with a sink then verify in Cloud Monitoring<\/i> is incorrect because firewall rule logging is a different feature from VPC Flow Logs and verification should be done in Logs Explorer rather than Cloud Monitoring.<\/p><p><i>Enable Cloud NAT logging for the subnet then export with a sink to BigQuery then check Logs Explorer<\/i> is incorrect because Cloud NAT logging records NAT translations and is configured on a NAT gateway and it does not enable VPC Flow Logs for a subnet.<\/p><p><b>Exam Tip<\/b><\/p><p>Remember that VPC Flow Logs are configured on the <i>subnet<\/i> not the VPC network. To export logs create a <i>sink<\/i> and verify entries in <i>Logs Explorer<\/i>. Do not confuse <i>VPC Flow Logs<\/i> with firewall rule logging or Cloud NAT logging.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/vpc\/docs\/flow-logs\">https:\/\/cloud.google.com\/vpc\/docs\/flow-logs<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/vpc\/docs\/using-flow-logs\">https:\/\/cloud.google.com\/vpc\/docs\/using-flow-logs<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/logging\/docs\/view\/logs-explorer\">https:\/\/cloud.google.com\/logging\/docs\/view\/logs-explorer<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/logging\/docs\/export\/configure_export_v2\">https:\/\/cloud.google.com\/logging\/docs\/export\/configure_export_v2<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Enable VPC Flow Logs on the VPC network in the console then grant the service account Logging Writer then check Logs Explorer",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Enable VPC Flow Logs on the subnet with gcloud then create a Cloud Logging sink filtered to flow logs then verify in Logs Explorer",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Turn on firewall rules logging then export to BigQuery with a sink then verify in Cloud Monitoring",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Enable Cloud NAT logging for the subnet then export with a sink to BigQuery then check Logs Explorer",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "14",
+        "questionId": "",
+        "query": "Your team is rolling out the web layer for a customer portal on Google Cloud for Northbridge Travel. NGINX runs on a managed instance group and an Envoy based external HTTP(S) load balancer fronts the service. All compute runs only in europe-west2 and the audience is limited to users in the United Kingdom. You want the most economical combination of network service tier and load balancer scope that still fits this regional footprint. Which option should you choose?",
+        "answer": "<p>The correct option is <b>Standard Tier and a regional external HTTP(S) load balancer<\/b>.<\/p><p>This combination keeps traffic and termination in the region, which matches a managed instance group in europe-west2 and a United Kingdom user base. The Standard Network Service Tier reduces cost by using regional ISP transit and it is appropriate when you do not need the Google backbone to carry traffic across continents. A regional design with an Envoy based external HTTP load balancing service terminates and proxies close to the backend and avoids the extra cost and reach of a global anycast configuration that you do not need.<\/p><p><i>Premium Tier and a regional external HTTP(S) load balancer<\/i> is not the most economical choice because Premium Tier uses the Google backbone and incurs higher pricing. With a UK only audience and a single region backend, the performance benefits of Premium are unlikely to justify the extra cost.<\/p><p><i>Standard Tier and a global external HTTP(S) load balancer<\/i> is not valid because the global external HTTP(S) load balancer only supports Premium Tier, and it would also exceed the needs of a single region footprint.<\/p><p><i>Premium Tier and a global external HTTP(S) load balancer<\/i> provides worldwide edge reach and cross region capabilities that are unnecessary for UK only users, and it comes with higher cost compared to a regional and Standard Tier design.<\/p><p><b>Exam Tip<\/b><\/p><p>Look for clues like a single region backend and a localized audience. Prefer <i>Standard Tier<\/i> with a <i>regional<\/i> external HTTP(S) load balancer for cost efficiency, and remember the <i>global<\/i> external HTTP(S) load balancer requires <i>Premium Tier<\/i>.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/network-tiers\/docs\/overview\">https:\/\/cloud.google.com\/network-tiers\/docs\/overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/network-tiers\/docs\/overview#supported-products\">https:\/\/cloud.google.com\/network-tiers\/docs\/overview#supported-products<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/load-balancing\/docs\/https#global-regional-lbs\">https:\/\/cloud.google.com\/load-balancing\/docs\/https#global-regional-lbs<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/load-balancing\/docs\/regional-external-https\">https:\/\/cloud.google.com\/load-balancing\/docs\/regional-external-https<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Premium Tier and a regional external HTTP(S) load balancer",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Standard Tier and a regional external HTTP(S) load balancer",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Standard Tier and a global external HTTP(S) load balancer",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Premium Tier and a global external HTTP(S) load balancer",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "29",
+        "questionId": "",
+        "query": "At Alpine Threads, a clothing retailer, your platform team is adopting more Google Cloud services. You must ensure that all Cloud SQL databases used by your applications cannot be reached from the public internet to reduce outside threats. During peak events you expect more than 500 concurrent connections and you want the databases to scale with demand. What should you implement?",
+        "answer": "<p>The correct answer is <b>Create Cloud SQL instances that use private IP and connect with the Cloud SQL Auth Proxy<\/b>.<\/p><p>Using <b>private IP<\/b> ensures that your Cloud SQL instances are reachable only through your VPC so there is no public endpoint on the internet. Pairing this with the <b>Cloud SQL Auth Proxy<\/b> provides secure IAM based authentication and encryption without exposing the database publicly. You can deploy multiple instances of the <b>Auth Proxy<\/b> close to your services to handle more than 500 concurrent connections and you can size Cloud SQL appropriately so the database can scale to meet demand.<\/p><p><i>Establish Cloud VPN between your data center and the VPC that hosts Cloud SQL<\/i> does not remove public reachability of Cloud SQL and only connects on premises networks to your VPC. It does not address secure access from Google Cloud services nor does it ensure the instances lack a public endpoint.<\/p><p><i>Use Serverless VPC Access for your services while keeping Cloud SQL on public IP<\/i> leaves the database exposed on a public address. Serverless VPC Access helps serverless services reach VPC resources but it does not hide or restrict Cloud SQL public connectivity.<\/p><p><i>Protect Cloud SQL with Cloud Armor through a global external HTTP load balancer<\/i> is not applicable because Cloud Armor works with HTTP and HTTPS load balancing while Cloud SQL uses database protocols and is not fronted by an HTTP load balancer.<\/p><p><b>Exam Tip<\/b><\/p><p>When a requirement states no public internet access for Cloud SQL think of <i>private IP<\/i> plus a secure connector like the <i>Auth Proxy<\/i>. If an option protects only HTTP traffic then it will not apply to database connections.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/sql\/docs\/mysql\/private-ip\">https:\/\/cloud.google.com\/sql\/docs\/mysql\/private-ip<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/sql\/docs\/mysql\/connect-admin-proxy\">https:\/\/cloud.google.com\/sql\/docs\/mysql\/connect-admin-proxy<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/vpc\/docs\/serverless-vpc-access\">https:\/\/cloud.google.com\/vpc\/docs\/serverless-vpc-access<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/armor\/docs\/overview\">https:\/\/cloud.google.com\/armor\/docs\/overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/vpn\/docs\/concepts\/overview\">https:\/\/cloud.google.com\/vpn\/docs\/concepts\/overview<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Establish Cloud VPN between your data center and the VPC that hosts Cloud SQL",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Create Cloud SQL instances that use private IP and connect with the Cloud SQL Auth Proxy",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Use Serverless VPC Access for your services while keeping Cloud SQL on public IP",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Protect Cloud SQL with Cloud Armor through a global external HTTP load balancer",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    }
+]

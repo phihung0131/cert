@@ -1,0 +1,817 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "HWPZ7hE9lR5EaVJUs1DO",
+        "answers_community": [
+          "B (100%)"
+        ],
+        "isMC": true,
+        "topic": "1",
+        "question_text": "A company stores its data objects in Amazon S3 Standard storage. A solutions architect has found that 75% of the data is rarely accessed after 30 days. The company needs all the data to remain immediately accessible with the same high availability and resiliency, but the company wants to minimize storage costs.\n\nWhich storage solution will meet these requirements?",
+        "choices": {
+          "B": "Move the data objects to S3 Standard-Infrequent Access (S3 Standard-IA) after 30 days.",
+          "A": "Move the data objects to S3 Glacier Deep Archive after 30 days.",
+          "D": "Move the data objects to S3 One Zone-Infrequent Access (S3 One Zone-IA) immediately.",
+          "C": "Move the data objects to S3 One Zone-Infrequent Access (S3 One Zone-IA) after 30 days."
+        },
+        "timestamp": "2023-02-21 13:53:00",
+        "answer_ET": "B",
+        "answer_description": "",
+        "answer": "B",
+        "question_images": [],
+        "exam_id": 32,
+        "url": "https://www.examtopics.com/discussions/amazon/view/100229-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer_images": [],
+        "unix_timestamp": 1676983980,
+        "question_id": 306,
+        "discussion": [
+          {
+            "comment_id": "820668",
+            "timestamp": "1677252900.0",
+            "content": "Selected Answer: B\nNeeds immediate accessibility after 30days, IF they need to be accessed.",
+            "upvote_count": "6",
+            "poster": "Lonojack"
+          },
+          {
+            "content": "Highly available so One Zone IA is out the question\nGlacier Deep archive isn't immediately accessible 12-48 hours\nB is the answer.",
+            "poster": "Piccalo",
+            "upvote_count": "5",
+            "comment_id": "858123",
+            "timestamp": "1680367320.0"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "Danilus",
+            "content": "Selected Answer: B\nKey - high availability and resiliency\nKey-the data to remain immediately accessible \n\nIts not C or D because its One zone \nits no B even if glacier is cheaper the problem is that data must be immediately accesible so the answer is B",
+            "timestamp": "1731101040.0",
+            "comment_id": "1308929"
+          },
+          {
+            "comment_id": "1249696",
+            "timestamp": "1721227380.0",
+            "content": "Option B",
+            "poster": "Aru_1994",
+            "upvote_count": "2"
+          },
+          {
+            "poster": "Apexakil1996",
+            "upvote_count": "5",
+            "content": "One -zone -infrequent access cannot be the answer because it requires high availability so standard infrequent access should be the answer",
+            "timestamp": "1703177400.0",
+            "comment_id": "1102756"
+          },
+          {
+            "comment_id": "1044643",
+            "timestamp": "1697429340.0",
+            "content": "Selected Answer: B\nhigh availability, resiliency = multi AZ\n75% of the data is rarely accessed but remain immediately accessible = Standard-Infrequent Access",
+            "poster": "TariqKipkemei",
+            "upvote_count": "4"
+          },
+          {
+            "upvote_count": "4",
+            "poster": "Guru4Cloud",
+            "content": "Selected Answer: B\nThe correct answer is B.\n\nS3 Standard-IA is a storage class that is designed for infrequently accessed data. It offers lower storage costs than S3 Standard, but it has a retrieval latency of 1-5 minutes.",
+            "timestamp": "1693827240.0",
+            "comment_id": "998492"
+          },
+          {
+            "comment_id": "855856",
+            "timestamp": "1680185400.0",
+            "content": "Selected Answer: B\nS3 Glacier Deep Archive is intended for data that is rarely accessed and can tolerate retrieval times measured in hours. Moving data to S3 One Zone-IA immediately would not meet the requirement of immediate accessibility with the same high availability and resiliency.",
+            "poster": "elearningtakai",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "843487",
+            "timestamp": "1679207760.0",
+            "content": "The answer should be C.\nS3 One Zone-IA is for data that is accessed less frequently but requires rapid access when needed. Unlike other S3 Storage Classes which store data in a minimum of three Availability Zones (AZs), S3 One Zone-IA stores data in a single AZ and costs 20% less than S3 Standard-IA.\n\n\nhttps://aws.amazon.com/s3/storage-classes/#:~:text=S3%20One%20Zone%2DIA%20is,less%20than%20S3%20Standard%2DIA.",
+            "comments": [
+              {
+                "timestamp": "1679901840.0",
+                "comment_id": "851862",
+                "upvote_count": "3",
+                "poster": "shanwford",
+                "content": "The Question emphasises to kepp same high availability class - S3 One Zone-IA doesnt support multiple Availability Zone data resilience model like S3 Standard-Infrequent Access."
+              }
+            ],
+            "upvote_count": "1",
+            "poster": "KS2020"
+          },
+          {
+            "content": "Selected Answer: B\nS3 Standard-Infrequent Access after 30 days",
+            "poster": "bdp123",
+            "upvote_count": "3",
+            "comment_id": "818453",
+            "timestamp": "1677101340.0"
+          },
+          {
+            "content": "B\nOption B - Move the data objects to S3 Standard-Infrequent Access (S3 Standard-IA) after 30 days - will meet the requirements of keeping the data immediately accessible with high availability and resiliency, while minimizing storage costs. S3 Standard-IA is designed for infrequently accessed data, and it provides a lower storage cost than S3 Standard, while still offering the same low latency, high throughput, and high durability as S3 Standard.",
+            "poster": "NolaHOla",
+            "upvote_count": "5",
+            "comment_id": "816582",
+            "timestamp": "1676983980.0"
+          }
+        ]
+      },
+      {
+        "id": "uthejA2915wpmNmqXV1W",
+        "answer_description": "",
+        "exam_id": 32,
+        "question_images": [],
+        "answer": "AD",
+        "answer_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/100230-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_id": 307,
+        "discussion": [
+          {
+            "upvote_count": "7",
+            "poster": "Steve_4542636",
+            "content": "Selected Answer: AD\nA because Elasticache, despite being ideal for leaderboards per Amazon, doesn't cache at edge locations. D because FSx has higher performance for low latency needs.\n\nhttps://www.techtarget.com/searchaws/tip/Amazon-FSx-vs-EFS-Compare-the-AWS-file-services\n\n\"FSx is built for high performance and submillisecond latency using solid-state drive storage volumes. This design enables users to select storage capacity and latency independently. Thus, even a subterabyte file system can have 256 Mbps or higher throughput and support volumes up to 64 TB.\"",
+            "comments": [
+              {
+                "comment_id": "838540",
+                "timestamp": "1678766400.0",
+                "content": "Just to add, ElastiCache is use in front of AWS database.",
+                "poster": "Nel8",
+                "upvote_count": "2"
+              },
+              {
+                "timestamp": "1695245160.0",
+                "comment_id": "1012618",
+                "upvote_count": "1",
+                "poster": "baba365",
+                "content": "Why not EFS?"
+              }
+            ],
+            "timestamp": "1677798360.0",
+            "comment_id": "827528"
+          },
+          {
+            "comment_id": "998489",
+            "timestamp": "1693826640.0",
+            "content": "Selected Answer: AD\nThe reasons are:\n\nStoring static files in S3 with CloudFront provides durability, high availability, and low latency by caching at edge locations.\nFSx for Windows File Server provides a fully managed Windows native file system that can be accessed from the Windows EC2 instances to share server-side code. It is designed for high availability and scales up to 10s of GBPS throughput.\nEFS and EBS volumes can be attached to a single AZ. FSx and S3 are replicated across AZs for high availability.",
+            "upvote_count": "6",
+            "poster": "Guru4Cloud"
+          },
+          {
+            "content": "Selected Answer: AD\nKey: Static files and dynamic server-side code.\nKey: Windows Server.\n\nThe answer is A because S3 is for static files, and CloudFront is a CDN.\n\nThe second answer is D because FSx works for Windows File Server.\n\nIt's not C because EFS is just for Linux.\nIt's not E because EBS doesn't share files between EC2 instances.",
+            "upvote_count": "2",
+            "poster": "Danilus",
+            "comment_id": "1308933",
+            "timestamp": "1731101640.0"
+          },
+          {
+            "content": "Selected Answer: AD\nA because Elasticache doesn't cache at edge locations. D because FSx has higher performance for low latency needs.",
+            "upvote_count": "2",
+            "poster": "rodrigoleoncio",
+            "comment_id": "1215572",
+            "timestamp": "1716366840.0"
+          },
+          {
+            "poster": "awsgeek75",
+            "upvote_count": "2",
+            "content": "The question and options are badly worded. How does (D) storing server side code on a file server makes it executable?",
+            "timestamp": "1705597920.0",
+            "comment_id": "1126073"
+          },
+          {
+            "content": "you can't mount efs on windows",
+            "upvote_count": "3",
+            "poster": "4fad2f8",
+            "comment_id": "1121511",
+            "timestamp": "1705141920.0"
+          },
+          {
+            "poster": "WherecanIstart",
+            "upvote_count": "5",
+            "content": "Selected Answer: AD\nA & D for sure",
+            "timestamp": "1679195640.0",
+            "comment_id": "843393"
+          },
+          {
+            "comment_id": "822065",
+            "timestamp": "1677384780.0",
+            "content": "It is obvious that A and D.",
+            "upvote_count": "2",
+            "poster": "KZM"
+          },
+          {
+            "comment_id": "818455",
+            "timestamp": "1677101340.0",
+            "content": "Selected Answer: AD\nboth A and D seem correct",
+            "upvote_count": "2",
+            "poster": "bdp123"
+          },
+          {
+            "comment_id": "816584",
+            "timestamp": "1676984100.0",
+            "content": "A and D seems correct",
+            "poster": "NolaHOla",
+            "upvote_count": "2"
+          }
+        ],
+        "unix_timestamp": 1676984100,
+        "answers_community": [
+          "AD (100%)"
+        ],
+        "isMC": true,
+        "choices": {
+          "D": "Store the server-side code on Amazon FSx for Windows File Server. Mount the FSx for Windows File Server volume on each EC2 instance to share the files.",
+          "A": "Store the static files on Amazon S3. Use Amazon CloudFront to cache objects at the edge.",
+          "C": "Store the server-side code on Amazon Elastic File System (Amazon EFS). Mount the EFS volume on each EC2 instance to share the files.",
+          "E": "Store the server-side code on a General Purpose SSD (gp2) Amazon Elastic Block Store (Amazon EBS) volume. Mount the EBS volume on each EC2 instance to share the files.",
+          "B": "Store the static files on Amazon S3. Use Amazon ElastiCache to cache objects at the edge."
+        },
+        "topic": "1",
+        "question_text": "A gaming company is moving its public scoreboard from a data center to the AWS Cloud. The company uses Amazon EC2 Windows Server instances behind an Application Load Balancer to host its dynamic application. The company needs a highly available storage solution for the application. The application consists of static files and dynamic server-side code.\n\nWhich combination of steps should a solutions architect take to meet these requirements? (Choose two.)",
+        "timestamp": "2023-02-21 13:55:00",
+        "answer_ET": "AD"
+      },
+      {
+        "id": "eDVIyMuhB8iRbXtOdThH",
+        "answer_description": "",
+        "question_images": [],
+        "exam_id": 32,
+        "answer": "C",
+        "url": "https://www.examtopics.com/discussions/amazon/view/100231-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer_images": [],
+        "discussion": [
+          {
+            "content": "Use a Lambda@Edge function with an external image management library. Associate the Lambda@Edge function with the CloudFront behaviors that serve the images.\n\nUsing a Lambda@Edge function with an external image management library is the best solution to resize the images dynamically and serve appropriate formats to clients. Lambda@Edge is a serverless computing service that allows running custom code in response to CloudFront events, such as viewer requests and origin requests. By using a Lambda@Edge function, it's possible to process images on the fly and modify the CloudFront response before it's sent back to the client. Additionally, Lambda@Edge has built-in support for external libraries that can be used to process images. This approach will reduce operational overhead and scale automatically with traffic.",
+            "upvote_count": "21",
+            "poster": "NolaHOla",
+            "comment_id": "816586",
+            "timestamp": "1692615420.0"
+          },
+          {
+            "comment_id": "1044649",
+            "timestamp": "1713241200.0",
+            "content": "Selected Answer: C\nThe moment there is a need to implement some logic at the CDN think Lambda@Edge.",
+            "upvote_count": "11",
+            "poster": "TariqKipkemei"
+          },
+          {
+            "content": "Selected Answer: C\nThe correct answer is C.\n\nA Lambda@Edge function is a serverless function that runs at the edge of the CloudFront network. This means that the function is executed close to the user, which can improve performance.\nAn external image management library can be used to resize images and to serve the appropriate format.\nAssociating the Lambda@Edge function with the CloudFront behaviors that serve the images ensures that the function is executed for all requests that are served by those behaviors.",
+            "upvote_count": "4",
+            "poster": "Guru4Cloud",
+            "comment_id": "998484",
+            "timestamp": "1709558040.0"
+          },
+          {
+            "comments": [
+              {
+                "content": "But a policy alone cannot resize images.",
+                "poster": "pentium75",
+                "upvote_count": "1",
+                "comment_id": "1109631",
+                "timestamp": "1719738600.0"
+              }
+            ],
+            "content": "Selected Answer: B\nIf the user asks for the most optimized image format (JPEG,WebP, or AVIF) using the directive format=auto, CloudFront Function will select the best format based on the Accept header present in the request.\n\nLatest documentation: https://aws.amazon.com/blogs/networking-and-content-delivery/image-optimization-using-amazon-cloudfront-and-aws-lambda/",
+            "poster": "BrijMohan08",
+            "upvote_count": "3",
+            "comment_id": "998054",
+            "timestamp": "1709520060.0"
+          },
+          {
+            "content": "Selected Answer: C\nhttps://aws.amazon.com/cn/blogs/networking-and-content-delivery/resizing-images-with-amazon-cloudfront-lambdaedge-aws-cdn-blog/",
+            "upvote_count": "5",
+            "poster": "bdp123",
+            "comment_id": "818459",
+            "timestamp": "1692732660.0"
+          },
+          {
+            "timestamp": "1692619140.0",
+            "comment_id": "816640",
+            "upvote_count": "3",
+            "poster": "everfly",
+            "content": "Selected Answer: C\nhttps://aws.amazon.com/cn/blogs/networking-and-content-delivery/resizing-images-with-amazon-cloudfront-lambdaedge-aws-cdn-blog/"
+          }
+        ],
+        "question_id": 308,
+        "unix_timestamp": 1676984220,
+        "isMC": true,
+        "answers_community": [
+          "C (88%)",
+          "12%"
+        ],
+        "choices": {
+          "B": "Create a CloudFront origin request policy. Use the policy to automatically resize images and to serve the appropriate format based on the User-Agent HTTP header in the request.",
+          "A": "Install an external image management library on an EC2 instance. Use the image management library to process the images.",
+          "D": "Create a CloudFront response headers policy. Use the policy to automatically resize images and to serve the appropriate format based on the User-Agent HTTP header in the request.",
+          "C": "Use a Lambda@Edge function with an external image management library. Associate the Lambda@Edge function with the CloudFront behaviors that serve the images."
+        },
+        "question_text": "A social media company runs its application on Amazon EC2 instances behind an Application Load Balancer (ALB). The ALB is the origin for an Amazon CloudFront distribution. The application has more than a billion images stored in an Amazon S3 bucket and processes thousands of images each second. The company wants to resize the images dynamically and serve appropriate formats to clients.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
+        "topic": "1",
+        "timestamp": "2023-02-21 13:57:00",
+        "answer_ET": "C"
+      },
+      {
+        "id": "O5Va5dnJqyfND5YQOvDP",
+        "answer": "C",
+        "question_images": [],
+        "exam_id": 32,
+        "answer_description": "",
+        "unix_timestamp": 1676984520,
+        "discussion": [
+          {
+            "comment_id": "816594",
+            "timestamp": "1692615720.0",
+            "content": "Option C is correct because it allows the compliance team to manage the KMS keys used for server-side encryption, thereby providing the necessary control over the encryption keys. Additionally, the use of the \"aws:SecureTransport\" condition on the bucket policy ensures that all connections to the S3 bucket are encrypted in transit.\noption B might be misleading but using SSE-S3, the encryption keys are managed by AWS and not by the compliance team",
+            "comments": [
+              {
+                "comment_id": "820640",
+                "timestamp": "1692882000.0",
+                "content": "Perfect explanation. I Agree",
+                "upvote_count": "5",
+                "poster": "Lonojack"
+              }
+            ],
+            "upvote_count": "29",
+            "poster": "NolaHOla"
+          },
+          {
+            "comment_id": "1109634",
+            "timestamp": "1719738780.0",
+            "content": "Selected Answer: C\nNot A, Certificate Manager has nothing to do with S3\nNot B, SSE-S3 does not allow compliance team to manage the key\nNot D, Macie is for identifying sensitive data, not protecting it",
+            "poster": "pentium75",
+            "upvote_count": "13"
+          },
+          {
+            "comment_id": "998481",
+            "timestamp": "1709557860.0",
+            "content": "Selected Answer: C\nMacie does not encrypt the data like the question is asking\nhttps://docs.aws.amazon.com/macie/latest/user/what-is-macie.html\n\nAlso, SSE-S3 encryption is fully managed by AWS so the Compliance Team can't administer this.",
+            "upvote_count": "3",
+            "poster": "Guru4Cloud"
+          },
+          {
+            "content": "Selected Answer: C\nD - Can't be because - Amazon Macie is a data security service that uses machine learning (ML) and pattern matching to discover and help protect your sensitive data.\nMacie discovers sensitive information, can help in protection but can't protect",
+            "upvote_count": "3",
+            "poster": "Yadav_Sanjay",
+            "comment_id": "901236",
+            "timestamp": "1700320920.0"
+          },
+          {
+            "poster": "TariqKipkemei",
+            "upvote_count": "2",
+            "content": "Selected Answer: C\nB can work if they do not want control over encryption keys.",
+            "timestamp": "1699770540.0",
+            "comment_id": "895637"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "Russs99",
+            "content": "Selected Answer: A\nOption A proposes creating a public SSL/TLS certificate in AWS Certificate Manager and associating it with Amazon S3. This step ensures that data is encrypted in transit. Then, the default encryption for each S3 bucket will be configured to use server-side encryption with AWS KMS keys (SSE-KMS), which will provide encryption at rest for the data stored in S3. In this solution, the compliance team will manage the KMS keys, ensuring that they control the encryption keys for data at rest.",
+            "comments": [
+              {
+                "timestamp": "1719738720.0",
+                "comment_id": "1109633",
+                "upvote_count": "3",
+                "poster": "pentium75",
+                "content": "ACM is for website certificates, has nothing to do with S3."
+              },
+              {
+                "poster": "Shrestwt",
+                "upvote_count": "3",
+                "content": "ACM cannot be integrated with Amazon S3 bucket directly.",
+                "timestamp": "1697587500.0",
+                "comment_id": "873186"
+              }
+            ],
+            "timestamp": "1695852180.0",
+            "comment_id": "852517"
+          },
+          {
+            "comment_id": "850306",
+            "timestamp": "1695654540.0",
+            "content": "Selected Answer: C\nOption C seems to be the correct answer, option A is also close but ACM cannot be integrated with Amazon S3 bucket directly, hence, u can not attached TLS to S3. You can only attached TLS certificate to ALB, API Gateway and CloudFront and maybe Global Accelerator but definitely NOT EC2 instance and S3 bucket",
+            "poster": "Bofi",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1694880000.0",
+            "comment_id": "841252",
+            "upvote_count": "3",
+            "poster": "CapJackSparrow",
+            "content": "Selected Answer: C\nD makes no sense."
+          },
+          {
+            "timestamp": "1694217060.0",
+            "comment_id": "833528",
+            "poster": "Dody",
+            "upvote_count": "3",
+            "content": "Selected Answer: C\nCorrect Answer is \"C\"\n“D” is not correct because Amazon Macie securely stores your data at rest using AWS encryption solutions. Macie encrypts data, such as findings, using an AWS managed key from AWS Key Management Service (AWS KMS). However, in the question there is a requirement that the compliance team must administer the encryption key for data at rest.\nhttps://docs.aws.amazon.com/macie/latest/user/data-protection.html"
+          },
+          {
+            "content": "Selected Answer: C\nOption C will meet the requirements.\n\nExplanation:\n\nThe compliance team needs to administer the encryption key for data at rest in order to ensure that protected health information (PHI) is encrypted in transit and at rest. Therefore, we need to use server-side encryption with AWS KMS keys (SSE-KMS). The default encryption for each S3 bucket can be configured to use SSE-KMS to ensure that all new objects in the bucket are encrypted with KMS keys.\n\nAdditionally, we can configure the S3 bucket policies to allow only encrypted connections over HTTPS (TLS) using the aws:SecureTransport condition. This ensures that the data is encrypted in transit.",
+            "poster": "cegama543",
+            "upvote_count": "2",
+            "comment_id": "831501",
+            "timestamp": "1694047740.0"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "Karlos99",
+            "content": "Selected Answer: C\nWe must provide encrypted in transit and at rest. Macie is needed to discover and recognize any PII or Protected Health Information. We already know that the hospital is working with the sensitive data ) so protect them witn KMS and SSL. Answer D is unnecessary",
+            "timestamp": "1693828140.0",
+            "comment_id": "829004"
+          },
+          {
+            "timestamp": "1693780440.0",
+            "comment_id": "828489",
+            "upvote_count": "3",
+            "poster": "Steve_4542636",
+            "content": "Selected Answer: C\nMacie does not encrypt the data like the question is asking\nhttps://docs.aws.amazon.com/macie/latest/user/what-is-macie.html\n\nAlso, SSE-S3 encryption is fully managed by AWS so the Compliance Team can't administer this."
+          },
+          {
+            "content": "Selected Answer: C\nC [Correct]: Ensures Https only traffic (encrypted transit), Enables compliance team to govern encryption key.\nD [Incorrect]: Misleading; PHI is required to be encrypted not discovered. Maice is a discovery service. (https://aws.amazon.com/macie/)",
+            "poster": "Abhineet9148232",
+            "upvote_count": "5",
+            "comment_id": "828113",
+            "timestamp": "1693749840.0"
+          },
+          {
+            "content": "Selected Answer: D\nCorrect answer should be D. \"Use Amazon Macie to protect the sensitive data...\"\nAs requirement says \"The hospitals's compliance team must ensure that all protected health information (PHI) is encrypted in transit and at rest.\"\n\nMacie protects personal record such as PHI. Macie provides you with an inventory of your S3 buckets, and automatically evaluates and monitors the buckets for security and access control. If Macie detects a potential issue with the security or privacy of your data, such as a bucket that becomes publicly accessible, Macie generates a finding for you to review and remediate as necessary.",
+            "poster": "Nel8",
+            "upvote_count": "4",
+            "comment_id": "824375",
+            "timestamp": "1693188600.0"
+          },
+          {
+            "comment_id": "821350",
+            "timestamp": "1692949260.0",
+            "content": "Option C should be",
+            "poster": "Drayen25",
+            "upvote_count": "3"
+          }
+        ],
+        "question_id": 309,
+        "answer_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/100232-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "topic": "1",
+        "question_text": "A hospital needs to store patient records in an Amazon S3 bucket. The hospital’s compliance team must ensure that all protected health information (PHI) is encrypted in transit and at rest. The compliance team must administer the encryption key for data at rest.\n\nWhich solution will meet these requirements?",
+        "choices": {
+          "C": "Use the aws:SecureTransport condition on S3 bucket policies to allow only encrypted connections over HTTPS (TLS). Configure default encryption for each S3 bucket to use server-side encryption with AWS KMS keys (SSE-KMS). Assign the compliance team to manage the KMS keys.",
+          "D": "Use the aws:SecureTransport condition on S3 bucket policies to allow only encrypted connections over HTTPS (TLS). Use Amazon Macie to protect the sensitive data that is stored in Amazon S3. Assign the compliance team to manage Macie.",
+          "A": "Create a public SSL/TLS certificate in AWS Certificate Manager (ACM). Associate the certificate with Amazon S3. Configure default encryption for each S3 bucket to use server-side encryption with AWS KMS keys (SSE-KMS). Assign the compliance team to manage the KMS keys.",
+          "B": "Use the aws:SecureTransport condition on S3 bucket policies to allow only encrypted connections over HTTPS (TLS). Configure default encryption for each S3 bucket to use server-side encryption with S3 managed encryption keys (SSE-S3). Assign the compliance team to manage the SSE-S3 keys."
+        },
+        "answers_community": [
+          "C (89%)",
+          "9%"
+        ],
+        "isMC": true,
+        "answer_ET": "C",
+        "timestamp": "2023-02-21 14:02:00"
+      },
+      {
+        "id": "PZ0FEsVsxEE12PW9cfm5",
+        "answer_ET": "B",
+        "timestamp": "2022-10-08 17:51:00",
+        "topic": "1",
+        "question_text": "A company is building an application in the AWS Cloud. The application will store data in Amazon S3 buckets in two AWS Regions. The company must use an AWS Key Management Service (AWS KMS) customer managed key to encrypt all data that is stored in the S3 buckets. The data in both S3 buckets must be encrypted and decrypted with the same KMS key. The data and the key must be stored in each of the two Regions.\nWhich solution will meet these requirements with the LEAST operational overhead?",
+        "choices": {
+          "C": "Create a customer managed KMS key and an S3 bucket in each Region. Configure the S3 buckets to use server-side encryption with Amazon S3 managed encryption keys (SSE-S3). Configure replication between the S3 buckets.",
+          "D": "Create a customer managed KMS key and an S3 bucket in each Region. Configure the S3 buckets to use server-side encryption with AWS KMS keys (SSE-KMS). Configure replication between the S3 buckets.",
+          "A": "Create an S3 bucket in each Region. Configure the S3 buckets to use server-side encryption with Amazon S3 managed encryption keys (SSE-S3). Configure replication between the S3 buckets.",
+          "B": "Create a customer managed multi-Region KMS key. Create an S3 bucket in each Region. Configure replication between the S3 buckets. Configure the application to use the KMS key with client-side encryption."
+        },
+        "answers_community": [
+          "B (53%)",
+          "D (46%)",
+          "1%"
+        ],
+        "isMC": true,
+        "unix_timestamp": 1665244260,
+        "question_id": 310,
+        "discussion": [
+          {
+            "content": "Selected Answer: B\nKMS Multi-region keys are required https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-overview.html",
+            "comments": [
+              {
+                "comments": [
+                  {
+                    "comment_id": "976058",
+                    "timestamp": "1691531160.0",
+                    "content": "Option B, AWS KMS supports multi-Region keys, which are AWS KMS keys in different AWS Regions that can be used interchangeably – as though you had the same key in multiple Regions. Each set of related multi-Region keys has the same key material and key ID, so you can encrypt data in one AWS Region and decrypt it in a different AWS Region without re-encrypting or making a cross-Region call to AWS KMS.\nYou can use multi-Region keys with client-side encryption libraries, such as the AWS Encryption SDK, the DynamoDB Encryption Client, and Amazon S3 client-side encryption. For an example of using multi-Region keys with Amazon DynamoDB global tables and the DynamoDB Encryption Client, see Encrypt global data client-side with AWS KMS multi-Region keys in the AWS Security Blog. https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-overview.html",
+                    "upvote_count": "7",
+                    "poster": "Clouddon"
+                  },
+                  {
+                    "content": "Does NOT meet the requirement of using a customer managed KMS key",
+                    "upvote_count": "1",
+                    "poster": "aatikah",
+                    "comment_id": "1325664",
+                    "timestamp": "1734013680.0"
+                  }
+                ],
+                "content": "The answer is C, because \"Server-side encryption with Amazon S3 managed keys (SSE-S3) is the base level of encryption configuration for every bucket in Amazon S3. If you want to use a different type of default encryption, you can also specify server-side encryption with AWS Key Management Service (AWS KMS) keys (SSE-KMS) or customer-provided keys (SSE-C)\"\n\nBy using SSE-KMS, you can encrypt the data stored in the S3 buckets with a customer managed KMS key. This ensures that the data is protected and allows you to have control over the encryption key. By creating an S3 bucket in each Region and configuring replication between them, you can have data and key redundancy in both Regions.",
+                "poster": "hypnozz",
+                "upvote_count": "5",
+                "comment_id": "920835",
+                "timestamp": "1686500520.0"
+              },
+              {
+                "comments": [
+                  {
+                    "comment_id": "860717",
+                    "timestamp": "1680589800.0",
+                    "content": "Option B involves configuring the application to use client-side encryption, which can increase the operational overhead of managing and securing the keys.",
+                    "poster": "thanhvx1",
+                    "upvote_count": "2"
+                  },
+                  {
+                    "comments": [
+                      {
+                        "comments": [
+                          {
+                            "comment_id": "732787",
+                            "timestamp": "1669909920.0",
+                            "content": "It's not clear what you are saying. Are you saying that B is correct or D is correct?",
+                            "comments": [
+                              {
+                                "upvote_count": "2",
+                                "poster": "karbob",
+                                "content": ":D => is smile i thought",
+                                "timestamp": "1672858320.0",
+                                "comment_id": "766007"
+                              }
+                            ],
+                            "upvote_count": "2",
+                            "poster": "JayBee65"
+                          }
+                        ],
+                        "content": "I would say it's true... Not sure the previous one say \"not true\" :D.",
+                        "poster": "TuLe",
+                        "upvote_count": "1",
+                        "comment_id": "727893",
+                        "timestamp": "1669515600.0"
+                      }
+                    ],
+                    "content": "@magazz: it's not true then. Based on the document from AWS https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-config-for-kms-objects.html , we will need to setup the replication rule with destination KMS. In order to have the key available in more than 2, then multi-region key should be required. But I'm still not favor option B - we can use server-side when why wasting effort to do client side encryption.",
+                    "poster": "TuLe",
+                    "upvote_count": "2",
+                    "comment_id": "727892",
+                    "timestamp": "1669515540.0"
+                  }
+                ],
+                "content": "Amazon S3 cross-region replication decrypts and re-encrypts data under a KMS key in the destination Region, even when replicating objects protected by a multi-Region key. So stating that Amazon S3 cross-region replication decrypts and re-encrypts data under a KMS key in the destination Region, even when replicating objects protected by a multi-Region key is required is incorrect",
+                "poster": "magazz",
+                "upvote_count": "5",
+                "comment_id": "722996",
+                "timestamp": "1668977220.0"
+              },
+              {
+                "timestamp": "1717411260.0",
+                "comment_id": "1223533",
+                "upvote_count": "3",
+                "poster": "Edwars",
+                "content": "I'd say D because multi-region keys can be used with server side encryption as well.\n\n\"Multi-Region keys are supported in the AWS KMS console, the AWS KMS API, the AWS Encryption SDK, Amazon DynamoDB Encryption Client, and Amazon S3 Encryption Client. AWS services also let you configure multi-Region keys for server-side encryption in case you want the same key to protect data that needs both server-side and client-side encryption.\"\nhttps://aws.amazon.com/blogs/security/encrypt-global-data-client-side-with-aws-kms-multi-region-keys/"
+              },
+              {
+                "comment_id": "1039017",
+                "timestamp": "1696893960.0",
+                "comments": [
+                  {
+                    "content": "Note, The question did not ask for server side encryption, It stated Customer manages encryption. So reason why Customer side encryption makes the solution much easier and applicable. Hence B as an answer",
+                    "upvote_count": "1",
+                    "poster": "babayomi",
+                    "comment_id": "1280986",
+                    "timestamp": "1725893460.0"
+                  },
+                  {
+                    "content": "It says encrypt all data and the data originates from the application. Making it B",
+                    "upvote_count": "1",
+                    "poster": "kelmryan1",
+                    "comment_id": "1206233",
+                    "timestamp": "1714758900.0"
+                  }
+                ],
+                "content": "It’s not correct because the question asks for server side encryption, not client side (before the objects reach the bucket).",
+                "poster": "Instantqueue",
+                "upvote_count": "8"
+              }
+            ],
+            "upvote_count": "72",
+            "poster": "pooppants",
+            "comment_id": "691176",
+            "timestamp": "1665408240.0"
+          },
+          {
+            "poster": "KJa",
+            "upvote_count": "69",
+            "comments": [
+              {
+                "timestamp": "1668660720.0",
+                "comment_id": "720210",
+                "poster": "th3cookie",
+                "upvote_count": "14",
+                "comments": [
+                  {
+                    "timestamp": "1680550140.0",
+                    "comment_id": "860294",
+                    "upvote_count": "7",
+                    "poster": "kakka22",
+                    "content": "\"The data in both S3 buckets must be encrypted and decrypted with the same KMS key\"\nClient side encryption means that key is generated in from the cient without storing that in the KMS..."
+                  }
+                ],
+                "content": "How does client side encryption increase OPERATIONAL overhead? Do you think every connected client is sitting there with gpg cli, decrypting/encrypting every packet that comes in/out? No, it's done via SDK -> https://docs.aws.amazon.com/encryption-sdk/latest/developer-guide/introduction.html\n\nThe correct answer is B because that's the only way to actually get the same key across multiple regions with minimal operational overhead"
+              },
+              {
+                "content": "fun joke, if u dont do encryption on client side, where else could it be?",
+                "comments": [
+                  {
+                    "poster": "Newptone",
+                    "upvote_count": "7",
+                    "comments": [
+                      {
+                        "content": "Sorry for the typo, I mean option D.",
+                        "poster": "Newptone",
+                        "upvote_count": "2",
+                        "comment_id": "712757",
+                        "timestamp": "1667787300.0"
+                      }
+                    ],
+                    "content": "It could be server side. For client side, the application need to finish the encryption and decryption by itself. So S3 object encryption on the server side is less operational overhead. https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingClientSideEncryption.html\n\nBut for option B, the major issue is if you create KMS keys in 2 regions, they can not be the same.",
+                    "timestamp": "1667787120.0",
+                    "comment_id": "712756"
+                  }
+                ],
+                "upvote_count": "1",
+                "poster": "mattlai",
+                "comment_id": "693495",
+                "timestamp": "1665624060.0"
+              },
+              {
+                "comment_id": "976059",
+                "timestamp": "1691531340.0",
+                "content": "Kindly point at where server-side encryption support multi-region. It is only mention on the aws blog that client-side support multi-region.",
+                "poster": "Clouddon",
+                "upvote_count": "2"
+              },
+              {
+                "comment_id": "694498",
+                "timestamp": "1665723300.0",
+                "comments": [
+                  {
+                    "content": "key change across regions unless you use multi-Region keys",
+                    "upvote_count": "2",
+                    "poster": "BoboChow",
+                    "comment_id": "694503",
+                    "timestamp": "1665723720.0"
+                  },
+                  {
+                    "content": "B includes replicating the data in the S3 buckets, which is not mentioned anywhere in the stem. It says that you need to store data in two buckets, not that you need to replicate content between buckets.",
+                    "comments": [
+                      {
+                        "comment_id": "1169976",
+                        "timestamp": "1710032820.0",
+                        "content": "All the choices involve replication between the buckets.",
+                        "upvote_count": "1",
+                        "poster": "Drew3000"
+                      }
+                    ],
+                    "upvote_count": "1",
+                    "poster": "pentium75",
+                    "comment_id": "1105033",
+                    "timestamp": "1703482440.0"
+                  }
+                ],
+                "content": "The data in both S3 buckets must be encrypted and decrypted with the same KMS key. \nAWS KMS supports multi-Region keys, which are AWS KMS keys in different AWS Regions that can be used interchangeably – as though you had the same key in multiple Regions. \n\"as though\" means it's different.\nSo I agree with B",
+                "poster": "BoboChow",
+                "upvote_count": "15"
+              }
+            ],
+            "content": "Selected Answer: D\nCannot be A - question says customer managed key\nCannot B - client side encryption is operational overhead\nCannot C -as it says SSE-S3 instead of customer managed\nso the answer is D though it required one time setup of keys",
+            "timestamp": "1665567300.0",
+            "comment_id": "692906"
+          },
+          {
+            "timestamp": "1751467860.0",
+            "comment_id": "1582495",
+            "poster": "Clouddon",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nUse a multi-Region AWS KMS customer managed key with client-side encryption to ensure consistent encryption/decryption across Regions, and minimize operational overhead."
+          },
+          {
+            "upvote_count": "1",
+            "poster": "GGP23",
+            "content": "Selected Answer: B\nB because multi region keys are needed.",
+            "timestamp": "1749930840.0",
+            "comment_id": "1577501"
+          },
+          {
+            "content": "Selected Answer: B\nD says \"Create a customer managed KMS key and an S3 bucket in each Region.\" If there are keys created in both regions, then the keys are not the same. If it said create a multi region key and synch it, then I would pick D.",
+            "upvote_count": "1",
+            "poster": "Yak_Yeti",
+            "comment_id": "1410702",
+            "timestamp": "1743040680.0"
+          },
+          {
+            "content": "Selected Answer: B\nI was confused which to choose, B or D, but someone in discussion mentioned really important point, D suggests creating two keys and two regions, which they can't be the same Key, so D of course is not the correct answer.",
+            "upvote_count": "1",
+            "poster": "SleeplessHossam",
+            "comment_id": "1399065",
+            "timestamp": "1742077320.0"
+          },
+          {
+            "comment_id": "1361807",
+            "timestamp": "1740553980.0",
+            "content": "Selected Answer: D\nGiven the requirements to encrypt and decrypt data stored in S3 buckets in two AWS Regions using the same KMS key with minimal operational overhead, server-side encryption with AWS KMS (SSE-KMS) is the most suitable solution. It provides simplicity, seamless integration, centralized key management, and optimal performance.\n\nTherefore: Option D: Create a customer managed KMS key and an S3 bucket in each Region. Configure the S3 buckets to use server-side encryption with AWS KMS keys (SSE-KMS). Configure replication between the S3 buckets.",
+            "poster": "Anastesas",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "1361227",
+            "timestamp": "1740444780.0",
+            "content": "Selected Answer: D\nI think this question would be invalidated in an actual test. Both B and D has problems. B uses client-side encryption, wich adds complexity to the operation. Additionally, KMS by default uses server side encryption, SSE-KMS. But the option D also has a imprecision, because you are creating two KMS keys instead of just one with multi-region",
+            "poster": "iwantcertificates",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "1359060",
+            "timestamp": "1740018900.0",
+            "content": "Selected Answer: B\nKey Reason: Separate KMS Keys in Each Region\n\nIn Option D, you are creating a separate AWS KMS key in each Region, meaning the encryption keys are distinct.\nWhen replicating data between Regions, AWS does not allow direct decryption of objects encrypted with an SSE-KMS key in one Region using a different KMS key in another Region.\nKMS keys are tied to a specific Region unless you use a Multi-Region key.\nBecause of this, the replicated objects cannot be automatically decrypted in the destination Region without additional configuration, increasing operational overhead.\nWhy Option B is Better\nOption B uses a Multi-Region KMS Key that allows encryption and decryption with the same key across both Regions.\nLess operational complexity, as the application does not have to handle different keys in each Region.\nSeamless replication and decryption of data across Regions.",
+            "poster": "sammo08",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1738881780.0",
+            "comment_id": "1352689",
+            "upvote_count": "1",
+            "poster": "Clpsz",
+            "content": "Selected Answer: D\nB: client side encryption is not correct"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "AshishDhole",
+            "content": "Selected Answer: B\nhe data in both S3 buckets must be encrypted and decrypted with the same KMS key. The data and the key must be stored in each of the two Regions --> Single Key for both region. So multi region key will be the answer",
+            "timestamp": "1738854480.0",
+            "comment_id": "1352469"
+          },
+          {
+            "poster": "Krenil",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nCorrect Ans: D\nOption B is not the best solution because it involves client-side encryption, which adds unnecessary complexity and operational overhead. Here's why:\n\nClient-side encryption means that the application itself must handle the encryption and decryption of data before it is uploaded to S3 and after it is downloaded. This requires additional development work, key management, and the management of encryption and decryption logic in the application.\n\nIn contrast, SSE-KMS (option D) allows Amazon S3 to manage the encryption and decryption process automatically on the server side, which reduces operational overhead and simplifies the implementation.",
+            "timestamp": "1738580520.0",
+            "comment_id": "1350835"
+          },
+          {
+            "timestamp": "1738333380.0",
+            "comment_id": "1349548",
+            "upvote_count": "1",
+            "poster": "Tika57",
+            "content": "Selected Answer: D\nB and D are in short list (using customer managed key and KMS) but B requires that each client encrypts the data before sending it, wheras the D is totally transparent so with \"LEAST overhead\""
+          },
+          {
+            "comment_id": "1346056",
+            "timestamp": "1737713700.0",
+            "content": "Selected Answer: D\nFor me the answer is D.\nIt could also be the B-answer, but whet it asks \"Configure the application \", it sounds like the \"operational overhead\", so it's eliminatory for me",
+            "poster": "dariar",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1737456000.0",
+            "comment_id": "1344099",
+            "poster": "AtiiF",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\n=======> D"
+          },
+          {
+            "content": "Selected Answer: D\nDifference between B and D is server side encryption",
+            "upvote_count": "1",
+            "poster": "V2910",
+            "comment_id": "1343611",
+            "timestamp": "1737377640.0"
+          },
+          {
+            "poster": "CloudExpert01",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nMentioning of the \"multi-Region KMS key\" https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-overview.html",
+            "timestamp": "1737214620.0",
+            "comment_id": "1342569"
+          }
+        ],
+        "answer_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/84747-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer": "B",
+        "question_images": [],
+        "exam_id": 32,
+        "answer_description": ""
+      }
+    ],
+    "exam": {
+      "isImplemented": true,
+      "provider": "Amazon",
+      "isMCOnly": true,
+      "name": "AWS Certified Solutions Architect - Associate SAA-C03",
+      "id": 32,
+      "numberOfQuestions": 1019,
+      "lastUpdated": "06 Aug 2025",
+      "isBeta": false
+    },
+    "currentPage": 62
+  },
+  "__N_SSP": true
+}

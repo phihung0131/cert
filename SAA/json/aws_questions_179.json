@@ -1,0 +1,421 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "D8JV73QWhaCoz7MkRC7M",
+        "unix_timestamp": 1714487400,
+        "exam_id": 32,
+        "isMC": true,
+        "topic": "1",
+        "timestamp": "2024-04-30 16:30:00",
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/139799-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_id": 891,
+        "answer_ET": "B",
+        "answer": "B",
+        "answer_images": [],
+        "discussion": [
+          {
+            "timestamp": "1714487400.0",
+            "poster": "sandordini",
+            "content": "Selected Answer: B\nMy first instinct says B, but Im concerned about the central management abilities of AWS Budgets. It seems that even though it is not planned to be used primarily to control other accounts its still possible:\n\"You can use actions to define an explicit response that you want to take when a budget exceeds its action threshold. You can trigger these alerts on actual or forecasted cost and usage budgets.\n1. The management account sets the budget and threshold for the member account using budget filters.\n2. When the budget threshold is breached, a budget action applies a restrictive SCP on the OU.\n\nSo hopefully B :D",
+            "upvote_count": "5",
+            "comment_id": "1204613"
+          },
+          {
+            "upvote_count": "5",
+            "comment_id": "1220158",
+            "poster": "Scheldon",
+            "timestamp": "1716893700.0",
+            "content": "Selected Answer: B\nAnswerB\n\nhttps://docs.aws.amazon.com/cost-management/latest/userguide/budgets-controls.html\nTaking into consideration that AWS Budgets is allowing to will inform you that you exceeded budged and execute actions like for example IAM actions to prevent running new resources in cloud, I think this option is a good and resonable move. In case of need budged can be always increased and \"chains\" disabled."
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1577272",
+            "poster": "vmia159",
+            "timestamp": "1749844920.0",
+            "content": "Selected Answer: C\nNo answers is correct but I need to answer to leave comment. This question properly does not count towards the final mark.\n\nSince what the developer have is AWS Account from the AWS Organisation, deny developer's IAM role does not make any sense as they can use the root account and all the service is still running and cost money. What you actually need is SCP and stackset to deny their action and terminate all the service they create."
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "1335374",
+            "timestamp": "1735798020.0",
+            "poster": "LeonSauveterre",
+            "comments": [
+              {
+                "comment_id": "1335375",
+                "upvote_count": "1",
+                "content": "The gist is, when you reach the limit, you must be stopped. It's the only way to prevent unexpected expenses. Reports, monitors, analyses, logs, charts, they DON'T work.",
+                "timestamp": "1735798200.0",
+                "poster": "LeonSauveterre"
+              }
+            ],
+            "content": "Selected Answer: B\nA - Tags help monitor costs, and AWS Config can enforce tagging rules, but manually tagging is TOO MUCH WORK.\nB - Preventive (aka not reactive) cost control, good. Too provocative? Yeah, maybe. Developers might experience disruption if they hit their budget limits unexpectedly, and then the cost a little over the budget might not seem like a problem anymore... BUT this is actually a preventive approach with \"the LEAST operational overhead\".\nC - \"Daily reports\" might be too late.\nD - It can limit resource usage during non-working hours, but overall, you gotta deal with high operational overhead."
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "1287196",
+            "poster": "MatAlves",
+            "timestamp": "1726903440.0",
+            "content": "Selected Answer: B\nAs beautifully explained in this article:\n\nhttps://docs.aws.amazon.com/cost-management/latest/userguide/budgets-controls.html"
+          },
+          {
+            "comment_id": "1232665",
+            "upvote_count": "3",
+            "comments": [
+              {
+                "upvote_count": "3",
+                "comment_id": "1287193",
+                "poster": "MatAlves",
+                "timestamp": "1726903380.0",
+                "content": "I'd definitely be mining bitcoin the next day..."
+              }
+            ],
+            "content": "Selected Answer: B\n(A) is eliminated. 'send a daily report to each developer' can be ignored.\n(C) is eliminated. 'detect anomalous spending' won't stop the spending.\n(D) is eliminated. 'stop running resources at the end of each work day' won't stop developers from mining bitcoin ($$$) the next day.\n(B) is correct. 'actions to apply a DenyAll policy..' is the only solution that will 'implement controls to limit AWS resource costs that the developers incur.'",
+            "timestamp": "1718757120.0",
+            "poster": "NSA_Poker"
+          },
+          {
+            "timestamp": "1716369900.0",
+            "poster": "f07ed8f",
+            "content": "Selected Answer: C\nSeem AWS Budgets does not have DenyAll function but only \n\nApply a custom Deny IAM policy that restricts the ability for a user, group, or role to provision additional Amazon EC2 resources",
+            "upvote_count": "2",
+            "comment_id": "1215606"
+          },
+          {
+            "comment_id": "1205572",
+            "upvote_count": "4",
+            "content": "Selected Answer: C\nB and D are too aggressive. \nA - \"Instruct each developer\", nope, too much operational work.",
+            "timestamp": "1714656540.0",
+            "poster": "BBR01"
+          }
+        ],
+        "answers_community": [
+          "B (71%)",
+          "C (29%)"
+        ],
+        "answer_description": "",
+        "question_text": "A company has deployed a multi-account strategy on AWS by using AWS Control Tower. The company has provided individual AWS accounts to each of its developers. The company wants to implement controls to limit AWS resource costs that the developers incur.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
+        "choices": {
+          "A": "Instruct each developer to tag all their resources with a tag that has a key of CostCenter and a value of the developer's name. Use the required-tags AWS Config managed rule to check for the tag. Create an AWS Lambda function to terminate resources that do not have the tag. Configure AWS Cost Explorer to send a daily report to each developer to monitor their spending.",
+          "B": "Use AWS Budgets to establish budgets for each developer account. Set up budget alerts for actual and forecast values to notify developers when they exceed or expect to exceed their assigned budget. Use AWS Budgets actions to apply a DenyAll policy to the developer's IAM role to prevent additional resources from being launched when the assigned budget is reached.",
+          "D": "Use AWS Service Catalog to allow developers to launch resources within a limited cost range. Create AWS Lambda functions in each AWS account to stop running resources at the end of each work day. Configure the Lambda functions to resume the resources at the start of each work day.",
+          "C": "Use AWS Cost Explorer to monitor and report on costs for each developer account. Configure Cost Explorer to send a daily report to each developer to monitor their spending. Use AWS Cost Anomaly Detection to detect anomalous spending and provide alerts."
+        }
+      },
+      {
+        "id": "lYqvINfCA57DpgnYpVbs",
+        "unix_timestamp": 1714487940,
+        "exam_id": 32,
+        "isMC": true,
+        "topic": "1",
+        "timestamp": "2024-04-30 16:39:00",
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/139800-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_id": 892,
+        "answer_ET": "ACE",
+        "discussion": [
+          {
+            "comment_id": "1231167",
+            "upvote_count": "6",
+            "comments": [
+              {
+                "comment_id": "1231357",
+                "upvote_count": "2",
+                "content": "Agree since security group is stateful so allow inbound is enough",
+                "timestamp": "1718539740.0",
+                "poster": "KennethNg923"
+              }
+            ],
+            "content": "Selected Answer: ACE\nSecurity group is stateful, just need allow Inbound.",
+            "timestamp": "1718497440.0",
+            "poster": "EdricHoang"
+          },
+          {
+            "comment_id": "1363583",
+            "upvote_count": "1",
+            "content": "Selected Answer: ACE\nSince SG's are stateful , allow inbound only. Ignore all outbound roles",
+            "poster": "sk1974",
+            "timestamp": "1740840660.0"
+          },
+          {
+            "content": "Selected Answer: ACE\nAnswerACE:\n\nSecurity Group is protecting instances, it's statefull. by defoult is allowing for outgoing traffic but not incomming.\nhence we need to allow for inboud traffic. path looks like below\nALB >>HTTPS>> WEB tier >>HTTPS>> Application >>SQL traffic>> SQL DB\nhence we need allow for \nincoming https traffic on web tier \nthen \nincomming http on app tier \nand on the end for\nincomming sql traffic on DB tier",
+            "poster": "Scheldon",
+            "timestamp": "1716895920.0",
+            "comment_id": "1220186",
+            "upvote_count": "3"
+          },
+          {
+            "timestamp": "1714487940.0",
+            "poster": "sandordini",
+            "content": "Selected Answer: ACE\nALB >>HTTPS>> WEB tier >>HTTPS>> Application >>SQL traffic>> SQL DB",
+            "upvote_count": "4",
+            "comment_id": "1204622"
+          }
+        ],
+        "answer_images": [],
+        "answer": "ACE",
+        "answers_community": [
+          "ACE (100%)"
+        ],
+        "question_text": "A solutions architect is designing a three-tier web application. The architecture consists of an internet-facing Application Load Balancer (ALB) and a web tier that is hosted on Amazon EC2 instances in private subnets. The application tier with the business logic runs on EC2 instances in private subnets. The database tier consists of Microsoft SQL Server that runs on EC2 instances in private subnets. Security is a high priority for the company.\n\nWhich combination of security group configurations should the solutions architect use? (Choose three.)",
+        "answer_description": "",
+        "choices": {
+          "D": "Configure the security group for the database tier to allow outbound HTTPS traffic and Microsoft SQL Server traffic to the security group for the web tier.",
+          "F": "Configure the security group for the application tier to allow outbound HTTPS traffic and Microsoft SQL Server traffic to the security group for the web tier.",
+          "B": "Configure the security group for the web tier to allow outbound HTTPS traffic to 0.0.0.0/0.",
+          "A": "Configure the security group for the web tier to allow inbound HTTPS traffic from the security group for the ALB.",
+          "C": "Configure the security group for the database tier to allow inbound Microsoft SQL Server traffic from the security group for the application tier.",
+          "E": "Configure the security group for the application tier to allow inbound HTTPS traffic from the security group for the web tier."
+        }
+      },
+      {
+        "id": "oYeVWnuksIE93vnIen26",
+        "choices": {
+          "E": "Purchase an EC2 Instance Savings Plan for Amazon EC2 and Fargate.",
+          "C": "Purchase a SageMaker Savings Plan.",
+          "A": "Purchase an EC2 Instance Savings Plan for Amazon EC2 and SageMaker.",
+          "B": "Purchase a Compute Savings Plan for Amazon EC2, Lambda, and SageMaker.",
+          "D": "Purchase a Compute Savings Plan for Lambda, Fargate, and Amazon EC2."
+        },
+        "answers_community": [
+          "CD (100%)"
+        ],
+        "answer_description": "",
+        "question_text": "A company has released a new version of its production application. The company's workload uses Amazon EC2, AWS Lambda, AWS Fargate, and Amazon SageMaker.\n\nThe company wants to cost optimize the workload now that usage is at a steady state. The company wants to cover the most services with the fewest savings plans.\n\nWhich combination of savings plans will meet these requirements? (Choose two.)",
+        "answer_images": [],
+        "answer": "CD",
+        "discussion": [
+          {
+            "upvote_count": "8",
+            "comment_id": "1204624",
+            "poster": "sandordini",
+            "timestamp": "1714488180.0",
+            "content": "Selected Answer: CD\nIt's pretty obvious, although it's called: Machine Learning Savings Plans for Amazon SageMaker (C)\nFor the compute workloads we need a compute savings plan, that covers all the 3 compute options we use here (EC2, Lambda and Fargate) (D)"
+          },
+          {
+            "content": "just pick the 2 options that doesn't overlap",
+            "poster": "mk168898",
+            "timestamp": "1729657200.0",
+            "comment_id": "1301866",
+            "upvote_count": "4"
+          },
+          {
+            "poster": "mattyu",
+            "timestamp": "1718123040.0",
+            "content": "Selected Answer: CD\nno doubt",
+            "upvote_count": "3",
+            "comment_id": "1228528"
+          },
+          {
+            "timestamp": "1716896160.0",
+            "poster": "Scheldon",
+            "content": "Answer CD\n\nhttps://aws.amazon.com/savingsplans/ml-pricing/\nhttps://aws.amazon.com/savingsplans/compute-pricing/",
+            "upvote_count": "3",
+            "comment_id": "1220189"
+          }
+        ],
+        "question_images": [],
+        "answer_ET": "CD",
+        "url": "https://www.examtopics.com/discussions/amazon/view/139801-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_id": 893,
+        "isMC": true,
+        "topic": "1",
+        "exam_id": 32,
+        "timestamp": "2024-04-30 16:43:00",
+        "unix_timestamp": 1714488180
+      },
+      {
+        "id": "2HxSd1Xm7mrsrdj6RE6t",
+        "choices": {
+          "E": "Use AWS Database Migration Service (AWS DMS) to rewrite the SQL queries in the applications.",
+          "C": "Migrate the database schema and data by using the AWS Schema Conversion Tool (AWS SCT) and AWS Database Migration Service (AWS DMS).",
+          "B": "Enable Babelfish on Aurora PostgreSQL to run the SQL queries from the applications.",
+          "A": "Use the AWS Schema Conversion Tool (AWS SCT) to rewrite the SQL queries in the applications.",
+          "D": "Use Amazon RDS Proxy to connect the applications to Aurora PostgreSQL."
+        },
+        "answers_community": [
+          "BC (100%)"
+        ],
+        "answer_description": "",
+        "question_text": "A company uses a Microsoft SQL Server database. The company's applications are connected to the database. The company wants to migrate to an Amazon Aurora PostgreSQL database with minimal changes to the application code.\n\nWhich combination of steps will meet these requirements? (Choose two.)",
+        "discussion": [
+          {
+            "poster": "sandordini",
+            "timestamp": "1714488480.0",
+            "content": "Selected Answer: BC\nB: Babelfish for Aurora PostgreSQL is a new capability for Amazon Aurora PostgreSQL-Compatible Edition that enables Aurora to understand commands from applications written for Microsoft SQL Server.\nC: Is just obvious: Use Data Migration Tool for the migration, Schema Conversion tool for the Schema conversion.",
+            "comments": [
+              {
+                "comment_id": "1212035",
+                "upvote_count": "3",
+                "content": "https://aws.amazon.com/rds/aurora/babelfish/",
+                "poster": "pranavsharma1604",
+                "timestamp": "1715790660.0"
+              }
+            ],
+            "upvote_count": "6",
+            "comment_id": "1204629"
+          },
+          {
+            "poster": "LeonSauveterre",
+            "timestamp": "1735800540.0",
+            "content": "Selected Answer: BC\nA - AWS SCT does not directly rewrite SQL queries in the application code. This would require manual updates.\nB - Babelfish allows Aurora PostgreSQL to understand SQL Server’s native T-SQL language and protocol.\nC - Convert the schema & migrate the data effectively, good.\nD - Amazon RDS Proxy improves database scalability and availability (if the question mentions something like having trouble conneting during peek hours or whatnot then RDS Proxy is likely the answer) but does not address the compatibility issues between SQL Server and Aurora PostgreSQL.\nE - This is not enough. Refer to option C.",
+            "upvote_count": "2",
+            "comment_id": "1335382"
+          },
+          {
+            "timestamp": "1718539980.0",
+            "poster": "KennethNg923",
+            "content": "Selected Answer: BC\nDMS + SCT is correct, but \" rewrite the SQL queries in the applications.\" is wrong so A + E are out.\nThen only left B + C -> DMS + SCT + Babekfish (for SQL Server)",
+            "upvote_count": "2",
+            "comment_id": "1231359"
+          },
+          {
+            "comment_id": "1220764",
+            "upvote_count": "2",
+            "content": "Selected Answer: BC\nAnswerBC\nDMS will allow for DATABASE migration and use AWS Schema Conversion Tool (AWS SCT) to create some or all of the target tables, indexes, views, triggers, and so on.\nhttps://docs.aws.amazon.com/dms/latest/userguide/Welcome.html\nTo minimalize amount of code which need to me changes we need to use babelfish\nhttps://aws.amazon.com/rds/aurora/babelfish/",
+            "poster": "Scheldon",
+            "timestamp": "1716971520.0"
+          },
+          {
+            "content": "Selected Answer: BC\nhttps://aws.amazon.com/rds/aurora/babelfish/",
+            "poster": "pranavsharma1604",
+            "timestamp": "1715790720.0",
+            "comment_id": "1212036",
+            "upvote_count": "4"
+          }
+        ],
+        "answer": "BC",
+        "answer_images": [],
+        "question_images": [],
+        "question_id": 894,
+        "url": "https://www.examtopics.com/discussions/amazon/view/139802-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer_ET": "BC",
+        "exam_id": 32,
+        "topic": "1",
+        "isMC": true,
+        "timestamp": "2024-04-30 16:48:00",
+        "unix_timestamp": 1714488480
+      },
+      {
+        "id": "gWQ4oGauppnSLQeqvO3O",
+        "choices": {
+          "D": "Create a customer managed key in AWS Key Management Service (AWS KMS). Configure AWS Migration Hub to use the key when the company migrates workloads.",
+          "C": "Configure AWS Systems Manager to create encrypted copies of the EBS volumes. Reconfigure the EC2 instances to use the encrypted volumes.",
+          "A": "Configure the EC2 account attributes to always encrypt new EBS volumes.",
+          "B": "Use AWS Config. Configure the encrypted-volumes identifier. Apply the default AWS Key Management Service (AWS KMS) key."
+        },
+        "discussion": [
+          {
+            "upvote_count": "10",
+            "comment_id": "1220769",
+            "timestamp": "1716972300.0",
+            "poster": "Scheldon",
+            "content": "Selected Answer: A\nAnswerA\nThe task is to force automatic encryption for every new EBS volume and prevent possibility of creation any unencrypted volume hence:\n\nhttps://docs.aws.amazon.com/ebs/latest/userguide/work-with-ebs-encr.html#ebs-encryption_key_mgmt\nTo enable encryption by default for a Region\nOpen the Amazon EC2 console at https://console.aws.amazon.com/ec2/.\n\nFrom the navigation bar, select the Region.\n\nFrom the navigation pane, select EC2 Dashboard.\n\nIn the upper-right corner of the page, choose Account Attributes, Data protection and security.\n\nChoose Manage.\n\nSelect Enable. You keep the AWS managed key with the alias alias/aws/ebs created on your behalf as the default encryption key, or choose a symmetric customer managed encryption key.\n\nChoose Update EBS encryption."
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1576484",
+            "poster": "5ac21bc",
+            "timestamp": "1749629340.0",
+            "content": "Selected Answer: B\n\"EBS volumes are encrypted by default\"....I would choose B over A"
+          },
+          {
+            "comment_id": "1340641",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nhttps://docs.aws.amazon.com/ebs/latest/userguide/encryption-by-default.html\nYou can configure your AWS account to enforce the encryption of the new EBS volumes and snapshot copies that you create. For example, Amazon EBS encrypts the EBS volumes created when you launch an instance and the snapshots that you copy from an unencrypted snapshot. For examples of transitioning from unencrypted to encrypted EBS resources, see https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html#encrypt-unencrypted: To enable encryption by default for a Region\n%aws ec2 enable-ebs-encryption-by-default --region region\n\n\n\nIn the upper-right corner of the page, choose Account Attributes, Data protection and security.",
+            "poster": "FlyingHawk",
+            "timestamp": "1736910240.0"
+          },
+          {
+            "content": "Selected Answer: B\nA - This automatically encrypts all newly created volumes, but can't prevent unencrypted volumes.\nB - AWS Config can enforce and automate compliance by using a rule to check whether all EBS volumes are encrypted.\nC - Creating encrypted copies of volumes after they are created? Why bother to do this\nD - What does Migration Hub have to do with this... I don't understand.",
+            "timestamp": "1735801380.0",
+            "poster": "LeonSauveterre",
+            "comment_id": "1335383",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "1322755",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nhttps://docs.aws.amazon.com/ebs/latest/userguide/encryption-by-default.html",
+            "poster": "Xandero",
+            "timestamp": "1733490660.0"
+          },
+          {
+            "content": "Selected Answer: B\n\"The solution must also prevent the creation of unencrypted EBS volumes.\" \nFor prevention future actions, I go for AWS config. You can setup Encryption in EC2, but Its manual process, what happen if you add one or more EC2?",
+            "timestamp": "1720335240.0",
+            "poster": "EdricHoang",
+            "comment_id": "1243727",
+            "upvote_count": "3"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1220768",
+            "timestamp": "1716972120.0",
+            "poster": "Scheldon",
+            "content": "AnswerA\n\nhttps://docs.aws.amazon.com/ebs/latest/userguide/work-with-ebs-encr.html#ebs-encryption_key_mgmt\nTo enable encryption by default for a Region\nOpen the Amazon EC2 console at https://console.aws.amazon.com/ec2/.\n\nFrom the navigation bar, select the Region.\n\nFrom the navigation pane, select EC2 Dashboard.\n\nIn the upper-right corner of the page, choose Account Attributes, Data protection and security.\n\nChoose Manage.\n\nSelect Enable. You keep the AWS managed key with the alias alias/aws/ebs created on your behalf as the default encryption key, or choose a symmetric customer managed encryption key.\n\nChoose Update EBS encryption."
+          },
+          {
+            "comment_id": "1213810",
+            "upvote_count": "2",
+            "content": "A. https://repost.aws/knowledge-center/ebs-automatic-encryption",
+            "poster": "0bdf3af",
+            "timestamp": "1716125640.0"
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "1210715",
+            "poster": "lsomas",
+            "timestamp": "1715577900.0",
+            "content": "Selected Answer: B\nAs it needs to prevent creation of Unencrypted EBS volume"
+          },
+          {
+            "poster": "viejito",
+            "timestamp": "1715350620.0",
+            "content": "B es correcto , AWS Config para identificar automáticamente los volúmenes de EBS no cifrados y aplicar una acción correctiva.A,C,D : incorrectas , no cumplen con el cifrado automático",
+            "comments": [
+              {
+                "poster": "JA2018",
+                "timestamp": "1733034180.0",
+                "content": "From Google Translate\n\nB is OK, AWS Config to automatically identify unencrypted EBS volumes and apply corrective action. A,C,D: Incorrect, do not comply with",
+                "upvote_count": "1",
+                "comment_id": "1320471"
+              }
+            ],
+            "upvote_count": "3",
+            "comment_id": "1209412"
+          }
+        ],
+        "answer": "A",
+        "answer_images": [],
+        "answers_community": [
+          "A (57%)",
+          "B (43%)"
+        ],
+        "answer_description": "",
+        "question_text": "A company plans to rehost an application to Amazon EC2 instances that use Amazon Elastic Block Store (Amazon EBS) as the attached storage.\n\nA solutions architect must design a solution to ensure that all newly created Amazon EBS volumes are encrypted by default. The solution must also prevent the creation of unencrypted EBS volumes.\n\nWhich solution will meet these requirements?",
+        "question_images": [],
+        "answer_ET": "A",
+        "question_id": 895,
+        "url": "https://www.examtopics.com/discussions/amazon/view/140296-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "unix_timestamp": 1715350620,
+        "topic": "1",
+        "isMC": true,
+        "exam_id": 32,
+        "timestamp": "2024-05-10 16:17:00"
+      }
+    ],
+    "exam": {
+      "isBeta": false,
+      "lastUpdated": "06 Aug 2025",
+      "name": "AWS Certified Solutions Architect - Associate SAA-C03",
+      "provider": "Amazon",
+      "isMCOnly": true,
+      "numberOfQuestions": 1019,
+      "id": 32,
+      "isImplemented": true
+    },
+    "currentPage": 179
+  },
+  "__N_SSP": true
+}

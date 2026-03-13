@@ -1,0 +1,498 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "tZKN3IOBuHijNEoiB3K0",
+        "discussion": [
+          {
+            "timestamp": "1662166260.0",
+            "upvote_count": "10",
+            "comment_id": "657937",
+            "poster": "BenKenGo6",
+            "content": "Selected Answer: D\nCreate a secondary index using the following Data Definition.\nIf we watch the next video, he talks about a change to monotonically when we insert rows.\nFinally when we talk about read and we have a perdormance issues, we must create a index.\nhttps://www.youtube.com/watch?v=r6uj0HMNQNQ",
+            "comments": [
+              {
+                "comments": [
+                  {
+                    "content": "right, it says: This table is accessed only by a primary key. So B should be the answer",
+                    "timestamp": "1725561240.0",
+                    "upvote_count": "1",
+                    "comment_id": "1279111",
+                    "poster": "iooj"
+                  }
+                ],
+                "content": "Adding index for faster retrieval is a basic DBMS concept but why do we need the index on firstname and lastname as per D?",
+                "poster": "SilNilanjan",
+                "comment_id": "794564",
+                "upvote_count": "3",
+                "timestamp": "1675194300.0"
+              }
+            ]
+          },
+          {
+            "content": "Selected Answer: C\n• Hotspotting Issue: Cloud Spanner, like many distributed databases, can experience issues with what is known as \"hotspotting.\" This happens when a large portion of read or write operations are concentrated on a specific part of the database. In this case, the sequential nature of the person_id as a primary key can lead to hotspotting because new records are continually added at the \"end\" of the key space, creating a hot node which can cause performance bottlenecks.\n• Monotonically Increasing Values: Monotonically increasing values as primary keys can exacerbate the hotspotting effect because each new entry is placed after the last, creating a write hotspot on the last node that handles the upper bound of the key range. Over time, this can lead to unbalanced read/write loads across the nodes.",
+            "comments": [
+              {
+                "poster": "Cynthia2023",
+                "upvote_count": "4",
+                "comment_id": "1110232",
+                "timestamp": "1703991420.0",
+                "content": "• Alternatives to Monotonic Keys: To mitigate this, you can use a primary key that distributes writes more evenly across the key space. This could be achieved by using a UUID (Universally Unique Identifier) or sharding the monotonically increasing identifier by combining it with another value that has a more random distribution."
+              }
+            ],
+            "timestamp": "1703991360.0",
+            "upvote_count": "8",
+            "comment_id": "1110230",
+            "poster": "Cynthia2023"
+          },
+          {
+            "comment_id": "1335991",
+            "upvote_count": "1",
+            "timestamp": "1735903320.0",
+            "poster": "Roman1988",
+            "content": "Selected Answer: C\nIf the primary key is monotonically increasing (e.g., an incrementing sequence), all new rows are written to the same split. This causes the split to become a hotspot, leading to increased read and write latency because all operations are concentrated on a single node."
+          },
+          {
+            "poster": "iooj",
+            "timestamp": "1725562320.0",
+            "upvote_count": "2",
+            "comment_id": "1279119",
+            "comments": [
+              {
+                "upvote_count": "2",
+                "comment_id": "1279122",
+                "timestamp": "1725562620.0",
+                "poster": "iooj",
+                "content": "oh, just found that primary key is automatically indexed by default... so I would vote for A then, hahaha"
+              }
+            ],
+            "content": "Selected Answer: B\nWhy B: To improve read performance, we should add a secondary index on the primary key. Since we know that this table is accessed only by the primary key, this would optimize read operations.\n\nWhy not C: Monotonically increasing values might create a hotspot, but this would primarily affect write operations. In fact, lookups would be easier with sequential values compared to a UUID. Additionally, it is not mentioned that users are only reading the last inserted data, which would create a read hotspot.\n\nWhy not D: This approach could work, but since the table is accessed only by the primary key, there's no need to add additional fields to the index.\n\nWhy not A: The profile_picture field should not significantly affect read performance."
+          },
+          {
+            "content": "Selected Answer: D\nD is correct for me",
+            "timestamp": "1710428580.0",
+            "upvote_count": "1",
+            "comment_id": "1173501",
+            "poster": "pzacariasf7"
+          },
+          {
+            "content": "The correct answer is C",
+            "comment_id": "1063860",
+            "upvote_count": "1",
+            "timestamp": "1699275900.0",
+            "poster": "BAofBK"
+          },
+          {
+            "poster": "ziomek666",
+            "upvote_count": "2",
+            "comment_id": "1045618",
+            "timestamp": "1697525700.0",
+            "content": "D makes no sense. It's C"
+          },
+          {
+            "content": "Selected Answer: C\nC seems more correct",
+            "timestamp": "1693720140.0",
+            "upvote_count": "2",
+            "comment_id": "997351",
+            "poster": "Captain1212"
+          },
+          {
+            "poster": "dasgcp",
+            "timestamp": "1680106260.0",
+            "comment_id": "854659",
+            "upvote_count": "4",
+            "comments": [
+              {
+                "content": "Spanner and distribution of primary key",
+                "poster": "Mariuselul",
+                "upvote_count": "1",
+                "comment_id": "860024",
+                "timestamp": "1680532680.0"
+              }
+            ],
+            "content": "How is this a GCP question?"
+          },
+          {
+            "content": "Selected Answer: C\nPK already has index by default, so not B. D - index by 3 fields. but users use person_id for acces, so D is wrong. \nSo C - because monotonically increasing fields is not good candidate for PK(because index degradetion)",
+            "poster": "temple1305",
+            "timestamp": "1679164980.0",
+            "upvote_count": "2",
+            "comment_id": "843065"
+          },
+          {
+            "timestamp": "1678157400.0",
+            "upvote_count": "2",
+            "comment_id": "831502",
+            "poster": "Spiff",
+            "content": "Selected Answer: C\nBased on the supplied video by others; https://www.youtube.com/watch?v=r6uj0HMNQNQ, we can see at time 1:47 that due to the slitting of the rows, a sequential primary key will create hotspots. Therefor we need a non-sequential key; e.g. hash-based key"
+          },
+          {
+            "content": "Selected Answer: B\nB. is correct...Add a secondary index on the person_id column.\n\nAdding a secondary index on the person_id column would help resolve the read latency-related performance issues on this table. Since the table is accessed using only the primary key, creating a secondary index on the person_id column would allow Cloud Spanner to retrieve the data using the index, rather than scanning the entire table. This can significantly reduce the read latency for queries that access this table.\n\nRemoving the profile_picture field or changing the primary key to not have monotonically increasing values may not necessarily resolve the performance issues related to read latency. Creating a secondary index is a more targeted solution to address the specific issue at hand.\n\nOption D is incomplete and does not provide enough information to assess its correctness.",
+            "poster": "Bobbybash",
+            "upvote_count": "4",
+            "comment_id": "808006",
+            "timestamp": "1676342340.0"
+          },
+          {
+            "content": "Selected Answer: C\nCreate a secondary index using the following Data Definition.\nIf we watch the next video, he talks about a change to monotonically when we insert rows.\nFinally when we talk about read and we have a perdormance issues, we must create a index.\nhttps://www.youtube.com/watch?v=r6uj0HMNQNQ",
+            "upvote_count": "2",
+            "comment_id": "734878",
+            "timestamp": "1670135700.0",
+            "poster": "Kopy"
+          },
+          {
+            "poster": "Nazz1977",
+            "timestamp": "1669948860.0",
+            "comment_id": "733361",
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nI think it is C"
+          },
+          {
+            "content": "Selected Answer: C\nIt's definetely C, D doesn't make sense here",
+            "comment_id": "731318",
+            "upvote_count": "1",
+            "timestamp": "1669802460.0",
+            "poster": "romega2"
+          },
+          {
+            "timestamp": "1668385560.0",
+            "comment_id": "717588",
+            "upvote_count": "3",
+            "poster": "babu85",
+            "content": "Choose a primary key to prevent hotspots\nAs mentioned in Schema and data model, you should be careful when choosing a primary key to not accidentally create hotspots in your database. One cause of hotspots is having a column whose value monotonically increases as the first key part, because this results in all inserts occurring at the end of your key space. This pattern is undesirable because Spanner divides data among servers by key ranges, which means all your inserts will be directed at a single server that will end up doing all the work."
+          },
+          {
+            "content": "C https://cloud.google.com/spanner/docs/schema-design#primary-key-prevent-hotspots",
+            "poster": "mattcl",
+            "upvote_count": "6",
+            "comment_id": "712705",
+            "timestamp": "1667777280.0"
+          },
+          {
+            "content": "Selected Answer: C\nC is the right answer. Why? \"This table is accessed only by their users using a primary key.\" So adding additional indexes on firstname and lastname won't help.",
+            "poster": "Sozan",
+            "upvote_count": "4",
+            "comment_id": "712475",
+            "timestamp": "1667752800.0"
+          },
+          {
+            "poster": "Aninina",
+            "comment_id": "708517",
+            "upvote_count": "3",
+            "timestamp": "1667228820.0",
+            "content": "Selected Answer: C\nyou should be careful when choosing a primary key to not accidentally create hotspots in your database. One cause of hotspots is having a column whose value monotonically increases as the first key part, because this results in all inserts occurring at the end of your key space. This pattern is undesirable because Spanner divides data among servers by key ranges, which means all your inserts will be directed at a single server that will end up doing all the work."
+          },
+          {
+            "poster": "Erie",
+            "timestamp": "1666291320.0",
+            "comment_id": "700206",
+            "upvote_count": "2",
+            "content": "Selected Answer: C\nC: this is to avoid having hotspots. If the PK is monotonic, then there is a higher chance of requests being routed to the same spanner server and thus overloading it.\nD: Primary key is an index already. The question states that the users only accesses this table by PK."
+          },
+          {
+            "content": "Selected Answer: D\nThe answer is D.",
+            "upvote_count": "1",
+            "comment_id": "691393",
+            "timestamp": "1665424320.0",
+            "poster": "leliodesouza"
+          },
+          {
+            "content": "Selected Answer: C\nAnswer C: Schema design best practice #1: Do not choose a column whose value monotonically increases or decreases as the first key part for a high write rate table.\n\nhttps://cloud.google.com/spanner/docs/schema-design#postgresql",
+            "upvote_count": "2",
+            "comment_id": "691293",
+            "timestamp": "1665415140.0",
+            "poster": "theBestStudent"
+          },
+          {
+            "content": "Selected Answer: C\nIMO C\nhttps://cloud.google.com/spanner/docs/schema-design",
+            "timestamp": "1662923640.0",
+            "upvote_count": "2",
+            "comment_id": "666393",
+            "poster": "alleinallein"
+          },
+          {
+            "timestamp": "1662264660.0",
+            "comment_id": "658934",
+            "upvote_count": "2",
+            "poster": "shreykul",
+            "content": "Answer should be c. https://cloud.google.com/spanner/docs/schema-design"
+          }
+        ],
+        "choices": {
+          "B": "Add a secondary index on the person_id column.",
+          "A": "Remove the profile_picture field from the table.",
+          "C": "Change the primary key to not have monotonically increasing values.",
+          "D": "Create a secondary index using the following Data Definition Language (DDL):"
+        },
+        "question_text": "Your customer has implemented a solution that uses Cloud Spanner and notices some read latency-related performance issues on one table. This table is accessed only by their users using a primary key. The table schema is shown below.\n//IMG//\n\nYou want to resolve the issue. What should you do?",
+        "answer_ET": "C",
+        "exam_id": 1,
+        "answer": "C",
+        "timestamp": "2022-09-03 02:51:00",
+        "unix_timestamp": 1662166260,
+        "url": "https://www.examtopics.com/discussions/google/view/79637-exam-associate-cloud-engineer-topic-1-question-98-discussion/",
+        "answers_community": [
+          "C (64%)",
+          "D (24%)",
+          "12%"
+        ],
+        "topic": "1",
+        "answer_images": [],
+        "question_images": [
+          "https://www.examtopics.com/assets/media/exam-media/04338/0005100001.png"
+        ],
+        "answer_description": "",
+        "question_id": 301,
+        "isMC": true
+      },
+      {
+        "id": "vf4XgeTlvf7ZSFicZgKq",
+        "isMC": true,
+        "question_id": 302,
+        "question_images": [],
+        "answer_description": "",
+        "answer_images": [],
+        "unix_timestamp": 1591366080,
+        "topic": "1",
+        "answers_community": [
+          "C (100%)"
+        ],
+        "url": "https://www.examtopics.com/discussions/google/view/22200-exam-associate-cloud-engineer-topic-1-question-99-discussion/",
+        "question_text": "Your finance team wants to view the billing report for your projects. You want to make sure that the finance team does not get additional permissions to the project. What should you do?",
+        "choices": {
+          "B": "Add the group for the finance team to roles/billing admin role.",
+          "A": "Add the group for the finance team to roles/billing user role.",
+          "C": "Add the group for the finance team to roles/billing viewer role.",
+          "D": "Add the group for the finance team to roles/billing project/Manager role."
+        },
+        "discussion": [
+          {
+            "timestamp": "1623002340.0",
+            "upvote_count": "52",
+            "comment_id": "104014",
+            "poster": "miniso8153",
+            "content": "c\n\"Billing Account Viewer access would usually be granted to finance teams, it provides access to spend information, but does not confer the right to link or unlink projects or otherwise manage the properties of the billing account.\"\n\nhttps://cloud.google.com/billing/docs/how-to/billing-access"
+          },
+          {
+            "comments": [
+              {
+                "comment_id": "284459",
+                "upvote_count": "4",
+                "timestamp": "1644106380.0",
+                "poster": "krsourav",
+                "content": "Hey, look at this ......:)"
+              }
+            ],
+            "content": "Answer is C - Billing Account Viewer access would usually be granted to finance teams, it provides access to spend information, but does not confer the right to link or unlink projects or otherwise manage the properties of the billing account.",
+            "poster": "dan80",
+            "comment_id": "104236",
+            "upvote_count": "21",
+            "timestamp": "1623030840.0"
+          },
+          {
+            "content": "Selected Answer: C\nBilling Account Viewer\n(roles/billing.viewer) View billing account cost information and transactions. Organization or billing account. Billing Account Viewer access is usually granted to finance teams, it provides access to spend information, but doesn't confer the right to link or unlink projects or otherwise manage the properties of the billing account.",
+            "poster": "Jayz1992",
+            "comment_id": "1329888",
+            "upvote_count": "1",
+            "timestamp": "1734770400.0"
+          },
+          {
+            "poster": "BAofBK",
+            "comment_id": "1063863",
+            "upvote_count": "1",
+            "timestamp": "1730898600.0",
+            "content": "The correct answer is C"
+          },
+          {
+            "comment_id": "997352",
+            "upvote_count": "2",
+            "timestamp": "1725342600.0",
+            "poster": "Captain1212",
+            "content": "Selected Answer: C\nC is the correct answer"
+          },
+          {
+            "content": "Selected Answer: C\nall other will give additional permission",
+            "poster": "anujithn",
+            "timestamp": "1721973780.0",
+            "comment_id": "963427",
+            "upvote_count": "1"
+          },
+          {
+            "content": "It is no brainer question, C is right",
+            "upvote_count": "1",
+            "comment_id": "621217",
+            "timestamp": "1687545300.0",
+            "poster": "AzureDP900"
+          },
+          {
+            "timestamp": "1685945580.0",
+            "upvote_count": "1",
+            "comment_id": "611697",
+            "poster": "haroldbenites",
+            "content": "Go for C"
+          },
+          {
+            "comment_id": "520410",
+            "upvote_count": "2",
+            "timestamp": "1673290440.0",
+            "poster": "ElenaL",
+            "content": "Selected Answer: C\nC - the only role appropriate answer to view and not change anything in the project is the billing viewer role."
+          },
+          {
+            "poster": "Vidyaji",
+            "upvote_count": "1",
+            "comment_id": "495211",
+            "timestamp": "1670337660.0",
+            "content": "C is perfect"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "482547",
+            "timestamp": "1668948960.0",
+            "poster": "vishnukumartr",
+            "content": "C. Add the group for the finance team to roles/billing viewer role."
+          },
+          {
+            "poster": "Chotebhaisahab",
+            "upvote_count": "1",
+            "comment_id": "435379",
+            "timestamp": "1661857740.0",
+            "content": "agree c is the correct option. needs only billing viewer role."
+          },
+          {
+            "content": "C is the correct answer",
+            "poster": "Katheri7689",
+            "timestamp": "1652694240.0",
+            "upvote_count": "2",
+            "comment_id": "358503"
+          },
+          {
+            "content": "C is correct",
+            "poster": "mcaromit",
+            "timestamp": "1652448540.0",
+            "comment_id": "356428",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Obvious choice here is C-- viewer to make sure they dont have additional access.\nSource: this is my job",
+            "timestamp": "1647103860.0",
+            "upvote_count": "1",
+            "comment_id": "309025",
+            "poster": "cloud__guru"
+          },
+          {
+            "content": "ANS - C",
+            "poster": "Vic1043",
+            "comment_id": "307598",
+            "upvote_count": "1",
+            "timestamp": "1646973600.0"
+          },
+          {
+            "content": "C. Add the group for the finance team to roles/billing viewer role.",
+            "upvote_count": "2",
+            "comment_id": "298382",
+            "timestamp": "1645720620.0",
+            "poster": "GCP_Student1"
+          },
+          {
+            "content": "• C. Add the group for the finance team to roles/billing viewer role.",
+            "comment_id": "221642",
+            "upvote_count": "2",
+            "timestamp": "1637220600.0",
+            "poster": "swatititame"
+          },
+          {
+            "poster": "glam",
+            "upvote_count": "4",
+            "comment_id": "199764",
+            "timestamp": "1634213640.0",
+            "content": "C. Add the group for the finance team to roles/billing viewer role."
+          },
+          {
+            "content": "C is correct",
+            "upvote_count": "2",
+            "comment_id": "183093",
+            "timestamp": "1632151260.0",
+            "poster": "GopinathM"
+          },
+          {
+            "content": "Correct Answer is (C):\nhttps://cloud.google.com/billing/docs/how-to/billing-access\n\nBilling Account Viewer\n(roles/billing.viewer) View billing account cost information and transactions. Organization or billing account. Billing Account Viewer access would usually be granted to finance teams, it provides access to spend information, but does not confer the right to link or unlink projects or otherwise manage the properties of the billing account.",
+            "comments": [
+              {
+                "content": "Please tell me your answer for question 98",
+                "timestamp": "1654094460.0",
+                "comment_id": "371963",
+                "upvote_count": "2",
+                "poster": "Kaazim"
+              }
+            ],
+            "timestamp": "1629253680.0",
+            "comment_id": "160481",
+            "upvote_count": "13",
+            "poster": "ESP_SAP"
+          },
+          {
+            "poster": "qafro",
+            "timestamp": "1628587380.0",
+            "comment_id": "154373",
+            "upvote_count": "2",
+            "content": "C should be correct"
+          },
+          {
+            "content": "Its C . only view billing report",
+            "poster": "poogcp",
+            "timestamp": "1623323220.0",
+            "comment_id": "106734",
+            "upvote_count": "3"
+          },
+          {
+            "poster": "mlantonis",
+            "comment_id": "106134",
+            "upvote_count": "4",
+            "timestamp": "1623257760.0",
+            "content": "Yes it is C"
+          },
+          {
+            "timestamp": "1622902080.0",
+            "comment_id": "103189",
+            "upvote_count": "1",
+            "poster": "SIX",
+            "content": "The answer is D.",
+            "comments": [
+              {
+                "poster": "stepkurniawan",
+                "upvote_count": "4",
+                "comment_id": "166091",
+                "timestamp": "1629906300.0",
+                "content": "The correct answer is c"
+              },
+              {
+                "content": "No answer is C. with project/Manager (answer D) they could still link/unlink account.Moreover: \"Billing Account Viewer access would usually be granted to finance teams\"",
+                "poster": "afr88",
+                "comment_id": "139625",
+                "upvote_count": "3",
+                "timestamp": "1626791400.0"
+              }
+            ]
+          }
+        ],
+        "timestamp": "2020-06-05 16:08:00",
+        "answer": "C",
+        "answer_ET": "C",
+        "exam_id": 1
+      }
+    ],
+    "exam": {
+      "id": 1,
+      "isMCOnly": true,
+      "provider": "Google",
+      "isImplemented": true,
+      "name": "Associate Cloud Engineer",
+      "numberOfQuestions": 302,
+      "lastUpdated": "05 Aug 2025",
+      "isBeta": false
+    },
+    "currentPage": 61
+  },
+  "__N_SSP": true
+}

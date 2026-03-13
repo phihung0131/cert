@@ -1,0 +1,2217 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "9kevf90HHYxMhUvml4oV",
+        "question_text": "You have a web application deployed as a managed instance group. You have a new version of the application to gradually deploy. Your web application is currently receiving live web traffic. You want to ensure that the available capacity does not decrease during the deployment. What should you do?",
+        "discussion": [
+          {
+            "timestamp": "1602397500.0",
+            "upvote_count": "99",
+            "comment_id": "73182",
+            "poster": "CarlS",
+            "content": "Correct option is B. We need to ensure the global capacity remains intact, for that reason we need to establish maxUnavailable to 0. On the other hand, we need to ensure new instances can be created. We do that by establishing the maxSurge to 1. Option C is more expensive and more difficult to set up and option D won't meet requirements since it won't keep global capacity intact.",
+            "comments": [
+              {
+                "comments": [
+                  {
+                    "timestamp": "1692977520.0",
+                    "comment_id": "821701",
+                    "upvote_count": "2",
+                    "poster": "space_cadet",
+                    "content": "Thanks for this.\nAnd setting it to one makes sense, seeing that we want a gradual update"
+                  }
+                ],
+                "content": "maxSurge- configure how many new instances the MIG can create above its targetSize during an automated update. For example, if you set maxSurge to 5, the MIG uses the new instance template to create up to 5 new instances above your target size. Setting a higher maxSurge value speeds up your update, at the cost of additional instances",
+                "poster": "yeanlingmedal71",
+                "upvote_count": "15",
+                "comment_id": "740466",
+                "timestamp": "1686339540.0"
+              }
+            ]
+          },
+          {
+            "content": "I take my own previous comment back. It's definitely B.",
+            "upvote_count": "21",
+            "comment_id": "176600",
+            "timestamp": "1615309740.0",
+            "poster": "JavierCorrea"
+          },
+          {
+            "poster": "PrivateHulk",
+            "timestamp": "1723134180.0",
+            "comment_id": "1144801",
+            "upvote_count": "1",
+            "content": "I vote for A. \nA rolling update with maxSurge set to 0 ensures that no additional instances beyond the desired size are created during the update.\nBy setting maxUnavailable to 1, only one instance is taken down at a time, minimizing the impact on the available capacity during the deployment.\nThis approach allows the rolling deployment to proceed in a controlled manner, with each new version gradually replacing instances without decreasing the overall capacity and with zero downtime.\n\nNot Option B \nbecause setting maxSurge to 1 and maxUnavailable to 0, could lead to temporarily increased capacity during the update, and it might result in higher resource usage than necessary. This option may not guarantee zero downtime or minimize the impact on the available capacity during the deployment."
+          },
+          {
+            "content": "Selected Answer: B\nB is the clean way: https://medium.com/@bubu.tripathy/understanding-maxsurge-and-maxunavailable-4966dfafc8ba",
+            "poster": "thewalker",
+            "timestamp": "1716428160.0",
+            "comment_id": "1078037",
+            "upvote_count": "2"
+          },
+          {
+            "content": "Selected Answer: B\nB is the correct answer",
+            "poster": "Captain1212",
+            "comment_id": "996554",
+            "upvote_count": "1",
+            "timestamp": "1709360400.0"
+          },
+          {
+            "timestamp": "1692503040.0",
+            "upvote_count": "11",
+            "comment_id": "814859",
+            "poster": "Buruguduystunstugudunstuy",
+            "content": "Selected Answer: B\nAnswer B is the correct answer because it allows for a safe and controlled rolling deployment with zero downtime and without reducing the available capacity during the deployment.\n\nThe `maxSurge` parameter controls the maximum number of new instances that can be created above the desired number of instances during the update process. By setting `maxSurge` to 1, the new version of the application can be gradually rolled out while maintaining the same number of available instances.\n\nThe `maxUnavailable` parameter controls the maximum number of instances that can be unavailable during the update process. By setting `maxUnavailable` to 0, at least one instance of the previous version will be available at all times, ensuring that there is no decrease in available capacity during the deployment.\n\nBy performing a rolling update with `maxSurge` set to 1 and `maxUnavailable` set to 0, the new version of the application can be gradually deployed with zero downtime and no decrease in available capacity.",
+            "comments": [
+              {
+                "timestamp": "1692503040.0",
+                "comment_id": "814860",
+                "upvote_count": "3",
+                "poster": "Buruguduystunstugudunstuy",
+                "content": "Answer A is incorrect because setting maxSurge to 0 means that no additional instances are created beyond the existing number of instances in the group, which can potentially lead to a decrease in capacity. Also, setting maxUnavailable to 1 means that one instance can be unavailable at any given time, which can potentially lead to some users experiencing downtime.\n\nAnswer C is incorrect because creating a new managed instance group would require adding the new group to the backend service, which can take time and potentially cause downtime. Also, deleting the old managed instance group before ensuring that the new group is healthy can cause a decrease in capacity.\n\nAnswer D is incorrect because deleting instances in the managed instance group can cause a temporary decrease in capacity, and it may take some time for new instances to be created with the new instance template. Also, the new instances may take time to warm up, which can cause a delay in serving traffic."
+              }
+            ]
+          },
+          {
+            "timestamp": "1688701740.0",
+            "upvote_count": "3",
+            "comment_id": "768263",
+            "poster": "vlodia",
+            "content": "If you do not want any unavailable machines during an update, set the maxUnavailable value to 0 and the maxSurge value to greater than 0. With these settings, Compute Engine removes each old machine only after its replacement new machine is created and running.\n\nhttps://cloud.google.com/compute/docs/instance-groups/rolling-out-updates-to-managed-instance-groups#max_unavailable"
+          },
+          {
+            "timestamp": "1688137860.0",
+            "comment_id": "762174",
+            "upvote_count": "1",
+            "poster": "rajivdutt",
+            "content": "If you do not want any unavailable machines during an update, set the maxUnavailable value to 0 and the maxSurge value to greater than 0. With these settings, Compute Engine removes each old machine only after its replacement new machine is created and running."
+          },
+          {
+            "content": "HI all,\n\nif you guys have all the questions and answers please mail it to\nuntranslatable[dot]character@gmail[dot]com\n\nThanks in advance.",
+            "poster": "Mission94",
+            "timestamp": "1686751440.0",
+            "comment_id": "745249",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "738623",
+            "timestamp": "1686192000.0",
+            "poster": "Rubankumar",
+            "content": "Selected Answer: B\nB is Correct"
+          },
+          {
+            "poster": "Shubamakabra",
+            "timestamp": "1685611800.0",
+            "upvote_count": "1",
+            "comment_id": "732539",
+            "content": "Selected Answer: B\nthis this this this this"
+          },
+          {
+            "content": "Selected Answer: B\nI have seen this question in others websites, and in all of them, the answer is B B B!!.",
+            "poster": "Zoze",
+            "comment_id": "721785",
+            "upvote_count": "2",
+            "timestamp": "1684467060.0"
+          },
+          {
+            "timestamp": "1682859600.0",
+            "comment_id": "707874",
+            "upvote_count": "1",
+            "poster": "leogor",
+            "content": "Selected Answer: B\nB. maxUnavailable set to 0 is the key"
+          },
+          {
+            "timestamp": "1679880300.0",
+            "upvote_count": "1",
+            "comment_id": "680293",
+            "poster": "gcpBeginner",
+            "content": "it should be B. if we change template it cause outage and question said no outage allowed."
+          },
+          {
+            "content": "Answer is B",
+            "poster": "RanjithK",
+            "comment_id": "626163",
+            "upvote_count": "1",
+            "timestamp": "1672673760.0"
+          },
+          {
+            "comments": [
+              {
+                "content": "Sir, this is a GCP certification platform..",
+                "comment_id": "916070",
+                "upvote_count": "1",
+                "timestamp": "1701860460.0",
+                "poster": "Backlander"
+              }
+            ],
+            "content": "Correct option is B. Perform a rolling-action start-update with maxSurge set to 1 and maxUnavailable set to 0. This is also present on Tutorial Dojo practice questions.",
+            "poster": "AzureDP900",
+            "comment_id": "621090",
+            "upvote_count": "1",
+            "timestamp": "1671817920.0"
+          },
+          {
+            "content": "WAS IN MY EXAM GO WITY THE MAJORITY",
+            "poster": "LaxmanTiwari",
+            "timestamp": "1670113380.0",
+            "upvote_count": "3",
+            "comment_id": "611263"
+          },
+          {
+            "content": "Go for B",
+            "timestamp": "1670008380.0",
+            "upvote_count": "1",
+            "comment_id": "610713",
+            "poster": "haroldbenites"
+          },
+          {
+            "comment_id": "535623",
+            "upvote_count": "3",
+            "timestamp": "1659108780.0",
+            "poster": "Durgesh1997",
+            "content": "Selected Answer: B\nmax_surge to 1 and max_unavaliable to 0"
+          },
+          {
+            "timestamp": "1658035680.0",
+            "upvote_count": "4",
+            "comment_id": "525528",
+            "poster": "Priyankahere",
+            "content": "This was there in exam, I went with B."
+          },
+          {
+            "content": "Correct Answer is B\nhttps://cloud.google.com/compute/docs/instance-groups/rolling-out-updates-to-managed-instance-groups#max_unavailable",
+            "poster": "shputhan",
+            "timestamp": "1657976280.0",
+            "upvote_count": "4",
+            "comment_id": "525020"
+          },
+          {
+            "content": "Selected Answer: B\nB is right, that's exactly what the option is for",
+            "poster": "Raz0r",
+            "upvote_count": "1",
+            "comment_id": "523026",
+            "timestamp": "1657732440.0"
+          },
+          {
+            "poster": "rafsrod",
+            "comment_id": "505450",
+            "upvote_count": "2",
+            "timestamp": "1655724960.0",
+            "content": "Selected Answer: B\nB is correct"
+          },
+          {
+            "content": "Selected Answer: B\nOption B is the right answer",
+            "poster": "hellof20",
+            "timestamp": "1655712900.0",
+            "comment_id": "505326",
+            "upvote_count": "2"
+          },
+          {
+            "content": "Selected Answer: B\nOption B is the right answer",
+            "poster": "jaffarali",
+            "upvote_count": "1",
+            "comment_id": "500038",
+            "timestamp": "1655034840.0"
+          },
+          {
+            "content": "Selected Answer: B\nB is perfect",
+            "timestamp": "1654514400.0",
+            "upvote_count": "1",
+            "comment_id": "495149",
+            "poster": "Vidyaji"
+          },
+          {
+            "poster": "CK389",
+            "upvote_count": "2",
+            "comment_id": "486262",
+            "timestamp": "1653419100.0",
+            "content": "B is correct"
+          },
+          {
+            "poster": "vishnukumartr",
+            "upvote_count": "1",
+            "comment_id": "482409",
+            "timestamp": "1653036060.0",
+            "content": "B. Perform a rolling-action start-update with maxSurge set to 1 and maxUnavailable set to 0."
+          },
+          {
+            "timestamp": "1652911020.0",
+            "upvote_count": "2",
+            "comment_id": "481228",
+            "poster": "Jaira1256",
+            "content": "Ans - B"
+          },
+          {
+            "content": "Selected Answer: B\nB is correct",
+            "timestamp": "1652893200.0",
+            "comment_id": "480964",
+            "upvote_count": "2",
+            "poster": "TenshiD"
+          },
+          {
+            "poster": "NonstopJo",
+            "timestamp": "1651871820.0",
+            "comment_id": "473671",
+            "upvote_count": "2",
+            "content": "B is correct"
+          },
+          {
+            "poster": "SANDEEP21M",
+            "comment_id": "462360",
+            "upvote_count": "2",
+            "timestamp": "1649990460.0",
+            "content": "B is correct"
+          },
+          {
+            "timestamp": "1648910460.0",
+            "comment_id": "456129",
+            "upvote_count": "3",
+            "poster": "Litan",
+            "content": "B Correct"
+          },
+          {
+            "content": "B is correct \nhttps://cloud.google.com/compute/docs/instance-groups/rolling-out-updates-to-managed-instance-groups#max_unavailable",
+            "comment_id": "413059",
+            "upvote_count": "5",
+            "timestamp": "1643021340.0",
+            "poster": "YAS007"
+          },
+          {
+            "content": "B is correct. GCP provides max serge and max unavailable options for this kind of update only.",
+            "comment_id": "367101",
+            "upvote_count": "2",
+            "timestamp": "1637934840.0",
+            "poster": "shankyomre01"
+          },
+          {
+            "content": "B is Correct",
+            "upvote_count": "1",
+            "comment_id": "362185",
+            "timestamp": "1637421240.0",
+            "poster": "arsh1916"
+          },
+          {
+            "content": "Answer is b, explanation: If you do not want any unavailable machines during an update, set the maxUnavailable value to 0 and the maxSurge value to greater than 0.With these settings, Compute Engine removes each old machine only after its replacement new machine is created and running. Ref: https://cloud.google.com/compute/docs/instance-groups/rolling-out-updates-to-managed-instance-groups",
+            "upvote_count": "7",
+            "comment_id": "357741",
+            "timestamp": "1636978860.0",
+            "poster": "Agraved"
+          },
+          {
+            "content": "B is correct",
+            "timestamp": "1636703700.0",
+            "upvote_count": "1",
+            "comment_id": "355303",
+            "poster": "mcaromit"
+          },
+          {
+            "content": "B, https://cloud.google.com/compute/docs/instance-groups/rolling-out-updates-to-managed-instance-groups#options",
+            "poster": "kopper2019",
+            "timestamp": "1634002560.0",
+            "comment_id": "333637",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Correct answer is B",
+            "poster": "yuvi69",
+            "comment_id": "318749",
+            "upvote_count": "1",
+            "timestamp": "1632449160.0"
+          },
+          {
+            "content": "B is correct\nhttps://cloud.google.com/compute/docs/instance-groups/rolling-out-updates-to-managed-instance-groups\n\nIf you do not want any unavailable machines during an update, set the maxUnavailable value to 0 and the maxSurge value to greater than 0. With these settings, Compute Engine removes each old machine only after its replacement new machine is created and running.",
+            "poster": "pondai",
+            "upvote_count": "2",
+            "comment_id": "314634",
+            "timestamp": "1632028560.0"
+          },
+          {
+            "poster": "EABDAJA",
+            "timestamp": "1631252940.0",
+            "upvote_count": "1",
+            "comment_id": "307001",
+            "content": "B is correct"
+          },
+          {
+            "timestamp": "1630597020.0",
+            "comment_id": "302153",
+            "upvote_count": "4",
+            "poster": "ShakthiGCP",
+            "content": "Ans: B : \"If you do not want any unavailable machines during an update, set the maxUnavailable value to 0 and the maxSurge value to greater than 0. With these settings, Compute Engine removes each old machine only after its replacement new machine is created and running.\" and \"Note: If you set both maxSurge and maxUnavailable properties and both properties resolve to 0, the Updater automatically sets maxUnavailable=1, to ensure that the automated update can always proceed.\" https://cloud.google.com/compute/docs/instance-groups/rolling-out-updates-to-managed-instance-groups?_ga=2.33763493.-527346271.1610729770#max_surge"
+          },
+          {
+            "poster": "nliaustemac",
+            "upvote_count": "1",
+            "comment_id": "299336",
+            "timestamp": "1629911640.0",
+            "content": "B. is the correct answer:\nPerform a rolling-action start-update with maxSurge set to 1 and maxUnavailable set to 0."
+          },
+          {
+            "poster": "GCP_Student1",
+            "timestamp": "1629563160.0",
+            "comment_id": "296006",
+            "upvote_count": "2",
+            "content": "B. Perform a rolling-action start-update with maxSurge set to 1 and maxUnavailable set to 0."
+          },
+          {
+            "comments": [
+              {
+                "content": "Gohs, question says your web application is receiving live web traffic. If you choose option C, if your old manage instance group was serving traffic to the web application. During it's deletion it could impact the application. Also the question says ensure the available capacity does not decrease during deployment. Setting the Max surge to 1 here will ensure even one node is taken down, MIG will ensure one active instance is serving the live traffic.",
+                "poster": "arsav",
+                "comment_id": "290626",
+                "upvote_count": "4",
+                "timestamp": "1628986860.0"
+              }
+            ],
+            "content": "I choose C.\n\nThis is because managed instance groups are usually attached to a load balancer — so that all of them will be under one IP address.\n\nSo there's no significant increase in cost if you initially get your update running on new VMs, then later deleting the old VMs.\n\nC is more explanatory than B.\n\nIn B, setting maxUnavailable to zero means don't delete any VM.\nSetting maxSurge to one means create one new VM for each old VM.\n\nYou have essentially duplicated your VMs.\nB didn't say anything about deleting old VMs.\n\nThis will generate more cost in the long run.",
+            "poster": "Gohs",
+            "timestamp": "1627948680.0",
+            "upvote_count": "2",
+            "comment_id": "282333"
+          },
+          {
+            "poster": "DucSiu",
+            "upvote_count": "1",
+            "comment_id": "279148",
+            "timestamp": "1627537320.0",
+            "content": "B. Perform a rolling-action start-update with maxSurge set to 1 and maxUnavailable set to 0."
+          },
+          {
+            "content": "B is logical",
+            "comment_id": "276539",
+            "upvote_count": "2",
+            "timestamp": "1627261380.0",
+            "poster": "INASR"
+          },
+          {
+            "content": "B - Perform a rolling-action start-update with maxSurge set to 1 and maxUnavailable set to 0.",
+            "poster": "victory108",
+            "timestamp": "1627026180.0",
+            "comment_id": "274468",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1623235380.0",
+            "comment_id": "239185",
+            "upvote_count": "4",
+            "poster": "nadav1",
+            "content": "B is correct. MAX_SURGE:Maximum additional number of instances that can be created during the update process. MAX_UNAVAILABLE: Maximum number of instances that can be unavailable during the update process."
+          },
+          {
+            "content": "some of you choose C- pls help explain.",
+            "timestamp": "1622982600.0",
+            "comment_id": "236549",
+            "upvote_count": "1",
+            "poster": "Bhagirathi"
+          },
+          {
+            "content": "B. Perform a rolling-action start-update with maxSurge set to 1 and maxUnavailable set to 0.",
+            "poster": "swatititame",
+            "timestamp": "1621220700.0",
+            "upvote_count": "2",
+            "comment_id": "220826"
+          },
+          {
+            "content": "Option B is correct as the documentation says to set the maxUnavailable value to prevent downtime for the instances.",
+            "poster": "Anand2608",
+            "timestamp": "1620546540.0",
+            "comment_id": "215821",
+            "upvote_count": "2"
+          },
+          {
+            "poster": "nwk",
+            "comment_id": "206113",
+            "upvote_count": "2",
+            "timestamp": "1619420700.0",
+            "content": "(B) https://cloud.google.com/compute/docs/instance-groups/rolling-out-updates-to-managed-instance-groups#max_surge"
+          },
+          {
+            "content": "B. Perform a rolling-action start-update with maxSurge set to 1 and maxUnavailable set to 0.",
+            "poster": "glam",
+            "upvote_count": "6",
+            "comment_id": "196051",
+            "timestamp": "1617884580.0"
+          },
+          {
+            "timestamp": "1615307160.0",
+            "upvote_count": "1",
+            "comment_id": "176582",
+            "poster": "JavierCorrea",
+            "content": "It's C. I took the time to create 2 instance templates and 1 managed group. I've been able to change it and then perform a rolling replace. It worked"
+          },
+          {
+            "poster": "SSPC",
+            "upvote_count": "3",
+            "comment_id": "164261",
+            "timestamp": "1614075420.0",
+            "content": "B is correct"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "94484",
+            "timestamp": "1606162140.0",
+            "poster": "kabu_shawarib",
+            "content": "Source: https://cloud.google.com/compute/docs/instance-groups/rolling-out-updates-to-managed-instance-groups#options"
+          },
+          {
+            "timestamp": "1604255820.0",
+            "upvote_count": "9",
+            "comment_id": "82256",
+            "poster": "Agents89",
+            "content": "B is correct. The maxSurge in rolling update of Manage instance group"
+          },
+          {
+            "content": "I will think C will be correct, since maxSurge option are only in K8s, not MIG.",
+            "comments": [
+              {
+                "content": "https://cloud.google.com/compute/docs/instance-groups/rolling-out-updates-to-managed-instance-groups#max_surge",
+                "timestamp": "1605250440.0",
+                "comment_id": "88100",
+                "upvote_count": "6",
+                "poster": "DrakeIshere"
+              }
+            ],
+            "upvote_count": "2",
+            "comment_id": "75608",
+            "timestamp": "1602918480.0",
+            "poster": "yasu"
+          }
+        ],
+        "choices": {
+          "A": "Perform a rolling-action start-update with maxSurge set to 0 and maxUnavailable set to 1.",
+          "B": "Perform a rolling-action start-update with maxSurge set to 1 and maxUnavailable set to 0.",
+          "D": "Create a new instance template with the new application version. Update the existing managed instance group with the new instance template. Delete the instances in the managed instance group to allow the managed instance group to recreate the instance using the new instance template.",
+          "C": "Create a new managed instance group with an updated instance template. Add the group to the backend service for the load balancer. When all instances in the new managed instance group are healthy, delete the old managed instance group."
+        },
+        "answer_ET": "B",
+        "exam_id": 1,
+        "answer": "B",
+        "timestamp": "2020-04-11 08:25:00",
+        "unix_timestamp": 1586586300,
+        "topic": "1",
+        "answers_community": [
+          "B (100%)"
+        ],
+        "url": "https://www.examtopics.com/discussions/google/view/18197-exam-associate-cloud-engineer-topic-1-question-57-discussion/",
+        "answer_description": "",
+        "question_images": [],
+        "answer_images": [],
+        "isMC": true,
+        "question_id": 256
+      },
+      {
+        "id": "uO5uuYxrQzGpfHetRHdI",
+        "question_images": [],
+        "answer_description": "",
+        "answer_images": [],
+        "isMC": true,
+        "question_id": 257,
+        "answer": "B",
+        "timestamp": "2020-03-17 17:04:00",
+        "exam_id": 1,
+        "answer_ET": "B",
+        "question_text": "You are building an application that stores relational data from users. Users across the globe will use this application. Your CTO is concerned about the scaling requirements because the size of the user base is unknown. You need to implement a database solution that can scale with your user growth with minimum configuration changes. Which storage solution should you use?",
+        "discussion": [
+          {
+            "poster": "Fidget_",
+            "timestamp": "1596442200.0",
+            "upvote_count": "113",
+            "comment_id": "149616",
+            "comments": [
+              {
+                "poster": "theBestStudent",
+                "timestamp": "1654562520.0",
+                "comment_id": "612532",
+                "upvote_count": "16",
+                "comments": [
+                  {
+                    "poster": "Backlander",
+                    "upvote_count": "8",
+                    "comment_id": "916072",
+                    "timestamp": "1686042120.0",
+                    "content": "N E R D"
+                  }
+                ],
+                "content": "Just one detail: Cloud Firestore for non relational data (noSql)"
+              },
+              {
+                "comment_id": "852849",
+                "upvote_count": "1",
+                "timestamp": "1679984460.0",
+                "poster": "KC_go_reply",
+                "content": "'small relational data' as in 3 TB for Shared core or 64 TB for Dedicated core in Cloud SQL"
+              }
+            ],
+            "content": "B\nCloud SQL for small relational data, scaled manually\nCloud Spanner for relational data, scaled automatically\nCloud Firestore for app-based data(?)\nCloud Datastore for non-relational data\nCorrect me if i'm wrong"
+          },
+          {
+            "content": "in my opinion correct is B",
+            "poster": "karol_wu",
+            "upvote_count": "30",
+            "comment_id": "65227",
+            "timestamp": "1584461040.0"
+          },
+          {
+            "content": "Selected Answer: B\nCloud spanner is correct as it will scaled automatically",
+            "poster": "Mohammed52",
+            "comment_id": "1231796",
+            "upvote_count": "2",
+            "timestamp": "1718606220.0"
+          },
+          {
+            "comment_id": "1082148",
+            "upvote_count": "2",
+            "timestamp": "1701146460.0",
+            "poster": "Murli1",
+            "content": "B is Correct Ans. Cloud Spanner provides a scalable online transaction processing (OLTP) database with high availability and strong consistency at a global scale."
+          },
+          {
+            "timestamp": "1693628580.0",
+            "comment_id": "996557",
+            "upvote_count": "1",
+            "poster": "Captain1212",
+            "content": "Selected Answer: B\nB, for large and automatically scaled"
+          },
+          {
+            "content": "Correct ans is B... Focus on two words \"Relational\" which means option C & D has been eliminated bcz these are non-relational DB.And another word 'Globally' which means Option A also eliminated bcz Cloud Sql does not support global deployments.",
+            "poster": "keton",
+            "upvote_count": "3",
+            "comment_id": "896612",
+            "timestamp": "1683975840.0"
+          },
+          {
+            "content": "Selected Answer: B\nThe best storage solution for this scenario would be Cloud Spanner. Cloud Spanner is a fully managed, scalable, relational database that is designed to handle global deployments with ease. It can handle large amounts of data and high transactional volumes. It also provides automatic sharding and synchronous replication, ensuring high availability and durability of data. Cloud Spanner supports SQL semantics and provides a familiar relational database experience to developers, which would make it easy to adopt in existing workflows. \n\nCloud SQL, on the other hand, has limits on scalability and does not support global deployments as well as Cloud Spanner. \n\nCloud Firestore and Cloud Datastore are NoSQL databases that are better suited for document-based data storage and not optimized for relational data storage.",
+            "poster": "Buruguduystunstugudunstuy",
+            "upvote_count": "10",
+            "comment_id": "814861",
+            "timestamp": "1676872020.0"
+          },
+          {
+            "poster": "cslince",
+            "timestamp": "1670349360.0",
+            "comment_id": "737085",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\ncorrect is B"
+          },
+          {
+            "poster": "Tmitchelltec919",
+            "timestamp": "1668450600.0",
+            "upvote_count": "1",
+            "comment_id": "718170",
+            "content": "could someone please explain why the answer is not A"
+          },
+          {
+            "poster": "leogor",
+            "timestamp": "1667142120.0",
+            "upvote_count": "1",
+            "comment_id": "707876",
+            "content": "Selected Answer: B\nB. Spanner for autoscale"
+          },
+          {
+            "content": "Selected Answer: B\nB. \nkeywords: \"global\" and \"relational\"",
+            "poster": "learn_GCP",
+            "timestamp": "1663514280.0",
+            "comment_id": "672487",
+            "upvote_count": "2"
+          },
+          {
+            "content": "Correct answer is B\nCloud Firestore and Cloud Datastore - can easily be eliminated doesn't fall under Relational DB",
+            "poster": "gcp_world123",
+            "timestamp": "1660996980.0",
+            "upvote_count": "1",
+            "comment_id": "649430"
+          },
+          {
+            "timestamp": "1658770080.0",
+            "upvote_count": "1",
+            "comment_id": "636858",
+            "poster": "abirroy",
+            "content": "Selected Answer: B\nB is correct"
+          },
+          {
+            "content": "B as many have mentioned already",
+            "poster": "theBestStudent",
+            "comment_id": "624357",
+            "upvote_count": "1",
+            "timestamp": "1656465480.0"
+          },
+          {
+            "poster": "AzureDP900",
+            "timestamp": "1655999580.0",
+            "comment_id": "621091",
+            "upvote_count": "5",
+            "content": "Global is keyword in this question, Cloud Spanner is the right option.. B"
+          },
+          {
+            "poster": "haroldbenites",
+            "timestamp": "1654190160.0",
+            "upvote_count": "1",
+            "comment_id": "610716",
+            "content": "Go for B"
+          },
+          {
+            "content": "Selected Answer: B\nB is correct",
+            "poster": "TheScalator",
+            "upvote_count": "2",
+            "comment_id": "543302",
+            "timestamp": "1644348720.0"
+          },
+          {
+            "content": "Selected Answer: B\nB is correct Cloud spanner can scale across regions",
+            "poster": "k8sdr",
+            "timestamp": "1640620980.0",
+            "comment_id": "510444",
+            "upvote_count": "2"
+          },
+          {
+            "content": "Selected Answer: B\nB only",
+            "comment_id": "494145",
+            "upvote_count": "1",
+            "timestamp": "1638690600.0",
+            "poster": "look1"
+          },
+          {
+            "poster": "vishnukumartr",
+            "comment_id": "482411",
+            "upvote_count": "1",
+            "timestamp": "1637404860.0",
+            "content": "B. Cloud Spanner"
+          },
+          {
+            "poster": "Jaira1256",
+            "upvote_count": "1",
+            "comment_id": "481229",
+            "timestamp": "1637279880.0",
+            "content": "Ans - B"
+          },
+          {
+            "poster": "player496",
+            "timestamp": "1635048840.0",
+            "upvote_count": "4",
+            "comment_id": "466815",
+            "content": "its B. if there is a word 'global' or 'world', in the usecase then blindly go for spanner"
+          },
+          {
+            "content": "B Correct",
+            "poster": "Litan",
+            "timestamp": "1633185720.0",
+            "comment_id": "456131",
+            "upvote_count": "1"
+          },
+          {
+            "content": "for globalization and relational data...Cloud spanner is correct Option B",
+            "poster": "Bala13",
+            "timestamp": "1622168400.0",
+            "comment_id": "368434",
+            "upvote_count": "1"
+          },
+          {
+            "content": "B is correct",
+            "timestamp": "1620798900.0",
+            "comment_id": "355304",
+            "upvote_count": "1",
+            "poster": "mcaromit"
+          },
+          {
+            "content": "B is correct",
+            "timestamp": "1619153820.0",
+            "upvote_count": "1",
+            "comment_id": "341383",
+            "poster": "jahnu"
+          },
+          {
+            "content": "Correct answer is B. because cloud spanner is global",
+            "poster": "yuvi69",
+            "comment_id": "318751",
+            "upvote_count": "1",
+            "timestamp": "1616558820.0"
+          },
+          {
+            "comment_id": "314635",
+            "upvote_count": "3",
+            "timestamp": "1616138400.0",
+            "poster": "pondai",
+            "content": "When you see \"relational data\" ,\"globe\"the answer always cloud spanner",
+            "comments": [
+              {
+                "comments": [
+                  {
+                    "content": "Pondai also added \"Global\", that is key.",
+                    "poster": "theBestStudent",
+                    "timestamp": "1654562580.0",
+                    "comment_id": "612533",
+                    "upvote_count": "1"
+                  }
+                ],
+                "content": "Not really. Cloud SQL is also relational. The answer is B, but not for that specific reason.",
+                "poster": "pas77",
+                "timestamp": "1625822520.0",
+                "comment_id": "402589",
+                "upvote_count": "1"
+              }
+            ]
+          },
+          {
+            "timestamp": "1615734780.0",
+            "upvote_count": "1",
+            "comment_id": "310618",
+            "poster": "Devgela",
+            "content": "Keywords global. Is B"
+          },
+          {
+            "content": "When you see Global and Relational - and requires Scaling keywords - Option B is correct Cloud Spanner",
+            "poster": "chithra1990",
+            "upvote_count": "3",
+            "comment_id": "301179",
+            "timestamp": "1614582300.0"
+          },
+          {
+            "timestamp": "1614281340.0",
+            "upvote_count": "1",
+            "comment_id": "299345",
+            "poster": "nliaustemac",
+            "content": "B. is the correct answer:\nCloud Spanner"
+          },
+          {
+            "comment_id": "296010",
+            "upvote_count": "2",
+            "timestamp": "1613932260.0",
+            "poster": "GCP_Student1",
+            "content": "B. Cloud Spanner"
+          },
+          {
+            "poster": "iPablo26",
+            "comment_id": "294189",
+            "upvote_count": "1",
+            "timestamp": "1613737140.0",
+            "content": "The answer is B. Cloud Spanner is a relational data model, a globally distributed database service and storage solution."
+          },
+          {
+            "content": "Cloud Spanner is RDBMS, Cloud Datastore is No-SQL. So B because option B can scale as well.",
+            "upvote_count": "1",
+            "comment_id": "291437",
+            "timestamp": "1613443980.0",
+            "poster": "nitinz"
+          },
+          {
+            "timestamp": "1611906120.0",
+            "comment_id": "279149",
+            "upvote_count": "1",
+            "poster": "DucSiu",
+            "content": "B. Cloud Spanner"
+          },
+          {
+            "poster": "INASR",
+            "timestamp": "1611630300.0",
+            "comment_id": "276540",
+            "upvote_count": "2",
+            "content": "B is correct for scalability . I don`t know why someone will say D and confuse everyone. Relational data are cloud SQL and Spanner only."
+          },
+          {
+            "content": "B is the Answer.Cloud Spanner is best for Large scale data Application. Uses:Global consistency, Financial trading & E-commerce.",
+            "timestamp": "1610531040.0",
+            "comment_id": "266185",
+            "upvote_count": "1",
+            "poster": "EABDAJA"
+          },
+          {
+            "content": "Correct Answer is B.",
+            "poster": "Conjoinix",
+            "timestamp": "1609820220.0",
+            "upvote_count": "1",
+            "comment_id": "259954"
+          },
+          {
+            "poster": "mohdafiuddin",
+            "comment_id": "254046",
+            "upvote_count": "4",
+            "timestamp": "1609158840.0",
+            "content": "1. Relational data from users. \n2. Users across the globe \n3. Size of the user base is unknown.\n4. Can scale with minimum configuration changes.\nA. Cloud SQL -> Traditional SQL. Although suitable for Relational data, It is not as scalable as Cloud Spanner. It is not as suitable as Cloud Spanner for global traffic either. Not correct for this use.\nB. Cloud Spanner -> NewSQL. Very suitable for Relational Data. Very scalable. Suitable for Global traffic. This is the right option.\nC. Cloud Firestore -> Not suitable for Relational Data\nD. Cloud Datastore -> Not suitable for Relational Data"
+          },
+          {
+            "content": "Correct answer is B. Cloud Spanner. It meets the requirements; Relational, and Scalable",
+            "upvote_count": "1",
+            "comment_id": "243883",
+            "timestamp": "1607973540.0",
+            "poster": "JKRowlings"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "236553",
+            "timestamp": "1607265300.0",
+            "poster": "Bhagirathi",
+            "content": "B seems correct...if some of you think any other - not sure ??"
+          },
+          {
+            "poster": "swatititame",
+            "timestamp": "1605589680.0",
+            "comment_id": "220827",
+            "upvote_count": "1",
+            "content": "B. Cloud Spanner"
+          },
+          {
+            "content": "Option B is correct as Cloud Spanner has the capability of Horizontal scaling and is a relational database. whereas Cloud Datastore is not Relational.",
+            "comment_id": "215823",
+            "upvote_count": "1",
+            "timestamp": "1604915460.0",
+            "poster": "Anand2608"
+          },
+          {
+            "content": "The correct answer is B. Please, modify it.",
+            "poster": "tanito83",
+            "comment_id": "200480",
+            "upvote_count": "1",
+            "timestamp": "1602765000.0"
+          },
+          {
+            "poster": "glam",
+            "timestamp": "1602160140.0",
+            "comment_id": "196056",
+            "upvote_count": "4",
+            "content": "B. Cloud Spanner"
+          },
+          {
+            "content": "Im really sure it is B -> Cloud spanner : relational & \"unlimited\" scaling",
+            "timestamp": "1598269140.0",
+            "comment_id": "165138",
+            "upvote_count": "2",
+            "poster": "stepkurniawan"
+          },
+          {
+            "content": "I Aggreed it should be B",
+            "poster": "sindra",
+            "timestamp": "1593267180.0",
+            "comment_id": "121272",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "professor",
+            "comment_id": "119963",
+            "upvote_count": "2",
+            "timestamp": "1593126660.0",
+            "content": "Ans is B\n\nRelational, global and minimum configuration are the keys"
+          },
+          {
+            "content": "B. Keywords: global and relational",
+            "poster": "mlantonis",
+            "upvote_count": "4",
+            "comment_id": "103838",
+            "timestamp": "1591453260.0"
+          },
+          {
+            "timestamp": "1587142380.0",
+            "comment_id": "75813",
+            "upvote_count": "12",
+            "poster": "Agents89",
+            "content": "Yes, B is the answer. Relational is the key word",
+            "comments": [
+              {
+                "content": "and key glob",
+                "upvote_count": "3",
+                "comment_id": "92873",
+                "timestamp": "1589993340.0",
+                "poster": "Hero"
+              }
+            ]
+          },
+          {
+            "content": "B too \nWhat is Google Cloud Datastore? Use a managed, NoSQL, schemaless database for storing non-relational data. Cloud Datastore automatically scales as you need it and supports transactions as well as robust, SQL-like queries.",
+            "upvote_count": "8",
+            "comment_id": "68342",
+            "timestamp": "1585230240.0",
+            "poster": "yasu"
+          },
+          {
+            "upvote_count": "20",
+            "comment_id": "67440",
+            "timestamp": "1585024260.0",
+            "poster": "Bharathy",
+            "content": "B is correct as CloudSpanner supports relational data model, globaly. Option D is incorrect, Cloud Datastore is to store NonRelational data.."
+          }
+        ],
+        "choices": {
+          "C": "Cloud Firestore",
+          "D": "Cloud Datastore",
+          "B": "Cloud Spanner",
+          "A": "Cloud SQL"
+        },
+        "topic": "1",
+        "answers_community": [
+          "B (100%)"
+        ],
+        "url": "https://www.examtopics.com/discussions/google/view/16872-exam-associate-cloud-engineer-topic-1-question-58-discussion/",
+        "unix_timestamp": 1584461040
+      },
+      {
+        "id": "kc704CKotmwUHWJJ06aQ",
+        "isMC": true,
+        "question_id": 258,
+        "question_images": [],
+        "answer_description": "",
+        "answer_images": [],
+        "unix_timestamp": 1585024380,
+        "answers_community": [
+          "C (55%)",
+          "A (43%)",
+          "1%"
+        ],
+        "topic": "1",
+        "url": "https://www.examtopics.com/discussions/google/view/17333-exam-associate-cloud-engineer-topic-1-question-59-discussion/",
+        "question_text": "You are the organization and billing administrator for your company. The engineering team has the Project Creator role on the organization. You do not want the engineering team to be able to link projects to the billing account. Only the finance team should be able to link a project to a billing account, but they should not be able to make any other changes to projects. What should you do?",
+        "choices": {
+          "B": "Assign the engineering team only the Billing Account User role on the billing account.",
+          "A": "Assign the finance team only the Billing Account User role on the billing account.",
+          "C": "Assign the finance team the Billing Account User role on the billing account and the Project Billing Manager role on the organization.",
+          "D": "Assign the engineering team the Billing Account User role on the billing account and the Project Billing Manager role on the organization."
+        },
+        "discussion": [
+          {
+            "timestamp": "1585024380.0",
+            "comment_id": "67442",
+            "upvote_count": "91",
+            "poster": "Bharathy",
+            "content": "Option A is correct, as we don't want the engineering team to link projects to billing account and want only the Finance team. Billing Account User role will help to link projects to the billing account...",
+            "comments": [
+              {
+                "poster": "BobbyFlash",
+                "timestamp": "1634776320.0",
+                "upvote_count": "8",
+                "comment_id": "465440",
+                "content": "I would also go with A. I would think they are trying to get a quick answer from you as \"Billing Administrator\": engineering team already has the project creator role; you just would want finance team to link (and only) link projects to billing accounts, nothing else. Maybe the key phrase here is \"but they should not be able to make any other changes to projects\" and that would include the action of unlinking projects."
+              },
+              {
+                "content": "Billing Account User also enables the user to make changes in resources.",
+                "poster": "Hasaaaan",
+                "comment_id": "377230",
+                "upvote_count": "1",
+                "timestamp": "1623128520.0"
+              },
+              {
+                "poster": "pspandher",
+                "upvote_count": "3",
+                "comment_id": "626834",
+                "timestamp": "1656907560.0",
+                "content": "Billing Account User Role when granted in combination with the Project Billing Manager role, the two roles allow a user to link and unlink projects on the billing account on which the Billing Account User role is granted"
+              },
+              {
+                "poster": "mwwoodm",
+                "timestamp": "1599555420.0",
+                "upvote_count": "11",
+                "comment_id": "175749",
+                "comments": [
+                  {
+                    "content": "Yes, but in combination with Project Billing Manager. Also these two roles won't grant rights on any other resources, which is also intended in the question.",
+                    "poster": "Nikki2424",
+                    "timestamp": "1715949600.0",
+                    "comment_id": "1212890",
+                    "upvote_count": "1"
+                  }
+                ],
+                "content": "Option A makes the most sense since Billing Account User can link projects to the billing account and the question reinforces principle of least privilege. Source: https://cloud.google.com/billing/docs/how-to/billing-access"
+              }
+            ]
+          },
+          {
+            "content": "for me is C:\nhttps://cloud.google.com/billing/docs/how-to/modify-project#permissions_required_for_this_task_2\n\"Roles with adequate permissions to perform this task:\n * Project Owner or Project Billing Manager on the project, AND Billing Account Administrator or Billing Account User for the target Cloud Billing account.\"",
+            "comments": [
+              {
+                "content": "Correct",
+                "poster": "sarjan",
+                "comment_id": "1292708",
+                "upvote_count": "1",
+                "timestamp": "1727943180.0"
+              },
+              {
+                "comments": [
+                  {
+                    "comment_id": "692701",
+                    "upvote_count": "4",
+                    "timestamp": "1665554040.0",
+                    "poster": "Robertolo",
+                    "content": "Project Billing Manager does not allow to make any changes to projects. It's just about linking+unlinking projects to billing accounts\n\nOn the other hand, the single role \"billing account user\" does not grant any right to view projects. Even less likely to link them to any billing account. (see https://cloud.google.com/iam/docs/job-functions/billing \"The Billing Account User role gives the service account the permissions to enable billing (associate projects with the organization's billing account for all projects in the organization) and thereby permit the service account to enable APIs that require billing to be enabled.\"). Thus A is not the correct answer.\n\nThe right answer is C, without any kind of doubt",
+                    "comments": [
+                      {
+                        "timestamp": "1667402700.0",
+                        "comment_id": "709905",
+                        "upvote_count": "5",
+                        "poster": "[Removed]",
+                        "content": "Are you blind ? you posted link where its clearly stated in billing account user description: (associate projects with the organization's billing account for all projects in the organization)\n\nSo you literarly posted link with clarification that answer A is correct.\nanswer C will give finance team additional permission to unlink billing account from projects and question clearly states that finance team should not be able to make any other changes to projects so C without any kind of doubt is wrong.",
+                        "comments": [
+                          {
+                            "content": "Billing Account User\nPrincipal: Service account that is used for automating project creation.\nIt is for service account, so C is correct",
+                            "poster": "izekc",
+                            "timestamp": "1672402860.0",
+                            "comment_id": "761898",
+                            "upvote_count": "1"
+                          }
+                        ]
+                      },
+                      {
+                        "content": "\"Project Billing Manager does not allow to make any changes to projects. It's just about linking+unlinking projects to billing accounts\"\n\nCorrect, but the problem states \"... You do not want the engineering team to be able to link projects to the billing account.\" So in that case, wouldn't it be option A?",
+                        "poster": "Jake500",
+                        "upvote_count": "2",
+                        "comment_id": "874569",
+                        "timestamp": "1681904760.0"
+                      }
+                    ]
+                  }
+                ],
+                "content": "The question states that the finance group should not be able to make changes to existing projects. Granting the finance team organizational level Billing Account Administrator will allow them to make changes to other projects. C cannot be correct.",
+                "poster": "obeythefist",
+                "timestamp": "1646028900.0",
+                "upvote_count": "3",
+                "comment_id": "557893"
+              },
+              {
+                "content": "We are assigning the finance team the Billing Account User role on the billing account, which allows them to create new projects linked to the billing account on which the role is granted. We are also assigning them the Project Billing Manager role on the organization (trickles down to the project as well) which lets them attach the project to the billing account, but does not grant any rights over resources.",
+                "poster": "fracila",
+                "upvote_count": "4",
+                "comment_id": "721357",
+                "timestamp": "1668784860.0"
+              }
+            ],
+            "timestamp": "1590935880.0",
+            "upvote_count": "64",
+            "comment_id": "99370",
+            "poster": "measme"
+          },
+          {
+            "content": "Selected Answer: C\nCorrect Answer Option C. Assign the finance team the Billing Account User role on the billing account and the Project Billing Manager role on the organization.\n\nExplanation:\nThe Billing Account User role allows users to view and link projects to a billing account.\nThe Project Billing Manager role allows users to manage billing for projects but does not grant broader project management permissions.\nSince the goal is to ensure only the finance team can link projects to the billing account, they need both roles.\nThe engineering team should not have billing-related roles, ensuring they cannot link projects to the billing account.",
+            "timestamp": "1742066700.0",
+            "comment_id": "1399017",
+            "upvote_count": "1",
+            "poster": "jmotisariya"
+          },
+          {
+            "content": "Selected Answer: A\nA is correct\nEngineering Team with the Project Creator role will not be able to link projects to a billing account.",
+            "poster": "sh4dw4rri0r",
+            "comment_id": "1346398",
+            "upvote_count": "1",
+            "timestamp": "1737799020.0"
+          },
+          {
+            "poster": "SteveXs",
+            "upvote_count": "1",
+            "comment_id": "1341199",
+            "timestamp": "1736965980.0",
+            "content": "Selected Answer: C\nWhen granted in combination with the Billing Account User role, the Project Billing Manager role lets users attach the project to the billing account, but doesn't grant any rights over resources. Project Owners can use this role to let someone else manage the billing for the project without granting them resource access."
+          },
+          {
+            "content": "Selected Answer: C\nOption C. When granted in combination with the Billing Account User role, the Project Billing Manager role lets users attach the project to the billing account, but doesn't grant any rights over resources. Project Owners can use this role to let someone else manage the billing for the project without granting them resource access.",
+            "poster": "Roman1988",
+            "upvote_count": "1",
+            "comment_id": "1335163",
+            "timestamp": "1735728300.0"
+          },
+          {
+            "poster": "zAbuQasen",
+            "timestamp": "1734600240.0",
+            "comment_id": "1328919",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nThe Project Billing Manager role on the organization is unnecessary. The Billing Account User role alone is sufficient to allow the finance team to link projects to the billing account."
+          },
+          {
+            "timestamp": "1732723560.0",
+            "comment_id": "1318773",
+            "upvote_count": "1",
+            "poster": "user263263",
+            "content": "Selected Answer: C\nFrom the documentation: \"Project Billing Manager (on Organization, folder, or project) when granted in combination with the Billing Account User role (on Organization or billing account) ... lets users attach the project to the billing account, but doesn't grant any rights over resources.\""
+          },
+          {
+            "timestamp": "1732687620.0",
+            "upvote_count": "2",
+            "comment_id": "1318455",
+            "poster": "Moin23",
+            "content": "Selected Answer: A\nChatGPT and my opinion also, A",
+            "comments": [
+              {
+                "content": "I checked with ChatGPT, the answer is C.",
+                "poster": "kamee15",
+                "comment_id": "1341167",
+                "upvote_count": "1",
+                "timestamp": "1736963340.0"
+              }
+            ]
+          },
+          {
+            "poster": "calebeowsiany",
+            "timestamp": "1732057920.0",
+            "upvote_count": "2",
+            "comment_id": "1314969",
+            "content": "Selected Answer: A\nA is a well suited answer and it's in accord with the least privilege principle"
+          },
+          {
+            "content": "Selected Answer: A\nA is enough for the given task.",
+            "comment_id": "1309840",
+            "upvote_count": "1",
+            "timestamp": "1731303720.0",
+            "poster": "shuja_jilani"
+          },
+          {
+            "content": "You do not want the engineering team to be able to link projects to the billing account. \nThink about this, the answer is clearly A",
+            "poster": "Alaric_wk",
+            "timestamp": "1728423720.0",
+            "upvote_count": "1",
+            "comment_id": "1294879"
+          },
+          {
+            "poster": "nubelukita45852",
+            "comment_id": "1286644",
+            "upvote_count": "1",
+            "timestamp": "1726799520.0",
+            "content": "Selected Answer: C\nEl rol de Usuario de cuenta de facturación permite al equipo de finanzas vincular proyectos a la cuenta de facturación, sin otorgarles otros permisos sobre la administración de proyectos.\nEl rol de Gerente de facturación del proyecto otorga al equipo de finanzas la capacidad de gestionar la facturación de proyectos individuales, pero no permite otros cambios a nivel de proyecto o de organización.\nEsta combinación permite que solo el equipo de finanzas pueda vincular proyectos a la cuenta de facturación, cumpliendo con la política que el equipo de ingeniería no debe poder hacerlo."
+          },
+          {
+            "comment_id": "1231743",
+            "upvote_count": "1",
+            "timestamp": "1718602800.0",
+            "poster": "NMG264",
+            "content": "Selected Answer: C\nThe Billing Account User role in GCP allows a user to view and manage billing accounts, but does not grant permissions to associate projects with billing accounts. The Project Billing Manager role is more focused on associating GCP projects with billing accounts."
+          },
+          {
+            "content": "Selected Answer: A\nC is not good because in this link https://cloud.google.com/billing/docs/how-to/billing-access, the role Project Billing Manager allows \"Link/unlink the project to/from a billing account\". Unlink is not good in this situation.",
+            "poster": "hankun",
+            "comment_id": "1223480",
+            "upvote_count": "1",
+            "timestamp": "1717401240.0"
+          },
+          {
+            "timestamp": "1715949840.0",
+            "comment_id": "1212893",
+            "upvote_count": "1",
+            "poster": "Nikki2424",
+            "content": "Selected Answer: C\nWhen granted in combination with the Billing Account User role, the Project Billing Manager role allows a user to attach the project to the billing account, but does not grant any rights over resources."
+          },
+          {
+            "poster": "DWT33004",
+            "upvote_count": "2",
+            "comment_id": "1194265",
+            "timestamp": "1712910540.0",
+            "content": "Selected Answer: C\nTo achieve the desired level of access control, where only the finance team can link projects to the billing account while preventing them from making other changes to projects, you should follow these steps: C\nExplanation:\n\nAssigning the finance team the Billing Account User role on the billing account allows them to link projects to the billing account, which is necessary for managing billing.\nAssigning the Project Billing Manager role on the organization to the finance team allows them to manage billing for projects within the organization without granting them additional permissions to modify projects themselves.\nThis approach ensures that the finance team has the necessary permissions to manage billing-related tasks while restricting their access to project management functionalities, such as creating or deleting projects, which are typically associated with the Project Creator role."
+          }
+        ],
+        "timestamp": "2020-03-24 05:33:00",
+        "answer": "C",
+        "exam_id": 1,
+        "answer_ET": "C"
+      },
+      {
+        "id": "tD1VbFZk0VgRkrqiJny3",
+        "unix_timestamp": 1587120600,
+        "answers_community": [
+          "D (55%)",
+          "A (38%)",
+          "6%"
+        ],
+        "topic": "1",
+        "url": "https://www.examtopics.com/discussions/google/view/18595-exam-associate-cloud-engineer-topic-1-question-6-discussion/",
+        "question_text": "Your company uses Cloud Storage to store application backup files for disaster recovery purposes. You want to follow Google's recommended practices. Which storage option should you use?",
+        "choices": {
+          "B": "Regional Storage",
+          "A": "Multi-Regional Storage",
+          "C": "Nearline Storage",
+          "D": "Coldline Storage"
+        },
+        "discussion": [
+          {
+            "content": "Best Answer is \" Archive Storage \" \nhttps://cloud.google.com/storage/docs/storage-classes\n\nBut as per the given option next best solution is \" Coldline Storage\"",
+            "comments": [
+              {
+                "content": "No, archive storage might not be the correct choice as we need to consider the access time. Coldline Storage provides relatively faster access times compared to Archive Storage, which is important if you need to recover data quickly in a disaster scenario. \nColdline Storage: Fits well with disaster recovery use cases where data is infrequently accessed but needs to be available relatively quickly if a disaster occurs.",
+                "timestamp": "1727009100.0",
+                "upvote_count": "4",
+                "comment_id": "1260476",
+                "poster": "Sami_27"
+              },
+              {
+                "timestamp": "1746005820.0",
+                "comment_id": "1565050",
+                "upvote_count": "1",
+                "poster": "toasty",
+                "content": "Archive storage requires a lot of time to access files, and we are dealing with backups (we require fast acess times to restore service)"
+              },
+              {
+                "content": "Perfectly stated",
+                "upvote_count": "6",
+                "comment_id": "298263",
+                "timestamp": "1614177420.0",
+                "poster": "Mutune"
+              }
+            ],
+            "comment_id": "106618",
+            "upvote_count": "75",
+            "timestamp": "1591779420.0",
+            "poster": "poogcp"
+          },
+          {
+            "poster": "zukko78",
+            "upvote_count": "13",
+            "comment_id": "87171",
+            "timestamp": "1589207340.0",
+            "content": "D is correct, \nColdline Storage COLDLINE 90 days \n99.95% in multi-regions and dual-regions\n99.9% in regions"
+          },
+          {
+            "content": "Selected Answer: D\nBest Answer is Coldline. Please dont use to much of brain to answer this question. The question is very vague and assuming something is where most people got it wrong.\nQuestion is clear. \nDisaster recovery and best practices.\nOption A is eliminated since we need that kind of storage for frequent retrieval.\nOption D is best since data is retrived only when we have a DR scenario and it happen once in a blue moon.\n\nDO NOT PUT LOT OF THINKING. JUST READ THE QUESTION AND DONT ASSUME ANYTHING",
+            "poster": "AgentR",
+            "timestamp": "1753815660.0",
+            "comment_id": "1591645",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1753697580.0",
+            "comment_id": "1590992",
+            "upvote_count": "1",
+            "poster": "ucanmanda",
+            "content": "Selected Answer: A\nIt is Coldline Storage because question says that which Cloud Storage that you need. Not a Method that you have used."
+          },
+          {
+            "timestamp": "1749552660.0",
+            "upvote_count": "1",
+            "comment_id": "1576255",
+            "poster": "SayujM",
+            "content": "Selected Answer: A\nWent of searching online and read that a full disaster recovery plan also considers:\n1) Recovery Point Objective (RPO): This is the maximum amount of data (measured in time) that you are willing to lose in a disaster. For backups, your RPO dictates how frequently you need to create them.\n2) Recovery Time Objective (RTO): This is the maximum amount of time that can pass after a disaster before your application or system must be available again. Your RTO influences how quickly you can restore your backups.\n\nhence we would want data to be highly available & also reasonably quick to retrieve when a disaster strikes. Considering that option of Multi-regional Standard Storage makes the most sense."
+          },
+          {
+            "content": "Selected Answer: A\nIt doesn't say that we want the most economical solution. Given that multi-regional provides instant failover and availability, I would go with A. Certainly not D, because there is too much of a delay in getting back your data for retrieval.",
+            "comment_id": "1564491",
+            "upvote_count": "1",
+            "timestamp": "1745858160.0",
+            "poster": "Kessel"
+          },
+          {
+            "poster": "AbsurdDragon",
+            "comment_id": "1364630",
+            "upvote_count": "1",
+            "timestamp": "1741042920.0",
+            "content": "Selected Answer: A\nDR needs to be tested when you do pentesting\nDR needs to be sanity checked at some frequency depending on the importance of your app.\nDR needs to be kept up to date with your app changes - regular snapshots and writes.\n\nColdline is too expensive for regular writes and as needed reads.\n\nDR needs to be there when something catastrophic happens (or not too bad). If there's a hurricane in North Carolina that knocks google's DC out - and both your app and DR were hosted there - that sucks, ideally you should have had your DR in a couple of different regions.\n\nThus A - multi region is the answer"
+          },
+          {
+            "timestamp": "1739191620.0",
+            "upvote_count": "2",
+            "comment_id": "1354457",
+            "poster": "Joseph_Covaro",
+            "content": "Selected Answer: D\nI believe Coldline Storage is the answer in absence of Archive Storage. Note how the bucket is responsible for disaster recovery, meaning it should already be in a different region from our operational data, therefore making Multi-Regional-Storage unnecessary."
+          },
+          {
+            "poster": "vaclavbenes1",
+            "upvote_count": "1",
+            "comment_id": "1352951",
+            "timestamp": "1738925760.0",
+            "content": "Selected Answer: A\nere's why:\n\nMulti-Regional Storage: This option provides the highest level of redundancy and availability. Data is replicated across multiple geographic regions, ensuring that your backups are accessible even in the event of a regional outage. This is crucial for disaster recovery scenarios where you need to restore your application quickly.\nWhy the other options are less suitable:\n\nRegional Storage: While more cost-effective than Multi-Regional, Regional Storage stores data within a single geographic region. If that region experiences an outage, your backups will be unavailable. This is not ideal for disaster recovery.\n\nNearline Storage and Coldline Storage: These options are designed for data that is accessed infrequently. They offer lower storage costs but have retrieval fees and higher latency. While suitable for archiving or long-term backups where immediate access isn't critical, they are not the best choice for disaster recovery where rapid restoration is essential. Restoring from Nearline or Coldline would add significant time to your recovery process."
+          },
+          {
+            "poster": "iamshubhampatil",
+            "comment_id": "1349547",
+            "upvote_count": "2",
+            "timestamp": "1738333380.0",
+            "content": "Selected Answer: A\nThe question focuses on \"Disaster Recovery\" and not cost. \nFor disaster recovery backups in Google Cloud Storage, Multi-Regional Storage (A) is the recommended option. This storage class ensures data is replicated across multiple geographic regions, providing maximum availability and durability. This redundancy protects against regional outages and aligns with Google’s best practices for disaster recovery, which prioritize cross-region replication to minimize downtime and ensure rapid recovery"
+          },
+          {
+            "poster": "shashank_m",
+            "timestamp": "1737467160.0",
+            "comment_id": "1344173",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nMulti-Regional Storage provides high durability and availability by storing your data across multiple locations in different regions, which is ideal for backup and disaster recovery. It is designed for frequently accessed data but can also be suitable for critical backups that may need to be quickly restored across a wide geographic area.\n\nRegional Storage stores data in a single region, which may not be as reliable for disaster recovery in the event of a regional failure.\n\nNearline Storage and Coldline Storage are designed for data that is infrequently accessed (e.g., archival purposes), so they are not as suitable for application backups that might need to be accessed relatively quickly in a disaster recovery scenario.\n\nTherefore, Multi-Regional Storage is the best choice for disaster recovery backups."
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "1338897",
+            "timestamp": "1736530500.0",
+            "poster": "SteveXs",
+            "content": "Selected Answer: D\nWhile multi-regional storage ensures data durability and availability, it is not cost-efficient for backup files that are rarely accessed, such as those for disaster recovery. D is the correct answer as Coldline Storage is designed for long-term storage and infrequently accessed data (e.g., disaster recovery backups)."
+          },
+          {
+            "content": "Selected Answer: A\nExplanation: Google's recommended best practice for disaster recovery purposes is to store backup data in Multi-Regional Storage. This storage option ensures high availability and durability by replicating your data across multiple geographic locations. This is crucial for disaster recovery scenarios, as it provides resilience against regional outages.",
+            "upvote_count": "1",
+            "comment_id": "1329355",
+            "timestamp": "1734683040.0",
+            "poster": "modaknarayan"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "1328885",
+            "timestamp": "1734592620.0",
+            "poster": "dzei",
+            "content": "Selected Answer: D\nAt first I thought it was A, but after reading the discussion and explanation I thought it was D."
+          },
+          {
+            "comment_id": "1297307",
+            "upvote_count": "2",
+            "timestamp": "1728892080.0",
+            "poster": "denno22",
+            "content": "Selected Answer: D\nAnswer is D."
+          },
+          {
+            "timestamp": "1727162700.0",
+            "upvote_count": "6",
+            "comment_id": "1110806",
+            "poster": "kaby1987",
+            "content": "Selected Answer: D\nAns is D. Coldline Storage: If the backups are truly for disaster scenarios and you expect very infrequent access (less than once a year).\nHere's how other option fits into this context:\n\nA. Multi-Regional Storage: This is best for data that is frequently accessed and needs to be highly available. It's ideal for serving content to users globally and for data that is accessed more often.\n\nB. Regional Storage: This offers high availability and is suited for storing data that is accessed frequently, but within a specific region. It's good for data used in compute operations in the same region.\n\nC. Nearline Storage: This is a low-cost option for storing infrequently accessed data. It's ideal for data that is accessed less than once a month. There are costs associated with accessing the data, so it's better for data that you don't expect to access frequently."
+          },
+          {
+            "content": "honestly, they should've added archive storage because it is better suited for disaster recovery backup. It is also stated in the doc how archive is better choice than 'coldline storage'. Also in terms of latency, archive will take care of that in events of disaster; as stated in the doc, \"In the event of a disaster recovery event, recovery time is key. Cloud Storage provides low latency access to data stored as Archive storage.\"\nhttps://cloud.google.com/storage/docs/storage-classes#archive",
+            "poster": "JackSkeletonCoder",
+            "timestamp": "1725531420.0",
+            "upvote_count": "2",
+            "comment_id": "1278832"
+          }
+        ],
+        "timestamp": "2020-04-17 12:50:00",
+        "answer": "D",
+        "exam_id": 1,
+        "answer_ET": "D",
+        "isMC": true,
+        "question_id": 259,
+        "question_images": [],
+        "answer_description": "",
+        "answer_images": []
+      },
+      {
+        "id": "4NREjnwov70ZaS2k3ilV",
+        "question_id": 260,
+        "isMC": true,
+        "answer_images": [],
+        "answer_description": "",
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/20773-exam-associate-cloud-engineer-topic-1-question-60-discussion/",
+        "topic": "1",
+        "answers_community": [
+          "C (56%)",
+          "A (44%)"
+        ],
+        "unix_timestamp": 1589732580,
+        "exam_id": 1,
+        "answer_ET": "C",
+        "timestamp": "2020-05-17 18:23:00",
+        "answer": "C",
+        "choices": {
+          "D": "1. In GKE, create a Service of type LoadBalancer that uses the application's Pods as backend. 2. Add a Cloud Armor Security Policy to the load balancer that whitelists the internal IPs of the MIG's instances. 3. Configure the Compute Engine instance to use the address of the load balancer that has been created.",
+          "C": "1. In GKE, create a Service of type LoadBalancer that uses the application's Pods as backend. 2. Add an annotation to this service: cloud.google.com/load-balancer-type: Internal 3. Peer the two VPCs together. 4. Configure the Compute Engine instance to use the address of the load balancer that has been created.",
+          "A": "1. In GKE, create a Service of type LoadBalancer that uses the application's Pods as backend. 2. Set the service's externalTrafficPolicy to Cluster. 3. Configure the Compute Engine instance to use the address of the load balancer that has been created.",
+          "B": "1. In GKE, create a Service of type NodePort that uses the application's Pods as backend. 2. Create a Compute Engine instance called proxy with 2 network interfaces, one in each VPC. 3. Use iptables on this instance to forward traffic from gce-network to the GKE nodes. 4. Configure the Compute Engine instance to use the address of proxy in gce-network as endpoint."
+        },
+        "discussion": [
+          {
+            "comment_id": "148658",
+            "upvote_count": "62",
+            "timestamp": "1596299760.0",
+            "poster": "someoneinthecloud",
+            "content": "I believe it's A. It's never mentioned in the question that traffic cannot go through the Internet but it's mentioned that effort should be minimized. A requires a lot less effort than C to accomplish the same (no VPC peering, per example).",
+            "comments": [
+              {
+                "content": "A,C are ok for me. But this is a exam. Why the question mention the same region, no overlapping IP ranges means they suggest you to use VPC rather than public traffic. I 99% sure, if there is an official explaniation, there would be A is not correct there is a risk or error prone, sth like this.",
+                "comment_id": "1047151",
+                "upvote_count": "6",
+                "timestamp": "1697654520.0",
+                "poster": "ArtistS"
+              },
+              {
+                "content": "Totally agree. I had the same thought and looked through the question for any indication that the traffic must be private.",
+                "poster": "pgb54",
+                "comment_id": "556207",
+                "upvote_count": "2",
+                "timestamp": "1645817640.0"
+              },
+              {
+                "content": "Ans: A . This sounds correct and avoids unnecessary steps in C. C is also correct but compared to it, A is much easier to achieve. Go over Kubernetes Loadbalancer concepts to get more details. Initially i was thinking C is the Answer. but after putting some time on K8's Network - changed my mind to A.",
+                "poster": "ShakthiGCP",
+                "timestamp": "1614968400.0",
+                "upvote_count": "15",
+                "comment_id": "304329"
+              },
+              {
+                "poster": "AmitKM",
+                "comment_id": "164534",
+                "upvote_count": "10",
+                "timestamp": "1598200740.0",
+                "content": "Yeah, I feel the same. Nowhere does it say that the traffic has to be internal. But it does say \"minimal effort\" which I feel is option A."
+              }
+            ]
+          },
+          {
+            "poster": "juancambb",
+            "comment_id": "90691",
+            "upvote_count": "46",
+            "timestamp": "1589732580.0",
+            "content": "i think C is better solution, the solution A pass trafic trought public internet, also C by internal network and the \"no overlap ips\" in the statament suggest that."
+          },
+          {
+            "content": "Selected Answer: A\nA. 1. In GKE, create a Service of type LoadBalancer that uses the application's Pods as backend. 2. Set the service's externalTrafficPolicy to Cluster. 3. Configure the Compute Engine instance to use the address of the load balancer that has been created.\n\nWhy Other Options Are Incorrect:\nB:\n\nUsing a proxy instance with multiple network interfaces and iptables for forwarding traffic is unnecessarily complex and requires significant manual configuration and maintenance.\nC:\n\nCreating an internal load balancer and peering the VPCs requires additional setup for VPC peering and route configurations. This violates the requirement to minimize effort.\nD:\n\nAdding a Cloud Armor Security Policy is unnecessary for this use case. Furthermore, the Compute Engine instance is in a different VPC, so using internal IPs of the GKE nodes is not possible without peering.",
+            "poster": "fais1985",
+            "comment_id": "1336682",
+            "upvote_count": "1",
+            "timestamp": "1736063160.0"
+          },
+          {
+            "poster": "psyll0n",
+            "timestamp": "1731411720.0",
+            "comment_id": "1310549",
+            "upvote_count": "1",
+            "comments": [
+              {
+                "content": "Reference: https://cloud.google.com/kubernetes-engine/docs/how-to/internal-load-balancing",
+                "poster": "psyll0n",
+                "timestamp": "1731411960.0",
+                "upvote_count": "1",
+                "comment_id": "1310551"
+              }
+            ],
+            "content": "Selected Answer: C\nC is the correct answer. \n\nReference: https://cloud.google.com/kubernetes-engine/docs/how-to/internal-load-balancing-across-vpc-net"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1216880",
+            "timestamp": "1716486900.0",
+            "poster": "subha.elumalai",
+            "content": "Correct Answer: A"
+          },
+          {
+            "content": "Selected Answer: A\nHere's why Option A might be preferred over Option C:\n\nSimplicity: Option A requires creating a LoadBalancer service in GKE and configuring the Compute Engine instance to use the load balancer's address. This is a straightforward setup and does not involve additional networking configurations.\n\nReduced Complexity: Peering two VPCs involves setting up and managing VPC peering configurations, which can be complex, especially if there are overlapping IP ranges. It also requires additional permissions and coordination between different teams.\n\nDirect Connectivity: Option A provides direct connectivity between the Compute Engine instance and the application running in GKE through the load balancer. Peering VPCs might introduce additional network hops, potentially impacting latency and network performance.\n\nScalability and Flexibility: Using a LoadBalancer service in GKE allows for scalability and flexibility, as the load balancer can automatically scale to handle increased traffic and can be easily configured to adapt to changing requirements.",
+            "poster": "DWT33004",
+            "timestamp": "1713004440.0",
+            "upvote_count": "4",
+            "comment_id": "1194873"
+          },
+          {
+            "comment_id": "1137372",
+            "upvote_count": "3",
+            "timestamp": "1706773680.0",
+            "poster": "edoo",
+            "content": "Selected Answer: C\nNot A, exposing the service with an external LoadBalancer (externalTrafficPolicy set to Cluster) and not peering VPCs or using an internal load balancer unnecessarily exposes the service to the internet, which is not required for inter-VPC communication and could lead to security concerns.\nAll the details in the question are pushing to answer C."
+          },
+          {
+            "content": "Selected Answer: C\nOption A suggests creating an external LoadBalancer. This is not the most efficient method because you're exposing your GKE application to the internet just to allow communication between two internal resources.\n\nOption C suggests creating an internal LoadBalancer, which is the right approach. By using an internal LoadBalancer, the service is only exposed within the Google Cloud environment and won't be accessible from the internet. Peering the two VPCs ensures the two resources can communicate across the VPCs.",
+            "upvote_count": "4",
+            "comment_id": "1042001",
+            "timestamp": "1697134920.0",
+            "poster": "ovokpus"
+          },
+          {
+            "content": "C. 1. In GKE, create a Service of type LoadBalancer that uses the application's Pods as backend. 2. Add an annotation to this service: cloud.google.com/load-balancer-type: Internal 3. Peer the two VPCs together. 4. Configure the Compute Engine instance to use the address of the load balancer that has been created.",
+            "poster": "ekta25",
+            "upvote_count": "2",
+            "comment_id": "1025532",
+            "timestamp": "1696501740.0"
+          },
+          {
+            "content": "Selected Answer: C\nCorrect Answer is C\nOption A suggests setting the service's externalTrafficPolicy to Cluster. While this is a valid configuration, it's not directly related to the scenario described.\n\nIn the given scenario, the goal is to connect a Compute Engine instance from a different VPC to the application running in GKE. This involves networking configurations, peering the VPCs, and potentially setting up a LoadBalancer.\n\nSetting the externalTrafficPolicy to Cluster primarily affects how traffic is balanced across Pods within the cluster, but it doesn't directly address the requirement of connecting an external instance from a different VPC.",
+            "comment_id": "1023907",
+            "upvote_count": "3",
+            "timestamp": "1696335120.0",
+            "poster": "SinghAnc"
+          },
+          {
+            "poster": "RobAlt",
+            "comment_id": "992918",
+            "upvote_count": "2",
+            "timestamp": "1693297740.0",
+            "content": "Selected Answer: A\nMinimal effort is the point."
+          },
+          {
+            "content": "Selected Answer: C\nOption C.",
+            "poster": "ExamsFR",
+            "timestamp": "1689855120.0",
+            "comment_id": "957518",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Selected Answer: C\nA is not correct \nBecause the GKE cluster and the instance are not in the same vpc , so without vpc peering traffic can't be established .\nC is the correct answer. \nTraffic still internal not exposed to internet , as they mentioned creating internal tcp loadbalancer not public one and created vpc peering . so no additional steps are needed.",
+            "comments": [
+              {
+                "poster": "tempdir",
+                "timestamp": "1686683580.0",
+                "comment_id": "922472",
+                "upvote_count": "1",
+                "content": "C is also correct but as the question states, minima effort. In A you dont need vpc peering since you will be using loadbalancer to expose the application, therefore, traffic can still be establishd b/n the two."
+              }
+            ],
+            "timestamp": "1685939460.0",
+            "comment_id": "915062",
+            "upvote_count": "3",
+            "poster": "KerolesKhalil"
+          },
+          {
+            "content": "Selected Answer: C\nCorrect is C\nplease refer\nhttps://www.youtube.com/watch?v=qx8PEmxKYzg",
+            "poster": "sana_sree",
+            "comment_id": "914077",
+            "upvote_count": "3",
+            "timestamp": "1685847900.0"
+          },
+          {
+            "content": "Selected Answer: C\nThe answer is C as two VPC needed to Peer first",
+            "poster": "DrLegendgun",
+            "upvote_count": "2",
+            "comment_id": "860516",
+            "timestamp": "1680570180.0"
+          },
+          {
+            "content": "Selected Answer: A\nsame region, but in another Virtual Private Cloud (VPC), called gce-network, that has no overlapping IP ranges with the first VPC.... need to read question again and again",
+            "poster": "esqandares",
+            "timestamp": "1680185220.0",
+            "comment_id": "855854",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1678693800.0",
+            "upvote_count": "1",
+            "comment_id": "837734",
+            "poster": "raselsys",
+            "content": "peering is lot easier effort but with dependent on not having overlapping IPs and that was clearly stated on the question. So C without any doubt is the correct answer here IMO."
+          },
+          {
+            "poster": "Buruguduystunstugudunstuy",
+            "comment_id": "814877",
+            "upvote_count": "6",
+            "timestamp": "1676873640.0",
+            "comments": [
+              {
+                "content": "Answer B is not recommended because it requires the creation of an additional instance called a proxy, and the use of iptables to forward traffic from gce-network to the GKE nodes. This solution introduces additional complexity and potential points of failure.\n\nAnswer C is not recommended because it requires the peering of two VPCs. This solution is also more complex and requires additional configuration.\n\nAnswer D is not recommended because it involves using Cloud Armor to whitelist the internal IPs of the MIG's instances. This solution introduces additional complexity and potential security risks.\n\nTherefore, Answer A is the most straightforward and least complex solution to connect the Compute Engine instance to the application running on GKE.",
+                "timestamp": "1676873640.0",
+                "upvote_count": "6",
+                "comment_id": "814878",
+                "poster": "Buruguduystunstugudunstuy"
+              },
+              {
+                "content": "externalTrafficPolicy is supported for internal LoadBalancer Services (via the TCP/UDP load balancer), but load balancing behavior depends on where traffic originates from and the configured traffic policy. Hence Answer is C as per link: https://cloud.google.com/kubernetes-engine/docs/how-to/service-parameters#externalTrafficPolicy",
+                "poster": "Shivangi30",
+                "upvote_count": "2",
+                "comment_id": "936864",
+                "timestamp": "1687968060.0"
+              },
+              {
+                "timestamp": "1679374380.0",
+                "comment_id": "845535",
+                "upvote_count": "2",
+                "poster": "antivrillee",
+                "content": "Option C requires less effort compared to option A.\n\nIn option A, you need to set the service's externalTrafficPolicy to Cluster, which means that the traffic will be load balanced across all nodes in the cluster, including those outside of the VPC network. You will also need to configure the Compute Engine instance to use the address of the load balancer that has been created.\n\nIn option C, you only need to add an annotation to the service with the value of \"Internal\", which will create an internal load balancer that is only accessible from within the VPC network. You will also need to peer the two VPCs together and configure the Compute Engine instance to use the address of the load balancer that has been created.\n\nTherefore, option C requires less effort as it involves fewer steps and less configuration."
+              }
+            ],
+            "content": "Selected Answer: A\nAnswer A is the correct solution.\n\nIn Answer A, we can create a Service of the type LoadBalancer in GKE that uses the application's Pods as a backend. This will create a Google Cloud load balancer with an external IP address that can be used to connect to the application. We can set the service's externalTrafficPolicy to Cluster to ensure that traffic is routed only to the nodes running the application. Then we can configure the Compute Engine instance to use the address of the load balancer that has been created."
+          },
+          {
+            "poster": "Bobbybash",
+            "comment_id": "807028",
+            "upvote_count": "3",
+            "timestamp": "1676259360.0",
+            "content": "Selected Answer: A\nA is correct\nOption A is the best solution to minimize effort. In GKE, creating a Service of type LoadBalancer that uses the application's Pods as backend and setting the service's externalTrafficPolicy to Cluster will expose the TCP endpoint of the application with a public IP address. Then, configuring the Compute Engine instance to use the address of the load balancer that has been created will allow it to connect to the application on GKE. Option B requires creating a separate instance as a proxy and using iptables to forward traffic, which adds unnecessary complexity. Option C involves peering the two VPCs together, which may not be desirable or feasible in all cases. Option D adds additional complexity by adding a Cloud Armor Security Policy to the load balancer."
+          },
+          {
+            "poster": "David_C_90",
+            "timestamp": "1675070520.0",
+            "comment_id": "792590",
+            "upvote_count": "2",
+            "content": "Selected Answer: C\nOption A exposes an unsecured TCP endpoint on the internet, and there is no mention of the VM IP ranges with the first VPC."
+          },
+          {
+            "content": "Selected Answer: A\nA answer",
+            "poster": "kajitsu",
+            "upvote_count": "1",
+            "comment_id": "788759",
+            "timestamp": "1674739980.0"
+          },
+          {
+            "poster": "GS300",
+            "comment_id": "782076",
+            "upvote_count": "1",
+            "timestamp": "1674208440.0",
+            "content": "Selected Answer: A\nA has minimal effort"
+          },
+          {
+            "content": "Selected Answer: C\nhttps://cloud.google.com/kubernetes-engine/docs/how-to/service-parameters#externalTrafficPolicy\n\nThe externalTrafficPolicy is a standard Service option that defines how and whether traffic incoming to a GKE node is load balanced. Cluster is the default policy, but Local is often used to preserve the source IP of traffic coming into a cluster node. Local effectively disables load balancing on the cluster node so that traffic that is received by a local Pod sees the original source IP address.\n\nThere is no need to set an already default value.",
+            "upvote_count": "2",
+            "comment_id": "778139",
+            "timestamp": "1673896380.0",
+            "poster": "A84-64"
+          },
+          {
+            "timestamp": "1670475120.0",
+            "comment_id": "738629",
+            "upvote_count": "1",
+            "poster": "Rubankumar",
+            "content": "Selected Answer: A\nA is the minimal efforts"
+          },
+          {
+            "poster": "cslince",
+            "timestamp": "1670350020.0",
+            "upvote_count": "1",
+            "comment_id": "737101",
+            "content": "Selected Answer: A\nAns: A"
+          },
+          {
+            "timestamp": "1666812480.0",
+            "comment_id": "704965",
+            "upvote_count": "1",
+            "poster": "toni90ns",
+            "content": "Selected Answer: A\nI have never done A in past, so I was not sure will it work. Just test it and it works. Question here is not saying what is the best option, it says to minimize the effort. So definitely it is easier to do steps from answer A."
+          },
+          {
+            "timestamp": "1665473820.0",
+            "comment_id": "691865",
+            "upvote_count": "2",
+            "poster": "Robertolo",
+            "content": "Selected Answer: C\nC is the answer: https://cloud.google.com/load-balancing/docs/choosing-load-balancer#external-internal"
+          },
+          {
+            "poster": "Cornholio_LMC",
+            "timestamp": "1664036580.0",
+            "comment_id": "677983",
+            "upvote_count": "2",
+            "content": "had this question today"
+          },
+          {
+            "comment_id": "651813",
+            "upvote_count": "2",
+            "timestamp": "1661435100.0",
+            "poster": "VietmanOfficiel",
+            "content": "Selected Answer: C\n[C]\n\"no overlapping IP's\" so VPC peering will work. However one will need to configure firewall on both VPC's to allow internal traffic."
+          },
+          {
+            "content": "Selected Answer: A\nA is th goof answer",
+            "timestamp": "1660219500.0",
+            "comment_id": "645449",
+            "upvote_count": "1",
+            "poster": "joeMP"
+          },
+          {
+            "poster": "Prosecute",
+            "comment_id": "644945",
+            "upvote_count": "3",
+            "timestamp": "1660132080.0",
+            "comments": [
+              {
+                "content": "Option C takes twice as many steps, it is not minimum effort, I vote A",
+                "poster": "[Removed]",
+                "timestamp": "1681564440.0",
+                "comment_id": "870944",
+                "upvote_count": "1"
+              }
+            ],
+            "content": "Selected Answer: A\nC. Keyword is “minimize effort”. \n\nIf keyword was “securely” or “best practice” it would’ve been A."
+          },
+          {
+            "content": "Vote for C, externalTrafficPolicy is used to support Internal Load Balancer. Also, You should see the comments from dark_3k03r and kimharsh. They also explain about externalTrafficPolicy.\n\nhttps://cloud.google.com/kubernetes-engine/docs/how-to/service-parameters#externalTrafficPolicy",
+            "poster": "ryumada",
+            "timestamp": "1659926340.0",
+            "upvote_count": "1",
+            "comment_id": "643905"
+          },
+          {
+            "content": "Selected Answer: C\nI will go with C",
+            "upvote_count": "1",
+            "comment_id": "643418",
+            "timestamp": "1659794460.0",
+            "poster": "abirroy"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "637536",
+            "timestamp": "1658855700.0",
+            "poster": "jeffangel28",
+            "content": "Selected Answer: A\nsomeoneinthecloud is right"
+          },
+          {
+            "content": "In my opinion it is C.\nI think that in answer A, what we are doing is deploying an internet facing LoadBalancer (because it is the default LoadBalancer type that is deployed if we do not specify an internal one in the annotations), that is, with the possibility of being called from outside our VPC, and forcing the compute engine instance to go outside the google network to be able to go back inside through the endpoint that we are publishing with the unicast ip of the balancer.\n\nAnswer C, however, performs a peering between the two VPC's (the statement makes sure that this option is feasible since it clearly specifies that there is no overlapping between the ip ranges of both vpc's), deploy the LoadBalancer as internal with the annotation, and configure the endpoint so that the compute engine instance can access the application internally, that is, without the need to have a public ip at any time and therefore, without the need to go outside the google network. The traffic, therefore, never crosses the public internet.",
+            "poster": "amenur",
+            "timestamp": "1657775640.0",
+            "comment_id": "631194",
+            "upvote_count": "3"
+          },
+          {
+            "poster": "dark_3k03r",
+            "comment_id": "619987",
+            "upvote_count": "5",
+            "timestamp": "1655833380.0",
+            "content": "Its not A. External traffic Policy, the name is a bit misleading. What it is referring to is the load balancing of the pods. Do you perform no load balancing of the pods and keep it internal to the node (local) or do you perform pod load balancing outside/externally from the local node (i.e. across the cluster). Has nothing to do with the routing over the internet or how traffic gets routed to it. It has all to do with how to route traffic once it gets there.\n\nIt's not B cause nodeport is a one for one mapping, so this wouldn't scale , not to mention the 2 network interfaces witha proxy in two vpc statement...\n\nIt's not D cause there is no need for cloud armor security policy.\n\nSo that leaves C as the only viable source.\n\nhttps://medium.com/pablo-perez/k8s-externaltrafficpolicy-local-or-cluster-40b259a19404"
+          },
+          {
+            "content": "Selected Answer: C\nI will vote for C. Answer A did not state if there is a public IP for compute engine and the firewall policy is not set for GKE to allow connection from the internet.",
+            "poster": "kohsiangyu",
+            "upvote_count": "5",
+            "comment_id": "619343",
+            "timestamp": "1655738280.0"
+          },
+          {
+            "poster": "wolfie09",
+            "comment_id": "618602",
+            "upvote_count": "4",
+            "timestamp": "1655630340.0",
+            "content": "TCP is not encrypted so A is not a good idea"
+          },
+          {
+            "content": "Except B (NodePort), all are valid answers. However, in A the traffic is public, so not secure. In D, it is mentioned MIG, which is not the case as per the Question. Lastly it is C that is the correct option remaining.",
+            "comment_id": "614420",
+            "upvote_count": "1",
+            "timestamp": "1654849860.0",
+            "poster": "Tirthankar17"
+          },
+          {
+            "content": "Go for D\nA id not correct because externalTrafficPolicy don’t work to filter IPs. It works for decide the route of the traffic.\nC is not correct because the annotations not filter traffic .",
+            "upvote_count": "1",
+            "comment_id": "610993",
+            "timestamp": "1654246020.0",
+            "poster": "haroldbenites"
+          },
+          {
+            "poster": "tigerbaer",
+            "timestamp": "1644751620.0",
+            "comment_id": "546418",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nA is less complex than C -> Go for A"
+          },
+          {
+            "comments": [
+              {
+                "comments": [
+                  {
+                    "comments": [
+                      {
+                        "content": "peering is lot easier effort but with dependent on not having overlapping IPs and that was clearly stated on the question. So C without any doubt is the correct answer here IMO.",
+                        "timestamp": "1678693740.0",
+                        "upvote_count": "1",
+                        "comment_id": "837733",
+                        "poster": "raselsys"
+                      }
+                    ],
+                    "content": "The question doesn't state that's a problem, and the question requires least effort option. Peering two VPC's is a lot of effort.",
+                    "poster": "obeythefist",
+                    "comment_id": "557896",
+                    "upvote_count": "2",
+                    "timestamp": "1646029260.0"
+                  }
+                ],
+                "content": "A is incorrect because even though it works, the traffic between the GKE cluster and the Compute engine will need to go through the public Internet, which should be avoided if possible.",
+                "poster": "uganeshku",
+                "upvote_count": "3",
+                "comment_id": "509062",
+                "timestamp": "1640430180.0"
+              }
+            ],
+            "content": "C is correct because an internal load balancer will create a private IP address that the compute engine instance can connect to after configuring VPC peering.",
+            "poster": "uganeshku",
+            "upvote_count": "5",
+            "comment_id": "509060",
+            "timestamp": "1640430060.0"
+          },
+          {
+            "poster": "Gabocr2021",
+            "timestamp": "1640119320.0",
+            "upvote_count": "5",
+            "comment_id": "506425",
+            "content": "ANS: C\nhttps://cloud.google.com/kubernetes-engine/docs/how-to/internal-load-balancing\nclients in a VPC network connected to the LoadBalancer network using VPC Network Peering can also access the Service"
+          },
+          {
+            "content": "A is technically correct, it is not mentioned that the traffic is not allowed to go through the internet. Therefore, A requires minimal effort in comparison to C.",
+            "comments": [
+              {
+                "upvote_count": "3",
+                "comment_id": "503719",
+                "timestamp": "1639749360.0",
+                "poster": "kimharsh",
+                "content": "But how the 2 VPC will talk to each other in A? if you think the externalTrafficPolicy please read the documentation (https://cloud.google.com/kubernetes-engine/docs/how-to/service-parameters)\nAns should be C"
+              }
+            ],
+            "timestamp": "1639306800.0",
+            "upvote_count": "2",
+            "comment_id": "499960",
+            "poster": "jabrrJ68w02ond1"
+          },
+          {
+            "content": "Selected Answer: C\nBoth A and C would work \nBut C is more secure",
+            "comment_id": "499948",
+            "upvote_count": "3",
+            "timestamp": "1639305900.0",
+            "poster": "bgallet"
+          },
+          {
+            "content": "Selected Answer: C\nC is perfect",
+            "timestamp": "1638837240.0",
+            "upvote_count": "3",
+            "comment_id": "495484",
+            "poster": "Vidyaji"
+          },
+          {
+            "content": "Why A? it should be C, how the 2 VPC reaches each other \nIf you think the externalTrafficPolicy will allow the GKE Nodes to reach the internet , then please read the documentation (https://cloud.google.com/kubernetes-engine/docs/how-to/service-parameters)\nthe question said \"with minimum effort \" because it thought you will select B as it's also correct but it's very lengthy process comparing to C",
+            "comment_id": "493934",
+            "upvote_count": "6",
+            "timestamp": "1638648180.0",
+            "poster": "kimharsh"
+          },
+          {
+            "poster": "Ridhanya",
+            "upvote_count": "3",
+            "comment_id": "487946",
+            "timestamp": "1637998500.0",
+            "comments": [
+              {
+                "content": "I take my comment back, because when we define type:LoadBalancer in gke deployments, it creates an external load balancer so the service is accessible from the internet. so it should be accessible from the internet and different vpcs shouldnt matter. option a seems right (minimum effort)",
+                "comment_id": "487951",
+                "upvote_count": "1",
+                "timestamp": "1637999040.0",
+                "poster": "Ridhanya"
+              }
+            ],
+            "content": "The load balancer is accessible only in the chosen region of your Virtual Private Cloud (VPC) network on an internal IP address. so peering is needed. option c it is"
+          },
+          {
+            "content": "A. 1. In GKE, create a Service of type LoadBalancer that uses the application's Pods as backend. 2. Set the service's externalTrafficPolicy to Cluster. 3. Configure the Compute Engine instance to use the address of the load balancer that has been created.",
+            "poster": "vishnukumartr",
+            "comment_id": "482426",
+            "upvote_count": "1",
+            "timestamp": "1637405880.0"
+          },
+          {
+            "content": "C is right. \nHow are you going to establish connection between independent VPCs in A?",
+            "timestamp": "1634323620.0",
+            "comment_id": "462769",
+            "upvote_count": "4",
+            "poster": "Rothmansua"
+          },
+          {
+            "timestamp": "1633943640.0",
+            "upvote_count": "5",
+            "comment_id": "460487",
+            "poster": "dttncl",
+            "content": "I believe the answer is C. \nThe question has given out hints that VPC peering should be used in this scenario such as the cluster wanting to communicate with an instance in another VPC, No overlapping IP addresses..."
+          },
+          {
+            "poster": "ankatsu2010",
+            "comment_id": "455795",
+            "upvote_count": "1",
+            "timestamp": "1633141200.0",
+            "content": "C is correct. It's true Internal TCP/UDP Load Balancing is only for the same VPC network, but that's where VPC Network Peering comes in.\nhttps://cloud.google.com/kubernetes-engine/docs/how-to/internal-load-balancing"
+          },
+          {
+            "timestamp": "1626168240.0",
+            "upvote_count": "1",
+            "comment_id": "405293",
+            "poster": "WindDriver",
+            "content": "I go with A, because C is \"wrong\" :)\nhttps://cloud.google.com/kubernetes-engine/docs/how-to/internal-load-balancing\nUsing an internal TCP/UDP load balancer\nThis page explains how to create a Compute Engine internal TCP/UDP load balancer on Google Kubernetes Engine.\nInternal TCP/UDP Load Balancing makes your cluster's services accessible to applications outside of your cluster that use the same VPC network and are located in the same Google Cloud region. \nSAME VPC NETWORK IS NEEDED, and \"another Virtual Private Cloud (VPC)\" is mentioned.",
+            "comments": [
+              {
+                "content": "isn't that why vpc peering is mentioned in option c?",
+                "comment_id": "487950",
+                "upvote_count": "2",
+                "timestamp": "1637998740.0",
+                "poster": "Ridhanya"
+              },
+              {
+                "content": "You are not correct. Read the full description: \"In addition, clients in a VPC network connected to the LoadBalancer network using VPC Network Peering can also access the Service.\"",
+                "poster": "tigerbaer",
+                "comment_id": "546416",
+                "upvote_count": "1",
+                "timestamp": "1644751320.0"
+              }
+            ]
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "364835",
+            "timestamp": "1621790460.0",
+            "poster": "contaexamtopics",
+            "content": "Very confusing - finally what to choose...\n\nA or C ??"
+          },
+          {
+            "timestamp": "1621075980.0",
+            "upvote_count": "1",
+            "comment_id": "357766",
+            "poster": "Agraved",
+            "content": "Answer should be C, Opting A changes the exposure of GKE endpoints, thus even if it less work makes it incorrect. Also the question indicates to explore VPC sharing, as this is one of the most suitable case."
+          },
+          {
+            "content": "Both A & C would work, but if effort is to be minimized then A is the best choice",
+            "upvote_count": "2",
+            "comment_id": "355320",
+            "timestamp": "1620800460.0",
+            "poster": "mcaromit"
+          },
+          {
+            "poster": "meh009",
+            "comment_id": "340190",
+            "upvote_count": "4",
+            "timestamp": "1618994160.0",
+            "comments": [
+              {
+                "timestamp": "1623458160.0",
+                "comment_id": "380104",
+                "upvote_count": "1",
+                "poster": "Furqon",
+                "content": "Indeed. I think previously is A, but there is a \"no conflicting IPs\" statement."
+              }
+            ],
+            "content": "Another tricky one between A and C however again, approaching this from hints within this specific Q (No Conflicting IPs) I believe the answer is C."
+          },
+          {
+            "poster": "yuvi69",
+            "upvote_count": "3",
+            "comment_id": "318767",
+            "timestamp": "1616560500.0",
+            "comments": [
+              {
+                "content": "If use vpc peer. Use internal loadbalancer is a good plan(Need to configue firewall).\nhttps://cloud.google.com/load-balancing/docs/l7-internal/internal-https-lb-and-other-networks\nBut we need min effort so I think A is right.",
+                "poster": "pondai",
+                "timestamp": "1616633460.0",
+                "comment_id": "319676",
+                "upvote_count": "1"
+              },
+              {
+                "content": "In the link you provided it is mentioned as \"In addition, clients in a VPC network connected to the LoadBalancer network using VPC Network Peering can also access the Service.\"\nIn option C they are talking about VPC peering. So technically it is possible. I tend to belive C is correct answer",
+                "upvote_count": "4",
+                "comment_id": "371724",
+                "timestamp": "1622539500.0",
+                "poster": "sanhoo"
+              }
+            ],
+            "content": "Correct answer is A . option C is wrong because internal loadbalancers are used within same VPC network. but here in the question it is mentioned that compute engine instance is present in another VPC .\nhttps://cloud.google.com/kubernetes-engine/docs/how-to/internal-load-balancing"
+          },
+          {
+            "poster": "Pravin3c",
+            "upvote_count": "1",
+            "comment_id": "315365",
+            "timestamp": "1616215500.0",
+            "content": "NOT C - Global access is an optional parameter for internal LoadBalancer Services that allows clients from any region in your VPC network to access the internal TCP/UDP load balancer."
+          },
+          {
+            "content": "Vote for 'A'",
+            "poster": "sumanshu",
+            "comment_id": "312693",
+            "upvote_count": "3",
+            "timestamp": "1615927020.0"
+          },
+          {
+            "poster": "GCP_Student1",
+            "timestamp": "1615301880.0",
+            "upvote_count": "1",
+            "comment_id": "306487",
+            "comments": [
+              {
+                "comments": [
+                  {
+                    "timestamp": "1621660200.0",
+                    "comment_id": "363430",
+                    "upvote_count": "2",
+                    "poster": "viswanand",
+                    "content": "But Google always recomends security as the best practise and VPC peering is always better"
+                  }
+                ],
+                "content": "See, both A,C are right but in the question it says to minimize effort, then we can go with A, i guess!",
+                "poster": "tavva_prudhvi",
+                "timestamp": "1617526380.0",
+                "comment_id": "327878",
+                "upvote_count": "1"
+              }
+            ],
+            "content": "C. 1. In GKE, create a Service of type LoadBalancer that uses the application's Pods as backend. 2. Add an annotation to this service: cloud.google.com/load-balancer-type: Internal 3. Peer the two VPCs together. 4. Configure the Compute Engine instance to use the address of the load balancer that has been created."
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "299367",
+            "timestamp": "1614284100.0",
+            "poster": "nliaustemac",
+            "content": "C. is the correct answer: \n 1. In GKE, create a Service of type LoadBalancer that uses the application's Pods as backend. 2. Add an annotation to this service: cloud.google.com/load-balancer-type: Internal 3. Peer the two VPCs together. 4. Configure the Compute Engine instance to use the address of the load balancer that has been created."
+          },
+          {
+            "content": "common sense A, C will do the same. Requirement is less work, requirements never say you can not go to internet. A and C does the same. A via routing traffic via Internet and C using internally. But less effort in A. I will stick to A.",
+            "comments": [
+              {
+                "content": "As you said, A is doing via routing traffic via internet and C is using it internally, so Acc to your statement, it's C,right?",
+                "poster": "tavva_prudhvi",
+                "timestamp": "1618298940.0",
+                "upvote_count": "1",
+                "comment_id": "334473"
+              }
+            ],
+            "upvote_count": "3",
+            "comment_id": "296826",
+            "timestamp": "1614017580.0",
+            "poster": "nitinz"
+          },
+          {
+            "content": "A is simplest to achieve. I do not see a reason of doing extra work with option C.",
+            "poster": "nitinz",
+            "timestamp": "1614017460.0",
+            "comment_id": "296823",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "279155",
+            "timestamp": "1611906420.0",
+            "poster": "DucSiu",
+            "content": "C. 1. In GKE, create a Service of type LoadBalancer that uses the application's Pods as backend. 2. Add an annotation to this service: cloud.google.com/load-balancer-type: Internal 3. Peer the two VPCs together. 4. Configure the Compute Engine instance to use the address of the load balancer that has been created."
+          },
+          {
+            "poster": "victory108",
+            "timestamp": "1611394140.0",
+            "upvote_count": "2",
+            "comment_id": "274456",
+            "content": "C - 1. In GKE, create a Service of type LoadBalancer that uses the application's Pods as backend. 2. Add an annotation to this service: cloud.google.com/load-balancer-type: Internal 3. Peer the two VPCs together. 4. Configure the Compute Engine instance to use the address of the load balancer that has been created."
+          },
+          {
+            "timestamp": "1607660220.0",
+            "upvote_count": "2",
+            "comment_id": "240643",
+            "poster": "Range2019",
+            "content": "The correct answer is C and the steps are very logical.\nBesides you have been hinted of VPC peering as a solution to the problem .....\"that has no overlapping IP ranges with the first VPC\""
+          },
+          {
+            "poster": "nadav1",
+            "comment_id": "239230",
+            "upvote_count": "2",
+            "timestamp": "1607520780.0",
+            "content": "Vote A."
+          },
+          {
+            "content": "Very confusing - finally what to choose...\n\nA or C ??",
+            "upvote_count": "2",
+            "comment_id": "236562",
+            "timestamp": "1607265960.0",
+            "poster": "Bhagirathi"
+          },
+          {
+            "poster": "Avinashsingh1712",
+            "timestamp": "1606691400.0",
+            "comment_id": "230662",
+            "upvote_count": "7",
+            "comments": [
+              {
+                "content": "Yes, you are right, but that's the reason we are using VPC Peering, right??",
+                "poster": "tavva_prudhvi",
+                "upvote_count": "1",
+                "comment_id": "334472",
+                "timestamp": "1618298760.0"
+              }
+            ],
+            "content": "As per - https://cloud.google.com/kubernetes-engine/docs/how-to/internal-load-balancing\nIt can't be C because cloud.google.com/load-balancer-type: \"Internal\" annotation workes only if service is in same region and same VPC. Question clearly highlighted the point that insatance is not in same VPC.\nAnswer should be A"
+          },
+          {
+            "content": "how it is C ?\nIt asks minimal efforts to make it.",
+            "timestamp": "1606021500.0",
+            "upvote_count": "1",
+            "comment_id": "224748",
+            "poster": "Bhagirathi"
+          },
+          {
+            "content": "C. 1. In GKE, create a Service of type LoadBalancer that uses the application's Pods as backend. 2. Add an annotation to this service: cloud.google.com/load-balancer-type: Internal 3. Peer the two VPCs together. 4. Configure the Compute Engine instance to use the address of the load balancer that has been created.",
+            "timestamp": "1605604800.0",
+            "upvote_count": "1",
+            "comment_id": "220935",
+            "poster": "swatititame"
+          },
+          {
+            "comments": [
+              {
+                "content": "I'm sold to C, in that same link you provided, it states this:\n\" In addition, clients in a VPC network connected to the LoadBalancer network using VPC Network Peering can also access the Service.\"",
+                "poster": "magistrum",
+                "timestamp": "1609285440.0",
+                "comment_id": "255238",
+                "upvote_count": "4"
+              },
+              {
+                "comment_id": "306302",
+                "upvote_count": "1",
+                "timestamp": "1615284360.0",
+                "poster": "Jacky_YO",
+                "content": "Answer : C\nGlobal access\n # https://cloud.google.com/kubernetes-engine/docs/how-to/internal-load-balancing\nGlobal access is an optional parameter for internal LoadBalancer Services that allows clients from any region in your VPC network to access the internal TCP/UDP load balancer. \n\nWithout global access, traffic originating from clients in your VPC network must be in the same region as the load balancer."
+              }
+            ],
+            "content": "C is what I would answer. Reason being that even though cloud.google.com/load-balancer-type: Internal creates an internal IP address for the Service that receives traffic from clients in the same VPC network and compute region, we can fix this by peering. Quote \"In addition, clients in a VPC network connected to the LoadBalancer network using VPC Network Peering can also access the Service.\"\nsource: https://cloud.google.com/kubernetes-engine/docs/how-to/internal-load-balancing\n\nAs for A, externalTrafficPolicy to Cluster would expose the application to the internet, which I don't think is what this question is trying to achieve.\nsource: https://kubernetes.io/docs/tasks/access-application-cluster/create-external-load-balancer/",
+            "poster": "gcper",
+            "timestamp": "1602780060.0",
+            "upvote_count": "2",
+            "comment_id": "200605"
+          },
+          {
+            "poster": "glam",
+            "comment_id": "196065",
+            "upvote_count": "2",
+            "timestamp": "1602161100.0",
+            "content": "C. 1. In GKE, create a Service of type LoadBalancer that uses the application's Pods as backend. 2. Add an annotation to this service: cloud.google.com/load-balancer-type: Internal 3. Peer the two VPCs together. 4. Configure the Compute Engine instance to use the address of the load balancer that has been created."
+          },
+          {
+            "content": "C is the answer...",
+            "poster": "cpd",
+            "comment_id": "192517",
+            "upvote_count": "1",
+            "timestamp": "1601754900.0"
+          },
+          {
+            "timestamp": "1600585200.0",
+            "comment_id": "182774",
+            "upvote_count": "1",
+            "poster": "[Removed]",
+            "content": "Ans is B\nAudit log talks about storing the logs effectively in the section What next\nhttps://cloud.google.com/storage/docs/audit-logs#whats_next\nthat maps to below link\nhttps://cloud.google.com/solutions/exporting-stackdriver-logging-for-compliance-requirements \n\nBest practice: Moving logs to Nearline or Coldline and then deleting them helps you manage the ongoing operational cost of maintaining the logs.",
+            "comments": [
+              {
+                "comments": [
+                  {
+                    "poster": "BobbyFlash",
+                    "comment_id": "465446",
+                    "upvote_count": "1",
+                    "timestamp": "1634777280.0",
+                    "content": "lmfao xD"
+                  }
+                ],
+                "content": "are you high?",
+                "poster": "pilantra",
+                "upvote_count": "15",
+                "comment_id": "254683",
+                "timestamp": "1609237560.0"
+              }
+            ]
+          },
+          {
+            "timestamp": "1598170920.0",
+            "comment_id": "164266",
+            "upvote_count": "2",
+            "poster": "SSPC",
+            "content": "C is correct for me"
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "142103",
+            "timestamp": "1595515980.0",
+            "poster": "samvegas",
+            "content": "C - use Internal IP for communication after VPC Peering"
+          },
+          {
+            "content": "C because both are in different VPCs. Need VPC peering. Option C is the right answer",
+            "poster": "garora",
+            "timestamp": "1594462740.0",
+            "comment_id": "132012",
+            "upvote_count": "4"
+          },
+          {
+            "comment_id": "106079",
+            "upvote_count": "3",
+            "timestamp": "1591716360.0",
+            "poster": "mlantonis",
+            "content": "I think it is C too"
+          },
+          {
+            "content": "Correct answer is C as you have to set load balancer as internal otherwise it will get exposed on public internet.",
+            "poster": "saurabh1805",
+            "timestamp": "1591285500.0",
+            "upvote_count": "6",
+            "comment_id": "102476"
+          }
+        ],
+        "question_text": "You have an application running in Google Kubernetes Engine (GKE) with cluster autoscaling enabled. The application exposes a TCP endpoint. There are several replicas of this application. You have a Compute Engine instance in the same region, but in another Virtual Private Cloud (VPC), called gce-network, that has no overlapping IP ranges with the first VPC. This instance needs to connect to the application on GKE. You want to minimize effort. What should you do?"
+      }
+    ],
+    "exam": {
+      "numberOfQuestions": 302,
+      "name": "Associate Cloud Engineer",
+      "isBeta": false,
+      "lastUpdated": "05 Aug 2025",
+      "isMCOnly": true,
+      "id": 1,
+      "isImplemented": true,
+      "provider": "Google"
+    },
+    "currentPage": 52
+  },
+  "__N_SSP": true
+}

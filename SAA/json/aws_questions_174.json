@@ -1,0 +1,348 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "stS9uUnvLMDi6tWGbpK1",
+        "unix_timestamp": 1712160420,
+        "discussion": [
+          {
+            "comment_id": "1223552",
+            "timestamp": "1733232360.0",
+            "content": "Selected Answer: A\nAnswerA\n\nI think only option A have any sense. It is cheap (no cost), it is secure (traffic is not going to public network).\nhttps://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html",
+            "upvote_count": "3",
+            "poster": "Scheldon"
+          },
+          {
+            "comment_id": "1198015",
+            "timestamp": "1729267320.0",
+            "content": "Selected Answer: A\nAws gateway will have no cost because the trafic will stay on aws infrastructure.",
+            "upvote_count": "2",
+            "poster": "Hkayne"
+          },
+          {
+            "poster": "Tanidanindo",
+            "content": "Selected Answer: A\nGateway endpoint will minimize data transfer costs",
+            "upvote_count": "2",
+            "comment_id": "1191943",
+            "timestamp": "1728447360.0"
+          },
+          {
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nA- gateway endpoint for S3",
+            "poster": "Awsbeginner87",
+            "comment_id": "1188996",
+            "timestamp": "1728002160.0"
+          },
+          {
+            "content": "Selected Answer: A\ngateway endpoint for Amazon S3",
+            "upvote_count": "1",
+            "poster": "xBUGx",
+            "comment_id": "1188917",
+            "timestamp": "1727991000.0"
+          },
+          {
+            "content": "Selected Answer: A\nGateway endpoint is free https://digitalcloud.training/vpc-interface-endpoint-vs-gateway-endpoint-in-aws/.",
+            "upvote_count": "1",
+            "poster": "AlvinC2024",
+            "comment_id": "1188752",
+            "timestamp": "1727971620.0"
+          }
+        ],
+        "answer": "A",
+        "answers_community": [
+          "A (100%)"
+        ],
+        "question_images": [],
+        "isMC": true,
+        "url": "https://www.examtopics.com/discussions/amazon/view/137828-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "timestamp": "2024-04-03 18:07:00",
+        "answer_ET": "A",
+        "question_text": "A solutions architect is creating an application. The application will run on Amazon EC2 instances in private subnets across multiple Availability Zones in a VPC. The EC2 instances will frequently access large files that contain confidential information. These files are stored in Amazon S3 buckets for processing. The solutions architect must optimize the network architecture to minimize data transfer costs.\n\nWhat should the solutions architect do to meet these requirements?",
+        "choices": {
+          "A": "Create a gateway endpoint for Amazon S3 in the VPC. In the route tables for the private subnets, add an entry for the gateway endpoint.",
+          "C": "Create an AWS PrivateLink interface endpoint for Amazon S3 in the VPIn the route tables for the private subnets, add an entry for the interface endpoint.",
+          "D": "Create one NAT gateway for each Availability Zone in public subnets. In each of the route tables for the private subnets, add a default route that points to the NAT gateway in the same Availability Zone.",
+          "B": "Create a single NAT gateway in a public subnet. In the route tables for the private subnets, add a default route that points to the NAT gateway."
+        },
+        "question_id": 866,
+        "exam_id": 32,
+        "answer_description": "",
+        "topic": "1",
+        "answer_images": []
+      },
+      {
+        "id": "qb863MiJtLW5kRfGSCuS",
+        "question_text": "A company wants to relocate its on-premises MySQL database to AWS. The database accepts regular imports from a client-facing application, which causes a high volume of write operations. The company is concerned that the amount of traffic might be causing performance issues within the application.\n\nHow should a solutions architect design the architecture on AWS?",
+        "choices": {
+          "B": "Provision an Amazon RDS for MySQL DB instance with General Purpose SSD storage. Place an Amazon ElastiCache cluster in front of the DB instance. Configure the application to query ElastiCache instead.",
+          "D": "Provision an Amazon Elastic File System (Amazon EFS) file system in General Purpose performance mode. Monitor Amazon CloudWatch for IOPS bottlenecks. Change to Provisioned Throughput performance mode if necessary.",
+          "C": "Provision an Amazon DocumentDB (with MongoDB compatibility) instance with a memory optimized instance type. Monitor Amazon CloudWatch for performance-related issues. Change the instance class if necessary.",
+          "A": "Provision an Amazon RDS for MySQL DB instance with Provisioned IOPS SSD storage. Monitor write operation metrics by using Amazon CloudWatch. Adjust the provisioned IOPS if necessary."
+        },
+        "timestamp": "2024-04-09 06:17:00",
+        "answer_ET": "A",
+        "answer_description": "",
+        "topic": "1",
+        "answer_images": [],
+        "question_id": 867,
+        "exam_id": 32,
+        "discussion": [
+          {
+            "poster": "Hkayne",
+            "content": "Selected Answer: A\nA or B. Can't be B because there is high volume of write no need for Elasticache",
+            "upvote_count": "6",
+            "comment_id": "1198017",
+            "timestamp": "1713456360.0"
+          },
+          {
+            "comment_id": "1356939",
+            "timestamp": "1739638620.0",
+            "poster": "GOTJ",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nEven though option \"A\" makes sense, everybody discarding option \"B\" is focusing on improving the import process performance itself by using ElastiCache, which is basically correct. However, there is not a clear indicator that the “client-facing application” ONLY performs high volumes of write operations. In fact, this can be pointless (a “write only” database?).\n\n In my opinion, the main concern of the company is how THE REST of the application processes might be affected while this write-intensive operations run in the database. And those operations surely includes reads. \n\nUsing an ElastiCache in front of the RDB instance or creating a read replica to redirect reads to might help with performance of THE REST of application when write-intensive imports processes are executing, as the query result might be cached.\n\nMy vote goes to “B”"
+          },
+          {
+            "comment_id": "1231325",
+            "timestamp": "1718536500.0",
+            "content": "Selected Answer: A\nhigh volume of write operation -> Provisioned IOPS SSD storage",
+            "upvote_count": "3",
+            "poster": "KennethNg923"
+          },
+          {
+            "content": "Selected Answer: A\nAnswer A\nFor sure we cannot choose generar purpose IOPS SSD hence I would choos provisioned one. addtionally it is a good idea to monitor performance with CloudWatch and adjust setup(provisioned IOPS) if there will be a need.",
+            "upvote_count": "4",
+            "poster": "Scheldon",
+            "comment_id": "1222064",
+            "timestamp": "1717150320.0"
+          },
+          {
+            "comment_id": "1204075",
+            "timestamp": "1714402800.0",
+            "poster": "sandordini",
+            "comments": [
+              {
+                "comment_id": "1320459",
+                "timestamp": "1733030460.0",
+                "poster": "JA2018",
+                "upvote_count": "1",
+                "content": "why I would not choose #B? While ElastiCache can be used for caching read-heavy workloads, it's not the best choice for a database with high write operations as it is primarily designed for fast reads from a cache."
+              },
+              {
+                "poster": "Mr_Marcus",
+                "upvote_count": "2",
+                "content": "If it were changes to existing data, maybe. The scenario specifically says data imports. Going with \"A\".",
+                "comment_id": "1211186",
+                "timestamp": "1715654700.0"
+              }
+            ],
+            "content": "Selected Answer: B\nThe most effective strategy for coping with that limit is to supplement disk-based databases with in-memory caching (Elasticache for Redis, Write-through strategy) I'd go for B...",
+            "upvote_count": "3"
+          },
+          {
+            "comment_id": "1191946",
+            "timestamp": "1712636220.0",
+            "content": "Selected Answer: A\nAmazon RDS for MySQL DB instance with Provisioned IOPS SSD storage",
+            "upvote_count": "4",
+            "poster": "Tanidanindo"
+          }
+        ],
+        "answer": "A",
+        "answers_community": [
+          "A (81%)",
+          "B (19%)"
+        ],
+        "question_images": [],
+        "unix_timestamp": 1712636220,
+        "url": "https://www.examtopics.com/discussions/amazon/view/138185-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "isMC": true
+      },
+      {
+        "id": "eAPR0hpdQkX8HlFh4okn",
+        "question_text": "A company runs an application in the AWS Cloud that generates sensitive archival data files. The company wants to rearchitect the application's data storage. The company wants to encrypt the data files and to ensure that third parties do not have access to the data before the data is encrypted and sent to AWS. The company has already created an Amazon S3 bucket.\n\nWhich solution will meet these requirements?",
+        "choices": {
+          "A": "Configure the S3 bucket to use client-side encryption with an Amazon S3 managed encryption key. Configure the application to use the S3 bucket to store the archival files.",
+          "C": "Configure the S3 bucket to use dual-layer server-side encryption with AWS KMS keys (SSE-KMS). Configure the application to use the S3 bucket to store the archival files.",
+          "D": "Configure the application to use client-side encryption with a key stored in AWS Key Management Service (AWS KMS). Configure the application to store the archival files in the S3 bucket.",
+          "B": "Configure the S3 bucket to use server-side encryption with AWS KMS keys (SSE-KMS). Configure the application to use the S3 bucket to store the archival files."
+        },
+        "answer_ET": "D",
+        "timestamp": "2024-04-06 04:11:00",
+        "topic": "1",
+        "answer_description": "",
+        "answer_images": [],
+        "question_id": 868,
+        "exam_id": 32,
+        "discussion": [
+          {
+            "content": "Selected Answer: D\n\"ensure that third parties do not have access to the data before the data is encrypted and sent to AWS\"",
+            "upvote_count": "8",
+            "poster": "xBUGx",
+            "comment_id": "1190187",
+            "timestamp": "1728180660.0"
+          },
+          {
+            "poster": "f07ed8f",
+            "upvote_count": "6",
+            "content": "Selected Answer: D\n\"Amazon S3 managed encryption key\" (SSE-S3) is a server-side encryption. Therefore it is not a client-side encryption. To encrypt the data before sending to S3, it has to be client-side encryption.",
+            "comment_id": "1215549",
+            "timestamp": "1732270020.0"
+          },
+          {
+            "upvote_count": "3",
+            "content": "Selected Answer: D\nMust encrypt the data on client side before uploading it to S3",
+            "poster": "Hkayne",
+            "comment_id": "1214935",
+            "timestamp": "1732200060.0"
+          }
+        ],
+        "answer": "D",
+        "answers_community": [
+          "D (100%)"
+        ],
+        "question_images": [],
+        "unix_timestamp": 1712369460,
+        "url": "https://www.examtopics.com/discussions/amazon/view/138010-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "isMC": true
+      },
+      {
+        "id": "Xcsy6yRwZWJEJn2ZknEU",
+        "isMC": true,
+        "url": "https://www.examtopics.com/discussions/amazon/view/139172-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "unix_timestamp": 1713526680,
+        "answers_community": [
+          "B (100%)"
+        ],
+        "discussion": [
+          {
+            "comment_id": "1198572",
+            "timestamp": "1713526680.0",
+            "upvote_count": "5",
+            "content": "Selected Answer: B\nBy default, Amazon RDS creates and saves automated backups of your DB instance securely in Amazon S3 for a user-specified retention period. You can set the backup retention period from 1 to 35 days. The maximum retention period currently available for automated snapshots is 35 days. When automated backups are turned on for your DB Instance, Amazon RDS automatically performs a full, daily snapshot of your data and captures transaction logs.",
+            "poster": "Hkayne"
+          },
+          {
+            "content": "Selected Answer: B\nIts B\n\"Amazon RDS performs a full daily backup of your data during a backup window that you define when you create the DB instance. You can configure a retention period of up to 35 days for the automated backup.\"",
+            "upvote_count": "2",
+            "poster": "EdricHoang",
+            "comment_id": "1235291",
+            "timestamp": "1719048180.0"
+          }
+        ],
+        "answer": "B",
+        "question_images": [],
+        "question_id": 869,
+        "exam_id": 32,
+        "answer_description": "",
+        "topic": "1",
+        "answer_images": [],
+        "timestamp": "2024-04-19 13:38:00",
+        "answer_ET": "B",
+        "question_text": "A company uses Amazon RDS with default backup settings for its database tier. The company needs to make a daily backup of the database to meet regulatory requirements. The company must retain the backups for 30 days.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
+        "choices": {
+          "D": "Create a manual snapshot every day by using the AWS CLI. Modify the RDS backup retention period.",
+          "B": "Modify the RDS database to have a retention period of 30 days for automated backups.",
+          "A": "Write an AWS Lambda function to create an RDS snapshot every day.",
+          "C": "Use AWS Systems Manager Maintenance Windows to modify the RDS backup retention period."
+        }
+      },
+      {
+        "id": "S0ce2rFRBtfascuFP4Ap",
+        "question_text": "A company that runs its application on AWS uses an Amazon Aurora DB cluster as its database. During peak usage hours when multiple users access and read the data, the monitoring system shows degradation of database performance for the write queries. The company wants to increase the scalability of the application to meet peak usage demands.\n\nWhich solution will meet these requirements MOST cost-effectively?",
+        "choices": {
+          "D": "Create an Amazon Redshift cluster. Copy the users' data to the Redshift cluster. Update the application to connect to the Redshift cluster and to perform read-only queries on the Redshift cluster.",
+          "B": "Create an Amazon DynamoDB Accelerator (DAX) cluster in front of the existing Aurora DB cluster. Update the application to use the DAX cluster for read-only queries. Write data directly to the Aurora DB cluster.",
+          "A": "Create a second Aurora DB cluster. Configure a copy job to replicate the users’ data to the new database. Update the application to use the second database to read the data.",
+          "C": "Create an Aurora read replica in the existing Aurora DB cluster. Update the application to use the replica endpoint for read-only queries and to use the cluster endpoint for write queries."
+        },
+        "timestamp": "2024-05-31 13:38:00",
+        "answer_ET": "C",
+        "answer_description": "",
+        "topic": "1",
+        "answer_images": [],
+        "question_id": 870,
+        "exam_id": 32,
+        "answers_community": [
+          "C (67%)",
+          "B (33%)"
+        ],
+        "discussion": [
+          {
+            "poster": "ln2718",
+            "content": "Selected Answer: B\nFollow-up... definitely answer B\n\n\"During peak usage hours when multiple users access and read the data\"\n\n\nGemini - \n\nDAX is a caching service for DynamoDB, and its cost is primarily based on the instance type and the number of nodes in your DAX cluster, charged on a per-hour basis.\n\nDAX is designed to provide microsecond-level response times for read-heavy applications using DynamoDB, offloading read requests from the DynamoDB table and reducing read capacity unit (RCU) consumption.",
+            "upvote_count": "1",
+            "comment_id": "1594920",
+            "timestamp": "1754334600.0"
+          },
+          {
+            "comment_id": "1594918",
+            "timestamp": "1754334360.0",
+            "poster": "ln2718",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nThe better answer between B and C is this - MOST cost-effectively. The cost for a DAX will cost less than the additional read replicas."
+          },
+          {
+            "comment_id": "1301838",
+            "timestamp": "1729651560.0",
+            "poster": "mk168898",
+            "content": "I was thinking between B and C. Saw that DAX is for Dynamo DB which is different from the question Aurora DB. \nSo i picked C",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "4",
+            "content": "Selected Answer: C\nRead Replica for multiple users access and read the data",
+            "poster": "KennethNg923",
+            "comment_id": "1231329",
+            "timestamp": "1718536800.0"
+          },
+          {
+            "comment_id": "1229166",
+            "timestamp": "1718197920.0",
+            "poster": "ug56c",
+            "upvote_count": "4",
+            "content": "Answer C, wording is that read queries are slowing down write queries -> we need to optimize for read queries -> we need to add read replicas.\n\nhttps://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Managing.Performance.html#Aurora.Managing.Performance.ReadScaling"
+          },
+          {
+            "poster": "sheilawu",
+            "comments": [
+              {
+                "comment_id": "1240810",
+                "timestamp": "1719925740.0",
+                "poster": "Rhydian25",
+                "content": "Dynamo is NoSQL...",
+                "upvote_count": "2"
+              }
+            ],
+            "content": "Selected Answer: B\nwrite queries=>High performance of read & Write Dynamo, I think DAX is a better solution.",
+            "upvote_count": "1",
+            "comment_id": "1225905",
+            "timestamp": "1717735800.0"
+          },
+          {
+            "comment_id": "1222105",
+            "timestamp": "1717155480.0",
+            "poster": "Scheldon",
+            "content": "Selected Answer: C\nAnswerC\nA - We can create only RO replica of DB hence this is not possible.\nD - Redshift is not for a DB from my understanding but more like analitics tools\nB - Could be a thinkg but there is no point of Read-Only from DAX and write to DB cluster. beside it is hard to say if it would be cost effective as we are paying per hour not R/W requests as it is with replica.\nHence I would go with C",
+            "upvote_count": "2"
+          }
+        ],
+        "answer": "C",
+        "question_images": [],
+        "unix_timestamp": 1717155480,
+        "url": "https://www.examtopics.com/discussions/amazon/view/141661-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "isMC": true
+      }
+    ],
+    "exam": {
+      "isMCOnly": true,
+      "isBeta": false,
+      "lastUpdated": "06 Aug 2025",
+      "isImplemented": true,
+      "numberOfQuestions": 1019,
+      "id": 32,
+      "name": "AWS Certified Solutions Architect - Associate SAA-C03",
+      "provider": "Amazon"
+    },
+    "currentPage": 174
+  },
+  "__N_SSP": true
+}

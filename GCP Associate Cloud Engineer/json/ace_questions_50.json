@@ -1,0 +1,2448 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "d1klJwieUMnTIA30zMyD",
+        "question_text": "You host a static website on Cloud Storage. Recently, you began to include links to PDF files on this site. Currently, when users click on the links to these PDF files, their browsers prompt them to save the file onto their local system. Instead, you want the clicked PDF files to be displayed within the browser window directly, without prompting the user to save the file locally. What should you do?",
+        "discussion": [
+          {
+            "comments": [
+              {
+                "comment_id": "846335",
+                "upvote_count": "2",
+                "content": "Many thanks for clear explanations! :)",
+                "timestamp": "1695322140.0",
+                "poster": "dnur"
+              }
+            ],
+            "timestamp": "1692471300.0",
+            "upvote_count": "42",
+            "content": "Selected Answer: C\nANSWER A, enabling Cloud CDN on the website frontend, is not relevant to displaying PDF files in the browser. Cloud CDN is a content delivery network that caches content at edge locations around the world to reduce latency and improve website performance.\n\nANSWER B, enabling \"Share publicly\" on the PDF file objects, only controls whether or not the files are accessible to users without authentication. It does not affect how the files are displayed in the browser.\n\nANSWER D, adding a label to the storage bucket with a key of Content-Type and value of application/pdf, is not the correct way to set the Content-Type metadata for individual objects. Labels are used for organizing resources, while metadata is used to provide information about the data itself.\n\nTherefore, ANSWER C, setting Content-Type metadata to application/pdf on the PDF file objects, is the correct answer.",
+            "poster": "Buruguduystunstugudunstuy",
+            "comment_id": "814537"
+          },
+          {
+            "poster": "berezinsn",
+            "upvote_count": "25",
+            "content": "C is correct",
+            "timestamp": "1606302900.0",
+            "comment_id": "95299"
+          },
+          {
+            "comment_id": "1116265",
+            "poster": "Dinya_jui",
+            "timestamp": "1720390380.0",
+            "upvote_count": "1",
+            "content": "C makes much sense out of the remaining"
+          },
+          {
+            "comment_id": "996267",
+            "content": "Selected Answer: C\nanswer is c , as other are not relevant",
+            "upvote_count": "1",
+            "timestamp": "1709318100.0",
+            "poster": "Captain1212"
+          },
+          {
+            "comment_id": "994323",
+            "poster": "YomanB",
+            "timestamp": "1709232720.0",
+            "upvote_count": "7",
+            "content": "C. Set Content-Type metadata to application/pdf on the PDF file objects.\n\nExplanation: The Content-Type metadata indicates the media type of the content and helps the browser understand how to handle the file. In this case, by setting the Content-Type metadata of the PDF files to \"application/pdf,\" you're informing the browser that the files are in PDF format, and the browser will attempt to display them directly within the browser window, rather than prompting the user to download them."
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nC is correct\nSetting the Content-Type metadata to application/pdf on the PDF file objects instructs the web browser to treat these files as PDF documents and display them inline, rather than prompting the user to download them.",
+            "timestamp": "1706970600.0",
+            "poster": "Nxt_007",
+            "comment_id": "971104"
+          },
+          {
+            "comment_id": "740063",
+            "timestamp": "1686304860.0",
+            "content": "Option C:\nTo display PDF files directly within the browser window on a website hosted on Cloud Storage, you can follow these steps:\n\nIn the Google Cloud Console, navigate to the Cloud Storage section and select the \"Buckets\" page.\n\nSelect the bucket that contains the static website and the PDF files.\n\nFrom the \"Actions\" menu, select \"Edit bucket\" and then go to the \"Website\" tab.\n\nIn the \"Website Configuration\" section, select the \"Serve objects with this content type\" option and enter \"application/pdf\" in the text field. This will cause PDF files to be served with the correct content type.\n\nSave the changes to the bucket configuration.\n\nAfter completing these steps, the PDF files on your website will be served with the correct content type and will be displayed directly within the browser window when clicked, without prompting the user to save the file locally.",
+            "upvote_count": "13",
+            "poster": "Paulo_Jorge"
+          },
+          {
+            "poster": "leogor",
+            "timestamp": "1682343720.0",
+            "content": "Selected Answer: C\nC. Set Content-Type metadata to application/pdf",
+            "upvote_count": "1",
+            "comment_id": "703066"
+          },
+          {
+            "comment_id": "700759",
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nFYI\nImportance of setting the correct MIME type\nhttps://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_Types#importance_of_setting_the_correct_mime_type",
+            "timestamp": "1682074260.0",
+            "poster": "Untamables"
+          },
+          {
+            "timestamp": "1671743460.0",
+            "upvote_count": "3",
+            "content": "C is correct. Edit the PDF objects in Cloud Storage and reconfigure their Content-Type metadata into application/pdf.",
+            "poster": "AzureDP900",
+            "comment_id": "620577"
+          },
+          {
+            "comment_id": "608460",
+            "poster": "BBB_ACE",
+            "content": "Selected Answer: C\nAns: C",
+            "upvote_count": "2",
+            "timestamp": "1669659840.0"
+          },
+          {
+            "comment_id": "535650",
+            "poster": "PLUTONIUM54",
+            "upvote_count": "1",
+            "timestamp": "1659113400.0",
+            "content": "C IS CORRECT"
+          },
+          {
+            "upvote_count": "1",
+            "content": "C. Set Content-Type metadata to application/pdf on the PDF file objects.",
+            "timestamp": "1652936940.0",
+            "poster": "vishnukumartr",
+            "comment_id": "481437"
+          },
+          {
+            "comment_id": "481190",
+            "upvote_count": "1",
+            "timestamp": "1652908200.0",
+            "content": "Ans - C",
+            "poster": "Jaira1256"
+          },
+          {
+            "poster": "sunilw",
+            "content": "C is correct.\nhttps://cloud.google.com/storage/docs/metadata#content-type",
+            "timestamp": "1639959600.0",
+            "upvote_count": "11",
+            "comment_id": "385816"
+          },
+          {
+            "poster": "vmart",
+            "timestamp": "1639133700.0",
+            "upvote_count": "1",
+            "content": "c is correct",
+            "comment_id": "378894"
+          },
+          {
+            "comment_id": "318658",
+            "content": "correct option is C",
+            "timestamp": "1632439080.0",
+            "upvote_count": "1",
+            "poster": "yuvi69"
+          },
+          {
+            "comment_id": "305866",
+            "upvote_count": "1",
+            "content": "C. Set Content-Type metadata to application/pdf on the PDF file objects.",
+            "timestamp": "1631118060.0",
+            "poster": "EABDAJA"
+          },
+          {
+            "comment_id": "298791",
+            "upvote_count": "1",
+            "timestamp": "1629863940.0",
+            "content": "C. is the correct answer:\nSet Content-Type metadata to application/pdf on the PDF file objects.",
+            "poster": "nliaustemac"
+          },
+          {
+            "comment_id": "295883",
+            "timestamp": "1629556320.0",
+            "content": "C. Set Content-Type metadata to application/pdf on the PDF file objects.",
+            "upvote_count": "1",
+            "poster": "GCP_Student1"
+          },
+          {
+            "poster": "victory108",
+            "content": "C - Set Content-Type metadata to application/pdf on the PDF file objects.",
+            "upvote_count": "1",
+            "timestamp": "1628328360.0",
+            "comment_id": "285486"
+          },
+          {
+            "comment_id": "284190",
+            "poster": "d18mph23",
+            "timestamp": "1628165460.0",
+            "upvote_count": "1",
+            "content": "C is correct.\nhttps://cloud.google.com/storage/docs/metadata#content-type"
+          },
+          {
+            "poster": "DucSiu",
+            "content": "C. Set Content-Type metadata to application/pdf on the PDF file objects.",
+            "timestamp": "1627532880.0",
+            "upvote_count": "2",
+            "comment_id": "279097"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1627259520.0",
+            "content": "C is correct",
+            "poster": "INASR",
+            "comment_id": "276520"
+          },
+          {
+            "timestamp": "1627230540.0",
+            "content": "Answer is C",
+            "upvote_count": "1",
+            "poster": "EABDAJA",
+            "comment_id": "276232"
+          },
+          {
+            "upvote_count": "4",
+            "content": "• C. Set Content-Type metadata to application/pdf on the PDF file objects.",
+            "timestamp": "1621147920.0",
+            "poster": "swatititame",
+            "comment_id": "220177"
+          },
+          {
+            "comment_id": "195932",
+            "timestamp": "1617875340.0",
+            "content": "C. Set Content-Type metadata to application/pdf on the PDF file objects.",
+            "upvote_count": "4",
+            "poster": "glam"
+          },
+          {
+            "poster": "SSPC",
+            "content": "C is correct",
+            "upvote_count": "3",
+            "timestamp": "1614073020.0",
+            "comment_id": "164236"
+          },
+          {
+            "comment_id": "163265",
+            "poster": "yas_cloud",
+            "timestamp": "1613963220.0",
+            "content": "C is correct here. tested",
+            "upvote_count": "12"
+          },
+          {
+            "comments": [
+              {
+                "upvote_count": "1",
+                "content": "why A ? pls help explain here..",
+                "timestamp": "1622957760.0",
+                "comments": [
+                  {
+                    "comment_id": "295885",
+                    "upvote_count": "1",
+                    "content": "Here is the explanation\n\nhttps://cloud.google.com/storage/docs/metadata#content-type",
+                    "timestamp": "1629556440.0",
+                    "comments": [
+                      {
+                        "timestamp": "1636402680.0",
+                        "upvote_count": "1",
+                        "content": "The link is not related to the answer given by Asheesh1909. To the contrary, it proves that \"C\" is the correct answer as it says:\n\n\"The most commonly set metadata is Content-Type (also known as media type), which lets browsers render the object properly. \"",
+                        "poster": "lxgywil",
+                        "comment_id": "352626"
+                      }
+                    ],
+                    "poster": "GCP_Student1"
+                  }
+                ],
+                "poster": "Bhagirathi",
+                "comment_id": "236248"
+              }
+            ],
+            "timestamp": "1613917380.0",
+            "content": "I think answer should be A",
+            "upvote_count": "2",
+            "poster": "Asheesh1909",
+            "comment_id": "162944"
+          }
+        ],
+        "choices": {
+          "A": "Enable Cloud CDN on the website frontend.",
+          "D": "Add a label to the storage bucket with a key of Content-Type and value of application/pdf.",
+          "B": "Enable 'Share publicly' on the PDF file objects.",
+          "C": "Set Content-Type metadata to application/pdf on the PDF file objects."
+        },
+        "timestamp": "2020-05-25 11:15:00",
+        "url": "https://www.examtopics.com/discussions/google/view/21294-exam-associate-cloud-engineer-topic-1-question-48-discussion/",
+        "question_id": 246,
+        "isMC": true,
+        "topic": "1",
+        "question_images": [],
+        "answer_ET": "C",
+        "answer_images": [],
+        "answer": "C",
+        "unix_timestamp": 1590398100,
+        "exam_id": 1,
+        "answer_description": "",
+        "answers_community": [
+          "C (100%)"
+        ]
+      },
+      {
+        "id": "YbLybUnzHfcOAS2zb2ES",
+        "question_images": [],
+        "topic": "1",
+        "answer_ET": "D",
+        "isMC": true,
+        "question_id": 247,
+        "answers_community": [
+          "D (96%)",
+          "4%"
+        ],
+        "answer_description": "",
+        "exam_id": 1,
+        "answer": "D",
+        "unix_timestamp": 1584310020,
+        "answer_images": [],
+        "discussion": [
+          {
+            "comment_id": "67005",
+            "poster": "cesar7816",
+            "content": "coldpar, why are you getting the people confused? you need to stop teh VM and modify the RAM, that's all",
+            "timestamp": "1584893460.0",
+            "upvote_count": "65",
+            "comments": [
+              {
+                "comment_id": "461778",
+                "comments": [
+                  {
+                    "poster": "spatidar2711",
+                    "comments": [
+                      {
+                        "poster": "chikorita",
+                        "content": "i dont think we can delete our comments",
+                        "timestamp": "1681652940.0",
+                        "upvote_count": "2",
+                        "comment_id": "871795"
+                      }
+                    ],
+                    "content": "He deleted his comment",
+                    "upvote_count": "1",
+                    "timestamp": "1658465400.0",
+                    "comment_id": "634975"
+                  }
+                ],
+                "timestamp": "1634174040.0",
+                "upvote_count": "7",
+                "content": "who is coldpar",
+                "poster": "iambatmanadarkknight"
+              }
+            ]
+          },
+          {
+            "comment_id": "72941",
+            "comments": [
+              {
+                "content": "How to use coupon code carls",
+                "upvote_count": "2",
+                "timestamp": "1656149880.0",
+                "poster": "Veera_Venkata_Satyanarayana",
+                "comment_id": "622074"
+              }
+            ],
+            "upvote_count": "45",
+            "content": "D is correct. If you pay attention to the question, option C mentions n1-standard-8. That instance type has 8vCPUs and 30 GB RAM, and we only need 8GB. On top of that, it is possible to use custom machine type to adjust current VM RAM to the value we need. Got the answer from this course I did to prepare the exam: https://www.udemy.com/course/google-cloud-associate-engineer-exam-practice-tests/?couponCode=21CDE6A4C2B95F79BD97\ngood luck!",
+            "timestamp": "1586517720.0",
+            "poster": "CarlS"
+          },
+          {
+            "timestamp": "1737719280.0",
+            "content": "Selected Answer: C\nIn Google Cloud, you cannot directly modify the memory allocation for an existing VM. Instead, you must change the VM's machine type to one with the desired memory and vCPU configuration (e.g., n1-standard-8, which has 8 GB of memory). The VM needs to be stopped before making this change, and then it can be restarted.\n\nWhy not other options?\nA (Live migration): Live migration moves workloads during maintenance but does not change the VM's memory allocation.\nB (Metadata change): Adding metadata does not affect memory allocation.\nD (Directly increasing memory): You cannot manually increase only the memory of a VM; you must select a predefined machine type.",
+            "upvote_count": "1",
+            "poster": "warbon",
+            "comment_id": "1346090"
+          },
+          {
+            "timestamp": "1730779680.0",
+            "upvote_count": "1",
+            "content": "C. Esto implica detener la máquina virtual, cambiar el tipo de máquina a uno que tenga 8 GB de memoria (como n1-standard-8), y luego reiniciarla.",
+            "poster": "martin2099",
+            "comment_id": "1307198"
+          },
+          {
+            "content": "Selected Answer: D\nD is the correct answer",
+            "upvote_count": "1",
+            "timestamp": "1693586160.0",
+            "poster": "Captain1212",
+            "comment_id": "996269"
+          },
+          {
+            "comment_id": "982439",
+            "content": "You can add extended memory only to custom machine types. Predefined machine types are not supported.",
+            "upvote_count": "2",
+            "timestamp": "1692182940.0",
+            "poster": "gpais"
+          },
+          {
+            "comment_id": "851024",
+            "timestamp": "1679835600.0",
+            "upvote_count": "2",
+            "content": "D is correct. \nC.n1 standard8 has 30GB RAM.\nA&B- No vm instance stop, Hence can't be updated.",
+            "poster": "samrat46"
+          },
+          {
+            "poster": "Buruguduystunstugudunstuy",
+            "content": "Selected Answer: D\nANSWER D is correct because it is the correct process to follow to increase the memory of a virtual machine in the Google Cloud Platform.\n\nTo increase the memory of a virtual machine, you need to first stop the VM, since it is not possible to modify the memory of a running VM. Then, you can increase the memory of the VM by editing the machine type and selecting a machine type with more memory. Once you have made the change, you can start the VM again.\n\nANSWER A is not the best approach as it relies on live migration which can be a risky operation.\n\nANSWER B is incorrect because adding metadata to the VM will not change the amount of memory allocated to the VM.\n\nANSWER C is incorrect because changing the machine type to n1-standard-8 would also increase the number of vCPUs to 8, which may not be necessary and could result in overprovisioning of resources. In addition, changing the machine type would also affect the cost of the VM instance, which may not be desired. Since the primary concern in this scenario is to increase memory.",
+            "timestamp": "1676840760.0",
+            "upvote_count": "16",
+            "comment_id": "814548"
+          },
+          {
+            "comment_id": "736166",
+            "upvote_count": "1",
+            "timestamp": "1670262180.0",
+            "content": "Selected Answer: D\nOption D",
+            "poster": "cslince"
+          },
+          {
+            "timestamp": "1666619580.0",
+            "content": "Selected Answer: D\nC is incorrect because the 8 in \"n1-standard-8\" means 8 cpus instead of 8 gb of ram",
+            "upvote_count": "3",
+            "poster": "leogor",
+            "comment_id": "703077"
+          },
+          {
+            "comment_id": "641266",
+            "timestamp": "1659444180.0",
+            "content": "Selected Answer: D\nD is right one",
+            "upvote_count": "1",
+            "poster": "santhu1039"
+          },
+          {
+            "comment_id": "610081",
+            "timestamp": "1654075260.0",
+            "content": "Go for D",
+            "upvote_count": "1",
+            "poster": "haroldbenites"
+          },
+          {
+            "comment_id": "578584",
+            "upvote_count": "5",
+            "timestamp": "1648684380.0",
+            "content": "The reason A is not correct is because live migration simply moves an existing VM between hosts, no attributes or properties are changed otherwise. Hence, you cannot live migrate from 1 VM type to another.\nhttps://cloud.google.com/compute/docs/instances/live-migration",
+            "poster": "ChiefArch"
+          },
+          {
+            "poster": "mchaconr",
+            "content": "To be exact... There is no \"n1\" option that has 2vCPU and 4GB. The closest would be n1-standard-2 with 2vCPU and 7.50GB RAM. This machine is already custom. So, option D.",
+            "timestamp": "1640045280.0",
+            "upvote_count": "2",
+            "comment_id": "505745"
+          },
+          {
+            "comment_id": "481438",
+            "content": "D. Stop the VM, increase the memory to 8 GB, and start the VM.",
+            "timestamp": "1637305740.0",
+            "upvote_count": "5",
+            "poster": "vishnukumartr"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1637278920.0",
+            "content": "Ans - D",
+            "poster": "Jaira1256",
+            "comment_id": "481215"
+          },
+          {
+            "comment_id": "420628",
+            "content": "We do not have the option to increase memory in GCP VM directly. Instead, machine type needs to be changed. However, given the choices, D is the best answer here.",
+            "timestamp": "1628230620.0",
+            "upvote_count": "2",
+            "poster": "Gpjha"
+          },
+          {
+            "poster": "YAS007",
+            "timestamp": "1627636800.0",
+            "content": "D is correct \nhttps://cloud.google.com/compute/docs/instances/creating-instance-with-custom-machine-type#add_extended_memory_to_an_existing_vm_instance",
+            "upvote_count": "4",
+            "comment_id": "417281"
+          },
+          {
+            "comments": [
+              {
+                "comment_id": "413018",
+                "poster": "YAS007",
+                "content": "I don't find how to manually initiate a live migration, its apparently a google managed process",
+                "timestamp": "1627108680.0",
+                "upvote_count": "1"
+              }
+            ],
+            "timestamp": "1622977020.0",
+            "content": "why do we want to stop the VM when live migration is an option I would go for Option A",
+            "upvote_count": "4",
+            "poster": "Umesh09",
+            "comment_id": "375932"
+          },
+          {
+            "poster": "Umesh09",
+            "content": "Why not A GCP does give a live migration option.",
+            "upvote_count": "3",
+            "timestamp": "1622737380.0",
+            "comment_id": "373733"
+          },
+          {
+            "content": "D is correct",
+            "timestamp": "1620790260.0",
+            "upvote_count": "1",
+            "poster": "mcaromit",
+            "comment_id": "355221"
+          },
+          {
+            "timestamp": "1620521100.0",
+            "content": "Option A [Live migration] Why is it not applicable?",
+            "upvote_count": "2",
+            "poster": "ri_unhou119",
+            "comment_id": "352736"
+          },
+          {
+            "comment_id": "318661",
+            "content": "correct option is D",
+            "upvote_count": "2",
+            "timestamp": "1616548920.0",
+            "poster": "yuvi69"
+          },
+          {
+            "comment_id": "301063",
+            "poster": "cloud_hunk",
+            "content": "ques is tricky , it did not provided enough information of VM type. \nif it is a custom VM then yes, you can stop and just update the memory to 8 GB. If it is standard VM then you need to change the config to na-standard-8 which I believe is not the case here.",
+            "timestamp": "1614563940.0",
+            "upvote_count": "1",
+            "comments": [
+              {
+                "content": "n1-standard-8 is not 8GB, its 32GB and 8 CPU\n\nhttps://cloud.google.com/compute/docs/machine-types",
+                "timestamp": "1615866180.0",
+                "upvote_count": "3",
+                "poster": "sumanshu",
+                "comment_id": "311971"
+              }
+            ]
+          },
+          {
+            "comment_id": "298796",
+            "timestamp": "1614233040.0",
+            "content": "D. is the correct answer:\n Stop the VM, increase the memory to 8 GB, and start the VM.",
+            "upvote_count": "2",
+            "poster": "nliaustemac"
+          },
+          {
+            "content": "D. Stop the VM, increase the memory to 8 GB, and start the VM.",
+            "upvote_count": "1",
+            "timestamp": "1613925900.0",
+            "poster": "GCP_Student1",
+            "comment_id": "295890"
+          },
+          {
+            "poster": "nitinz",
+            "timestamp": "1613441520.0",
+            "upvote_count": "2",
+            "content": "Its D, question says make 8 GB RAM. C is n1-standard-8 is wrong. Check the specs for n1-standard-8 it starts at 30 GB RAM.",
+            "comment_id": "291416"
+          },
+          {
+            "content": "D. Stop the VM, increase the memory to 8 GB, and start the VM.",
+            "upvote_count": "2",
+            "timestamp": "1611902520.0",
+            "poster": "DucSiu",
+            "comment_id": "279103"
+          },
+          {
+            "comment_id": "276521",
+            "poster": "INASR",
+            "content": "D is the right answer",
+            "upvote_count": "2",
+            "timestamp": "1611628380.0"
+          },
+          {
+            "comment_id": "259921",
+            "timestamp": "1609817820.0",
+            "content": "Correct Answer is D. Tried and tested\nn1-standard-8 has 30 GB memory and question specifically asks for 8 GB memory which can be upgraded choosing correct image e.g. e2-standard-2(2 vCPU, 8 GB)",
+            "upvote_count": "4",
+            "poster": "Conjoinix"
+          },
+          {
+            "poster": "Bhagirathi",
+            "content": "ah it should be D.",
+            "timestamp": "1607240400.0",
+            "upvote_count": "1",
+            "comment_id": "236252"
+          },
+          {
+            "comment_id": "235733",
+            "timestamp": "1607174400.0",
+            "upvote_count": "1",
+            "content": "correct answer is D",
+            "poster": "Dineshvon"
+          },
+          {
+            "comment_id": "235241",
+            "poster": "Azziz87",
+            "timestamp": "1607117280.0",
+            "upvote_count": "1",
+            "content": "correct is A"
+          },
+          {
+            "poster": "swatititame",
+            "upvote_count": "2",
+            "content": "• D. Stop the VM, increase the memory to 8 GB, and start the VM.",
+            "timestamp": "1605516840.0",
+            "comment_id": "220181"
+          },
+          {
+            "comment_id": "215771",
+            "poster": "Anand2608",
+            "upvote_count": "1",
+            "content": "D is the correct answer.",
+            "timestamp": "1604912400.0"
+          },
+          {
+            "poster": "nwk",
+            "content": "Vote D, you can use custom machine type and upgrade memory only\nhttps://cloud.google.com/compute/docs/instances/creating-instance-with-custom-machine-type",
+            "upvote_count": "1",
+            "timestamp": "1603699500.0",
+            "comment_id": "206075"
+          },
+          {
+            "poster": "kahina",
+            "upvote_count": "1",
+            "content": "correct is D, I have the question in Udumy",
+            "timestamp": "1603098840.0",
+            "comment_id": "202469"
+          },
+          {
+            "comment_id": "195935",
+            "poster": "glam",
+            "timestamp": "1602150720.0",
+            "content": "D. Stop the VM, increase the memory to 8 GB, and start the VM.",
+            "upvote_count": "3"
+          },
+          {
+            "poster": "raj231",
+            "comments": [
+              {
+                "comment_id": "183480",
+                "poster": "syslog",
+                "timestamp": "1600669620.0",
+                "upvote_count": "3",
+                "content": "C is not correct because standard-8 means that you VM will have 8 CPU, not 8 GB of memory.\nD is correct because you can change the memory when a VM is stopped."
+              }
+            ],
+            "timestamp": "1600589700.0",
+            "upvote_count": "1",
+            "content": "C. Stop the VM, change the machine type to n1-standard-8, and start the VM. is correct..\n\nas we can stop the VM without any impact and edit the machine type based on our requirement..\n\nD is wrong because i dont see option just increase the memory.. Please explain here.",
+            "comment_id": "182810"
+          },
+          {
+            "content": "I have tested it. \nC. n1-standard-8 : means 8 core of CPU, not 8GB RAM. \nD is correct, because you cannot change the RAM without stopping the instance.",
+            "upvote_count": "3",
+            "timestamp": "1598244660.0",
+            "poster": "stepkurniawan",
+            "comment_id": "164881"
+          },
+          {
+            "comment_id": "95300",
+            "poster": "berezinsn",
+            "upvote_count": "6",
+            "timestamp": "1590398160.0",
+            "content": "D is absolutely correct. Be confident"
+          },
+          {
+            "timestamp": "1588337460.0",
+            "upvote_count": "4",
+            "content": "D is the right answer. Simple",
+            "poster": "ankit89",
+            "comment_id": "82174"
+          },
+          {
+            "comment_id": "75795",
+            "content": "D is the correct answer",
+            "timestamp": "1587139980.0",
+            "upvote_count": "5",
+            "poster": "Agents89"
+          },
+          {
+            "content": "I think D is the right answer",
+            "upvote_count": "13",
+            "timestamp": "1585122600.0",
+            "poster": "yasu",
+            "comment_id": "68076"
+          },
+          {
+            "comment_id": "64515",
+            "poster": "coldpar",
+            "content": "correct is A",
+            "upvote_count": "2",
+            "timestamp": "1584310020.0"
+          }
+        ],
+        "question_text": "You have a virtual machine that is currently configured with 2 vCPUs and 4 GB of memory. It is running out of memory. You want to upgrade the virtual machine to have 8 GB of memory. What should you do?",
+        "url": "https://www.examtopics.com/discussions/google/view/16710-exam-associate-cloud-engineer-topic-1-question-49-discussion/",
+        "choices": {
+          "D": "Stop the VM, increase the memory to 8 GB, and start the VM.",
+          "A": "Rely on live migration to move the workload to a machine with more memory.",
+          "C": "Stop the VM, change the machine type to n1-standard-8, and start the VM.",
+          "B": "Use gcloud to add metadata to the VM. Set the key to required-memory-size and the value to 8 GB."
+        },
+        "timestamp": "2020-03-15 23:07:00"
+      },
+      {
+        "id": "XvA9tVarX3x0e7vhn3Jj",
+        "answer_images": [],
+        "unix_timestamp": 1589207160,
+        "answer": "D",
+        "exam_id": 1,
+        "answer_description": "",
+        "answers_community": [
+          "D (51%)",
+          "A (30%)",
+          "C (19%)"
+        ],
+        "question_id": 248,
+        "isMC": true,
+        "answer_ET": "D",
+        "topic": "1",
+        "question_images": [],
+        "timestamp": "2020-05-11 16:26:00",
+        "choices": {
+          "D": "Use kubectl config use-context and kubectl config view to review the output.",
+          "A": "Use gcloud config configurations describe to review the output.",
+          "C": "Use kubectl config get-contexts to review the output.",
+          "B": "Use gcloud config configurations activate and gcloud config list to review the output."
+        },
+        "url": "https://www.examtopics.com/discussions/google/view/20299-exam-associate-cloud-engineer-topic-1-question-5-discussion/",
+        "question_text": "You are using multiple configurations for gcloud. You want to review the configured Kubernetes Engine cluster of an inactive configuration using the fewest possible steps. What should you do?",
+        "discussion": [
+          {
+            "comments": [
+              {
+                "comment_id": "354101",
+                "content": "https://medium.com/google-cloud/kubernetes-engine-kubectl-config-b6270d2b656c\n\nexplains it well",
+                "upvote_count": "11",
+                "timestamp": "1620677160.0",
+                "poster": "nhusain"
+              }
+            ],
+            "timestamp": "1589207160.0",
+            "upvote_count": "46",
+            "content": "D is correct",
+            "poster": "zukko78",
+            "comment_id": "87170"
+          },
+          {
+            "timestamp": "1591779180.0",
+            "content": "C is correct , Use kubectl config get-contexts to review the output : shows the clusters and the configurations and based on the output we can identify the inactive configurations",
+            "upvote_count": "25",
+            "comments": [
+              {
+                "timestamp": "1592784060.0",
+                "upvote_count": "11",
+                "content": "This is wrong get-contexts does not show clusters it only shows contexts.",
+                "comments": [
+                  {
+                    "comment_id": "119327",
+                    "poster": "jilly",
+                    "content": "True . \nWill give only below results \nkubectl config get-contexts\nCURRENT NAME CLUSTER AUTHINFO NAMESPACE\n* white white dazwilkin\n black black dazwilkin",
+                    "timestamp": "1593079440.0",
+                    "upvote_count": "1"
+                  }
+                ],
+                "poster": "Gurnoor",
+                "comment_id": "115918"
+              },
+              {
+                "comment_id": "721325",
+                "poster": "fracila",
+                "timestamp": "1668781560.0",
+                "upvote_count": "2",
+                "content": "kubectl config get-contexts displays a list of contexts as well as the clusters that use them. Here's a sample output."
+              }
+            ],
+            "poster": "poogcp",
+            "comment_id": "106615"
+          },
+          {
+            "comment_id": "1582787",
+            "poster": "Hismajesty",
+            "content": "Selected Answer: A\nThis command enables you to view the settings, including cluster details, of the inactive configuration without activating it. This approach is the most efficient and concise method for inspection. Keep in mind that all kubectl commands will only display Kubernetes contexts after switching to them, not Google Cloud configurations. To improve your understanding of gcloud, you can activate the interactive help mode by using the command `gcloud beta interactive`.",
+            "timestamp": "1751541120.0",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "kewgard",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nA. As the kubectl just read you local .kubectl config file. the question was about gcloud configuration of a k8s cluster. As its not active must use describe.",
+            "timestamp": "1748796840.0",
+            "comment_id": "1574005"
+          },
+          {
+            "poster": "kewgard",
+            "timestamp": "1748775540.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nThis command shows the settings (including the cluster) of the inactive configuration without needing to activate it. This is the most efficient and minimal way to inspect it. All the kubectl commands will only show k8s contexts (once you switch to it) not the gcloud configurations . turn on gcloud interactive help mode - gcloud beta interative - this will help you learn gcloud",
+            "comment_id": "1573907"
+          },
+          {
+            "poster": "MuhannadYW",
+            "upvote_count": "1",
+            "timestamp": "1747643640.0",
+            "content": "Selected Answer: A\nWhy C and D are not ideal:\nThey assume that the inactive config already updated the kubectl context, which may not be true.\n\nkubectl config get-contexts only shows kubeconfig contexts, not gcloud config clusters.\n\nkubectl config use-context and kubectl config view affect your active kubeconfig, which can break workflows if misused.\n\nThey require the config to have been previously used and exported to kubeconfig (i.e., gcloud container clusters get-credentials must have been run).",
+            "comment_id": "1570141"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nWhy A. gcloud config configurations describe is correct:\nYou don’t need to activate the configuration.\n\nYou see all the properties of the inactive config, including the container/cluster name and compute/zone (which together tell you what GKE cluster is being referenced).\n\nFastest, safest, and no side effects.",
+            "timestamp": "1747642800.0",
+            "poster": "MuhannadYW",
+            "comment_id": "1570136"
+          },
+          {
+            "poster": "ZackandCoding",
+            "timestamp": "1747319400.0",
+            "content": "Selected Answer: A\n✅ Why A is Correct:\ngcloud config configurations describe <CONFIG_NAME>\n\nAllows you to inspect an inactive configuration without switching to it.\n\nThis provides the fewest steps because you don’t have to activate or switch context.\n\n❌ Why the Others Are Wrong:\nB. gcloud config configurations activate + gcloud config list\n\nNot the fewest steps, requires activation first.\n\nC. kubectl config get-contexts\n\nWorks only on active configuration, doesn’t inspect inactive gcloud configurations.\n\nD. kubectl config use-context + kubectl config view\n\nAlso requires switching, which is more steps than simply describing.",
+            "upvote_count": "1",
+            "comment_id": "1569072"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1746005760.0",
+            "content": "Selected Answer: D\nD, kubectl is fastest than gcloud",
+            "poster": "toasty",
+            "comment_id": "1565049"
+          },
+          {
+            "comment_id": "1354454",
+            "poster": "Joseph_Covaro",
+            "content": "Selected Answer: D\nkubectl get-contexts only reveals existing clusters and their names, it's not enough to reveal the configuration of the cluster. Therefore C is incorrect. D changes active cluster to the inactive, chosen one, and then reveals its configuration, as requested by the task.",
+            "upvote_count": "1",
+            "timestamp": "1739191380.0"
+          },
+          {
+            "poster": "AKVT",
+            "comments": [
+              {
+                "poster": "AKVT",
+                "content": "The question is to view the inactive context config hence Answer: D is right.",
+                "upvote_count": "1",
+                "timestamp": "1737446700.0",
+                "comment_id": "1344049"
+              }
+            ],
+            "content": "Selected Answer: C\nIn Kubernetes, \"kubectl config get-contexts\" is a command used to list all available contexts within your Kubernetes configuration, essentially showing you all the different cluster connections you can access, while \"kubectl config use-context\" allows you to switch to a specific context from that list, effectively changing which cluster you are currently interacting with; essentially letting you move between different Kubernetes environments using a single kubectl command line. \nKey points about these commands:\nkubectl config get-contexts:\nDisplays a list of all configured contexts, including their names and current status (whether they are the active context). \nUseful to see which clusters you can connect to and which one is currently selected. \nkubectl config use-context:\nAllows you to switch to a specific context by providing its name as an argument. \nExample: kubectl config use-context \"my-cluster-context\" would switch to the context named \"my-cluster-context\".",
+            "timestamp": "1737446520.0",
+            "upvote_count": "1",
+            "comment_id": "1344048"
+          },
+          {
+            "content": "Selected Answer: D\nThe right answer is D https://medium.com/google-cloud/kubernetes-engine-kubectl-config-b6270d2b656c",
+            "timestamp": "1735459140.0",
+            "upvote_count": "1",
+            "poster": "Roman1988",
+            "comment_id": "1333391"
+          },
+          {
+            "comment_id": "1318496",
+            "timestamp": "1732695600.0",
+            "content": "Selected Answer: A\nA. gcloud config configurations describe <inactive-config-name> will show the configured GKE cluster as value for property container/cluster (\"Name of the cluster to use by default when working with Kubernetes Engine.\")\nB. more steps than A, so not \"fewest possible steps\"\nC. and D. not necessarily specific to GKE and a named gcloud configuration",
+            "upvote_count": "3",
+            "poster": "user263263"
+          },
+          {
+            "timestamp": "1731192180.0",
+            "content": "The answer is A. Use gcloud config configurations describe to review the output.\n\nThis command directly outputs the details of the specified configuration, including the \nconfigured Kubernetes Engine cluster, without requiring you to activate the configuration or switch contexts.",
+            "upvote_count": "2",
+            "poster": "Bagesh",
+            "comment_id": "1309221"
+          },
+          {
+            "comment_id": "1297304",
+            "poster": "denno22",
+            "upvote_count": "1",
+            "timestamp": "1728891900.0",
+            "content": "Selected Answer: D\nD is correct."
+          },
+          {
+            "content": "Selected Answer: D\nAnswer A: Using `gcloud config configurations described` will only show you the details of the current configuration, not the Kubernetes Engine cluster of an inactive configuration.\n\nAnswer B: Using `gcloud config configurations activate` and `gcloud config list` to review the output will only show you the list of configurations and activate one of them, but it won't provide you with the details of the Kubernetes Engine cluster of an inactive configuration.\n\nAnswer C: Using `kubectl config get-contexts` will only list the available contexts, including their clusters, but it won't provide you with the details of the Kubernetes Engine cluster of an inactive configuration.",
+            "upvote_count": "2",
+            "timestamp": "1727159220.0",
+            "poster": "Buruguduystunstugudunstuy",
+            "comment_id": "813589"
+          },
+          {
+            "comment_id": "1288424",
+            "poster": "sivakarthick16",
+            "content": "Selected Answer: C\nThis command allows you to see the contexts available in your kubeconfig file, including those associated with inactive configurations, without needing to activate any configuration. It provides a straightforward way to review the clusters and contexts without additional steps.",
+            "timestamp": "1727158380.0",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1726687920.0",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nTo review inactive gcloud configuration, the most direct and efficient command is to use gcloud config configurations describe, as it allows you to view the details of a specific configuration without needing to activate it first. This is ideal for reviewing the Kubernetes Engine cluster configured in that configuration without changing the active context.\n\nB involves activating the setting first, which requires additional steps.\nC and D refer to kubectl commands, which are not directly related to gcloud configuration but rather to managing Kubernetes contexts.",
+            "poster": "nubelukita45852",
+            "comment_id": "1285970"
+          },
+          {
+            "comment_id": "1285967",
+            "poster": "nubelukita45852",
+            "upvote_count": "1",
+            "content": "To review inactive gcloud configuration, the most direct and efficient command is to use gcloud config configurations describe, as it allows you to view the details of a specific configuration without needing to activate it first. This is ideal for reviewing the Kubernetes Engine cluster configured in that configuration without changing the active context.\n\nB involves activating the setting first, which requires additional steps.\nC and D refer to kubectl commands, which are not directly related to gcloud configuration but rather to managing Kubernetes contexts.",
+            "timestamp": "1726687860.0"
+          },
+          {
+            "comment_id": "1263755",
+            "content": "Best Choice: A\n\nOption A is the best choice. It allows you to review the details of the configurations using the `gcloud config configurations describe`, which provides a straightforward way to examine the configurations themselves. This approach does not require activating the configuration and provides the necessary configuration details directly.\n\nIf you need to see details about the Kubernetes Engine cluster in an inactive configuration, you might typically need to activate the configuration first and then use gcloud commands to list clusters, but since the goal is to use the fewest steps and you are only reviewing configurations, gcloud config configurations describe is the best fit for directly reviewing the configuration details.",
+            "upvote_count": "2",
+            "timestamp": "1723352400.0",
+            "poster": "harsh5kalsait"
+          },
+          {
+            "comment_id": "1260474",
+            "poster": "Sami_27",
+            "upvote_count": "1",
+            "content": "Option D assumes you know the configuration name and want to make it active for reviewing purposes. But to review a configuration you need not make it active. \nIf you don’t want to activate the inactive configuration, then:\nUse gcloud config configurations list or Use kubectl config get-contexts to view the name of the configuration and it’s status (active/inactive). This won't give cluster-related information.\n\nThere is No correct option. But, to review the configured Kubernetes Engine cluster, kubectl config view is a must. \nNote: the gcloud commands will only provide gcp-related details, not cluster-specific.",
+            "timestamp": "1722730620.0"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1718409960.0",
+            "content": "Selected Answer: A\nThe fewest steps to review the configured Kubernetes Engine cluster of an inactive configuration involve using the gcloud command-line tool and its configuration functionality:\n\n1. Use gcloud config configurations describe:\n\nThis command displays details about a specific configuration named after your inactive cluster setup. It provides information about the project, compute zone, and other cluster settings without needing to activate it.",
+            "poster": "EMPERBACH",
+            "comment_id": "1230722"
+          },
+          {
+            "poster": "subha.elumalai",
+            "timestamp": "1716480060.0",
+            "upvote_count": "2",
+            "content": "Correct Answer: D\nReference:\nhttps://medium.com/google-cloud/kubernetes-engine-kubectl-config-b6270d2b656c",
+            "comment_id": "1216711"
+          },
+          {
+            "comment_id": "1148918",
+            "poster": "billytran89z",
+            "timestamp": "1707805440.0",
+            "content": "C. Use kubectl config get-contexts to review the output.\nOption C, using kubectl config get-contexts, allows you to directly see the available contexts, including those from inactive configurations, and review the Kubernetes Engine clusters associated with them. This approach provides the necessary information efficiently.\nOption D (Use kubectl config use-context and kubectl config view to review the output) involves changing the active context and viewing the Kubernetes configuration but may involve unnecessary steps.",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "1122532",
+            "upvote_count": "4",
+            "content": "A.\n\nIf we look at B:\nhttps://cloud.google.com/sdk/gcloud/reference/config/list - gcloud config list will show name of Kubernetes cluster used by default when working with a profile. \nhttps://cloud.google.com/sdk/gcloud/reference/config/configurations/activate - to switch to another profile you need to run gcloud config configurations activate. \nHowever, knowing the name of the gcloud profile, we can directly query it using \"gcloud config configurations describe <PROFILE NAME> --all\", while \"gcloud config list\" has no option for profile name as argument. \n\nIf we look at C:\n\"kubectl config get-contexts\" will show contexts configured for Kubectl tool, without considering the multiple profiles on gcloud. \n\nIf we look at D:\n\"kubectl config view\" output of this command the same in every selected context, except for the line of \"current-context\". One command more than in C and it is still not considering the Gcloud profile configurations.",
+            "timestamp": "1705236540.0",
+            "poster": "nobuocom"
+          },
+          {
+            "comment_id": "1116449",
+            "upvote_count": "2",
+            "timestamp": "1704694380.0",
+            "content": "Selected Answer: C\nC is the right answer",
+            "poster": "Vijay9032"
+          },
+          {
+            "content": "The answer cannot be C or D because they are related to kubectl commands, not gcloud commands.\n\nOption C suggests using the kubectl config get-contexts command to review the Kubernetes context, which is not related to gcloud configurations.\nOption D suggests using the kubectl config use-context and kubectl config view commands to review the Kubernetes context, which again is not related to gcloud configurations.\nTherefore, the correct answer is B, which suggests using gcloud commands to activate the desired configuration and then list the details of the activated configuration, including the configured Kubernetes Engine cluster.",
+            "timestamp": "1703168040.0",
+            "upvote_count": "1",
+            "poster": "Ri_s_hi_123",
+            "comment_id": "1102597"
+          },
+          {
+            "comment_id": "1096298",
+            "timestamp": "1702548600.0",
+            "content": "Option A - gcloud config configurations describe <INACTIVE_CONFIGURATION>\nSeems to be correct as this command directly retrieves the details of the specified inactive configuration, including its Kubernetes Engine cluster configuration, in a single step. It avoids activating the inactive configuration or switching contexts, making it the most efficient and accurate approach.\n\nOption D - kubectl config use-context and kubectl config view\nAlso correct but compared to the single command in option A, option D involves two separate commands and potentially an additional step to identify the correct context name for the inactive configuration.\n\nWhich one to chose? I think A right?",
+            "upvote_count": "3",
+            "poster": "MiscoMove"
+          },
+          {
+            "content": "Selected Answer: D\nD should be correct!",
+            "timestamp": "1702499640.0",
+            "upvote_count": "1",
+            "poster": "MiscoMove",
+            "comment_id": "1095802"
+          },
+          {
+            "comment_id": "1063297",
+            "content": "The correct answer is C",
+            "upvote_count": "1",
+            "timestamp": "1699218960.0",
+            "poster": "BAofBK"
+          },
+          {
+            "comment_id": "1040390",
+            "poster": "Evan7557",
+            "content": "D is Answer",
+            "upvote_count": "1",
+            "timestamp": "1697014260.0"
+          },
+          {
+            "comment_id": "1014153",
+            "content": "Selected Answer: C\nThe correct answer is C. Use kubectl config get-contexts to review the output.\n\n(awesome-wares-392903)$ kubectl config get-contexts\nCURRENT NAME CLUSTER AUTHINFO NAMESPACE\n\nThe `kubectl config get-contexts` command lists all of the available contexts, including both active and inactive contexts. To review the configured Kubernetes Engine cluster of an inactive configuration, you can use this command to list all of the contexts, and then identify the inactive context that you want to review.\n\nThe other options are not as good. D is the closest one but it requires an additional step.",
+            "upvote_count": "1",
+            "timestamp": "1695390000.0",
+            "poster": "YourCloudGuru"
+          },
+          {
+            "poster": "CarlosMarin",
+            "timestamp": "1694008440.0",
+            "content": "Selected Answer: C\nI think is C, due to \"using the fewest possible steps\". In the D option we have 2 steps. \n\nBoth C and D are valid, but C is shorter.",
+            "upvote_count": "4",
+            "comment_id": "1000686"
+          },
+          {
+            "comment_id": "961101",
+            "upvote_count": "1",
+            "timestamp": "1690171020.0",
+            "content": "Answe C",
+            "poster": "Mogamat"
+          },
+          {
+            "comment_id": "777902",
+            "poster": "A84-64",
+            "timestamp": "1673884740.0",
+            "content": "The right answer is both C and D!\n\n1. Show all cluster contexts:\n$ kubectl config get-contexts\n\n2. Use the right context: \n$ kubectl config set-contexts <CONTEXT NAME>\n\n3. Show the context details:\n$ kubectl config view",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "635854",
+            "timestamp": "1658630580.0",
+            "content": "Selected Answer: D\nRight answer is D",
+            "upvote_count": "1",
+            "poster": "abirroy"
+          },
+          {
+            "poster": "AzureDP900",
+            "content": "D is right",
+            "upvote_count": "1",
+            "timestamp": "1655931840.0",
+            "comment_id": "620639"
+          },
+          {
+            "comment_id": "613160",
+            "poster": "guruanytime",
+            "timestamp": "1654678260.0",
+            "upvote_count": "1",
+            "content": "D is right"
+          },
+          {
+            "comment_id": "591777",
+            "content": "D is correct. A lot details mentioned in this group. Here I only say about eliminating answers. As we go down to between C and D. The question is want to review a inactive configure. So, to me, C is viewing info about all configure while D is apply a specific config and viewing it. So I eliminate C to go with D.",
+            "timestamp": "1650897720.0",
+            "upvote_count": "6",
+            "poster": "kiemkhach"
+          },
+          {
+            "comment_id": "567719",
+            "upvote_count": "2",
+            "content": "Selected Answer: D\nAnswer bouncing among the C and D. Here I explain original results from C code,\n\nIf we executed \"kubectl config get-contexts\" code, Output will be,\nCURRENT NAME | NAMESPACE | CLUSTER | AUTHINFO",
+            "timestamp": "1647269100.0",
+            "poster": "janukaz"
+          },
+          {
+            "poster": "pranavdhopey",
+            "content": "Selected Answer: D\nD is correct",
+            "timestamp": "1643087400.0",
+            "upvote_count": "2",
+            "comment_id": "531857"
+          },
+          {
+            "timestamp": "1642168980.0",
+            "upvote_count": "7",
+            "content": "Selected Answer: D\nkubectl config view -o jsonpath='{.users[].name}' # display the first user\nkubectl config view -o jsonpath='{.users[*].name}' # get a list of users\nkubectl config get-contexts # display list of contexts \nkubectl config current-context # display the current-context\nkubectl config use-context my-cluster-name # set the default context to my-cluster-name\n\nhttps://kubernetes.io/docs/reference/kubectl/cheatsheet/",
+            "poster": "NYF",
+            "comment_id": "523559"
+          },
+          {
+            "poster": "jabrrJ68w02ond1",
+            "upvote_count": "6",
+            "timestamp": "1638129660.0",
+            "content": "Selected Answer: D\n\"get-contexts\" shows us our Kubernetes cluster contexts, that's right. But the question says that you want to review the cluster itself, so you need to use-context to get into the cluster.",
+            "comment_id": "489395"
+          },
+          {
+            "upvote_count": "3",
+            "content": "D is correct,",
+            "timestamp": "1637305680.0",
+            "poster": "shawnkkk",
+            "comment_id": "481436"
+          },
+          {
+            "comment_id": "481354",
+            "poster": "vishnukumartr",
+            "upvote_count": "1",
+            "content": "D. Use kubectl config use-context and kubectl config view to review the output.",
+            "timestamp": "1637299560.0"
+          },
+          {
+            "content": "Selected Answer: D\nAnd -D",
+            "upvote_count": "1",
+            "timestamp": "1637271060.0",
+            "poster": "Jaira1256",
+            "comment_id": "481056"
+          },
+          {
+            "timestamp": "1636374540.0",
+            "content": "why not A?\nhttps://cloud.google.com/sdk/gcloud/reference/config/configurations/describe\nSYNOPSIS\ngcloud config configurations describe CONFIGURATION_NAME [--all] [GCLOUD_WIDE_FLAG …]\nDESCRIPTION\nDescribes a named configuration by listing its properties.",
+            "upvote_count": "7",
+            "poster": "Bukowski",
+            "comment_id": "474270"
+          },
+          {
+            "comment_id": "458592",
+            "upvote_count": "3",
+            "timestamp": "1633593720.0",
+            "content": "D is correct",
+            "poster": "Pravallika123"
+          },
+          {
+            "poster": "JustJack21",
+            "upvote_count": "4",
+            "content": "The question says “multiple gcloud configurations” . That has nothing to do with Kubernetes. This question could have been for ANYTHING. The answer is “B” to activate the correct configuration in gloud SDK.",
+            "timestamp": "1629693060.0",
+            "comment_id": "429658"
+          },
+          {
+            "comment_id": "428625",
+            "timestamp": "1629544980.0",
+            "content": "D is right",
+            "upvote_count": "1",
+            "poster": "Shruti_Pal"
+          },
+          {
+            "comment_id": "423492",
+            "upvote_count": "1",
+            "content": "D is correct",
+            "timestamp": "1628759580.0",
+            "poster": "beginnercloud"
+          },
+          {
+            "poster": "sidharthwader",
+            "upvote_count": "3",
+            "timestamp": "1625046540.0",
+            "content": "kubectl config get-contexts is used to view the clusters which we have access. Here we can see name of the cluster and permission lev we have in the cluster.\n\nKubectl config view will list the configs of all clusters you have access. \n\nSo its D",
+            "comment_id": "394563"
+          },
+          {
+            "comment_id": "363845",
+            "poster": "Ashii",
+            "timestamp": "1621705740.0",
+            "upvote_count": "2",
+            "content": "D is the correct answers, single command will not fetch the full answer"
+          },
+          {
+            "poster": "Agraved",
+            "timestamp": "1621042680.0",
+            "upvote_count": "1",
+            "content": "C is correct, as the point is to find \"inactive configuration using the fewest possible\".",
+            "comment_id": "357529"
+          },
+          {
+            "comment_id": "355955",
+            "poster": "Finger41",
+            "content": "The answer is D",
+            "timestamp": "1620876900.0",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "354197",
+            "upvote_count": "1",
+            "timestamp": "1620694980.0",
+            "content": "D is correct",
+            "poster": "mcaromit"
+          },
+          {
+            "comment_id": "351332",
+            "poster": "lxgywil",
+            "upvote_count": "5",
+            "timestamp": "1620324480.0",
+            "content": "AFAIU, the question is saying \"You want to REVIEW the configured Kubernetes Engine cluster...\". \n\nUsing the `kubectl config get-contexts` command is not enough for that as it only lists them with the following context: NAME, CLUSTER, AUTHINFO, NAMESPACE.\n\nTo actually SELECT a cluster and REVIEW its details, you will need to run `kubectl config use-context` and `kubectl config view`."
+          },
+          {
+            "comment_id": "306938",
+            "timestamp": "1615358400.0",
+            "upvote_count": "2",
+            "content": "D is correct",
+            "poster": "EABDAJA"
+          },
+          {
+            "comment_id": "302374",
+            "poster": "Hi2ALL",
+            "timestamp": "1614731520.0",
+            "upvote_count": "1",
+            "content": "\"D\" Answer is correct"
+          },
+          {
+            "poster": "ShakthiGCP",
+            "comments": [
+              {
+                "content": "I agree, \"D\" is the answer. The question made mention of using multiple configurations, so the \"use context ..\" part of the code help you switch to the inactive instance you want to query, and use the second part to view the details",
+                "timestamp": "1614771840.0",
+                "upvote_count": "1",
+                "poster": "Calistus",
+                "comment_id": "302589"
+              }
+            ],
+            "content": "No Confusion. It is \" D\"",
+            "upvote_count": "1",
+            "timestamp": "1614648480.0",
+            "comment_id": "301712"
+          },
+          {
+            "comment_id": "298024",
+            "upvote_count": "3",
+            "content": "D is the correct answer to see the configuration details for the particular cluster we need to use-context",
+            "timestamp": "1614151920.0",
+            "poster": "Vinod87"
+          },
+          {
+            "poster": "Sarin",
+            "timestamp": "1613927460.0",
+            "content": "D assuming that we know the inactive configuration so that we can use-context",
+            "upvote_count": "2",
+            "comment_id": "295915"
+          },
+          {
+            "poster": "GCP_Student1",
+            "content": "FYI\nList authenticated contexts = kubectl config get-contexts \nSwitch context = kubectl config use-context\n\nhttps://github.com/dennyzhang/cheatsheet-kubernetes-A4",
+            "timestamp": "1613662080.0",
+            "upvote_count": "1",
+            "comment_id": "293512"
+          },
+          {
+            "comment_id": "292138",
+            "poster": "mdf_pass",
+            "timestamp": "1613510880.0",
+            "content": "Answer is D. C is not correct, kubectl config get-contexts # display list of contexts",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "285375",
+            "poster": "victory108",
+            "comments": [
+              {
+                "poster": "victory108",
+                "content": "Tricky one C is correct. Use kubectl config get-contexts to review the output.",
+                "timestamp": "1615075080.0",
+                "upvote_count": "1",
+                "comment_id": "304875"
+              }
+            ],
+            "content": "D - Use kubectl config use-context and kubectl config view to review the output.",
+            "timestamp": "1612686180.0",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "276404",
+            "content": "Ans is D\n\nreview the configured Kubernetes Engine cluster of an inactive configuration\nkubectl config set-context <context>\nkubectl config view",
+            "upvote_count": "2",
+            "timestamp": "1611617580.0",
+            "poster": "INASR"
+          },
+          {
+            "comment_id": "273752",
+            "content": "I choose C because assuming cude is the configuration file,\n kubectl config use-context cude will set the configuration to code.\n\nKubectl config view code will show you cude as specified.\n\nWhereas kubectl config get-context will show you all the configuration files.\nThen you'll start sorting one by one.\n\nThat can be a long process.",
+            "timestamp": "1611321900.0",
+            "upvote_count": "1",
+            "poster": "Gohs"
+          },
+          {
+            "comment_id": "267433",
+            "content": "D is corrrect.",
+            "upvote_count": "1",
+            "timestamp": "1610659080.0",
+            "poster": "nherrerab"
+          },
+          {
+            "comment_id": "251916",
+            "poster": "vara3dk",
+            "upvote_count": "1",
+            "timestamp": "1608878640.0",
+            "content": "Correct Ans C\n \"Use kubectl config get-contexts to review the output"
+          },
+          {
+            "comment_id": "249287",
+            "poster": "rramos96",
+            "upvote_count": "1",
+            "timestamp": "1608552540.0",
+            "content": "I think that the solution is C:\n- Both C and D gives you information about all clusters configured (including inactives).\n- C require least steps"
+          },
+          {
+            "timestamp": "1606765620.0",
+            "content": "C:Again a tricky question as C and D will give you information about the cluster. C will give you more succinct information in fewer steps but is that enough information to satisfy the questions needs. I am discounting A and B.",
+            "upvote_count": "2",
+            "poster": "robor97",
+            "comment_id": "231335"
+          },
+          {
+            "comments": [
+              {
+                "timestamp": "1604781540.0",
+                "upvote_count": "4",
+                "content": "Wrong, this just a list of clusters. The cluster config is a yaml-file that need to be outputed to review.",
+                "poster": "Eshkrkrkr",
+                "comment_id": "214845"
+              }
+            ],
+            "timestamp": "1604325960.0",
+            "upvote_count": "1",
+            "content": "C is correct Answer:\nkubectl config get-contexts displays a list of contexts as well as the clusters that use them. Here's a sample output.\n\n$ kubectl config get-contexts\nCURRENT NAME CLUSTER\ngke_kubernetes-260922_us-central1-a_standard-cluster-1 gke_kubernetes-260922_us-central1-a_standard-cluster-1\ngke_kubernetes-260922_us-central1-a_your-first-cluster-1 gke_kubernetes-260922_us-central1-a_your-first-cluster-1\n* gke_kubernetes-260922_us-central1_standard-cluster-1 gke_kubernetes-260922_us-central1_standard-cluster-1\n\nThe output shows the clusters and the configurations they use. Using this information, it is possible to find out the cluster using the inactive configuration with just 1 step.",
+            "poster": "hems4all",
+            "comment_id": "211268"
+          },
+          {
+            "content": "Sorry, We want to review configuration so D is correct answer. Please ignore previous comment. \nD. Use kubectl config use-context and kubectl config view to review the output.",
+            "upvote_count": "6",
+            "timestamp": "1603256460.0",
+            "poster": "swatititame",
+            "comment_id": "203534"
+          },
+          {
+            "comment_id": "203532",
+            "upvote_count": "1",
+            "timestamp": "1603255800.0",
+            "content": "C. Use kubectl config get-contexts to review the output.\nhttps://kubernetes.io/docs/reference/generated/kubectl/kubectl-commands",
+            "poster": "swatititame"
+          },
+          {
+            "timestamp": "1602900240.0",
+            "content": "D.\nhttps://kubernetes.io/docs/reference/kubectl/cheatsheet/#kubectl-context-and-configuration",
+            "upvote_count": "3",
+            "poster": "nmohapatra87",
+            "comment_id": "201284"
+          },
+          {
+            "poster": "glam",
+            "timestamp": "1602060960.0",
+            "upvote_count": "4",
+            "content": "D. Use kubectl config use-context and kubectl config view to review the output.",
+            "comment_id": "195027"
+          },
+          {
+            "poster": "SSPC",
+            "upvote_count": "3",
+            "content": "D is correct https://medium.com/google-cloud/kubernetes-engine-kubectl-config-b6270d2b656c",
+            "timestamp": "1598093940.0",
+            "comment_id": "163542"
+          },
+          {
+            "comment_id": "158460",
+            "content": "the real answer is \"C\"\nThe output shows the clusters and the configurations they use. Using this information, it is possible to find out the cluster using the inactive configuration with just 1 step.\n\n\n kubectl config get-contexts\nCURRENT NAME CLUSTER\ngke_kubernetes-260922_us-central1-a_standard-cluster-1 gke_kubernetes-260922_us-central1-a_standard-cluster-1\ngke_kubernetes-260922_us-central1-a_your-first-cluster-1 gke_kubernetes-260922_us-central1-a_your-first-cluster-1\n* gke_kubernetes-260922_us-central1_standard-cluster-1 gke_kubernetes-260922_us-central1_standard-cluster-1",
+            "upvote_count": "2",
+            "timestamp": "1597469040.0",
+            "poster": "kondal"
+          },
+          {
+            "comment_id": "157356",
+            "upvote_count": "6",
+            "timestamp": "1597326000.0",
+            "content": "The answer is D, had this question on my exam today",
+            "poster": "hozefa"
+          },
+          {
+            "poster": "someoneinthecloud",
+            "content": "D is correct.",
+            "upvote_count": "2",
+            "timestamp": "1595885580.0",
+            "comment_id": "145283"
+          },
+          {
+            "poster": "professor",
+            "content": "Ans is D\n\nreview the configured Kubernetes Engine cluster of an inactive configuration\nkubectl config set-context <context>\nkubectl config view",
+            "upvote_count": "4",
+            "timestamp": "1593109860.0",
+            "comment_id": "119706"
+          },
+          {
+            "comment_id": "102344",
+            "content": "C is correct answer as question is asking to view the context not to set the context.",
+            "timestamp": "1591272120.0",
+            "upvote_count": "6",
+            "poster": "saurabh1805"
+          },
+          {
+            "poster": "Khaled_Rashwan",
+            "timestamp": "1589350920.0",
+            "content": "D.\nhttps://kubernetes.io/docs/reference/kubectl/cheatsheet/#kubectl-context-and-configuration",
+            "upvote_count": "6",
+            "comment_id": "88122"
+          }
+        ]
+      },
+      {
+        "id": "m0VaNQQzMTQvWjvWKegk",
+        "url": "https://www.examtopics.com/discussions/google/view/17484-exam-associate-cloud-engineer-topic-1-question-50-discussion/",
+        "timestamp": "2020-03-25 16:17:00",
+        "choices": {
+          "B": "Create a single custom VPC with 2 subnets. Create each subnet in the same region and with the same CIDR range.",
+          "C": "Create 2 custom VPCs, each with a single subnet. Create each subnet in a different region and with a different CIDR range.",
+          "A": "Create a single custom VPC with 2 subnets. Create each subnet in a different region and with a different CIDR range.",
+          "D": "Create 2 custom VPCs, each with a single subnet. Create each subnet in the same region and with the same CIDR range."
+        },
+        "discussion": [
+          {
+            "comment_id": "68144",
+            "content": "A is correct",
+            "upvote_count": "36",
+            "timestamp": "1585149420.0",
+            "poster": "JamesBond"
+          },
+          {
+            "timestamp": "1603700700.0",
+            "upvote_count": "23",
+            "content": "Vote A\nhttps://cloud.google.com/vpc/docs/using-vpc#subnet-rules\nPrimary and secondary ranges for subnets cannot overlap with any allocated range, any primary or secondary range of another subnet in the same network, or any IP ranges of subnets in peered networks.",
+            "poster": "nwk",
+            "comment_id": "206087"
+          },
+          {
+            "poster": "Ciupaz",
+            "upvote_count": "3",
+            "content": "Selected Answer: A\nB is wrong because is not possible to have two subnets with the same CIDR range within a VPC, as it would cause an IP conflict.",
+            "timestamp": "1730820720.0",
+            "comment_id": "1307431"
+          },
+          {
+            "comment_id": "1302928",
+            "comments": [
+              {
+                "comment_id": "1346393",
+                "upvote_count": "1",
+                "content": "Good perspective. Theoretically it should be possible.\n\nBut CIDR Range includes both IP Address and Subnet Mask. \nYou are saying that \"/24\" is the same CIDR range. (but you are referring to subnet mask)\nBut 10.0.1.0/24 and 10.0.2.0/24 are different CIDR Range if compared.\n\nHence option A is relevant, Different CIDR",
+                "timestamp": "1737797280.0",
+                "poster": "sh4dw4rri0r"
+              },
+              {
+                "comment_id": "1339606",
+                "poster": "nsabir",
+                "timestamp": "1736699940.0",
+                "content": "You can do this. But this option isn't available. The correct option just happens to create the subnets in different regions. That's all.",
+                "upvote_count": "1"
+              }
+            ],
+            "timestamp": "1729872660.0",
+            "upvote_count": "1",
+            "content": "This question and answer doesn't add up to me. \nWhy would you need to have a different CIDR range and a different region? \nFor example, if I had 10.0.1.0/24 in us-central1 region, why can't i just use 10.0.2.0/24? in the same region and \"/24\" is the same CIDR range. The correct answer does not make logical \nsense to me.",
+            "poster": "jayflesher"
+          },
+          {
+            "content": "Wrong question with wrong answer",
+            "upvote_count": "3",
+            "timestamp": "1715422560.0",
+            "poster": "fighter001",
+            "comment_id": "1209692"
+          },
+          {
+            "poster": "ranjitsinhgutte",
+            "upvote_count": "4",
+            "timestamp": "1695636480.0",
+            "content": "A is correct\nIf you create more than one subnet in a VPC, the CIDR blocks of the subnets cannot overlap. For example, if you create a VPC with CIDR block 10.0. 0.0/24 , it supports 256 IP addresses. You can break this CIDR block into two subnets, each supporting 128 IP addresses.",
+            "comment_id": "1016694"
+          },
+          {
+            "comment_id": "1005517",
+            "poster": "certboss",
+            "comments": [
+              {
+                "poster": "iooj",
+                "upvote_count": "1",
+                "timestamp": "1725387780.0",
+                "content": "in reality, business leads will push you to make such a connection, for example, because the test environment doesn't have enough data for testing...",
+                "comment_id": "1277779"
+              }
+            ],
+            "timestamp": "1694503500.0",
+            "content": "For anyone new to the business, prod and test networks should never talk to each other.... The requirement in this question (that both envs can reach each other) is completely against best practice and common sense... There should always be complete network isolation between prod and non-prod environments.",
+            "upvote_count": "8"
+          },
+          {
+            "comment_id": "1001212",
+            "content": "Selected Answer: A\nI tried to create a VPC with 2 subnets in same regione and same CIDR\nI got the following error\nOperation type [insert] failed with message \"Invalid IPCidrRange: 10.0.0.0/28 conflicts with existing subnetwork 'subnet-1' in region 'asia-east1'.\"",
+            "timestamp": "1694065740.0",
+            "upvote_count": "3",
+            "comments": [
+              {
+                "content": "\"same CIDR\" means the same range of addresses. You cannot have two networks overlapping anywhere because the IPs will conflict.",
+                "timestamp": "1722437220.0",
+                "upvote_count": "1",
+                "poster": "Seleth",
+                "comment_id": "1258940"
+              }
+            ],
+            "poster": "fraiacca"
+          },
+          {
+            "content": "A is correct as it help to make sure they have a diffenret subnets",
+            "timestamp": "1693586220.0",
+            "upvote_count": "1",
+            "poster": "Captain1212",
+            "comment_id": "996270"
+          },
+          {
+            "poster": "raselsys",
+            "content": "Selected Answer: A\nA is the correct Answer. People voting for B need to improve their networking knowledge.",
+            "timestamp": "1678690860.0",
+            "upvote_count": "5",
+            "comment_id": "837704"
+          },
+          {
+            "upvote_count": "17",
+            "timestamp": "1676841420.0",
+            "content": "Selected Answer: A\nANSWER A meets the requirement because it creates a single custom VPC with 2 subnets, with each subnet in a different region and with a different CIDR range. This ensures that the production and test VMs are in separate subnets and that they can communicate with each other over Internal IP without creating additional routes. Since the subnets are in different regions, they will also have different internal routing tables, which can help isolate the traffic between the two subnets. This configuration provides the necessary network isolation and connectivity required by the production and test workloads.\n\nANSWER B suggests creating a single custom VPC with two subnets in the same region and with the same CIDR range. However, the requirement is that production VMs need to be in a different subnet than the test VMs. With the subnets in the same region and with the same CIDR range, it would not be possible to separate the production and test VMs into different subnets. Therefore, ANSWER B does not meet the requirement.",
+            "poster": "Buruguduystunstugudunstuy",
+            "comment_id": "814563"
+          },
+          {
+            "comment_id": "802522",
+            "content": "Selected Answer: A\nhttps://www.youtube.com/watch?v=XLaFU1t9pM8\n\n8:15",
+            "upvote_count": "3",
+            "timestamp": "1675887960.0",
+            "poster": "NosFerazi"
+          },
+          {
+            "comment_id": "783872",
+            "upvote_count": "2",
+            "content": "I feel the Answer is A it has to be in the same VPC to talk to each other but on 2 different subnet but is there any sense to have it different region? It should be fine with different CIDR for same region i feel",
+            "timestamp": "1674352740.0",
+            "poster": "sidharthwader"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nA, same VPC network with different CIDR range",
+            "timestamp": "1666620180.0",
+            "poster": "leogor",
+            "comment_id": "703087"
+          },
+          {
+            "comment_id": "698095",
+            "poster": "PKookNN",
+            "upvote_count": "1",
+            "content": "A is correct",
+            "timestamp": "1666086900.0"
+          },
+          {
+            "comment_id": "693948",
+            "upvote_count": "4",
+            "content": "Selected Answer: A\nIt has to be A: one VPC, two subnets in different regions and different CIDR range. (It would also be valid to have both subnets in the same region.)\n\nWhat about option B? We know that \"each primary or secondary IPv4 range for all subnets in a VPC network must be a unique valid CIDR block\" (read here https://cloud.google.com/vpc/docs/subnets#ipv4-ranges ). Thus, prod and test subnets cannot overlap -> option B is not valid.\n\nOptions C and D are not valid neither, because \"all the VMs must be able to reach each other\" - this will not happen if we distribute the VMs across two VPC.",
+            "timestamp": "1665669240.0",
+            "poster": "Robertolo"
+          },
+          {
+            "comment_id": "686339",
+            "poster": "manukoli1986",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "content": "how do you want to have 2 subnets with same CIDR? Not only in GCP but anywhere...",
+                "timestamp": "1675007580.0",
+                "poster": "FeaRoX",
+                "comment_id": "791791"
+              }
+            ],
+            "timestamp": "1664903760.0",
+            "content": "Leutenant_Ololo, I test and checked. It is B answer",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "644883",
+            "timestamp": "1660122960.0",
+            "upvote_count": "4",
+            "content": "Option A is incorrect, see what us says \"create each subnet in a different region and with a different CIDR range\" in this case routing is required due different CIDR range.\n\nOption B is correct, If you create 2 subnets in same CIDR you can communicate over internal IP without additional routing.",
+            "comments": [
+              {
+                "comment_id": "685855",
+                "content": "routers will be created automatically. Just go create a new VPC with 2 subnets and then check routes. https://cloud.google.com/vpc/docs/routes#subnet-routes",
+                "timestamp": "1664845680.0",
+                "upvote_count": "2",
+                "poster": "Leutenant_Ololo"
+              }
+            ],
+            "poster": "Akhi2022"
+          },
+          {
+            "comment_id": "638278",
+            "poster": "73173v2",
+            "upvote_count": "4",
+            "content": "Selected Answer: A\nDifferent regions is something odd, but the main reason why its A is cause the CIDR range.\nCIDR is the short for Classless Inter-Domain Routing. So, if we have 2 subnets, they CAN NOT BE the use the same CIDR. \n\nIPv4 subnet ranges\n\"Each primary or secondary IPv4 range for all subnets in a VPC network must be a unique valid CIDR block. Refer to the per network limits for the number of secondary IP ranges you can define.\"\nhttps://cloud.google.com/vpc/docs/vpc",
+            "timestamp": "1658946600.0",
+            "comments": [
+              {
+                "content": "You should understand that the VPC is a Global Resource. You can create a VPC and having subnets accross regions. This subnets could communicate to each other through their Private IP.\n\nhttps://cloud.google.com/sql/docs/mysql/private-ip#overview",
+                "timestamp": "1659778740.0",
+                "upvote_count": "3",
+                "poster": "ryumada",
+                "comment_id": "643282"
+              },
+              {
+                "poster": "uk_dataguy",
+                "timestamp": "1695570840.0",
+                "content": "It seems that it doesn't have to be different regions, but the CIDR range should be different.\nThat's the key",
+                "upvote_count": "1",
+                "comment_id": "1015968"
+              }
+            ]
+          },
+          {
+            "poster": "csrazdan",
+            "upvote_count": "3",
+            "timestamp": "1657849560.0",
+            "content": "A is correct.\nB - is incorrect because 2 subnets cannot have the same CIDR Range.\nC and D - are incorrect because creating 2 VPC's will require paring and exchange routes for communication.",
+            "comment_id": "631586"
+          },
+          {
+            "comment_id": "620576",
+            "timestamp": "1655924940.0",
+            "content": "A is right, Tutorials Dojo have same question!",
+            "upvote_count": "3",
+            "poster": "AzureDP900"
+          },
+          {
+            "comment_id": "614368",
+            "poster": "Tirthankar17",
+            "timestamp": "1654842720.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nA is correct. Why on earth would it be B."
+          },
+          {
+            "timestamp": "1652897400.0",
+            "content": "Selected Answer: A\nTwo subnets with same CIDR are not possible",
+            "upvote_count": "2",
+            "poster": "Schladde",
+            "comment_id": "603442"
+          },
+          {
+            "comments": [
+              {
+                "comment_id": "599594",
+                "upvote_count": "1",
+                "timestamp": "1652187180.0",
+                "content": "Agreed. Just tried this and got the same error. A is correct.",
+                "poster": "mrmccoy007"
+              },
+              {
+                "comment_id": "596436",
+                "timestamp": "1651600080.0",
+                "upvote_count": "1",
+                "content": "VPC of course not VPN",
+                "poster": "PAUGURU"
+              }
+            ],
+            "timestamp": "1651600020.0",
+            "content": "Selected Answer: A\nB is wrong, try it yourself, create a new VPN and create 2 subnets in the same region. It won't let you use the same parameters(IP class,netmask) for the 2 subnets. The error was \"Operation type [insert] failed with message \"Invalid IPCidrRange: 10.10.10.0/24 conflicts with existing subnetwork 'net1-2' in region 'us-central1'.\"\" It is obvious anyway, using the same CIDR on two subnets would require bridging capabilities that are not implemented on GCP. Networks are routed at layer 3 not bridged at layer 2 on GCP. Answer is A.",
+            "upvote_count": "7",
+            "poster": "PAUGURU",
+            "comment_id": "596434"
+          },
+          {
+            "comment_id": "593239",
+            "poster": "VivekSolutionArchitect",
+            "content": "I would say both A and B are correct. One VPC can span across the regions and we can have subnets segregated between 2 regions.It is best practice (suggested by all CLoud providers) to keep workloads separate, hence A could be the answer.",
+            "upvote_count": "1",
+            "timestamp": "1651069500.0"
+          },
+          {
+            "comment_id": "592903",
+            "poster": "DanielB96",
+            "content": "Selected Answer: B\nVoting for B.\nNo additional routing is key.",
+            "timestamp": "1651040820.0",
+            "upvote_count": "1",
+            "comments": [
+              {
+                "timestamp": "1664845800.0",
+                "upvote_count": "1",
+                "content": "just try to do it ;-)",
+                "poster": "Leutenant_Ololo",
+                "comment_id": "685856"
+              }
+            ]
+          },
+          {
+            "comments": [
+              {
+                "poster": "badrik",
+                "timestamp": "1651892760.0",
+                "upvote_count": "1",
+                "content": "You ll have to understand the question properly. There is a requirement to let the environments communicate internally using the Private IP. Given this consideration it is impossible to have this requirement met when two subnets has same CIDR ranges and the answer narrows down to A.",
+                "comment_id": "597968"
+              },
+              {
+                "poster": "Bableves",
+                "upvote_count": "1",
+                "content": "CIDR - classless inter domain routing, how can you have two domains and communicate between if you dont have additional routing set up?",
+                "timestamp": "1649488260.0",
+                "comment_id": "583175"
+              },
+              {
+                "poster": "Paulv82003",
+                "upvote_count": "3",
+                "timestamp": "1658838600.0",
+                "content": "you obviously have no idea about routing and subnetting. How in the world will you assign same CIDR range to 2 subnets in same VPC? How prey tell will you route between 2 subnets with same CIDR range, you can't even peer 2 VPCs with same range.",
+                "comment_id": "637405"
+              }
+            ],
+            "upvote_count": "3",
+            "content": "Selected Answer: B\nIt is fascinating how you convince each other for A, it is B for sure, the link provided for subnet rules have nothing to do with the question, there is nothing about primary and secondary subnets, peering is outer domain routing connecting different VPCs and why should you deploy in different region? Makes no sense at all. Polatk is right, and, if you have different subnets you NEED TO CONFIGURE routing! Moreover: https://cloud.google.com/vpc/docs/vpc#intra_vpc_reqs",
+            "timestamp": "1649486880.0",
+            "poster": "Bableves",
+            "comment_id": "583165"
+          },
+          {
+            "comment_id": "495144",
+            "content": "Selected Answer: A\nA is perfect",
+            "upvote_count": "3",
+            "timestamp": "1638796380.0",
+            "poster": "Vidyaji"
+          },
+          {
+            "content": "A. Create a single custom VPC with 2 subnets. Create each subnet in a different region and with a different CIDR range.",
+            "upvote_count": "2",
+            "timestamp": "1637305860.0",
+            "poster": "vishnukumartr",
+            "comment_id": "481442"
+          },
+          {
+            "comment_id": "481218",
+            "timestamp": "1637279040.0",
+            "upvote_count": "1",
+            "content": "A is Ans",
+            "poster": "Jaira1256"
+          },
+          {
+            "content": "I want to use 10.0.0.0/8 CIDR Range.Is it not possible to use 10.0.1.0/24 for production and 10.0.2.0/24 for demo in same region?\nB may be correct answer",
+            "timestamp": "1634399940.0",
+            "upvote_count": "7",
+            "poster": "polatk",
+            "comment_id": "463160"
+          },
+          {
+            "poster": "sunilw",
+            "timestamp": "1624141380.0",
+            "content": "Vote A\nhttps://cloud.google.com/vpc/docs/using-vpc#subnet-rules",
+            "upvote_count": "3",
+            "comment_id": "385818"
+          },
+          {
+            "comment_id": "355224",
+            "poster": "mcaromit",
+            "timestamp": "1620790440.0",
+            "content": "A is correct...no additional routing needed as same VPC",
+            "upvote_count": "2"
+          },
+          {
+            "poster": "yuvi69",
+            "upvote_count": "1",
+            "content": "correct option is A",
+            "timestamp": "1616549040.0",
+            "comment_id": "318663"
+          },
+          {
+            "comment_id": "306992",
+            "upvote_count": "1",
+            "timestamp": "1615361820.0",
+            "content": "A is correct",
+            "poster": "EABDAJA"
+          },
+          {
+            "poster": "cloud_hunk",
+            "upvote_count": "2",
+            "timestamp": "1614564120.0",
+            "content": "A is the correct as que it self answer many silos like \"Production VMs need to be in a different subnet than the test VMs\"",
+            "comment_id": "301064"
+          },
+          {
+            "comment_id": "298803",
+            "poster": "nliaustemac",
+            "timestamp": "1614233460.0",
+            "content": "A. is the correct answer:\nCreate a single custom VPC with 2 subnets. Create each subnet in a different region and with a different CIDR range.",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "295918",
+            "poster": "GCP_Student1",
+            "upvote_count": "1",
+            "timestamp": "1613927520.0",
+            "content": "A. Create a single custom VPC with 2 subnets. Create each subnet in a different region and with a different CIDR range."
+          },
+          {
+            "comment_id": "279118",
+            "content": "A. Create a single custom VPC with 2 subnets. Create each subnet in a different region and with a different CIDR range.",
+            "upvote_count": "1",
+            "timestamp": "1611903660.0",
+            "poster": "DucSiu"
+          },
+          {
+            "content": "I vote for A.",
+            "upvote_count": "2",
+            "timestamp": "1611673320.0",
+            "poster": "GCP_Student1",
+            "comment_id": "277014"
+          },
+          {
+            "comment_id": "276522",
+            "timestamp": "1611628560.0",
+            "upvote_count": "2",
+            "content": "A is correct",
+            "poster": "INASR"
+          },
+          {
+            "comment_id": "259926",
+            "poster": "Conjoinix",
+            "upvote_count": "7",
+            "timestamp": "1609818120.0",
+            "content": "Correct Answer is A.\nVPC is global in nature. Subnets are regional but are connected globally. \nSo creating 1 VPC and different CIDR for different subnets should suffice the purpose"
+          },
+          {
+            "comment_id": "254696",
+            "poster": "mselway",
+            "upvote_count": "5",
+            "timestamp": "1609239360.0",
+            "content": "B\nQuestion specifies the need for 2 subnets, so C & D cannot be correct.\nThe question also says \"All the VMs must be able to reach each other over Internal IP without creating additional routes\", so they have to be in the same CIDR block. The CIDR block can be carved up into different subnets."
+          },
+          {
+            "comment_id": "241222",
+            "comments": [
+              {
+                "comments": [
+                  {
+                    "comment_id": "255136",
+                    "timestamp": "1609275420.0",
+                    "content": "which is not allowed",
+                    "upvote_count": "2",
+                    "poster": "magistrum"
+                  },
+                  {
+                    "poster": "MEHULSP",
+                    "comments": [
+                      {
+                        "poster": "MEHULSP",
+                        "upvote_count": "1",
+                        "timestamp": "1625836320.0",
+                        "content": "since you told we can't have same cidr range in same region",
+                        "comment_id": "402742"
+                      }
+                    ],
+                    "content": "So, acc to this should it not be A?",
+                    "timestamp": "1625836200.0",
+                    "upvote_count": "1",
+                    "comment_id": "402736"
+                  }
+                ],
+                "content": "So, once you created 10.0.0.0/9 in us-central1, using the \"same CIDR\" means creating another subnet as 10.0.0.0/9 in us-central1",
+                "timestamp": "1609275360.0",
+                "upvote_count": "2",
+                "poster": "magistrum",
+                "comment_id": "255134"
+              }
+            ],
+            "content": "Hello every on in the question referents CIRD Range no IP, is importar read correctly , you need to deploy two subnets with the same CIRD Range and this is the correct answer B",
+            "upvote_count": "3",
+            "timestamp": "1607721420.0",
+            "poster": "sadas159"
+          },
+          {
+            "comment_id": "236254",
+            "poster": "Bhagirathi",
+            "content": "finally - what to choose? \nA<",
+            "upvote_count": "1",
+            "timestamp": "1607240520.0"
+          },
+          {
+            "timestamp": "1605517440.0",
+            "upvote_count": "1",
+            "content": "• A. Create a single custom VPC with 2 subnets. Create each subnet in a different region and with a different CIDR range.",
+            "poster": "swatititame",
+            "comment_id": "220200"
+          },
+          {
+            "comment_id": "215776",
+            "poster": "Anand2608",
+            "content": "A is correct",
+            "timestamp": "1604913120.0",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "glam",
+            "timestamp": "1602150900.0",
+            "content": "A. Create a single custom VPC with 2 subnets. Create each subnet in a different region and with a different CIDR range.",
+            "upvote_count": "6",
+            "comment_id": "195938"
+          },
+          {
+            "comment_id": "185004",
+            "upvote_count": "1",
+            "content": "A is correct, no doubt",
+            "timestamp": "1600836480.0",
+            "poster": "andyhui"
+          },
+          {
+            "poster": "someoneinthecloud",
+            "timestamp": "1596297960.0",
+            "upvote_count": "3",
+            "content": "A is correct. You can't have overlapping CIDRs in the same VPC",
+            "comment_id": "148644"
+          },
+          {
+            "comment_id": "107281",
+            "poster": "Mukesh_1981",
+            "comments": [
+              {
+                "poster": "pas77",
+                "upvote_count": "1",
+                "content": "No. B is not correct.",
+                "timestamp": "1625820660.0",
+                "comment_id": "402557"
+              },
+              {
+                "comment_id": "183483",
+                "upvote_count": "9",
+                "timestamp": "1600669800.0",
+                "content": "No, B is not correct, you CANNOT creare 2 subnet with 2 CIDR IP overlapping.",
+                "comments": [
+                  {
+                    "poster": "soukumar369",
+                    "upvote_count": "1",
+                    "content": "Absolutely correct",
+                    "timestamp": "1605076020.0",
+                    "comment_id": "217112"
+                  }
+                ],
+                "poster": "syslog"
+              }
+            ],
+            "upvote_count": "1",
+            "content": "I believe both A and B is correct but in case we go with best practice then definitely the right answer is A",
+            "timestamp": "1591832340.0"
+          },
+          {
+            "comment_id": "105190",
+            "poster": "reinocd21",
+            "comments": [
+              {
+                "poster": "cloudenthu01",
+                "content": "You cannot have overlapping CIDR IP ranges in same region",
+                "timestamp": "1593075900.0",
+                "upvote_count": "6",
+                "comments": [
+                  {
+                    "comment_id": "130234",
+                    "comments": [
+                      {
+                        "comment_id": "402562",
+                        "upvote_count": "2",
+                        "content": "Correct. That's why A says \"different\" CIDR range. A is the correct answer",
+                        "timestamp": "1625820720.0",
+                        "poster": "pas77"
+                      }
+                    ],
+                    "timestamp": "1594253580.0",
+                    "upvote_count": "4",
+                    "content": "1. create same CIDR IP in the same region is not possible\n2. create same CIDR IP in different regions is also not possible\n\nis that all correct ?",
+                    "poster": "aa_andry"
+                  }
+                ],
+                "comment_id": "119269"
+              }
+            ],
+            "content": "Why A? Should it be letter B?",
+            "upvote_count": "1",
+            "timestamp": "1591617360.0"
+          }
+        ],
+        "question_text": "You have production and test workloads that you want to deploy on Compute Engine. Production VMs need to be in a different subnet than the test VMs. All the\nVMs must be able to reach each other over Internal IP without creating additional routes. You need to set up VPC and the 2 subnets. Which configuration meets these requirements?",
+        "answers_community": [
+          "A (93%)",
+          "7%"
+        ],
+        "answer_description": "",
+        "exam_id": 1,
+        "unix_timestamp": 1585149420,
+        "answer": "A",
+        "answer_images": [],
+        "answer_ET": "A",
+        "topic": "1",
+        "question_images": [],
+        "isMC": true,
+        "question_id": 249
+      },
+      {
+        "id": "4ub0b8wwAZXFEElgteyA",
+        "question_images": [],
+        "topic": "1",
+        "answer_ET": "A",
+        "isMC": true,
+        "question_id": 250,
+        "answer_description": "",
+        "answers_community": [
+          "A (89%)",
+          "11%"
+        ],
+        "exam_id": 1,
+        "answer": "A",
+        "unix_timestamp": 1584894120,
+        "answer_images": [],
+        "discussion": [
+          {
+            "comment_id": "67008",
+            "poster": "cesar7816",
+            "upvote_count": "68",
+            "timestamp": "1584894120.0",
+            "content": "I'll go with A, MIGs support autohealing, load balancing, autoscaling, and auto-updating. no the Images templates, this is set up in the MIG"
+          },
+          {
+            "comment_id": "377676",
+            "poster": "tanito83",
+            "upvote_count": "15",
+            "content": "The correct answer is A. Please, modify it.",
+            "timestamp": "1623168960.0"
+          },
+          {
+            "comment_id": "1288032",
+            "content": "Selected Answer: A\nA is the correct answer.",
+            "timestamp": "1727079720.0",
+            "upvote_count": "1",
+            "poster": "Enamfrancis"
+          },
+          {
+            "upvote_count": "5",
+            "timestamp": "1710574320.0",
+            "content": "Selected Answer: A\nThe correct answer is A. Create a health check on port 443 and use that when creating the Managed Instance Group.\n\nOption B is related to the availability and distribution of instances across multiple zones, but it does not directly address the requirement of recreating unhealthy VMs.\nOption C is incorrect because labels are not used for configuring health checks in GCP.\nOption D is an alternative method for health checking, but it is not as straightforward as using the built-in health check functionality provided by GCP for managed instance groups.",
+            "poster": "XNap",
+            "comment_id": "1174821"
+          },
+          {
+            "poster": "fraiacca",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nOnly A answer has some sense",
+            "timestamp": "1694066040.0",
+            "comment_id": "1001215"
+          },
+          {
+            "comment_id": "996538",
+            "poster": "Captain1212",
+            "upvote_count": "1",
+            "timestamp": "1693627440.0",
+            "content": "Selected Answer: A\n443 means http A seems more correct"
+          },
+          {
+            "poster": "sthapit",
+            "upvote_count": "1",
+            "timestamp": "1691594940.0",
+            "content": "C is incomplete. A all the way",
+            "comment_id": "976800"
+          },
+          {
+            "comment_id": "971718",
+            "upvote_count": "2",
+            "timestamp": "1691129880.0",
+            "content": "Selected Answer: A\nOption A is the correct choice because it involves creating a health check specifically on port 443, which is the standard port for HTTPS traffic. This health check will monitor the health of the instances based on their ability to respond to HTTPS requests. When creating the Managed Instance Group, you would configure it to use this health check to determine the health of the instances\nOptions B, C, and D are not directly related to setting up proper health checks for autoscaling and ensuring unhealthy instances are recreated",
+            "poster": "Nxt_007"
+          },
+          {
+            "comment_id": "916061",
+            "poster": "Backlander",
+            "upvote_count": "1",
+            "timestamp": "1686040920.0",
+            "content": "A for A-Game let's goooo!"
+          },
+          {
+            "timestamp": "1682937000.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nC is definitely incorrect. Adding a label does not recreate unhealthy VMs.\nA is CORRECT.",
+            "poster": "Vamshi_Krishna",
+            "comment_id": "886094"
+          },
+          {
+            "comment_id": "861191",
+            "poster": "Ashish_Tayal",
+            "content": "Selected Answer: A\nAs web application is on Https, so will set port 443 to check health of instance.",
+            "timestamp": "1680619620.0",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "837707",
+            "content": "Selected Answer: A\nA is the right answer.\nANSWER C is incorrect, adding a label to the instance template, has no direct impact on the ability to recreate unhealthy VMs.",
+            "upvote_count": "2",
+            "timestamp": "1678691040.0",
+            "poster": "raselsys"
+          },
+          {
+            "upvote_count": "12",
+            "content": "Selected Answer: A\nANSWER A. Create a health check on port 443 and use that when creating the Managed Instance Group.\n\nTo ensure that unhealthy VMs are recreated, a health check should be created to monitor the instances in the managed instance group. This health check should be configured to check the appropriate endpoint for the web application, which in this case would be port 443 for HTTPS. If an instance is determined to be unhealthy, the instance group will automatically recreate it.\n\nINCORRECT:\n\nANSWER B is not directly related to recreating unhealthy VMs, but instead ensures that the instance group spans multiple zones for increased availability.\n\nANSWER C, adding a label to the instance template, has no direct impact on the ability to recreate unhealthy VMs.\n\nANSWER D, adding a startup script to send a heartbeat to the metadata server, can help detect and recover from application-level failures, but it does not directly ensure that unhealthy VMs are recreated.",
+            "timestamp": "1676864340.0",
+            "poster": "Buruguduystunstugudunstuy",
+            "comment_id": "814787"
+          },
+          {
+            "comment_id": "744759",
+            "poster": "Anonimos",
+            "timestamp": "1670997240.0",
+            "content": "I go with A, default port is 443 for https",
+            "upvote_count": "1"
+          },
+          {
+            "content": "This shows the importance of reading exactly what it says. The label can throw you off. A is the answer.",
+            "upvote_count": "1",
+            "timestamp": "1666905420.0",
+            "poster": "dennydream",
+            "comment_id": "705933"
+          },
+          {
+            "timestamp": "1666620960.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nA obviously, port 443 for HTTPS application",
+            "poster": "leogor",
+            "comment_id": "703100"
+          },
+          {
+            "comment_id": "700783",
+            "upvote_count": "2",
+            "content": "A is correct.\nhttps://cloud.google.com/compute/docs/instance-groups/autohealing-instances-in-migs#setting_up_an_autohealing_policy",
+            "timestamp": "1666351200.0",
+            "poster": "Untamables"
+          },
+          {
+            "comment_id": "665639",
+            "timestamp": "1662837600.0",
+            "content": "Answer is A. Just adding label doesn't do any thing",
+            "upvote_count": "1",
+            "poster": "ravip12345"
+          },
+          {
+            "content": "Answer is A",
+            "upvote_count": "2",
+            "timestamp": "1656768420.0",
+            "poster": "RanjithK",
+            "comment_id": "626160"
+          },
+          {
+            "timestamp": "1656396600.0",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nAdding label won't effect to health chech!!",
+            "poster": "Yolex",
+            "comment_id": "623760"
+          },
+          {
+            "poster": "AzureDP900",
+            "timestamp": "1655995440.0",
+            "content": "A is right answer",
+            "upvote_count": "1",
+            "comment_id": "621048"
+          },
+          {
+            "poster": "Tirthankar17",
+            "timestamp": "1654842720.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nA is right",
+            "comment_id": "614369"
+          },
+          {
+            "comment_id": "610446",
+            "poster": "haroldbenites",
+            "content": "Go for A",
+            "timestamp": "1654145880.0",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "feg2421",
+            "upvote_count": "6",
+            "timestamp": "1645452840.0",
+            "content": "Selected Answer: C\nIf the health check's protocol is SSL, HTTPS, or HTTP2, it uses --port=443.",
+            "comment_id": "552901"
+          },
+          {
+            "poster": "[Removed]",
+            "timestamp": "1641355260.0",
+            "content": "Selected Answer: A\nA\n\nC is absurd. what will adding a label do?",
+            "upvote_count": "6",
+            "comment_id": "517150"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1638796380.0",
+            "content": "A perfect",
+            "poster": "Vidyaji",
+            "comment_id": "495145"
+          },
+          {
+            "content": "Selected Answer: A\nCreate a health check on port 443 and use that when creating the Managed Instance Group.",
+            "upvote_count": "5",
+            "timestamp": "1638787080.0",
+            "poster": "itznotme",
+            "comment_id": "495052"
+          },
+          {
+            "comment_id": "489531",
+            "upvote_count": "3",
+            "content": "Selected Answer: A\nCorrect answer is A.",
+            "timestamp": "1638149100.0",
+            "poster": "PradeepPen"
+          },
+          {
+            "upvote_count": "1",
+            "content": "A. Create a health check on port 443 and use that when creating the Managed Instance Group.",
+            "timestamp": "1637375340.0",
+            "poster": "vishnukumartr",
+            "comment_id": "482220"
+          },
+          {
+            "content": "Ans - A",
+            "upvote_count": "2",
+            "timestamp": "1637279220.0",
+            "poster": "Jaira1256",
+            "comment_id": "481219"
+          },
+          {
+            "timestamp": "1637261400.0",
+            "upvote_count": "4",
+            "content": "Selected Answer: A\nA is correct",
+            "poster": "TenshiD",
+            "comment_id": "480959"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1636570740.0",
+            "content": "Sometimes it seems to me that the official answer is wrong purposefully. \nThe correct answer is \"A\".",
+            "poster": "certificationjjmmm",
+            "comment_id": "475725"
+          },
+          {
+            "comment_id": "473493",
+            "timestamp": "1636208280.0",
+            "upvote_count": "1",
+            "content": "A is correct",
+            "poster": "NonstopJo"
+          },
+          {
+            "poster": "beginnercloud",
+            "content": "In this case - A is correct",
+            "timestamp": "1630566960.0",
+            "upvote_count": "2",
+            "comment_id": "437691"
+          },
+          {
+            "poster": "Rocket_science",
+            "timestamp": "1622195400.0",
+            "content": "Why not c?",
+            "upvote_count": "1",
+            "comments": [
+              {
+                "poster": "Finger41",
+                "timestamp": "1622591820.0",
+                "content": "You are just adding a label, ie Key value pair for description purposes, wont do anything from a healthcheck perspective eg Environment = Developement. Answer is A, as this gives you loadbalancing, and autohealing on the HTTPS port.",
+                "upvote_count": "7",
+                "comment_id": "372249"
+              }
+            ],
+            "comment_id": "368629"
+          },
+          {
+            "comment_id": "367187",
+            "upvote_count": "2",
+            "content": "It should be A, adding a label will not recreate the VM.",
+            "timestamp": "1622037360.0",
+            "poster": "AD_0525"
+          },
+          {
+            "poster": "mcaromit",
+            "timestamp": "1620797640.0",
+            "upvote_count": "1",
+            "content": "A is correct",
+            "comment_id": "355288"
+          },
+          {
+            "upvote_count": "2",
+            "content": "Isn't health check done in port 80 - Http?!",
+            "timestamp": "1618434960.0",
+            "comments": [
+              {
+                "comment_id": "339352",
+                "timestamp": "1618899480.0",
+                "content": "If the health check's protocol is TCP or HTTP , it uses --port=80 . If the health check's protocol is SSL , HTTPS , or HTTP2 , it uses --port=443",
+                "upvote_count": "11",
+                "poster": "Amara_Michy"
+              }
+            ],
+            "poster": "r1ck",
+            "comment_id": "335831"
+          },
+          {
+            "comment_id": "318664",
+            "poster": "yuvi69",
+            "content": "correct option is A",
+            "upvote_count": "1",
+            "timestamp": "1616549160.0"
+          },
+          {
+            "timestamp": "1615227960.0",
+            "content": "A is Correct.",
+            "upvote_count": "1",
+            "poster": "EABDAJA",
+            "comment_id": "305868"
+          },
+          {
+            "poster": "nliaustemac",
+            "content": "A. is the correct answer:\nCreate a health check on port 443 and use that when creating the Managed Instance Group.",
+            "upvote_count": "1",
+            "timestamp": "1614233820.0",
+            "comment_id": "298806"
+          },
+          {
+            "comment_id": "295944",
+            "poster": "GCP_Student1",
+            "timestamp": "1613928660.0",
+            "upvote_count": "1",
+            "content": "A - Create a health check on port 443 and use that when creating the Managed Instance Group."
+          },
+          {
+            "comment_id": "280211",
+            "poster": "JackGlemins",
+            "timestamp": "1612044420.0",
+            "upvote_count": "1",
+            "content": "I think C is rigth.\nhttps://cloud.google.com/compute/docs/instance-groups/autohealing-instances-in-migs#example_health_check_set_up\n\nA dont talk about recreate de VM, just check",
+            "comments": [
+              {
+                "comment_id": "376669",
+                "upvote_count": "1",
+                "content": "Managed instance group - will recreate the VM automatically with right health check",
+                "timestamp": "1623060120.0",
+                "poster": "aurora21"
+              },
+              {
+                "comment_id": "290530",
+                "poster": "arsav",
+                "upvote_count": "3",
+                "timestamp": "1613339640.0",
+                "content": "Jack, C just adds label. You first need to create a health check and then label it. Creation of health check is missing in option C. So only right choice is option A"
+              }
+            ]
+          },
+          {
+            "upvote_count": "1",
+            "content": "A. Create a health check on port 443 and use that when creating the Managed Instance Group.",
+            "timestamp": "1611903780.0",
+            "poster": "DucSiu",
+            "comment_id": "279121"
+          },
+          {
+            "comment_id": "276527",
+            "poster": "INASR",
+            "timestamp": "1611628980.0",
+            "content": "it is A for sure. while you are creating the MIG, set the Autohealing and add the port 443 .",
+            "upvote_count": "2"
+          },
+          {
+            "poster": "victory108",
+            "upvote_count": "2",
+            "content": "A - Create a health check on port 443 and use that when creating the Managed Instance Group.",
+            "timestamp": "1611393060.0",
+            "comment_id": "274443"
+          },
+          {
+            "poster": "Bhagirathi",
+            "comments": [
+              {
+                "content": "labels by themselves don't do anything",
+                "upvote_count": "5",
+                "timestamp": "1609275540.0",
+                "poster": "magistrum",
+                "comment_id": "255140"
+              }
+            ],
+            "timestamp": "1607252160.0",
+            "upvote_count": "1",
+            "content": "why not C ?",
+            "comment_id": "236369"
+          },
+          {
+            "poster": "swatititame",
+            "content": "• A. Create a health check on port 443 and use that when creating the Managed Instance Group.",
+            "timestamp": "1605517740.0",
+            "upvote_count": "3",
+            "comment_id": "220203"
+          },
+          {
+            "comment_id": "215783",
+            "content": "I feel A is the correct option as adding a label is no good for the Machine.",
+            "timestamp": "1604913480.0",
+            "upvote_count": "1",
+            "poster": "Anand2608"
+          },
+          {
+            "comment_id": "206092",
+            "poster": "nwk",
+            "timestamp": "1603700880.0",
+            "upvote_count": "1",
+            "content": "Vote A"
+          },
+          {
+            "comment_id": "195942",
+            "poster": "glam",
+            "timestamp": "1602151140.0",
+            "content": "A. Create a health check on port 443 and use that when creating the Managed Instance Group.",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "stepkurniawan",
+            "content": "Labeling health-check is not going to make the instance getting health checked automatically. In the lab it was just ensuring that the instance group will get the sufficient firewall permission it needs. \nA is correct",
+            "timestamp": "1598245440.0",
+            "upvote_count": "2",
+            "comment_id": "164890"
+          },
+          {
+            "timestamp": "1596111720.0",
+            "content": "Hi Evangelist, I would say that is to let us discuss on ;-)",
+            "upvote_count": "5",
+            "poster": "baudrual",
+            "comment_id": "147406"
+          },
+          {
+            "poster": "evangelist",
+            "content": "I absolutely checked everything and I feel very sad to say, ans is A, and I wish someone could tell me why we could not have making sense answer always",
+            "upvote_count": "5",
+            "timestamp": "1596064260.0",
+            "comment_id": "146988"
+          },
+          {
+            "poster": "samvegas",
+            "upvote_count": "2",
+            "content": "Health Check is part of Instant Group Creation not Instance Template. So definetly A",
+            "timestamp": "1595479260.0",
+            "comment_id": "141654"
+          },
+          {
+            "comment_id": "105970",
+            "upvote_count": "1",
+            "content": "I would choose A",
+            "timestamp": "1591705080.0",
+            "poster": "mlantonis"
+          },
+          {
+            "comment_id": "82175",
+            "upvote_count": "4",
+            "content": "A is correct",
+            "timestamp": "1588337520.0",
+            "poster": "ankit89"
+          },
+          {
+            "poster": "Agents89",
+            "timestamp": "1587140220.0",
+            "upvote_count": "3",
+            "content": "I think A is correct",
+            "comment_id": "75798"
+          }
+        ],
+        "question_text": "You need to create an autoscaling managed instance group for an HTTPS web application. You want to make sure that unhealthy VMs are recreated. What should you do?",
+        "url": "https://www.examtopics.com/discussions/google/view/17258-exam-associate-cloud-engineer-topic-1-question-51-discussion/",
+        "choices": {
+          "B": "Select Multi-Zone instead of Single-Zone when creating the Managed Instance Group.",
+          "C": "In the Instance Template, add the label 'health-check'.",
+          "A": "Create a health check on port 443 and use that when creating the Managed Instance Group.",
+          "D": "In the Instance Template, add a startup script that sends a heartbeat to the metadata server."
+        },
+        "timestamp": "2020-03-22 17:22:00"
+      }
+    ],
+    "exam": {
+      "provider": "Google",
+      "isMCOnly": true,
+      "numberOfQuestions": 302,
+      "isBeta": false,
+      "id": 1,
+      "name": "Associate Cloud Engineer",
+      "isImplemented": true,
+      "lastUpdated": "05 Aug 2025"
+    },
+    "currentPage": 50
+  },
+  "__N_SSP": true
+}

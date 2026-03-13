@@ -1,0 +1,1129 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "e70o7ZT4HQtZk39gdT3g",
+        "answer": "D",
+        "discussion": [
+          {
+            "upvote_count": "30",
+            "comments": [
+              {
+                "upvote_count": "8",
+                "timestamp": "1641140220.0",
+                "comment_id": "257619",
+                "poster": "magistrum",
+                "content": "Ok D it is, here's the GKE specific documentation\nhttps://cloud.google.com/kubernetes-engine/docs/concepts/alias-ips\nEvery subnet must have a primary IP address range. You can expand the primary IP address range at any time, even when Google Cloud resources use the subnet; however, you cannot shrink or change a subnet's primary IP address scheme after the subnet has been created. The first two and last two IP addresses of a primary IP address range are reserved by Google Cloud."
+              }
+            ],
+            "poster": "ESP_SAP",
+            "content": "Correct Answer is (D):\n\ngcloud compute networks subnets expand-ip-range\nNAME\ngcloud compute networks subnets expand-ip-range - expand the IP range of a Compute Engine subnetwork\n\nhttps://cloud.google.com/sdk/gcloud/reference/compute/networks/subnets/expand-ip-range",
+            "comment_id": "163348",
+            "timestamp": "1629607920.0"
+          },
+          {
+            "comment_id": "156263",
+            "timestamp": "1628756700.0",
+            "poster": "MohammedGhouse",
+            "content": "D: is the answer",
+            "comments": [
+              {
+                "content": "I agree with you. https://cloud.google.com/vpc/docs/configure-alias-ip-ranges#gcloud_1",
+                "poster": "SSPC",
+                "comment_id": "157162",
+                "timestamp": "1628845800.0",
+                "upvote_count": "2"
+              }
+            ],
+            "upvote_count": "12"
+          },
+          {
+            "content": "Selected Answer: D\nD is the correct Answer, as you just expand the range",
+            "poster": "Captain1212",
+            "comment_id": "998575",
+            "timestamp": "1725455640.0",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "Bobbybash",
+            "content": "Selected Answer: D\nD. Expand the CIDR range of the relevant subnet for the cluster.\n\nExpanding the CIDR range of the relevant subnet for the cluster would increase the number of available IP addresses and allow the clusters to grow when needed. This can be done by modifying the existing subnet's IP address range in the VPC network settings. Adding a new subnet or VPC peering would not directly address the issue of running out of available IP addresses in the current subnet. Adding an alias IP range to the subnet could provide additional IP addresses, but may not be sufficient for long-term growth.",
+            "timestamp": "1707900480.0",
+            "comment_id": "808223"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1697127540.0",
+            "comment_id": "693246",
+            "poster": "AwesomeGCP",
+            "content": "Selected Answer: D\nD. Expand the CIDR range of the relevant subnet for the cluster."
+          },
+          {
+            "content": "Selected Answer: D\nD. Expanding CIDR range is enough.",
+            "poster": "learn_GCP",
+            "comment_id": "680767",
+            "timestamp": "1695819180.0",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "sonuricky",
+            "content": "C is the right answer",
+            "comment_id": "641077",
+            "timestamp": "1690954440.0",
+            "comments": [
+              {
+                "content": "Please provide the reason why you choose C as the right answer. ESP_SAP explains clearly about the reason why he choose D as the right answer even he add Google Documentation link too to prove his answer.",
+                "poster": "ryumada",
+                "comment_id": "643159",
+                "timestamp": "1691287980.0",
+                "upvote_count": "2"
+              }
+            ],
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "Bumbah",
+            "content": "Selected Answer: D\nCorrect answer is D:\nhttps://cloud.google.com/vpc/docs/create-modify-vpc-networks#expand-subnet\nJust expand your subnet.",
+            "timestamp": "1688621460.0",
+            "comment_id": "627727"
+          },
+          {
+            "timestamp": "1687557600.0",
+            "comment_id": "621345",
+            "poster": "AzureDP900",
+            "content": "D is right",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "300939",
+            "timestamp": "1646074380.0",
+            "poster": "GCP_Student1",
+            "content": "This might help \n\nNode limiting ranges\nThe maximum number of Pods and Services for a given GKE cluster is limited by the size of the cluster's secondary ranges. The maximum number of nodes in the cluster is limited by the size of the cluster's subnet's primary IP address range and the cluster's Pod address range.\n\nThe Cloud Console shows error messages like the following to indicate that either the subnet's primary IP address range or the cluster's Pod IP address range (the subnet's secondary IP address range for Pods) has been exhausted:\n\n\nInstance [node name] creation failed: IP space of [cluster subnet] is\nexhausted\nNote: Secondary subnets are not visible in Cloud Console. If you can't find the [cluster subnet] reported by the above error message it means that the error is caused by IP exhaustion in a secondary subnet. In this case check the secondary ranges of the primary subnet.\n\nhttps://cloud.google.com/kubernetes-engine/docs/concepts/alias-ips#node_limiters",
+            "comments": [
+              {
+                "upvote_count": "3",
+                "content": "By the way the answer is;\n\nD. Expand the CIDR range of the relevant subnet for the cluster.",
+                "poster": "GCP_Student1",
+                "comment_id": "310138",
+                "timestamp": "1647219960.0"
+              }
+            ],
+            "upvote_count": "6"
+          },
+          {
+            "upvote_count": "3",
+            "poster": "Ozymandiax",
+            "content": "UHmmm, 1 question. The description of the problem says that the ip's are EXHAUSTED. So, no more IP's available in this subnet.\n\nIt also states that we're having a multi-VPC environment... as allways we should not interpret, just take the questions literally.\n\nIF we do not know the actual size of the deployment it cna be ANY size, adn if IP's are EXHAUSTED, it should BE, BIG as Galactic sized or so....\n\nWith all this I wonder if the right answer it is not C...",
+            "comment_id": "253216",
+            "timestamp": "1640599020.0",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "poster": "akshaym87",
+                "content": "Same doubt! \nVPC peering seems correct to me.",
+                "timestamp": "1673889120.0",
+                "comment_id": "525094"
+              }
+            ]
+          },
+          {
+            "poster": "Bhagirathi",
+            "content": "D best option to think here.",
+            "comment_id": "226651",
+            "timestamp": "1637756760.0",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "content": "totaly agree",
+                "poster": "hicham",
+                "comment_id": "296532",
+                "timestamp": "1645524960.0"
+              }
+            ],
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "224958",
+            "timestamp": "1637585520.0",
+            "content": "D. Expand the CIDR range of the relevant subnet for the cluster.",
+            "poster": "swatititame",
+            "upvote_count": "1"
+          }
+        ],
+        "answer_ET": "D",
+        "question_id": 56,
+        "answer_description": "",
+        "isMC": true,
+        "question_images": [],
+        "question_text": "You are running multiple VPC-native Google Kubernetes Engine clusters in the same subnet. The IPs available for the nodes are exhausted, and you want to ensure that the clusters can grow in nodes when needed. What should you do?",
+        "unix_timestamp": 1597220700,
+        "choices": {
+          "C": "Create a new VPC, and set up VPC peering with the existing VPC.",
+          "D": "Expand the CIDR range of the relevant subnet for the cluster.",
+          "B": "Add an alias IP range to the subnet used by the GKE clusters.",
+          "A": "Create a new subnet in the same region as the subnet being used."
+        },
+        "answers_community": [
+          "D (100%)"
+        ],
+        "exam_id": 1,
+        "timestamp": "2020-08-12 10:25:00",
+        "url": "https://www.examtopics.com/discussions/google/view/28242-exam-associate-cloud-engineer-topic-1-question-149/",
+        "answer_images": [],
+        "topic": "1"
+      },
+      {
+        "id": "Pctk4FVOIiew6ftID2IK",
+        "question_images": [],
+        "question_id": 57,
+        "isMC": true,
+        "answer_description": "",
+        "choices": {
+          "A": "Arrange to switch to Flat-Rate pricing for this query, then move back to on-demand.",
+          "B": "Use the command line to run a dry run query to estimate the number of bytes read. Then convert that bytes estimate to dollars using the Pricing Calculator.",
+          "C": "Use the command line to run a dry run query to estimate the number of bytes returned. Then convert that bytes estimate to dollars using the Pricing Calculator.",
+          "D": "Run a select count (*) to get an idea of how many records your query will look through. Then convert that number of rows to dollars using the Pricing Calculator."
+        },
+        "question_text": "You need to run an important query in BigQuery but expect it to return a lot of records. You want to find out how much it will cost to run the query. You are using on-demand pricing. What should you do?",
+        "unix_timestamp": 1588374840,
+        "answer": "B",
+        "answer_ET": "B",
+        "discussion": [
+          {
+            "timestamp": "1629669180.0",
+            "comment_id": "163951",
+            "poster": "ESP_SAP",
+            "content": "Correct Answers is (B):\n\nOn-demand pricing\nUnder on-demand pricing, BigQuery charges for queries by using one metric: the number of bytes processed (also referred to as bytes read). You are charged for the number of bytes processed whether the data is stored in BigQuery or in an external data source such as Cloud Storage, Drive, or Cloud Bigtable. On-demand pricing is based solely on usage.\n\nhttps://cloud.google.com/bigquery/pricing#on_demand_pricing",
+            "upvote_count": "45"
+          },
+          {
+            "comment_id": "82405",
+            "timestamp": "1619910840.0",
+            "content": "B is Correct",
+            "poster": "Agents89",
+            "upvote_count": "35"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1735834920.0",
+            "comment_id": "1335656",
+            "poster": "yomi95",
+            "content": "Selected Answer: B\nA dry run query in BigQuery allows you to estimate the amount of data scanned by your query without actually running it. This is especially useful for queries expected to process a large amount of data.\nYou can use the estimated bytes read to calculate the cost using BigQuery's on-demand pricing model, where costs are based on the amount of data processed"
+          },
+          {
+            "timestamp": "1730842680.0",
+            "comment_id": "1063313",
+            "poster": "BAofBK",
+            "content": "The correct answer is B",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Answer B",
+            "poster": "Evan7557",
+            "comment_id": "1040412",
+            "timestamp": "1728637680.0"
+          },
+          {
+            "timestamp": "1727278980.0",
+            "comment_id": "1016936",
+            "poster": "YourCloudGuru",
+            "content": "Selected Answer: B\nThe correct answer is B. \n\nThis option is the most accurate way to estimate the cost of your query, because it takes into account the actual number of bytes that will be processed by BigQuery.\n\nHere is an example of how to run a dry run query in BigQuery:\n\nbq dry run --query \"SELECT * FROM <dataset>.<table> WHERE <condition>\"\n\nThis command will print the estimated number of bytes that will be processed by BigQuery. You can then use the Pricing Calculator to convert this bytes estimate to dollars.\n\nOnce you have estimated the cost of your query, you can decide whether or not to proceed with running it. If you decide to proceed, you can monitor the cost of your query using the BigQuery Monitoring Console.",
+            "upvote_count": "6"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "Captain1212",
+            "content": "yes B is the correct answer, biq query charges for queries by using one metric",
+            "timestamp": "1725204720.0",
+            "comment_id": "996183"
+          },
+          {
+            "content": "Selected Answer: B\nB is Correct",
+            "poster": "certified28",
+            "comment_id": "918886",
+            "timestamp": "1717906140.0",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "846953",
+            "timestamp": "1711104660.0",
+            "content": "Selected Answer: B\nCalculation should be on bytes read",
+            "poster": "Partha117"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "BlueJay20",
+            "content": "Selected Answer: B\nCalculation on bytes read.",
+            "timestamp": "1707005100.0",
+            "comment_id": "797498"
+          },
+          {
+            "upvote_count": "2",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "poster": "presi",
+                "content": "Obviously ,the best answer here is B and not c.",
+                "timestamp": "1717908780.0",
+                "comment_id": "918900"
+              }
+            ],
+            "content": "Selected Answer: B\nB, You need check bytes read",
+            "poster": "aramisrocha",
+            "timestamp": "1704490680.0",
+            "comment_id": "767067"
+          },
+          {
+            "upvote_count": "7",
+            "content": "Selected Answer: B\nThe correct answer is Option B. Running a dry run query using the command line can estimate the number of bytes read by the query, which can then be used to estimate the cost of running the query using the Pricing Calculator. To estimate the cost of a BigQuery query, you can use the `bq` command-line tool to run a dry-run query.\n\nOption A: Arranging to switch to Flat-Rate pricing will not help you estimate the cost of running the query using on-demand pricing.\n\nOption C: Estimating the number of bytes returned by the query will not give you an accurate estimate of the cost of running the query using on-demand pricing.\n\nOption D: Estimating the number of rows that the query will look through will not give you an accurate estimate of the cost of running the query using on-demand pricing.\n\nhttps://cloud.google.com/bigquery/docs/estimate-costs",
+            "poster": "Buruguduystunstugudunstuy",
+            "comment_id": "761503",
+            "timestamp": "1703884980.0"
+          },
+          {
+            "upvote_count": "3",
+            "content": "Selected Answer: B\nnumber of bytes read",
+            "poster": "Purshartha",
+            "comment_id": "733261",
+            "timestamp": "1701477720.0"
+          },
+          {
+            "timestamp": "1698049140.0",
+            "comment_id": "702008",
+            "poster": "leogor",
+            "content": "B, READ but not RETURNED",
+            "upvote_count": "2"
+          },
+          {
+            "content": "Answer is B",
+            "poster": "RanjithK",
+            "comment_id": "625950",
+            "timestamp": "1688275740.0",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "AzureDP900",
+            "content": "B is right . number bytes read instead of number of byte returned.",
+            "timestamp": "1687467060.0",
+            "comment_id": "620627"
+          },
+          {
+            "poster": "haroldbenites",
+            "content": "Go for B",
+            "timestamp": "1684748160.0",
+            "comment_id": "605320",
+            "upvote_count": "3"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "Alejondri",
+            "content": "Selected Answer: B\nB Is correct",
+            "timestamp": "1682513040.0",
+            "comment_id": "592413"
+          },
+          {
+            "comment_id": "592293",
+            "timestamp": "1682503560.0",
+            "content": "Selected Answer: B\nB is correct :)",
+            "poster": "DanielB96",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "546017",
+            "timestamp": "1676222640.0",
+            "content": "B is correct answer.",
+            "poster": "naresh136"
+          },
+          {
+            "upvote_count": "2",
+            "content": "B is correct",
+            "poster": "Durgesh1997",
+            "comment_id": "531099",
+            "timestamp": "1674543900.0"
+          },
+          {
+            "content": "B is correct",
+            "poster": "CK389",
+            "comment_id": "486069",
+            "timestamp": "1669304580.0",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "shawnkkk",
+            "content": "B. Use the command line to run a dry run query to estimate the number of bytes read. Then convert that bytes estimate to dollars using the Pricing Calculator.",
+            "timestamp": "1668843360.0",
+            "comment_id": "481454"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "vishnukumartr",
+            "content": "B. Use the command line to run a dry run query to estimate the number of bytes read. Then convert that bytes estimate to dollars using the Pricing Calculator.",
+            "timestamp": "1668836580.0",
+            "comment_id": "481367"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "481073",
+            "timestamp": "1668807720.0",
+            "content": "B is correct",
+            "poster": "Jaira1256"
+          },
+          {
+            "upvote_count": "1",
+            "content": "B, it's read instead of return",
+            "poster": "KunK",
+            "comment_id": "450663",
+            "timestamp": "1663995780.0"
+          },
+          {
+            "content": "Correct answer is B !",
+            "poster": "vikram___",
+            "comment_id": "434430",
+            "timestamp": "1661765640.0",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "Chotebhaisahab",
+            "content": "agree B is the Correct option.",
+            "timestamp": "1660635000.0",
+            "comment_id": "425654",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1660297260.0",
+            "comment_id": "423515",
+            "poster": "beginnercloud",
+            "content": "Correct answers is B"
+          },
+          {
+            "timestamp": "1660169580.0",
+            "comment_id": "423003",
+            "poster": "ashrafh",
+            "content": "Issuing a query dry run\nWhen you run a query in the bq command-line tool, you can use the --dry_run flag to estimate the number of bytes *****read***** by the query. You can also use the dryRun parameter when submitting a query job using the API or client libraries.\n\nI copied from google documentation notice its read*",
+            "upvote_count": "4"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "vmart",
+            "content": "B is correct answer",
+            "timestamp": "1654619760.0",
+            "comment_id": "376914"
+          },
+          {
+            "content": "Bytes scanned or bytes read always !",
+            "poster": "Ashii",
+            "comment_id": "363854",
+            "timestamp": "1653242280.0",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "355981",
+            "timestamp": "1652415060.0",
+            "content": "B is correct as per : https://cloud.google.com/bigquery/docs/dry-run-queries\nWhen you run a query in the bq command-line tool, you can use the --dry_run flag to estimate the number of bytes read by the query. You can also use the dryRun parameter when submitting a query job using the API or client libraries.",
+            "poster": "Finger41"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "mcaromit",
+            "content": "B is correct",
+            "timestamp": "1652234220.0",
+            "comment_id": "354246"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1651582800.0",
+            "comment_id": "348626",
+            "poster": "yvinisiupacuando",
+            "content": "B is the Right answer, it returns the bytes read."
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "294633",
+            "timestamp": "1645308240.0",
+            "content": "B. Use the command line to run a dry run query to estimate the number of bytes read. Then convert that bytes estimate to dollars using the Pricing Calculator.",
+            "poster": "GCP_Student1"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "276438",
+            "timestamp": "1643156460.0",
+            "content": "B is Correct",
+            "poster": "INASR"
+          },
+          {
+            "comment_id": "276208",
+            "timestamp": "1643133600.0",
+            "content": "Answer is B",
+            "poster": "EABDAJA",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "content": "B is correct",
+            "poster": "raj117",
+            "comment_id": "273618",
+            "timestamp": "1642845960.0"
+          },
+          {
+            "poster": "victory108",
+            "content": "B - Use the command line to run a dry run query to estimate the number of bytes read. Then convert that bytes estimate to dollars using the Pricing Calculator.",
+            "timestamp": "1641117180.0",
+            "comment_id": "257374",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "content": "B is OK",
+            "poster": "hems4all",
+            "comment_id": "209348",
+            "timestamp": "1635597720.0"
+          },
+          {
+            "comment_id": "207534",
+            "timestamp": "1635392520.0",
+            "content": "B. Use the command line to run a dry run query to estimate the number of bytes read. Then convert that bytes estimate to dollars using the Pricing Calculator.",
+            "poster": "swatititame",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "195043",
+            "timestamp": "1633597620.0",
+            "content": "B. Use the command line to run a dry run query to estimate the number of bytes read. Then convert that bytes estimate to dollars using the Pricing Calculator.",
+            "poster": "glam"
+          },
+          {
+            "upvote_count": "4",
+            "poster": "professor",
+            "content": "Ans is B\n\nBytes Read",
+            "timestamp": "1624650600.0",
+            "comment_id": "119798"
+          },
+          {
+            "timestamp": "1624368720.0",
+            "comment_id": "116443",
+            "poster": "samurnin",
+            "content": "B -> \"On-demand queries are charged based on the number of bytes read.\"",
+            "upvote_count": "4"
+          },
+          {
+            "upvote_count": "7",
+            "content": "Correct answer is B as dry run work on reading amount of data read not retrurned and price is based on that.\nhttps://cloud.google.com/bigquery/docs/estimate-costs",
+            "poster": "saurabh1805",
+            "comment_id": "102349",
+            "timestamp": "1622808360.0"
+          }
+        ],
+        "answer_images": [],
+        "topic": "1",
+        "answers_community": [
+          "B (100%)"
+        ],
+        "url": "https://www.examtopics.com/discussions/google/view/19441-exam-associate-cloud-engineer-topic-1-question-15-discussion/",
+        "exam_id": 1,
+        "timestamp": "2020-05-02 01:14:00"
+      },
+      {
+        "id": "SVCJCvcDB4cNir9qxzbj",
+        "url": "https://www.examtopics.com/discussions/google/view/28243-exam-associate-cloud-engineer-topic-1-question-150/",
+        "timestamp": "2020-08-12 10:28:00",
+        "exam_id": 1,
+        "answers_community": [
+          "A (100%)"
+        ],
+        "topic": "1",
+        "answer_images": [],
+        "discussion": [
+          {
+            "content": "Correct Answer is (A):\n\nCreating and starting a preemptible VM instance\nThis page explains how to create and use a preemptible virtual machine (VM) instance. A preemptible instance is an instance you can create and run at a much lower price than normal instances. However, Compute Engine might terminate (preempt) these instances if it requires access to those resources for other tasks. Preemptible instances will always terminate after 24 hours. To learn more about preemptible instances, read the preemptible instances documentation.\n\nPreemptible instances are recommended only for fault-tolerant applications that can withstand instance preemptions. Make sure your application can handle preemptions before you decide to create a preemptible instance. To understand the risks and value of preemptible instances, read the preemptible instances documentation.\n\nhttps://cloud.google.com/compute/docs/instances/create-start-preemptible-instance",
+            "poster": "ESP_SAP",
+            "comment_id": "163351",
+            "timestamp": "1645513080.0",
+            "upvote_count": "44"
+          },
+          {
+            "comments": [
+              {
+                "poster": "SSPC",
+                "content": "\"A\" is correct",
+                "timestamp": "1645205580.0",
+                "comment_id": "160986",
+                "upvote_count": "3"
+              },
+              {
+                "upvote_count": "1",
+                "comments": [
+                  {
+                    "upvote_count": "8",
+                    "timestamp": "1646764260.0",
+                    "comment_id": "176013",
+                    "poster": "Ale1973",
+                    "content": "Good point, in real-world your solution, is the best. For this scenario, the answer is A."
+                  }
+                ],
+                "comment_id": "163656",
+                "timestamp": "1645544460.0",
+                "content": "What about a mixture of preemptible N1 and normal N1 instances? i can't believe just having preemptible is a good practice",
+                "poster": "juliandm"
+              }
+            ],
+            "timestamp": "1644661680.0",
+            "comment_id": "156265",
+            "content": "A: is the answer",
+            "poster": "MohammedGhouse",
+            "upvote_count": "16"
+          },
+          {
+            "comment_id": "805571",
+            "timestamp": "1723398180.0",
+            "content": "Selected Answer: A\nIt is specific on Batch workload , runs in less than 24 hrs, is fault tolerant. The best candidate for this is job is a preemptible VM",
+            "poster": "akhun",
+            "upvote_count": "5"
+          },
+          {
+            "comment_id": "724072",
+            "timestamp": "1716341040.0",
+            "content": "Selected Answer: A\nPreemptible to save cost and even it is fault tolerant",
+            "poster": "Pr44",
+            "upvote_count": "3"
+          },
+          {
+            "content": "Selected Answer: A\nA is correct, preemptible VMs reduce cost, and this is recommended to run batch jobs which run less than 24 hours",
+            "poster": "Charumathi",
+            "comment_id": "689888",
+            "timestamp": "1712632080.0",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "680004",
+            "timestamp": "1711481100.0",
+            "content": "Selected Answer: A\nI Vote A as it is clearly correct. Whenever something runs in under 24 hours and is fault tolerant we should be looking at preemptible VMs to save costs.",
+            "poster": "gcpreviewer"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "652539",
+            "timestamp": "1709038020.0",
+            "content": "Selected Answer: A\nA is correct",
+            "poster": "ccieman2016"
+          },
+          {
+            "timestamp": "1703947200.0",
+            "comment_id": "625253",
+            "poster": "gcpj",
+            "content": "Selected Answer: A\nAnswer should be A: preemptible VM instances. Because the workload is fault-tolerant and can tolerate some of the VMs being terminated.",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "AzureDP900",
+            "content": "A is right ..",
+            "timestamp": "1703376060.0",
+            "comment_id": "621346",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "NBR1",
+            "content": "Selected Answer: A\nI believe it is A",
+            "timestamp": "1702329000.0",
+            "comment_id": "615059",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nas per the comments",
+            "poster": "Majkl93",
+            "comment_id": "549389",
+            "timestamp": "1692270360.0"
+          },
+          {
+            "timestamp": "1683584400.0",
+            "comment_id": "474550",
+            "poster": "maggieli",
+            "content": "I vote A. Preempt VM can costdown more.",
+            "upvote_count": "2"
+          },
+          {
+            "content": "A is correct because preemptible VMs can provide up to 80% discount over normal VMs if the workloads are fault-tolerant",
+            "poster": "vamgcp",
+            "comment_id": "452076",
+            "timestamp": "1679874600.0",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "382396",
+            "timestamp": "1671094740.0",
+            "content": "Keyword- Fault tolerant, so answer should be pre emptible VMs, option A",
+            "poster": "AD_0525"
+          },
+          {
+            "timestamp": "1661708700.0",
+            "comment_id": "300957",
+            "poster": "GCP_Student1",
+            "content": "A. Run a test using simulated maintenance events. If the test is successful, use preemptible N1 Standard VMs when running future jobs",
+            "upvote_count": "3"
+          },
+          {
+            "timestamp": "1653216780.0",
+            "comment_id": "224959",
+            "poster": "swatititame",
+            "content": "• A. Run a test using simulated maintenance events. If the test is successful, use preemptible N1 Standard VMs when running future jobs.",
+            "upvote_count": "2"
+          }
+        ],
+        "answer_ET": "A",
+        "answer": "A",
+        "choices": {
+          "C": "Run a test using a managed instance group. If the test is successful, use N1 Standard VMs in the managed instance group when running future jobs.",
+          "D": "Run a test using N1 standard VMs instead of N2. If the test is successful, use N1 Standard VMs when running future jobs.",
+          "A": "Run a test using simulated maintenance events. If the test is successful, use preemptible N1 Standard VMs when running future jobs.",
+          "B": "Run a test using simulated maintenance events. If the test is successful, use N1 Standard VMs when running future jobs."
+        },
+        "unix_timestamp": 1597220880,
+        "question_text": "You have a batch workload that runs every night and uses a large number of virtual machines (VMs). It is fault-tolerant and can tolerate some of the VMs being terminated. The current cost of VMs is too high. What should you do?",
+        "question_images": [],
+        "isMC": true,
+        "answer_description": "",
+        "question_id": 58
+      },
+      {
+        "id": "0rTf97WCPVdt5pRqNaem",
+        "answers_community": [
+          "A (91%)",
+          "9%"
+        ],
+        "url": "https://www.examtopics.com/discussions/google/view/28244-exam-associate-cloud-engineer-topic-1-question-151/",
+        "exam_id": 1,
+        "timestamp": "2020-08-12 10:35:00",
+        "answer_images": [],
+        "topic": "1",
+        "answer": "A",
+        "discussion": [
+          {
+            "upvote_count": "44",
+            "timestamp": "1614023100.0",
+            "comment_id": "163786",
+            "content": "Correct Answer is (A):\n\nImplied rules\nEvery VPC network has two implied firewall rules. These rules exist, but are not shown in the Cloud Console:\n\nImplied allow egress rule. An egress rule whose action is allow, destination is 0.0.0.0/0, and priority is the lowest possible (65535) lets any instance send traffic to any destination, except for traffic blocked by Google Cloud. A higher priority firewall rule may restrict outbound access. Internet access is allowed if no other firewall rules deny outbound traffic and if the instance has an external IP address or uses a Cloud NAT instance. For more information, see Internet access requirements.\n\nImplied deny ingress rule. An ingress rule whose action is deny, source is 0.0.0.0/0, and priority is the lowest possible (65535) protects all instances by blocking incoming connections to them. A higher priority rule might allow incoming access. The default network includes some additional rules that override this one, allowing certain types of incoming connections.\n\nhttps://cloud.google.com/vpc/docs/firewalls#default_firewall_rules",
+            "poster": "ESP_SAP",
+            "comments": [
+              {
+                "comment_id": "626880",
+                "timestamp": "1672821540.0",
+                "content": "Listen that guy because he is right",
+                "poster": "Roro_Brother",
+                "upvote_count": "1"
+              },
+              {
+                "upvote_count": "1",
+                "comment_id": "626747",
+                "timestamp": "1672798260.0",
+                "content": "The correct answer is C",
+                "poster": "patashish",
+                "comments": [
+                  {
+                    "poster": "ryumada",
+                    "content": "You should visit the documentation link he attached. He's copy those statements from the Google Docs.",
+                    "timestamp": "1675656240.0",
+                    "comment_id": "643156",
+                    "upvote_count": "2"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "upvote_count": "17",
+            "poster": "bobthebuilder55110",
+            "content": "Selected Answer: A\nAnswer is (A) : \nFirst I was going with C but then I read the question again, let's try to understand both options here, the goal is to deny egress and only allow some ports for some functions to perform. If we go with C, lower the number higher the priority (1000) so the rule with this priority 1000 will overwrite (65534), so If we allow only appropriate ports it will be overwritten with the high-priority (1000) rule and all the egress traffic will be blocked.\nRemember the goal here is to block egress but not all of it since we still want to configure the fewest open ports and this is statefull meaning for open ports traffic will be both ways.\nA fits this condition where it is saying we block all traffic but the required ports are kept open with higher priority which will only allow the required traffic to leave the network.",
+            "timestamp": "1675513800.0",
+            "comment_id": "642319"
+          },
+          {
+            "poster": "Cynthia2023",
+            "content": "Selected Answer: A\nDefault Egress Behavior: In Google Cloud VPCs, the default behavior is to allow all egress traffic. To restrict egress traffic effectively, you need to explicitly set up firewall rules.\n\nBlocking All Egress Traffic: The low-priority rule (priority 65534, near the lowest priority) should be configured to block all egress traffic. This creates a baseline rule that denies all egress traffic by default.\n\nAllowing Specific Ports: The high-priority rule (priority 1000, indicating a higher priority) should be set to allow egress traffic only on the specific ports that are required for the application. Since firewall rules are evaluated in order of priority, this rule will override the default block for these specific ports.",
+            "timestamp": "1719863400.0",
+            "comment_id": "1111453",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1714719720.0",
+            "comment_id": "1061202",
+            "poster": "jimmydice",
+            "content": "Correct answer is C: By implementing a high-priority rule to block all egress traffic (since it has a lower number than lower-priority rules), and a low-priority rule to selectively allow specific necessary egress ports (with a higher number), you minimize open egress ports to only the required ones while restricting the rest."
+          },
+          {
+            "comment_id": "1000482",
+            "timestamp": "1709728020.0",
+            "content": "Selected Answer: A\nThe rule is evaluated on higher priority to lower priority and depends first come first serve basis.\nhttps://cloud.google.com/firewall/docs/firewall-policies-overview#rule-evaluation",
+            "poster": "scanner2",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "999060",
+            "timestamp": "1709622180.0",
+            "content": "Selected Answer: A\nA is the correct answer",
+            "poster": "Captain1212",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "732926",
+            "timestamp": "1685636040.0",
+            "content": "Selected Answer: A\nCorrect answer is A.\n\nAnswer will not be D, because Egress traffic is Allowed by default. You will have to explicitly set the rule blocking outbound traffic.",
+            "poster": "fragment137"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "ryumada",
+            "content": "Selected Answer: A\nRead ESP_SAP comment for the explanation. He explains it clearly.",
+            "timestamp": "1675656360.0",
+            "comment_id": "643157"
+          },
+          {
+            "poster": "sonuricky",
+            "content": "C is the correct answer",
+            "timestamp": "1675323420.0",
+            "comment_id": "641078",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "636795",
+            "timestamp": "1674668460.0",
+            "content": "Selected Answer: A\nA: is the answer",
+            "poster": "gscharly",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "patashish",
+            "content": "Correct Answer is C",
+            "comment_id": "626749",
+            "timestamp": "1672798560.0",
+            "comments": [
+              {
+                "poster": "patashish",
+                "content": "Hint : All rules are stateful.\nVPC firewall rules are stateful. When a connection is allowed through the firewall in either direction, return traffic matching this connection is also allowed. You cannot configure a firewall rule to deny associated response traffic.\n\nAs per question , we want to restrict egress traffic.\nSo focus to restrict egress traffic based on priority of rules.\nAllow incoming traffic for appropriate traffic and block all traffic and allow only which are required.\n\nHence , as per my view C should be correct answer",
+                "timestamp": "1672798800.0",
+                "comment_id": "626750",
+                "upvote_count": "3"
+              }
+            ]
+          },
+          {
+            "comments": [
+              {
+                "timestamp": "1672798380.0",
+                "comment_id": "626748",
+                "poster": "patashish",
+                "content": "But why D is correct ? Why not C ?\n\nD is more generic , As per question , need to focus on egress traffic",
+                "upvote_count": "1"
+              }
+            ],
+            "poster": "mani098",
+            "content": "Selected Answer: D\nA incorrect 65534 that blocks all ingress, not egress (except few default ports)\nD is correct.",
+            "comment_id": "621474",
+            "timestamp": "1671870960.0",
+            "upvote_count": "3"
+          },
+          {
+            "upvote_count": "3",
+            "content": "Selected Answer: A\nCorrect Answer is A",
+            "poster": "pnVino27",
+            "comment_id": "497742",
+            "timestamp": "1654772760.0"
+          },
+          {
+            "timestamp": "1652048700.0",
+            "comment_id": "474551",
+            "poster": "maggieli",
+            "content": "I vote A is correct. Block all port in gress and set low-priority.",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "aamirahal",
+            "content": "A is correct",
+            "timestamp": "1649895780.0",
+            "comment_id": "461760"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1645541940.0",
+            "comment_id": "429282",
+            "poster": "vvkds",
+            "content": "Correct answer is A. Firewall rules are executed based on the priority."
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1639163340.0",
+            "comment_id": "379173",
+            "poster": "tanito83",
+            "content": "The correct answer is A. Please, modify it."
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1634493840.0",
+            "comment_id": "337728",
+            "poster": "kopper2019",
+            "content": "A, lower is high priority\nImplied rules\nEvery VPC network has two implied firewall rules. These rules exist, but are not shown in the Cloud Console:\n\nImplied allow egress rule. An egress rule whose action is allow, destination is 0.0.0.0/0, and priority is the lowest possible (65535) lets any instance send traffic to any destination, except for traffic blocked by Google Cloud. A higher priority firewall rule may restrict outbound access. Internet access is allowed if no other firewall rules deny outbound traffic and if the instance has an external IP address or uses a Cloud NAT instance. For more information, see Internet access requirements.\n\nImplied deny ingress rule. An ingress rule whose action is deny, source is 0.0.0.0/0, and priority is the lowest possible (65535) protects all instances by blocking incoming connections to them. A higher priority rule might allow incoming access. The default network includes some additional rules that override this one, allowing certain types of incoming connections."
+          },
+          {
+            "timestamp": "1631753520.0",
+            "comment_id": "311948",
+            "poster": "Devgela",
+            "content": "A for me",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "306318",
+            "timestamp": "1631176920.0",
+            "content": "A is correct.",
+            "poster": "EABDAJA"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1630173960.0",
+            "comment_id": "300962",
+            "poster": "GCP_Student1",
+            "content": "A. Set up a low-priority (65534) rule that blocks all egress and a high-priority rule (1000) that allows only the appropriate ports."
+          },
+          {
+            "content": "A sounds OK - anyone tested it in your project?",
+            "poster": "Bhagirathi",
+            "comment_id": "226655",
+            "timestamp": "1621852440.0",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "224960",
+            "timestamp": "1621680900.0",
+            "content": "• A. Set up a low-priority (65534) rule that blocks all egress and a high-priority rule (1000) that allows only the appropriate ports.",
+            "poster": "swatititame"
+          },
+          {
+            "comment_id": "193770",
+            "timestamp": "1617654060.0",
+            "content": "A for me",
+            "poster": "RockAJ",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "161633",
+            "timestamp": "1613757780.0",
+            "content": "Every VPC network has two implied firewall rules. These rules exist, but are not shown in the Cloud Console: Implied allow egress rule, Implied deny ingress rule\nif a higher priority firewall rule may restrict outbound access,\nA is the answer.",
+            "poster": "Hjameel",
+            "upvote_count": "3"
+          },
+          {
+            "upvote_count": "5",
+            "timestamp": "1613580180.0",
+            "comment_id": "160113",
+            "poster": "SSPC",
+            "content": "A is correct"
+          },
+          {
+            "comment_id": "156272",
+            "timestamp": "1613126100.0",
+            "content": "A: is the answer",
+            "poster": "MohammedGhouse",
+            "upvote_count": "11"
+          }
+        ],
+        "answer_ET": "A",
+        "question_images": [],
+        "isMC": true,
+        "answer_description": "",
+        "question_id": 59,
+        "choices": {
+          "B": "Set up a high-priority (1000) rule that pairs both ingress and egress ports.",
+          "A": "Set up a low-priority (65534) rule that blocks all egress and a high-priority rule (1000) that allows only the appropriate ports.",
+          "C": "Set up a high-priority (1000) rule that blocks all egress and a low-priority (65534) rule that allows only the appropriate ports.",
+          "D": "Set up a high-priority (1000) rule to allow the appropriate ports."
+        },
+        "question_text": "You are working with a user to set up an application in a new VPC behind a firewall. The user is concerned about data egress. You want to configure the fewest open egress ports. What should you do?",
+        "unix_timestamp": 1597221300
+      },
+      {
+        "id": "aqCrYvGgXaaDHu3jzW2A",
+        "discussion": [
+          {
+            "timestamp": "1618149360.0",
+            "comment_id": "333332",
+            "poster": "kulikBro",
+            "content": "A - https://cloud.google.com/iap/docs/external-identities",
+            "upvote_count": "34"
+          },
+          {
+            "upvote_count": "23",
+            "comments": [
+              {
+                "upvote_count": "8",
+                "content": "nothing",
+                "poster": "yc25744",
+                "comment_id": "407335",
+                "timestamp": "1626370980.0"
+              }
+            ],
+            "poster": "Bhagirathi",
+            "content": "full of confusions for any reader....\nYou guys all say A, B, C & D but which one is correct ?",
+            "comment_id": "226688",
+            "timestamp": "1606224540.0"
+          },
+          {
+            "comment_id": "1387855",
+            "timestamp": "1741781460.0",
+            "content": "Selected Answer: D\nA is not correct as it requires Google account which operations partner does not use.\nD is correct.",
+            "poster": "f12345112",
+            "upvote_count": "3"
+          },
+          {
+            "timestamp": "1737677040.0",
+            "comment_id": "1345724",
+            "poster": "peddyua",
+            "content": "Selected Answer: D\nvoting for D",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1735328760.0",
+            "comment_id": "1332591",
+            "poster": "ritvikk49",
+            "content": "Selected Answer: D\nit is D",
+            "upvote_count": "2"
+          },
+          {
+            "content": "Selected Answer: D\nA - wrong Identity-Aware Proxy (IAP) is not designed for external users who do not have Google Accounts. \nB- possible but It does open up port 22, which could pose security risks if not properly managed.\nC- This is a complex solution and ongoing management compared to option D.\nD- This method allows external users to access VMs without needing Google Accounts, using standard SSH key authentication(simple method)",
+            "poster": "halifax",
+            "comment_id": "1325669",
+            "timestamp": "1734014340.0",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nPeople voting for D assuming the Google account is the only mandatory requirement to configure IAP is not true , we can use microsoft, facebook and custom email as well",
+            "poster": "imazy",
+            "comment_id": "1310284",
+            "timestamp": "1731353940.0"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1295633",
+            "timestamp": "1728572880.0",
+            "content": "Selected Answer: D\nA is incorrect because the operations partner does not have a Google account. Activating and enabling Cloud IAP (Identity-Aware Proxy) for the Compute Engine instances would only allow access to users with Google Accounts. In this case, the third-party service provider does not use Google Accounts, so this option would not enable their access.",
+            "poster": "sivakarthick16"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "denno22",
+            "content": "Selected Answer: A\nIAP controls access to your applications and resources. It leverages user identity and the context of a request to determine if a user should be allowed access. IAP is a building block toward BeyondCorp, an enterprise security model that enables employees to work from untrusted networks without using a VPN.\n\nBy default, IAP uses Google identities and IAM. By leveraging Identity Platform instead, you can authenticate users with a wide range of external identity providers, such as:\n\nEmail/password\nOAuth (Google, Facebook, Twitter, GitHub, Microsoft, etc.)\nSAML\nOIDC\nPhone number\nCustom\nAnonymous\nThis is useful if your application is already using an external authentication system, and migrating your users to Google accounts is impractical.",
+            "timestamp": "1728543480.0",
+            "comment_id": "1295447"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nCloud IAP requires users to authenticate with a Google Account, which the operations partner does not use.\nSo D,\nSSH key authentication is a standard and secure method for granting access to Linux systems. This avoids the need for creating Google Accounts and provides direct access to the instances.",
+            "poster": "kurayish",
+            "comment_id": "1286576",
+            "timestamp": "1726774860.0"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1272111",
+            "timestamp": "1724586540.0",
+            "content": "Selected Answer: D\nUsing SSH keys is an effective and secure way to provide access to your instances without requiring Google Accounts, aligning with the needs of your new operations partner.",
+            "poster": "Timfdklfajlksdjlakf"
+          },
+          {
+            "timestamp": "1724132640.0",
+            "comment_id": "1269097",
+            "poster": "Namik",
+            "content": "Selected Answer: D\nD. Ask the operations partner to generate SSH key pairs, and add the public keys to the VM instances.\n\nExplanation:\n\n Direct SSH access: This method provides direct SSH access to the instances, allowing the operations partner to manage the installed tooling efficiently.\n No Google account required: The operations partner doesn't need a Google account, as SSH keys are the authentication mechanism.\n Security: While you'll need to manage SSH keys carefully, this method offers a secure way to grant access to specific users.\n\nWhy not other options:\n\n A. Enable Cloud IAP: Cloud IAP is primarily for web applications, not SSH access.\n B. Firewall rule: While this could technically work, it's less secure than SSH keys and more complex to manage.\n C. Cloud VPN: Setting up a VPN is overkill for this scenario and introduces additional complexity.\n\nBy choosing option D, you provide the operations partner with the necessary access while maintaining security.",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "SureNot",
+            "content": "Selected Answer: D\nIf you go with answer A, explain please what credentials will be used to authentication?",
+            "timestamp": "1721067540.0",
+            "comment_id": "1248521"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: D\n\"new operations partner that does not use Google Accounts.\"\n\nAll answering A, but the question does not say that the new partner is going to use Google Accounts now. So it is D. Is not a good idea to enter with ssh key pairs, but there is not other option if the new partner has to enter vms and does not have Google accounts.",
+            "poster": "ccpmad",
+            "comment_id": "1216942",
+            "timestamp": "1716490980.0"
+          },
+          {
+            "timestamp": "1700757300.0",
+            "comment_id": "1078568",
+            "poster": "thewalker",
+            "content": "Selected Answer: A\nA is clean: https://cloud.google.com/iap/docs/concepts-overview#when_to_use_iap",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "999062",
+            "timestamp": "1693890360.0",
+            "content": "Selected Answer: A\nA seems more corrrect, as to provide the access",
+            "poster": "Captain1212"
+          },
+          {
+            "comment_id": "885630",
+            "timestamp": "1682888100.0",
+            "content": "Selected Answer: A\nAnswer is A. Although to enable IAP, you do need to create a firewall rule on tcp 22. But if this question wasn't multiple choice then A is correct. \n\n\"IAP is a building block toward BeyondCorp, an enterprise security model that enables employees to work from untrusted networks without using a VPN.\" - So C is not required when A can suffice.",
+            "poster": "Praxii",
+            "upvote_count": "1"
+          }
+        ],
+        "answer_ET": "A",
+        "answer": "A",
+        "question_text": "Your company runs its Linux workloads on Compute Engine instances. Your company will be working with a new operations partner that does not use Google\nAccounts. You need to grant access to the instances to your operations partner so they can maintain the installed tooling. What should you do?",
+        "unix_timestamp": 1597280040,
+        "choices": {
+          "D": "Ask the operations partner to generate SSH key pairs, and add the public keys to the VM instances.",
+          "C": "Set up Cloud VPN between your Google Cloud VPC and the internal network of the operations partner.",
+          "B": "Tag all the instances with the same network tag. Create a firewall rule in the VPC to grant TCP access on port 22 for traffic from the operations partner to instances with the network tag.",
+          "A": "Enable Cloud IAP for the Compute Engine instances, and add the operations partner as a Cloud IAP Tunnel User."
+        },
+        "isMC": true,
+        "answer_description": "",
+        "question_id": 60,
+        "question_images": [],
+        "exam_id": 1,
+        "timestamp": "2020-08-13 02:54:00",
+        "url": "https://www.examtopics.com/discussions/google/view/28352-exam-associate-cloud-engineer-topic-1-question-152/",
+        "answers_community": [
+          "A (61%)",
+          "D (37%)",
+          "2%"
+        ],
+        "topic": "1",
+        "answer_images": []
+      }
+    ],
+    "exam": {
+      "numberOfQuestions": 302,
+      "name": "Associate Cloud Engineer",
+      "provider": "Google",
+      "isMCOnly": true,
+      "id": 1,
+      "lastUpdated": "05 Aug 2025",
+      "isBeta": false,
+      "isImplemented": true
+    },
+    "currentPage": 12
+  },
+  "__N_SSP": true
+}

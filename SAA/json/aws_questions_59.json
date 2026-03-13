@@ -1,0 +1,782 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "3KBhwbHM0uAEr2ymkc7o",
+        "timestamp": "2023-02-21 10:36:00",
+        "answer_ET": "C",
+        "isMC": true,
+        "answers_community": [
+          "C (66%)",
+          "B (31%)",
+          "2%"
+        ],
+        "question_text": "A transaction processing company has weekly scripted batch jobs that run on Amazon EC2 instances. The EC2 instances are in an Auto Scaling group. The number of transactions can vary, but the baseline CPU utilization that is noted on each run is at least 60%. The company needs to provision the capacity 30 minutes before the jobs run.\n\nCurrently, engineers complete this task by manually modifying the Auto Scaling group parameters. The company does not have the resources to analyze the required capacity trends for the Auto Scaling group counts. The company needs an automated way to modify the Auto Scaling group’s desired capacity.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
+        "topic": "1",
+        "choices": {
+          "B": "Create a scheduled scaling policy for the Auto Scaling group. Set the appropriate desired capacity, minimum capacity, and maximum capacity. Set the recurrence to weekly. Set the start time to 30 minutes before the batch jobs run.",
+          "C": "Create a predictive scaling policy for the Auto Scaling group. Configure the policy to scale based on forecast. Set the scaling metric to CPU utilization. Set the target value for the metric to 60%. In the policy, set the instances to pre-launch 30 minutes before the jobs run.",
+          "A": "Create a dynamic scaling policy for the Auto Scaling group. Configure the policy to scale based on the CPU utilization metric. Set the target value for the metric to 60%.",
+          "D": "Create an Amazon EventBridge event to invoke an AWS Lambda function when the CPU utilization metric value for the Auto Scaling group reaches 60%. Configure the Lambda function to increase the Auto Scaling group’s desired capacity and maximum capacity by 20%."
+        },
+        "url": "https://www.examtopics.com/discussions/amazon/view/100204-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer_images": [],
+        "unix_timestamp": 1676972160,
+        "question_id": 291,
+        "discussion": [
+          {
+            "poster": "fkie4",
+            "upvote_count": "27",
+            "comments": [
+              {
+                "timestamp": "1685239800.0",
+                "comment_id": "908282",
+                "upvote_count": "4",
+                "poster": "omoakin",
+                "content": "scheduled scaling...."
+              },
+              {
+                "poster": "jjcode",
+                "upvote_count": "2",
+                "content": "works loads can vary, how can you predict something that is random?",
+                "timestamp": "1708481940.0",
+                "comment_id": "1155164"
+              },
+              {
+                "poster": "ealpuche",
+                "upvote_count": "2",
+                "comments": [
+                  {
+                    "timestamp": "1701866820.0",
+                    "comment_id": "1089343",
+                    "upvote_count": "4",
+                    "poster": "Murtadhaceit",
+                    "content": "Your explanation is contradicting your answer. Since \"the company does not have the resources to analyze the required capacity trend for the ASG\", how come they can create and ASG based on a historic trend? \nC doesn't make sense for me."
+                  }
+                ],
+                "content": "But you can make a vague estimation according to the resources used; you don't need to make machine learning models to do that. You only need common sense.",
+                "timestamp": "1683845760.0",
+                "comment_id": "895459"
+              }
+            ],
+            "content": "Selected Answer: C\nB is NOT correct. the question said \"The company does not have the resources to analyze the required capacity trends for the Auto Scaling group counts.\". \nanswer B said \"Set the appropriate desired capacity, minimum capacity, and maximum capacity\". \nhow can someone set desired capacity if he has no resources to analyze the required capacity. \nRead carefully Amigo",
+            "timestamp": "1678644360.0",
+            "comment_id": "837275"
+          },
+          {
+            "timestamp": "1679392560.0",
+            "comment_id": "845746",
+            "poster": "neverdie",
+            "upvote_count": "7",
+            "comments": [
+              {
+                "timestamp": "1680355200.0",
+                "comment_id": "857940",
+                "upvote_count": "1",
+                "poster": "[Removed]",
+                "content": "(typo above) C is correct.."
+              },
+              {
+                "content": "Look at fkie4 comment... no way to know desired capacity!!! -> B not correct",
+                "comments": [
+                  {
+                    "content": "the text says\n1.-\"A transaction processing company has weekly scripted batch jobs\", there is a Schedule\n2.-\" The company does not have the resources to analyze the required capacity trends for the Auto Scaling \" Do not use\nthe answer is B",
+                    "poster": "Lalo",
+                    "upvote_count": "4",
+                    "comment_id": "916389",
+                    "timestamp": "1686063840.0"
+                  }
+                ],
+                "upvote_count": "1",
+                "poster": "MssP",
+                "comment_id": "850264",
+                "timestamp": "1679759760.0"
+              },
+              {
+                "timestamp": "1680355080.0",
+                "comment_id": "857937",
+                "poster": "[Removed]",
+                "upvote_count": "3",
+                "content": "B is correct. \"Predictive scaling uses machine learning to predict capacity requirements based on historical data from CloudWatch.\", meaning the company does not have to analyze the capacity trends themselves. https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-predictive-scaling.html"
+              }
+            ],
+            "content": "Selected Answer: B\nA scheduled scaling policy allows you to set up specific times for your Auto Scaling group to scale out or scale in. By creating a scheduled scaling policy for the Auto Scaling group, you can set the appropriate desired capacity, minimum capacity, and maximum capacity, and set the recurrence to weekly. You can then set the start time to 30 minutes before the batch jobs run, ensuring that the required capacity is provisioned before the jobs run.\n\nOption C, creating a predictive scaling policy for the Auto Scaling group, is not necessary in this scenario since the company does not have the resources to analyze the required capacity trends for the Auto Scaling group counts. This would require analyzing the required capacity trends for the Auto Scaling group counts to determine the appropriate scaling policy."
+          },
+          {
+            "content": "Selected Answer: B\nPredictive scaling is for irregular workload based on known history. (no history here)\nSchedulked scaling is for the workload is know (60% baseline) and planned (here once a week)",
+            "poster": "Charlesvg",
+            "upvote_count": "1",
+            "comment_id": "1580402",
+            "timestamp": "1750822500.0"
+          },
+          {
+            "comment_id": "1567664",
+            "timestamp": "1746792720.0",
+            "content": "Selected Answer: B\nC is a bit weird - it says \"predictive\"while the question says \"there's no budget to analyze\".",
+            "poster": "bora4motion",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1746029220.0",
+            "comment_id": "1565169",
+            "poster": "bora4motion",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nB is correct \nYou know the schedule: weekly jobs → exact match.\nYou don’t need to analyze utilization trends → simple config.\n1-time setup → minimal overhead.\nC is wrong, at first glance, looks great.\n❌ BUT it requires historical data and analysis — which the company cannot support.\nSetup and tuning introduce overhead.\n❌ Breaks the “company lacks resources to analyze trends” condition.\n❌ Incorrect."
+          },
+          {
+            "content": "Selected Answer: B\nB is correct answer ...........................................",
+            "poster": "9820ad3",
+            "upvote_count": "1",
+            "comment_id": "1413861",
+            "timestamp": "1743381420.0"
+          },
+          {
+            "content": "Selected Answer: C\nOption A - Dynamic scaling policy is reactive not proactive.\nOption B - Scheduled policy is not suitable as it says the work loads can vary \nOption C - Correct\nOption D - Irrelevant",
+            "poster": "Denise123",
+            "upvote_count": "1",
+            "comment_id": "1329434",
+            "timestamp": "1734697080.0"
+          },
+          {
+            "timestamp": "1734509940.0",
+            "comment_id": "1328338",
+            "upvote_count": "1",
+            "poster": "EllenLiu",
+            "content": "Selected Answer: C\n\"The company does not have the resources to analyze the required capacity trends for the Auto Scaling group counts. \" ==> this means this company can take advantage of cloudwatch metric and auto scaling on AWS to set up a predictive scaling group, so that no need to have any resources for this kind of task any more.??"
+          },
+          {
+            "timestamp": "1730513160.0",
+            "comment_id": "1306042",
+            "upvote_count": "2",
+            "poster": "studydue",
+            "content": "Answer should be B\nPref: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-predictive-scaling.html\nPref: https://docs.aws.amazon.com/autoscaling/ec2/userguide/predictive-scaling-policy-overview.html\nkeyword for this question: \"s. The company does not have\nthe resources to analyze the required capacity trends for the Auto Scaling group counts\""
+          },
+          {
+            "comment_id": "1204391",
+            "timestamp": "1714461900.0",
+            "content": "Selected Answer: C\nB or C.\nI think C because the company needs an automated way to modify the autoscaling desired capacity",
+            "upvote_count": "1",
+            "poster": "Hkayne"
+          },
+          {
+            "upvote_count": "3",
+            "poster": "jjcode",
+            "content": "How does C works with : transactions can vary, clearly C is designed for workloads that are predictable, if the transactions can vary then predictive scaling will not work. The only one that will work is scheduled since its based on time not workload intensity.",
+            "timestamp": "1708481460.0",
+            "comment_id": "1155154"
+          },
+          {
+            "upvote_count": "6",
+            "poster": "pentium75",
+            "content": "Selected Answer: C\nC per https://docs.aws.amazon.com/autoscaling/ec2/userguide/predictive-scaling-create-policy.html. \n\nB is out because it wants the company to 'set the desired/minimum/maximum capacity' but \"the company does not have the resources to analyze the required capacity\".",
+            "timestamp": "1703914380.0",
+            "comment_id": "1109427"
+          },
+          {
+            "upvote_count": "4",
+            "poster": "Cyberkayu",
+            "content": "Lambda did not appear to take over scripting/batch job, what a surprise",
+            "timestamp": "1702652460.0",
+            "comment_id": "1097426"
+          },
+          {
+            "upvote_count": "5",
+            "poster": "daniel1",
+            "content": "Selected Answer: B\nFrom GPT4:\nmong the provided options, creating a scheduled scaling policy (Option B) is the most direct and efficient way to ensure that the necessary capacity is provisioned 30 minutes before the weekly batch jobs run, with the least operational overhead. Here's a breakdown of Option B:\n\nB. Create a scheduled scaling policy for the Auto Scaling group. Set the appropriate desired capacity, minimum capacity, and maximum capacity. Set the recurrence to weekly. Set the start time to 30 minutes before the batch jobs run.\n\n Scheduled scaling allows you to change the desired capacity of your Auto Scaling group based on a schedule. In this case, setting the recurrence to weekly and adjusting the start time to 30 minutes before the batch jobs run will ensure that the necessary capacity is available when needed, without requiring manual intervention.",
+            "comments": [
+              {
+                "timestamp": "1708986420.0",
+                "comment_id": "1160117",
+                "poster": "TheFivePips",
+                "upvote_count": "2",
+                "content": "yeah chatgpt told me this, so maybe dont take its word as gospel:\n\nUpon reviewing the question again, it appears that the requirements emphasize the need to provision capacity 30 minutes before the batch jobs run and the company's constraint of not having resources to analyze capacity trends. In this context, the most suitable solution is C.\n\nPredictive Scaling can use historical data to forecast future capacity needs.\nConfiguring the policy to scale based on CPU utilization with a target value of 60% aligns with the baseline CPU utilization mentioned in the scenario.\nSetting instances to pre-launch 30 minutes before the jobs run provides the desired capacity just in time."
+              }
+            ],
+            "timestamp": "1697984040.0",
+            "comment_id": "1050727"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "TariqKipkemei",
+            "content": "Selected Answer: C\nPredictive scaling: increases the number of EC2 instances in your Auto Scaling group in advance of daily and weekly patterns in traffic flows. If you have regular patterns of traffic increases use predictive scaling, to help you scale faster by launching capacity in advance of forecasted load. You don't have to spend time reviewing your application's load patterns and trying to schedule the right amount of capacity using scheduled scaling. Predictive scaling uses machine learning to predict capacity requirements based on historical data from CloudWatch. The machine learning algorithm consumes the available historical data and calculates capacity that best fits the historical load pattern, and then continuously learns based on new data to make future forecasts more accurate.",
+            "timestamp": "1697169000.0",
+            "comment_id": "1042244"
+          },
+          {
+            "comment_id": "1016152",
+            "timestamp": "1695586500.0",
+            "content": "should be C. Question does not say how long the job will run. don't know when to set the end time in the schedule policy.",
+            "poster": "bsbs1234",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "929940",
+            "timestamp": "1687381920.0",
+            "content": "Selected Answer: C\nC is correct!",
+            "upvote_count": "2",
+            "poster": "MrAWSAssociate"
+          },
+          {
+            "poster": "Abrar2022",
+            "upvote_count": "2",
+            "content": "Selected Answer: C\nif the baseline CPU utilization is 60%, then that's enough information needed to determaine you to predict some aspect of the usage in the future. So key word \"predictive\" judging by past usage.",
+            "timestamp": "1686463800.0",
+            "comment_id": "920455"
+          },
+          {
+            "timestamp": "1685239740.0",
+            "comment_id": "908281",
+            "poster": "omoakin",
+            "upvote_count": "1",
+            "content": "BBBBBBBBBBBBB"
+          },
+          {
+            "timestamp": "1683845820.0",
+            "comment_id": "895461",
+            "poster": "ealpuche",
+            "upvote_count": "3",
+            "content": "Selected Answer: B\nB.\nyou can make a vague estimation according to the resources used; you don't need to make machine-learning models to do that. You only need common sense."
+          },
+          {
+            "comment_id": "886057",
+            "timestamp": "1682934420.0",
+            "content": "Selected Answer: C\nUse predictive scaling to increase the number of EC2 instances in your Auto Scaling group in advance of daily and weekly patterns in traffic flows.\n\nPredictive scaling is well suited for situations where you have:\n\nCyclical traffic, such as high use of resources during regular business hours and low use of resources during evenings and weekends\n\nRecurring on-and-off workload patterns, such as batch processing, testing, or periodic data analysis\n\nApplications that take a long time to initialize, causing a noticeable latency impact on application performance during scale-out events\nhttps://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-predictive-scaling.html",
+            "poster": "kruasan",
+            "upvote_count": "2"
+          },
+          {
+            "content": "Selected Answer: C\nThe second part of the question invalidates option B, they don't know how to procure requirements and need something to do it for them, therefore C.",
+            "poster": "MLCL",
+            "upvote_count": "2",
+            "comment_id": "844558",
+            "timestamp": "1679289840.0"
+          },
+          {
+            "timestamp": "1679151120.0",
+            "comment_id": "842847",
+            "upvote_count": "3",
+            "poster": "asoli",
+            "content": "Selected Answer: C\nIn general, if you have regular patterns of traffic increases and applications that take a long time to initialize, you should consider using predictive scaling. Predictive scaling can help you scale faster by launching capacity in advance of forecasted load, compared to using only dynamic scaling, which is reactive in nature."
+          },
+          {
+            "content": "Selected Answer: C\nhttps://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-predictive-scaling.html",
+            "upvote_count": "4",
+            "poster": "WherecanIstart",
+            "comment_id": "840871",
+            "timestamp": "1678965300.0"
+          },
+          {
+            "comment_id": "836755",
+            "timestamp": "1678603020.0",
+            "content": "Selected Answer: B\n\"The company does not have the resources to analyze the required capacity trends for the Auto Scaling group counts\"\nUsing predictive schedule seems appropriate here, however the question says the company doesn't have the resources to analyze this, even though forecast does it for you using ML.\n\nThe job runs weekly therefore the easiest way to achieve this with the LEAST operational overhead, seems to be scheduled scaling.\n\nBoth solutions achieve the goal, B imho does it better, considering the limitations.\n\nPredictive Scaling:\nhttps://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-predictive-scaling.html\nScheduled Scaling:\nhttps://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scheduled-scaling.html",
+            "poster": "UnluckyDucky",
+            "upvote_count": "2"
+          },
+          {
+            "poster": "samcloudaws",
+            "upvote_count": "5",
+            "content": "Selected Answer: B\nScheduled scaling seems mostly simplest way to solve this",
+            "timestamp": "1678216080.0",
+            "comment_id": "832214"
+          },
+          {
+            "comment_id": "828457",
+            "timestamp": "1677884460.0",
+            "content": "Selected Answer: C\n\"The company needs to provision the capacity 30 minutes before the jobs run.\" This means the ASG group needs to scale BEFORE the CPU utilization hits 60%. Dynamic scaling only responds to a scaling metric setup such as average CPU utilization at 60% for 5 minutes. The forecasting option is automatic, however, it does require some time for it to be effective since it needs the EC2 utilization in the past to predict the future.",
+            "poster": "Steve_4542636",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1677495420.0",
+            "comment_id": "823574",
+            "upvote_count": "1",
+            "poster": "nder",
+            "content": "Selected Answer: A\nDynamic Scaling policy is the least operational overhead."
+          },
+          {
+            "comment_id": "822101",
+            "timestamp": "1677392220.0",
+            "comments": [
+              {
+                "timestamp": "1677392280.0",
+                "comment_id": "822102",
+                "upvote_count": "2",
+                "poster": "dpmahendra",
+                "content": "C: Use predictive scaling to increase the number of EC2 instances in your Auto Scaling group in advance of daily and weekly patterns in traffic flows."
+              }
+            ],
+            "content": "B Scheduled scaling",
+            "poster": "dpmahendra",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1677138960.0",
+            "comment_id": "818946",
+            "upvote_count": "1",
+            "poster": "LuckyAro",
+            "content": "Selected Answer: A\nThis solution automates the capacity provisioning process based on the actual workload, without requiring any manual intervention. With dynamic scaling, the Auto Scaling group will automatically adjust the number of instances based on the actual workload. The target value for the CPU utilization metric is set to 60%, which is the baseline CPU utilization that is noted on each run, indicating that this is a reasonable level of utilization for the workload. This solution does not require any scheduling or forecasting, reducing the operational overhead.",
+            "comments": [
+              {
+                "content": "What about provision Capacity 30 minutes before?? Only B C make this, no?",
+                "poster": "MssP",
+                "upvote_count": "1",
+                "comment_id": "850262",
+                "timestamp": "1679759520.0"
+              }
+            ]
+          },
+          {
+            "content": "Selected Answer: C\nanswer is C",
+            "poster": "bdp123",
+            "upvote_count": "2",
+            "comment_id": "818332",
+            "timestamp": "1677095520.0"
+          },
+          {
+            "poster": "Neha999",
+            "upvote_count": "2",
+            "content": "https://www.examtopics.com/discussions/amazon/view/83336-exam-aws-certified-solutions-architect-associate-saa-c02/",
+            "timestamp": "1676972160.0",
+            "comment_id": "816404"
+          }
+        ],
+        "answer_description": "",
+        "answer": "C",
+        "question_images": [],
+        "exam_id": 32
+      },
+      {
+        "id": "i1n5JW5YwAqf00JtpEBK",
+        "answer": "C",
+        "question_images": [],
+        "exam_id": 32,
+        "answer_description": "",
+        "unix_timestamp": 1677005760,
+        "discussion": [
+          {
+            "timestamp": "1692770760.0",
+            "comment_id": "818958",
+            "upvote_count": "11",
+            "poster": "LuckyAro",
+            "content": "C: Migrate MySQL database to an Amazon Aurora global database is the best solution because it requires minimal operational overhead. Aurora is a managed service that provides automatic failover, so standby instances do not need to be manually configured. The primary DB cluster can be hosted in the primary Region, and the secondary DB cluster can be hosted in the DR Region. This approach ensures that the data is always available and up-to-date in multiple Regions, without requiring significant manual intervention."
+          },
+          {
+            "poster": "AlessandraSAA",
+            "upvote_count": "11",
+            "content": "Selected Answer: C\nA. Multiple EC2 instances to be configured and updated manually in case of DR.\nB. Amazon RDS=Multi-AZ while it asks to be multi-region\nC. correct, see comment from LuckyAro\nD. Manual process to start the DR, therefore same limitation as answer A",
+            "timestamp": "1694164020.0",
+            "comment_id": "832858"
+          },
+          {
+            "content": "hello friends, question required: The DR design needs to include multiple AWS Regions, but the correct answer is B, how it comes, because the DR here is on AZ not Different Region so the i would go with D",
+            "poster": "gulmichamagaun5",
+            "upvote_count": "1",
+            "comment_id": "1105386",
+            "timestamp": "1719324540.0"
+          },
+          {
+            "poster": "TariqKipkemei",
+            "upvote_count": "3",
+            "content": "Selected Answer: C\nLEAST operational overhead = Serverless = Amazon Aurora global database",
+            "timestamp": "1712980440.0",
+            "comment_id": "1042248"
+          },
+          {
+            "content": "Selected Answer: C\nAmazon Aurora global database can span and replicate DB Servers between multiple AWS Regions. And also compatible with MySQL.",
+            "upvote_count": "2",
+            "poster": "Guru4Cloud",
+            "comment_id": "999422",
+            "timestamp": "1709645400.0"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "GalileoEC2",
+            "content": "C, Why B? B is multi zone in one region, C is multi region as it was requested",
+            "comments": [
+              {
+                "comment_id": "904510",
+                "timestamp": "1700715660.0",
+                "content": "\" The DR design needs to include multiple AWS Regions.\"\nwith the requirement \"DR SITE multiple AWS region\" -> B is wrong, because it deploy multy AZ (this is not multi region)",
+                "upvote_count": "2",
+                "poster": "lucdt4"
+              }
+            ],
+            "timestamp": "1695746880.0",
+            "comment_id": "851278"
+          },
+          {
+            "content": "Amazon Aurora global database can span and replicate DB Servers between multiple AWS Regions. And also compatible with MySQL.",
+            "poster": "KZM",
+            "upvote_count": "4",
+            "comment_id": "821349",
+            "timestamp": "1692949140.0"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "LuckyAro",
+            "content": "With dynamic scaling, the Auto Scaling group will automatically adjust the number of instances based on the actual workload. The target value for the CPU utilization metric is set to 60%, which is the baseline CPU utilization that is noted on each run, indicating that this is a reasonable level of utilization for the workload. This solution does not require any scheduling or forecasting, reducing the operational overhead.",
+            "comments": [
+              {
+                "content": "Sorry, Posted right answer to the wrong question, mistakenly clicked the next question, sorry.",
+                "upvote_count": "6",
+                "poster": "LuckyAro",
+                "comment_id": "818953",
+                "timestamp": "1692770640.0"
+              }
+            ],
+            "timestamp": "1692770040.0",
+            "comment_id": "818945"
+          },
+          {
+            "timestamp": "1692737520.0",
+            "comment_id": "818513",
+            "upvote_count": "2",
+            "poster": "geekgirl22",
+            "content": "C is the answer as RDS is only multi-zone not multi region."
+          },
+          {
+            "timestamp": "1692727140.0",
+            "comment_id": "818343",
+            "upvote_count": "2",
+            "poster": "bdp123",
+            "content": "Selected Answer: C\nhttps://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html"
+          },
+          {
+            "comment_id": "817370",
+            "timestamp": "1692662640.0",
+            "content": "C\noption A has operation overhead whereas option C not.",
+            "upvote_count": "2",
+            "poster": "SMAZ"
+          },
+          {
+            "comment_id": "817064",
+            "timestamp": "1692639060.0",
+            "content": "Selected Answer: C\nC mentions multiple regions. Option B is within the same region",
+            "poster": "alexman",
+            "upvote_count": "4"
+          },
+          {
+            "comment_id": "817021",
+            "timestamp": "1692636960.0",
+            "content": "ANSWER - B ?? NOT SURE",
+            "poster": "jennyka76",
+            "upvote_count": "1"
+          }
+        ],
+        "question_id": 292,
+        "url": "https://www.examtopics.com/discussions/amazon/view/100302-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer_images": [],
+        "question_text": "A solutions architect is designing a company’s disaster recovery (DR) architecture. The company has a MySQL database that runs on an Amazon EC2 instance in a private subnet with scheduled backup. The DR design needs to include multiple AWS Regions.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
+        "topic": "1",
+        "choices": {
+          "B": "Migrate the MySQL database to Amazon RDS. Use a Multi-AZ deployment. Turn on read replication for the primary DB instance in the different Availability Zones.",
+          "D": "Store the scheduled backup of the MySQL database in an Amazon S3 bucket that is configured for S3 Cross-Region Replication (CRR). Use the data backup to restore the database in the DR Region.",
+          "A": "Migrate the MySQL database to multiple EC2 instances. Configure a standby EC2 instance in the DR Region. Turn on replication.",
+          "C": "Migrate the MySQL database to an Amazon Aurora global database. Host the primary DB cluster in the primary Region. Host the secondary DB cluster in the DR Region."
+        },
+        "isMC": true,
+        "answers_community": [
+          "C (100%)"
+        ],
+        "answer_ET": "C",
+        "timestamp": "2023-02-21 19:56:00"
+      },
+      {
+        "id": "XQcrZo2f5C1KJvyPYNtH",
+        "timestamp": "2023-02-21 10:33:00",
+        "answer_ET": "A",
+        "isMC": true,
+        "answers_community": [
+          "A (100%)"
+        ],
+        "question_text": "A company has a Java application that uses Amazon Simple Queue Service (Amazon SQS) to parse messages. The application cannot parse messages that are larger than 256 KB in size. The company wants to implement a solution to give the application the ability to parse messages as large as 50 MB.\n\nWhich solution will meet these requirements with the FEWEST changes to the code?",
+        "topic": "1",
+        "choices": {
+          "C": "Change the limit in Amazon SQS to handle messages that are larger than 256 KB.",
+          "D": "Store messages that are larger than 256 KB in Amazon Elastic File System (Amazon EFS). Configure Amazon SQS to reference this location in the messages.",
+          "A": "Use the Amazon SQS Extended Client Library for Java to host messages that are larger than 256 KB in Amazon S3.",
+          "B": "Use Amazon EventBridge to post large messages from the application instead of Amazon SQS."
+        },
+        "url": "https://www.examtopics.com/discussions/amazon/view/100202-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer_images": [],
+        "unix_timestamp": 1676971980,
+        "discussion": [
+          {
+            "upvote_count": "17",
+            "poster": "LuckyAro",
+            "content": "Selected Answer: A\nA. Use the Amazon SQS Extended Client Library for Java to host messages that are larger than 256 KB in Amazon S3.\n\nAmazon SQS has a limit of 256 KB for the size of messages. To handle messages larger than 256 KB, the Amazon SQS Extended Client Library for Java can be used. This library allows messages larger than 256 KB to be stored in Amazon S3 and provides a way to retrieve and process them. Using this solution, the application code can remain largely unchanged while still being able to process messages up to 50 MB in size.",
+            "timestamp": "1677139860.0",
+            "comment_id": "818965"
+          },
+          {
+            "timestamp": "1676971980.0",
+            "comment_id": "816401",
+            "poster": "Neha999",
+            "upvote_count": "7",
+            "content": "A\nFor messages > 256 KB, use Amazon SQS Extended Client Library for Java\nhttps://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-messages.html"
+          },
+          {
+            "content": "who would know this...",
+            "upvote_count": "3",
+            "poster": "tonywang0418",
+            "comment_id": "1300099",
+            "timestamp": "1729357620.0"
+          },
+          {
+            "timestamp": "1719251640.0",
+            "comment_id": "1236530",
+            "poster": "Gape4",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nTo send messages larger than 256 KiB, you can use the Amazon SQS Extended Client Library for Java..."
+          },
+          {
+            "upvote_count": "4",
+            "poster": "TariqKipkemei",
+            "content": "Selected Answer: A\nThe Amazon SQS Extended Client Library for Java enables you to manage Amazon SQS message payloads with Amazon S3. This is especially useful for storing and retrieving messages with a message payload size greater than the current SQS limit of 256 KB, up to a maximum of 2 GB.",
+            "timestamp": "1697169660.0",
+            "comment_id": "1042260"
+          },
+          {
+            "content": "Selected Answer: A\nThe SQS Extended Client Library enables storing large payloads in S3 while referenced via SQS. The application code can stay almost entirely unchanged - it sends/receives SQS messages normally. The library handles transparently routing the large payloads to S3 behind the scenes",
+            "poster": "Guru4Cloud",
+            "upvote_count": "2",
+            "comment_id": "999417",
+            "timestamp": "1693913220.0"
+          },
+          {
+            "timestamp": "1689659940.0",
+            "comment_id": "955004",
+            "poster": "james2033",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nQuote \"The Amazon SQS Extended Client Library for Java enables you to manage Amazon SQS message payloads with Amazon S3.\" and \"An extension to the Amazon SQS client that enables sending and receiving messages up to 2GB via Amazon S3.\" at https://github.com/awslabs/amazon-sqs-java-extended-client-lib"
+          },
+          {
+            "timestamp": "1686463980.0",
+            "comment_id": "920456",
+            "poster": "Abrar2022",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nAmazon SQS has a limit of 256 KB for the size of messages. \n\nTo handle messages larger than 256 KB, the Amazon SQS Extended Client Library for Java can be used."
+          },
+          {
+            "content": "The Amazon SQS Extended Client Library for Java enables you to publish messages that are greater than the current SQS limit of 256 KB, up to a maximum of 2 GB.\n\nhttps://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-s3-messages.html",
+            "upvote_count": "2",
+            "poster": "gold4otas",
+            "comment_id": "854844",
+            "timestamp": "1680115260.0"
+          },
+          {
+            "upvote_count": "4",
+            "poster": "bdp123",
+            "content": "Selected Answer: A\nhttps://github.com/awslabs/amazon-sqs-java-extended-client-lib",
+            "timestamp": "1677096000.0",
+            "comment_id": "818345"
+          },
+          {
+            "comment_id": "817300",
+            "timestamp": "1677025380.0",
+            "content": "Selected Answer: A\nTo send messages larger than 256 KiB, you can use the Amazon SQS Extended Client Library for Java. This library allows you to send an Amazon SQS message that contains a reference to a message payload in Amazon S3. The maximum payload size is 2 GB.",
+            "poster": "Arathore",
+            "upvote_count": "5"
+          }
+        ],
+        "question_id": 293,
+        "answer_description": "",
+        "answer": "A",
+        "question_images": [],
+        "exam_id": 32
+      },
+      {
+        "id": "fQiUcBuzN2hH6jijdgVt",
+        "answer": "A",
+        "question_images": [],
+        "exam_id": 32,
+        "answer_description": "",
+        "unix_timestamp": 1677031740,
+        "discussion": [
+          {
+            "content": "Selected Answer: A\nCloudFront=globally\nLambda@edge = Authorization/ Latency\nCognito=Authentication for Web apps",
+            "poster": "Lonojack",
+            "upvote_count": "15",
+            "comment_id": "820997",
+            "timestamp": "1692908220.0"
+          },
+          {
+            "comment_id": "1226493",
+            "timestamp": "1733632560.0",
+            "content": "Selected Answer: A\nhttps://aws.amazon.com/blogs/networking-and-content-delivery/external-server-authorization-with-lambdaedge/",
+            "upvote_count": "2",
+            "poster": "Lin878"
+          },
+          {
+            "content": "fewer than 100 users but scattered around the globe, lowest latency.\n\nShould have do nothing, most cost effective.",
+            "upvote_count": "3",
+            "poster": "Cyberkayu",
+            "comment_id": "1097450",
+            "timestamp": "1718458260.0"
+          },
+          {
+            "content": "Selected Answer: A\nUse Amazon Cognito for authentication. Use Lambda@Edge for authorization. Use Amazon CloudFront to serve the web application globally",
+            "upvote_count": "3",
+            "poster": "TariqKipkemei",
+            "comment_id": "1042265",
+            "timestamp": "1712981040.0"
+          },
+          {
+            "comment_id": "999404",
+            "timestamp": "1709644560.0",
+            "content": "Selected Answer: A\nAmazon Cognito is a serverless authentication service that can be used to easily add user sign-up and authentication to web and mobile apps. It is a good choice for this scenario because it is scalable and can handle a small number of users without any additional costs.\n\nLambda@Edge is a serverless compute service that can be used to run code at the edge of the AWS network. It is a good choice for this scenario because it can be used to perform authorization checks at the edge, which can improve the login latency.\n\nAmazon CloudFront is a content delivery network (CDN) that can be used to serve web content globally. It is a good choice for this scenario because it can cache web content closer to users, which can improve the performance of the web application.",
+            "upvote_count": "4",
+            "poster": "Guru4Cloud"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "antropaws",
+            "content": "Selected Answer: A\nA is perfect.",
+            "timestamp": "1701252360.0",
+            "comment_id": "909170"
+          },
+          {
+            "timestamp": "1696204140.0",
+            "comment_id": "858369",
+            "poster": "kraken21",
+            "upvote_count": "3",
+            "content": "Selected Answer: A\nLambda@Edge for authorization\nhttps://aws.amazon.com/blogs/networking-and-content-delivery/adding-http-security-headers-using-lambdaedge-and-amazon-cloudfront/"
+          },
+          {
+            "content": "Selected Answer: A\nAmazon CloudFront is a global content delivery network (CDN) service that can securely deliver web content, videos, and APIs at scale. It integrates with Cognito for authentication and with Lambda@Edge for authorization, making it an ideal choice for serving web content globally.\n\nLambda@Edge is a service that lets you run AWS Lambda functions globally closer to users, providing lower latency and faster response times. It can also handle authorization logic at the edge to secure content in CloudFront. For this scenario, Lambda@Edge can provide authorization for the web application while leveraging the low-latency benefit of running at the edge.",
+            "upvote_count": "3",
+            "poster": "LuckyAro",
+            "comment_id": "818983",
+            "timestamp": "1692772860.0"
+          },
+          {
+            "timestamp": "1692727440.0",
+            "comment_id": "818350",
+            "poster": "bdp123",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nCloudFront to serve globally"
+          },
+          {
+            "comment_id": "817376",
+            "timestamp": "1692662940.0",
+            "content": "A\nAmazon Cognito for authentication and Lambda@Edge for authorizatioN, Amazon CloudFront to serve the web application globally provides low-latency content delivery",
+            "upvote_count": "4",
+            "poster": "SMAZ"
+          }
+        ],
+        "question_id": 294,
+        "answer_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/100341-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "topic": "1",
+        "question_text": "A company wants to restrict access to the content of one of its main web applications and to protect the content by using authorization techniques available on AWS. The company wants to implement a serverless architecture and an authentication solution for fewer than 100 users. The solution needs to integrate with the main web application and serve web content globally. The solution must also scale as the company's user base grows while providing the lowest login latency possible.\n\nWhich solution will meet these requirements MOST cost-effectively?",
+        "choices": {
+          "D": "Use AWS Directory Service for Microsoft Active Directory for authentication. Use Lambda@Edge for authorization. Use AWS Elastic Beanstalk to serve the web application globally.",
+          "A": "Use Amazon Cognito for authentication. Use Lambda@Edge for authorization. Use Amazon CloudFront to serve the web application globally.",
+          "C": "Use Amazon Cognito for authentication. Use AWS Lambda for authorization. Use Amazon S3 Transfer Acceleration to serve the web application globally.",
+          "B": "Use AWS Directory Service for Microsoft Active Directory for authentication. Use AWS Lambda for authorization. Use an Application Load Balancer to serve the web application globally."
+        },
+        "isMC": true,
+        "answers_community": [
+          "A (100%)"
+        ],
+        "answer_ET": "A",
+        "timestamp": "2023-02-22 03:09:00"
+      },
+      {
+        "id": "3QbFIEQnTM2w6CqbLhJA",
+        "answer_description": "",
+        "exam_id": 32,
+        "question_images": [],
+        "answer": "D",
+        "answer_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/100220-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "discussion": [
+          {
+            "timestamp": "1692773340.0",
+            "comment_id": "818987",
+            "poster": "LuckyAro",
+            "upvote_count": "17",
+            "content": "Selected Answer: D\nAmazon S3 File Gateway provides on-premises applications with access to virtually unlimited cloud storage using NFS and SMB file interfaces. It seamlessly moves frequently accessed data to a low-latency cache while storing colder data in Amazon S3, using S3 Lifecycle policies to transition data between storage classes over time.\n\nIn this case, the company's aging NAS array can be replaced with an Amazon S3 File Gateway that presents the same NFS and SMB shares to the client workstations. The data can then be migrated to Amazon S3 and managed using S3 Lifecycle policies"
+          },
+          {
+            "comment_id": "816529",
+            "timestamp": "1692612540.0",
+            "content": "Selected Answer: D\nAmazon S3 File Gateway provides a file interface to objects stored in S3. It can be used for a file-based interface with S3, which allows the company to migrate their NAS array data to S3 while maintaining the same look and feel for client workstations. Amazon S3 File Gateway supports SMB and NFS protocols, which will allow clients to continue to access the data using these protocols. Additionally, Amazon S3 Lifecycle policies can be used to automate the movement of data to lower-cost storage tiers, reducing the storage cost of inactive data.",
+            "poster": "everfly",
+            "upvote_count": "7"
+          },
+          {
+            "content": "Selected Answer: D\nA - provides virtual disk via iSCSI\nB - provides virtual tape via iSCSI\nC - provides access to FSx via SMB",
+            "poster": "pentium75",
+            "upvote_count": "5",
+            "comment_id": "1109436",
+            "timestamp": "1719718800.0"
+          },
+          {
+            "content": "Selected Answer: D\nThe Amazon S3 File Gateway enables you to store and retrieve objects in Amazon Simple Storage Service (S3) using file protocols such as Network File System (NFS) and Server Message Block (SMB).",
+            "upvote_count": "4",
+            "poster": "TariqKipkemei",
+            "comment_id": "1042273",
+            "timestamp": "1712981340.0"
+          },
+          {
+            "poster": "Guru4Cloud",
+            "upvote_count": "4",
+            "content": "Selected Answer: D\nIt provides an easy way to lift-and-shift file data from the existing NAS to Amazon S3. The S3 File Gateway presents SMB and NFS file shares that client workstations can access just like the NAS shares.\nBehind the scenes, it moves the file data to S3 storage, storing it durably and cost-effectively.\nS3 Lifecycle policies can be used to transition less frequently accessed data to lower-cost S3 storage tiers like S3 Glacier.\nFrom the client workstation perspective, access to files feels seamless and unchanged after migration to S3. The S3 File Gateway handles the underlying data transfers.\nIt is a simple, low-cost gateway option tailored for basic file share migration use cases.",
+            "timestamp": "1709642700.0",
+            "comment_id": "999381"
+          },
+          {
+            "content": "Selected Answer: D\n- Volume Gateway: https://aws.amazon.com/storagegateway/volume/ (Remove A, related iSCSI)\n\n- Tape Gateway https://aws.amazon.com/storagegateway/vtl/ (Remove B)\n\n- Amazon FSx File Gateway https://aws.amazon.com/storagegateway/file/fsx/ (C)\n\n- Why not choose C? Because need working with Amazon S3. (Answer D, and it is correct answer) https://aws.amazon.com/storagegateway/file/s3/",
+            "poster": "james2033",
+            "upvote_count": "4",
+            "comment_id": "955047",
+            "timestamp": "1705566720.0"
+          },
+          {
+            "poster": "siyam008",
+            "upvote_count": "3",
+            "content": "Selected Answer: D\nhttps://aws.amazon.com/blogs/storage/how-to-create-smb-file-shares-with-aws-storage-gateway-using-hyper-v/",
+            "timestamp": "1693825260.0",
+            "comment_id": "828949"
+          },
+          {
+            "poster": "bdp123",
+            "upvote_count": "4",
+            "content": "Selected Answer: D\nhttps://aws.amazon.com/about-aws/whats-new/2018/06/aws-storage-gateway-adds-smb-support-to-store-objects-in-amazon-s3/",
+            "timestamp": "1692727560.0",
+            "comment_id": "818352"
+          }
+        ],
+        "question_id": 295,
+        "unix_timestamp": 1676981340,
+        "isMC": true,
+        "answers_community": [
+          "D (100%)"
+        ],
+        "choices": {
+          "B": "Tape Gateway",
+          "A": "Volume Gateway",
+          "D": "Amazon S3 File Gateway",
+          "C": "Amazon FSx File Gateway"
+        },
+        "question_text": "A company has an aging network-attached storage (NAS) array in its data center. The NAS array presents SMB shares and NFS shares to client workstations. The company does not want to purchase a new NAS array. The company also does not want to incur the cost of renewing the NAS array’s support contract. Some of the data is accessed frequently, but much of the data is inactive.\n\nA solutions architect needs to implement a solution that migrates the data to Amazon S3, uses S3 Lifecycle policies, and maintains the same look and feel for the client workstations. The solutions architect has identified AWS Storage Gateway as part of the solution.\n\nWhich type of storage gateway should the solutions architect provision to meet these requirements?",
+        "topic": "1",
+        "timestamp": "2023-02-21 13:09:00",
+        "answer_ET": "D"
+      }
+    ],
+    "exam": {
+      "id": 32,
+      "isBeta": false,
+      "lastUpdated": "06 Aug 2025",
+      "numberOfQuestions": 1019,
+      "provider": "Amazon",
+      "isImplemented": true,
+      "name": "AWS Certified Solutions Architect - Associate SAA-C03",
+      "isMCOnly": true
+    },
+    "currentPage": 59
+  },
+  "__N_SSP": true
+}

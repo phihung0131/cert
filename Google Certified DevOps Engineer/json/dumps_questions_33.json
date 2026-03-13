@@ -1,0 +1,849 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "V7xmg9qI1ixqbMDe24MM",
+        "answer_images": [],
+        "isMC": true,
+        "answers_community": [
+          "D (100%)"
+        ],
+        "topic": "1",
+        "discussion": [
+          {
+            "upvote_count": "10",
+            "content": "Correct Answer is D:\n\nScaling App Engine scales the number of instances automatically in response to processing volume. This scaling factors in the automatic_scaling settings that are provided on a per-version basis in the configuration file. A service with basic scaling is configured by setting the maximum number of instances in the max_instances parameter of the basic_scaling setting. The number of live instances scales with the processing volume. You configure the number of instances of each version in that service's configuration file. The number of instances usually corresponds to the size of a dataset being held in memory or the desired throughput for offline work. You can adjust the number of instances of a manually-scaled version very quickly, without stopping instances that are currently running, using the Modules API set_num_instances function.\n\nhttps://cloud.google.com/appengine/docs/standard/python/how-instances-are-managed",
+            "comment_id": "493332",
+            "poster": "ESP_SAP",
+            "timestamp": "1654278000.0"
+          },
+          {
+            "timestamp": "1651722300.0",
+            "poster": "MBA_1",
+            "comment_id": "472888",
+            "comments": [
+              {
+                "poster": "Manh",
+                "timestamp": "1652273640.0",
+                "content": "Agree with D",
+                "upvote_count": "1",
+                "comment_id": "476307"
+              }
+            ],
+            "content": "D is correct - https://cloud.google.com/appengine/docs/standard/python/config/appref\nmax_idle_instances\nOptional. The maximum number of idle instances that App Engine should maintain for this version. Specify a value from 1 to 1000. If not specified, the default value is automatic, which means App Engine will manage the number of idle instances. Keep the following in mind:\n\nA high maximum reduces the number of idle instances more gradually when load levels return to normal after a spike. This helps your application maintain steady performance through fluctuations in request load, but also raises the number of idle instances (and consequent running costs) during such periods of heavy load.",
+            "upvote_count": "6"
+          },
+          {
+            "poster": "alpha_canary",
+            "timestamp": "1722736140.0",
+            "content": "Selected Answer: D\nhttps://cloud.google.com/appengine/docs/legacy/standard/python/config/appref#scaling_elements:~:text=traffic%20or%20not.-,max_idle_instances,-Optional.%20The%20maximum",
+            "upvote_count": "1",
+            "comment_id": "1139755"
+          },
+          {
+            "comment_id": "1086129",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nOption D",
+            "timestamp": "1717321020.0",
+            "poster": "jomonkp"
+          },
+          {
+            "timestamp": "1689372960.0",
+            "poster": "JonathanSJ",
+            "comment_id": "776056",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nD. Modify the App Engine configuration to have additional idle instances. This will ensure that there are enough resources available to handle the spike in traffic, reducing the likelihood of latency for users. Additionally, you may also consider enabling high availability on the CloudSQL instances and upgrading the GCS buckets to Multi-Regional for more resiliency."
+          },
+          {
+            "comment_id": "762636",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nD, no brainer. A B and C don't even make sense.",
+            "comments": [
+              {
+                "poster": "Greg123123",
+                "timestamp": "1688121180.0",
+                "content": "A. then how about CloudSQL?\nB. then how about cloud storage?\nC. the same could also happen and even worse if it isn't MIG",
+                "upvote_count": "1",
+                "comment_id": "762637"
+              }
+            ],
+            "timestamp": "1688121060.0",
+            "poster": "Greg123123"
+          },
+          {
+            "poster": "ramzez4815",
+            "timestamp": "1679971320.0",
+            "content": "Selected Answer: D\nVote for D",
+            "upvote_count": "2",
+            "comment_id": "681356"
+          },
+          {
+            "comment_id": "528191",
+            "content": "Selected Answer: D\nD is correct",
+            "upvote_count": "4",
+            "timestamp": "1658291460.0",
+            "poster": "Sekierer"
+          },
+          {
+            "comment_id": "510695",
+            "upvote_count": "2",
+            "content": "D is the answer",
+            "timestamp": "1656369300.0",
+            "poster": "TNT87"
+          },
+          {
+            "comment_id": "510694",
+            "content": "Selected Answer: D\nD is the answer",
+            "upvote_count": "1",
+            "timestamp": "1656369240.0",
+            "poster": "TNT87"
+          },
+          {
+            "timestamp": "1652643900.0",
+            "poster": "Biden",
+            "comment_id": "479017",
+            "upvote_count": "1",
+            "content": "D looks like the nearest correct solution though this will not address with high latency with CloudSQL & storage instances"
+          },
+          {
+            "timestamp": "1651349100.0",
+            "poster": "NXD",
+            "comment_id": "470929",
+            "upvote_count": "3",
+            "content": "D is correct to me.\n\nA: wrong – because increase in latency for all user requests, not for specific region. So \nB: wrong – problem affects both database and GCS\nC: wrong\n\nincrease in CPU use, and the number of processes running the application => problem is that CPU is not enough to run application processes."
+          },
+          {
+            "timestamp": "1651134840.0",
+            "poster": "giammydell",
+            "comment_id": "469105",
+            "content": "B could be useful but does not solve latency problem on Cloud Storage side",
+            "upvote_count": "3"
+          },
+          {
+            "timestamp": "1651134660.0",
+            "poster": "TNT87",
+            "comment_id": "469100",
+            "content": "Ans B\nhttps://cloud.google.com/sql/docs/mysql/high-availability",
+            "upvote_count": "2",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "content": "Ans D,B has latency issues",
+                "comment_id": "484770",
+                "poster": "TNT87",
+                "timestamp": "1653277560.0"
+              }
+            ]
+          },
+          {
+            "timestamp": "1651085700.0",
+            "poster": "Nik22",
+            "comment_id": "468825",
+            "content": "A. Upgrade the GCS buckets to Multi-Regional.\nB. Enable high availability on the CloudSQL instances.\nC. Move the application from App Engine to Compute Engine.\nD. Modify the App Engine configuration to have additional idle instances.\n\nThere is nothing in the question that talks about region. If I assume that bucket is created in the region where the app is deployed\nB - Gives redundancy. I don't see how this can improve the latency\nC - Does not make any sense\nD - Additional instance, would reduce the CPU Time & memory.\n\nI would go with D. But not too sure.",
+            "upvote_count": "2"
+          }
+        ],
+        "unix_timestamp": 1635360900,
+        "timestamp": "2021-10-27 20:55:00",
+        "answer": "D",
+        "exam_id": 7,
+        "choices": {
+          "A": "Upgrade the GCS buckets to Multi-Regional.",
+          "B": "Enable high availability on the CloudSQL instances.",
+          "C": "Move the application from App Engine to Compute Engine.",
+          "D": "Modify the App Engine configuration to have additional idle instances."
+        },
+        "question_id": 161,
+        "question_text": "You support a web application that runs on App Engine and uses CloudSQL and Cloud Storage for data storage. After a short spike in website traffic, you notice a big increase in latency for all user requests, increase in CPU use, and the number of processes running the application. Initial troubleshooting reveals:\n✑ After the initial spike in traffic, load levels returned to normal but users still experience high latency.\n✑ Requests for content from the CloudSQL database and images from Cloud Storage show the same high latency.\n✑ No changes were made to the website around the time the latency increased.\n✑ There is no increase in the number of errors to the users.\nYou expect another spike in website traffic in the coming days and want to make sure users don't experience latency. What should you do?",
+        "answer_description": "",
+        "answer_ET": "D",
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/64943-exam-professional-cloud-devops-engineer-topic-1-question-61/"
+      },
+      {
+        "id": "0HdSNurgbGGEkI3VtMc1",
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/64825-exam-professional-cloud-devops-engineer-topic-1-question-62/",
+        "answer_ET": "D",
+        "question_text": "Your application runs on Google Cloud Platform (GCP). You need to implement Jenkins for deploying application releases to GCP. You want to streamline the release process, lower operational toil, and keep user data secure. What should you do?",
+        "answer_description": "",
+        "question_id": 162,
+        "exam_id": 7,
+        "choices": {
+          "A": "Implement Jenkins on local workstations.",
+          "B": "Implement Jenkins on Kubernetes on-premises.",
+          "C": "Implement Jenkins on Google Cloud Functions.",
+          "D": "Implement Jenkins on Compute Engine virtual machines."
+        },
+        "answer": "D",
+        "unix_timestamp": 1635266400,
+        "discussion": [
+          {
+            "comment_id": "1311873",
+            "content": "Selected Answer: D\nDeploying Jenkins on GKE allows reduction of toil and simplified management, because Cloud IAM will allow Jenkins access to various GCP services through GCP-managed permission model.",
+            "upvote_count": "1",
+            "timestamp": "1731585660.0",
+            "poster": "enter_co"
+          },
+          {
+            "comment_id": "1086134",
+            "content": "Selected Answer: D\noption D",
+            "upvote_count": "2",
+            "timestamp": "1701517260.0",
+            "poster": "jomonkp"
+          },
+          {
+            "upvote_count": "3",
+            "content": "Selected Answer: D\nD. Implement Jenkins on Compute Engine virtual machines. This will allow you to leverage GCP's security and compliance features, and integrate with other GCP services such as Cloud Storage or Cloud SQL for storing build artifacts and user data. Additionally, using Compute Engine virtual machines for Jenkins will provide flexibility in terms of scaling and managing resources.",
+            "comment_id": "776057",
+            "poster": "JonathanSJ",
+            "timestamp": "1673741880.0"
+          },
+          {
+            "poster": "zellck",
+            "timestamp": "1666528500.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nD is the answer.",
+            "comment_id": "702167"
+          },
+          {
+            "comment_id": "546405",
+            "upvote_count": "4",
+            "content": "Selected Answer: D\nD - Jenkins with Compute Engine in GCP.",
+            "timestamp": "1644750060.0",
+            "poster": "PhilipKoku"
+          },
+          {
+            "timestamp": "1642660260.0",
+            "poster": "Sekierer",
+            "comment_id": "528192",
+            "content": "D is correct",
+            "upvote_count": "4"
+          },
+          {
+            "timestamp": "1637632500.0",
+            "poster": "muk5658",
+            "comment_id": "484691",
+            "content": "I am sorry ignore my previous comment, they are saying Kubernetes on Premise, not GKE (Google Managed), so I would go with GCE.",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "content": "I believe its B - GKE since they are saying reducing the toil and secure. We can use GKE secrets and also enabling autoscaling.\n\nCorrect me if my thinking is wrong",
+            "comments": [
+              {
+                "comment_id": "850749",
+                "upvote_count": "1",
+                "content": "Option B says deploying on Kubernetes on premises not on GKE.",
+                "timestamp": "1679808840.0",
+                "poster": "raghu09"
+              }
+            ],
+            "comment_id": "484690",
+            "poster": "muk5658",
+            "timestamp": "1637632140.0"
+          },
+          {
+            "comment_id": "469103",
+            "content": "he Google Compute Engine (GCE) Plugin allows you to use GCE virtual machines (VMs) with Jenkins to execute build tasks. GCE VMs provision quickly, are destroyed by Jenkins when idle, and offer Preemptible VMs that run at a much lower price than regular VMs.",
+            "upvote_count": "4",
+            "comments": [
+              {
+                "timestamp": "1636264140.0",
+                "poster": "MF2C",
+                "comment_id": "473758",
+                "upvote_count": "1",
+                "content": "yes, Jenkins only got 2 options for GCP as of now, GKE or compute engine"
+              }
+            ],
+            "timestamp": "1635409980.0",
+            "poster": "TNT87"
+          },
+          {
+            "timestamp": "1635409920.0",
+            "poster": "TNT87",
+            "comment_id": "469101",
+            "upvote_count": "3",
+            "content": "Ans D\nhttps://plugins.jenkins.io/google-compute-engine/"
+          },
+          {
+            "timestamp": "1635266400.0",
+            "poster": "job_search83",
+            "comment_id": "468166",
+            "content": "D, GCE",
+            "upvote_count": "3"
+          }
+        ],
+        "timestamp": "2021-10-26 18:40:00",
+        "answers_community": [
+          "D (100%)"
+        ],
+        "topic": "1",
+        "isMC": true,
+        "answer_images": []
+      },
+      {
+        "id": "Mm29sfL5pUocanbAaOfF",
+        "answer": "D",
+        "timestamp": "2021-10-26 18:41:00",
+        "unix_timestamp": 1635266460,
+        "discussion": [
+          {
+            "upvote_count": "11",
+            "content": "Answer D\nhttps://cloud.google.com/logging/docs/routing/overview",
+            "comment_id": "476315",
+            "poster": "Manh",
+            "timestamp": "1668179340.0"
+          },
+          {
+            "timestamp": "1666802460.0",
+            "poster": "job_search83",
+            "comment_id": "468168",
+            "content": "D, sink",
+            "upvote_count": "8"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nOption D",
+            "comment_id": "1086135",
+            "poster": "jomonkp",
+            "timestamp": "1733139720.0"
+          },
+          {
+            "comment_id": "776060",
+            "content": "Selected Answer: D\nD. Create a sink in Stackdriver, name it, create a bucket on Cloud Storage for storing archived logs, and then select the bucket as the log export destination. This allows you to export logs from Stackdriver to a long-term storage bucket in Cloud Storage, which is a cost-effective option for long-term storage. Additionally, you can use Stackdriver's export feature to schedule regular exports and configure retention policies to keep the logs for the required seven years.",
+            "upvote_count": "2",
+            "timestamp": "1705278000.0",
+            "poster": "JonathanSJ"
+          },
+          {
+            "poster": "zellck",
+            "timestamp": "1698064440.0",
+            "upvote_count": "2",
+            "content": "Selected Answer: D\nD is the answer.\n\nhttps://cloud.google.com/logging/docs/routing/overview#destinations\nYou can use the Logs Router to route certain logs to supported destinations in any Cloud project. Logging supports the following sink destinations:\n- Cloud Storage: JSON files stored in Cloud Storage buckets; provides inexpensive, long-term storage.",
+            "comment_id": "702162"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nD is correct, it's actually explaining the steps to do what the question ask.",
+            "comment_id": "681357",
+            "poster": "ramzez4815",
+            "timestamp": "1695869040.0"
+          },
+          {
+            "poster": "ramzez4815",
+            "timestamp": "1695264360.0",
+            "content": "Selected Answer: D\nD is correct as per Googles best practices",
+            "upvote_count": "1",
+            "comment_id": "674735"
+          },
+          {
+            "timestamp": "1682176920.0",
+            "poster": "emdee202",
+            "comment_id": "590084",
+            "content": "Selected Answer: D\nAns: D",
+            "upvote_count": "3"
+          },
+          {
+            "timestamp": "1674196320.0",
+            "poster": "Sekierer",
+            "comment_id": "528193",
+            "upvote_count": "3",
+            "content": "D is correct"
+          },
+          {
+            "poster": "giammydell",
+            "timestamp": "1667116800.0",
+            "upvote_count": "4",
+            "content": "ans: D",
+            "comment_id": "470093"
+          },
+          {
+            "poster": "Alaaelanwr",
+            "timestamp": "1667066100.0",
+            "content": "Ans : D",
+            "upvote_count": "3",
+            "comment_id": "469918"
+          }
+        ],
+        "answers_community": [
+          "D (100%)"
+        ],
+        "topic": "1",
+        "isMC": true,
+        "answer_images": [],
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/64826-exam-professional-cloud-devops-engineer-topic-1-question-63/",
+        "answer_ET": "D",
+        "answer_description": "",
+        "question_text": "You are working with a government agency that requires you to archive application logs for seven years. You need to configure Stackdriver to export and store the logs while minimizing costs of storage. What should you do?",
+        "question_id": 163,
+        "choices": {
+          "D": "Create a sink in Stackdriver, name it, create a bucket on Cloud Storage for storing archived logs, and then select the bucket as the log export destination.",
+          "C": "Create an export in Stackdriver and configure Cloud Pub/Sub to store logs in permanent storage for seven years.",
+          "B": "Develop an App Engine application that pulls the logs from Stackdriver and saves them in BigQuery.",
+          "A": "Create a Cloud Storage bucket and develop your application to send logs directly to the bucket."
+        },
+        "exam_id": 7
+      },
+      {
+        "id": "jTtkdnLV1J4sF04E4qT7",
+        "question_id": 164,
+        "choices": {
+          "B": "Install the Stackdriver Error Reporting library for Python, and then run your code on Google Kubernetes Engine.",
+          "A": "Install the Stackdriver Error Reporting library for Python, and then run your code on a Compute Engine VM.",
+          "C": "Install the Stackdriver Error Reporting library for Python, and then run your code on App Engine flexible environment.",
+          "D": "Use the Stackdriver Error Reporting API to write errors from your application to ReportedErrorEvent, and then generate log entries with properly formatted error messages in Stackdriver Logging."
+        },
+        "exam_id": 7,
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/64827-exam-professional-cloud-devops-engineer-topic-1-question-64/",
+        "answer_description": "",
+        "question_text": "You support a trading application written in Python and hosted on App Engine flexible environment. You want to customize the error information being sent to\nStackdriver Error Reporting. What should you do?",
+        "answer_ET": "D",
+        "isMC": true,
+        "answer_images": [],
+        "timestamp": "2021-10-26 18:42:00",
+        "unix_timestamp": 1635266520,
+        "discussion": [
+          {
+            "comment_id": "485888",
+            "upvote_count": "21",
+            "content": "@TNT87 - Answer is C, the link you shared has a pip install in the beginning which means Python requires installing library first.\npip install --upgrade google-cloud-error-reporting",
+            "comments": [
+              {
+                "timestamp": "1654426080.0",
+                "poster": "TNT87",
+                "comment_id": "494329",
+                "upvote_count": "1",
+                "content": "Ans C https://cloud.google.com/error-reporting/docs/setup/python\ni think you can see that 1 month ago answered it ok, the one with answer D was a mistake",
+                "comments": [
+                  {
+                    "comment_id": "495669",
+                    "content": "App Engine flexible environment\nApp Engine grants the Error Reporting Writer role by default.\n\nThe Error Reporting library for Python can be used without needing to explicitly provide credentials.\n\nError Reporting is automatically enabled for App Engine flexible environment applications. No additional setup is required.\nYes anser is C \nhttps://cloud.google.com/error-reporting/docs/setup/python#app-engine",
+                    "upvote_count": "3",
+                    "timestamp": "1654575120.0",
+                    "poster": "TNT87"
+                  }
+                ]
+              }
+            ],
+            "timestamp": "1653384180.0",
+            "poster": "muk5658"
+          },
+          {
+            "timestamp": "1735993680.0",
+            "poster": "Min3em",
+            "comment_id": "1336379",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nhttps://cloud.google.com/error-reporting/docs/setup/python#app-engine:~:text=Error%20Reporting%20is%20automatically%20enabled%20for%20App%20Engine%20flexible%20environment%20applications.%20No%20additional%20setup%20is%20required.\n\n\"Error Reporting is automatically enabled for App Engine flexible environment applications. No additional setup is required.\""
+          },
+          {
+            "poster": "tell3r",
+            "timestamp": "1731486360.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nReportedErrorEvent is for formatting, not customization",
+            "comment_id": "1210744"
+          },
+          {
+            "timestamp": "1725734460.0",
+            "poster": "jinaldesailive",
+            "comment_id": "1168345",
+            "content": "Selected Answer: C\nC is the answer. As it's simplest to configure with minimal effort.",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "alpha_canary",
+            "timestamp": "1722739020.0",
+            "content": "Selected Answer: C\nwy not D?\nWhile it's possible to use the Stackdriver Error Reporting API, it's easier and more straightforward to use the library designed specifically for the language of the application (Python, in this case).\nhttps://cloud.google.com/error-reporting/docs/setup/python#install_the_client_library",
+            "upvote_count": "1",
+            "comment_id": "1139781"
+          },
+          {
+            "timestamp": "1717321560.0",
+            "poster": "jomonkp",
+            "comment_id": "1086138",
+            "content": "Selected Answer: D\nOption D",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1696899240.0",
+            "poster": "anshad666",
+            "comment_id": "865913",
+            "content": "Selected Answer: D\nApp Engine grants the Error Reporting Writer role by default.\nThe Error Reporting library for Python can be used without needing to explicitly provide credentials.Error Reporting is automatically enabled for App Engine flexible environment applications. No additional setup is required",
+            "upvote_count": "3"
+          },
+          {
+            "poster": "JonathanSJ",
+            "timestamp": "1689379740.0",
+            "upvote_count": "2",
+            "content": "Selected Answer: C\nC. Install the Stackdriver Error Reporting library for Python, and then run your code on App Engine flexible environment. This would allow you to customize the error information being sent to Stackdriver Error Reporting while keeping the application hosted on App Engine flexible environment.",
+            "comment_id": "776111"
+          },
+          {
+            "timestamp": "1686066000.0",
+            "poster": "WhyIronMan",
+            "comment_id": "737063",
+            "content": "Selected Answer: C\nC) for sure\nAs per Error Reporting setup instructions for App Engine Flexible: https://cloud.google.com/error-reporting/docs/setup/app-engine-flexible-environment\n\"If you'd like to customize the error information being sent to Error Reporting, you can use the instrumentation libraries available for a number of languages\"\nWhich includes a step for installing Python client libraries https://cloud.google.com/error-reporting/docs/setup/python#installing_the_client_library",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "736895",
+            "content": "Ans C\nThere are two things asked here. One is Error Reporting enabled for App Engine Flex. It is based on this source - Ans D\nError Reporting Auto Enabled for App Engine Flex - Source - https://cloud.google.com/error-reporting/docs/setup/app-engine-flexible-environment\n\nSecond the question asks about customize error (not formatting the error). If you'd like to customize the error information being sent to Error Reporting, you can use the instrumentation libraries available for a number of languages: Source - https://cloud.google.com/error-reporting/docs/setup/app-engine-flexible-environment\n\nFor formatting the error then use option D - Source - https://cloud.google.com/error-reporting/docs/formatting-error-messages",
+            "upvote_count": "3",
+            "timestamp": "1686054600.0",
+            "poster": "DoodleDo"
+          },
+          {
+            "timestamp": "1684174920.0",
+            "poster": "enter_co",
+            "comment_id": "719097",
+            "upvote_count": "2",
+            "content": "Selected Answer: C\nYou want to customize the error information being sent to Stackdriver Error Reporting.\nAs per Error Reporting setup instructions for App Engine Flexible: https://cloud.google.com/error-reporting/docs/setup/app-engine-flexible-environment\n\"If you'd like to customize the error information being sent to Error Reporting, you can use the instrumentation libraries available for a number of languages\"\nWhich includes a step for installing Python client libraries https://cloud.google.com/error-reporting/docs/setup/python#installing_the_client_library"
+          },
+          {
+            "poster": "mudot",
+            "timestamp": "1683538680.0",
+            "upvote_count": "3",
+            "content": "Selected Answer: D\nAppeard in 7/11/2022 exam\n\nkeys: you need to customise the message + it is already on appEngine",
+            "comment_id": "713782"
+          },
+          {
+            "content": "Selected Answer: D\nisnt the question already says it is running on app engine flexible ?",
+            "upvote_count": "2",
+            "comment_id": "712047",
+            "poster": "mudot",
+            "timestamp": "1683319500.0"
+          },
+          {
+            "comment_id": "702728",
+            "upvote_count": "4",
+            "content": "Selected Answer: D\nThe question ask: \"You want to customize the error information being sent\", hence for me the answer is D",
+            "comments": [
+              {
+                "timestamp": "1682389920.0",
+                "poster": "AzureDP900",
+                "comment_id": "703502",
+                "content": "Exactly that is the keyword triggers me D as right choice",
+                "upvote_count": "1"
+              }
+            ],
+            "timestamp": "1682315580.0",
+            "poster": "pradoUA"
+          },
+          {
+            "poster": "zellck",
+            "timestamp": "1682253060.0",
+            "content": "D is the answer.\n\nhttps://cloud.google.com/error-reporting/docs/setup/python#app-engine\nError logs written to stderr are processed automatically by Error Reporting, without needing to use the Error Reporting library for Python directly.",
+            "upvote_count": "2",
+            "comment_id": "702158"
+          },
+          {
+            "comment_id": "635429",
+            "content": "Selected Answer: D\nIf you're using the Error Reporting API, you can report error events from your application by writing them to ReportedErrorEvent. Doing this generates log entries with properly formatted error messages in Cloud Logging.\nhttps://cloud.google.com/error-reporting/docs/formatting-error-messages",
+            "upvote_count": "4",
+            "timestamp": "1674456660.0",
+            "poster": "iamzeah"
+          },
+          {
+            "timestamp": "1673569200.0",
+            "poster": "nhadi82",
+            "comment_id": "630706",
+            "content": "Selected Answer: D\nIf you're using the Error Reporting API, you can report error events from your application by writing them to ReportedErrorEvent. Doing this generates log entries with properly formatted error messages in Cloud Logging. The resulting logName is formatted as follows:",
+            "upvote_count": "3"
+          },
+          {
+            "poster": "eliC",
+            "timestamp": "1670719080.0",
+            "content": "Selected Answer: D\nD is correct.\nThere is no need to setup library Refs.: (1) https://cloud.google.com/error-reporting/docs/setup/app-engine-flexible-environment\n(2) https://cloud.google.com/error-reporting/docs/setup/python#app-engine",
+            "upvote_count": "2",
+            "comment_id": "614745"
+          },
+          {
+            "timestamp": "1660381500.0",
+            "poster": "PhilipKoku",
+            "comment_id": "546406",
+            "upvote_count": "2",
+            "content": "Selected Answer: C\nC - Error Logging on App Engine."
+          },
+          {
+            "poster": "pddddd",
+            "timestamp": "1658944680.0",
+            "upvote_count": "4",
+            "content": "D 100%\nhttps://cloud.google.com/error-reporting/docs/formatting-error-messages\nno need to install error reporting library on App Engine Flex.",
+            "comment_id": "534090"
+          },
+          {
+            "timestamp": "1658291520.0",
+            "poster": "Sekierer",
+            "comment_id": "528194",
+            "upvote_count": "1",
+            "content": "C is correct"
+          },
+          {
+            "content": "Ans D\nhttps://cloud.google.com/error-reporting/docs/reference/libraries#client-libraries-install-python",
+            "upvote_count": "1",
+            "comment_id": "484801",
+            "poster": "TNT87",
+            "timestamp": "1653283140.0"
+          },
+          {
+            "upvote_count": "1",
+            "content": "C for sure - https://cloud.google.com/error-reporting/docs/setup/python",
+            "comment_id": "484692",
+            "poster": "muk5658",
+            "timestamp": "1653263820.0"
+          },
+          {
+            "timestamp": "1652361120.0",
+            "poster": "tee_dee26",
+            "comment_id": "477019",
+            "comments": [
+              {
+                "upvote_count": "2",
+                "content": "you answered wrong, here is what google says, re read the question \nApp Engine flexible environment\nApp Engine grants the Error Reporting Writer role by default.\n\nThe Error Reporting library for Python can be used without needing to explicitly provide credentials.\n\nError Reporting is automatically enabled for App Engine flexible environment applications. No additional setup is required.",
+                "comment_id": "495667",
+                "poster": "TNT87",
+                "timestamp": "1654575060.0"
+              }
+            ],
+            "upvote_count": "3",
+            "content": "Exam passed. Answer chosen was D"
+          },
+          {
+            "upvote_count": "4",
+            "content": "Ans is C.\nthe question is asking about \"You want to customize the error information being sent to\nStackdriver Error Reporting.\"\nso you can use the instrumentation libraries available for a number of languages:\nhttps://cloud.google.com/error-reporting/docs/setup/app-engine-flexible-environment",
+            "comments": [
+              {
+                "timestamp": "1652783700.0",
+                "poster": "awrgdasfg",
+                "comment_id": "480016",
+                "content": "Yes. \"Customization\" is key: https://cloud.google.com/error-reporting/docs/setup/app-engine-flexible-environment#examples_using_the_instrumentation_libraries",
+                "upvote_count": "2"
+              }
+            ],
+            "comment_id": "476317",
+            "poster": "Manh",
+            "timestamp": "1652275020.0"
+          },
+          {
+            "poster": "MBA_1",
+            "timestamp": "1651722660.0",
+            "content": "Answer is D \nFrom the Link - https://cloud.google.com/error-reporting/docs/setup/python\nApp Engine flexible environment\nApp Engine grants the Error Reporting Writer role by default.\n\nThe Error Reporting library for Python can be used without needing to explicitly provide credentials.\n\nError Reporting is automatically enabled for App Engine flexible environment applications. No additional setup is required.\nNote: Error logs written to stderr are processed automatically by Error Reporting, without needing to use the Error Reporting library for Python directly.",
+            "upvote_count": "2",
+            "comment_id": "472889"
+          },
+          {
+            "upvote_count": "1",
+            "content": "You need to install the library in python yes, but when you add the code to your python code, you technically call the error report API where you can manually report errors/probably customise the error reporting as well. So i think it might be D",
+            "comment_id": "471397",
+            "poster": "AL12",
+            "timestamp": "1651428900.0"
+          },
+          {
+            "comment_id": "469919",
+            "upvote_count": "2",
+            "content": "Ans : C",
+            "timestamp": "1651254960.0",
+            "poster": "Alaaelanwr"
+          },
+          {
+            "poster": "TNT87",
+            "timestamp": "1651134960.0",
+            "upvote_count": "1",
+            "content": "C,is correct",
+            "comment_id": "469109"
+          },
+          {
+            "content": "C, https://cloud.google.com/error-reporting/docs/setup/python",
+            "upvote_count": "4",
+            "comment_id": "468169",
+            "poster": "job_search83",
+            "timestamp": "1650991320.0"
+          }
+        ],
+        "answer": "D",
+        "answers_community": [
+          "D (69%)",
+          "C (31%)"
+        ],
+        "topic": "1"
+      },
+      {
+        "id": "PvNZPzTO7WeujmCfljUb",
+        "isMC": true,
+        "answer_images": [],
+        "answer": "C",
+        "timestamp": "2021-10-26 03:52:00",
+        "discussion": [
+          {
+            "comment_id": "468173",
+            "upvote_count": "25",
+            "content": "C, https://sre.google/sre-book/service-level-objectives/ \n\"Don’t pick a target based on current performance\"",
+            "timestamp": "1635266760.0",
+            "poster": "job_search83"
+          },
+          {
+            "comment_id": "467762",
+            "content": "Picking an SLO based upon current performance can commit you to unnecessarily strict SLOs. Select slightly lower SLO. Will go wtih C",
+            "upvote_count": "11",
+            "timestamp": "1635213120.0",
+            "poster": "Nik22"
+          },
+          {
+            "comment_id": "1272119",
+            "content": "Selected Answer: B\noption B, why setting lower SLO !",
+            "upvote_count": "1",
+            "timestamp": "1724588280.0",
+            "poster": "blazt"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nOption C",
+            "comment_id": "1086141",
+            "poster": "jomonkp",
+            "timestamp": "1701518220.0"
+          },
+          {
+            "timestamp": "1699968780.0",
+            "poster": "maxdanny",
+            "comment_id": "1070403",
+            "content": "Selected Answer: B\nhttps://www.exam-answer.com/slos-for-high-traffic-web-application",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "838800",
+            "upvote_count": "1",
+            "content": "Selected Answer: C\npick the SLO a bit higher then the current value would be better",
+            "timestamp": "1678795380.0",
+            "poster": "izekc"
+          },
+          {
+            "poster": "JayDeng",
+            "timestamp": "1671702300.0",
+            "upvote_count": "1",
+            "content": "C is correct answer according to https://sre.google/workbook/implementing-slos/#using-the-slis-to-calculate-starter-slos\n\"Using the SLIs to Calculate Starter SLOs\nWe can round down these SLIs to manageable numbers (e.g., two significant figures of availability, or up to 50 ms5 of latency) to obtain our starting SLOs.\"",
+            "comment_id": "753151"
+          },
+          {
+            "comments": [
+              {
+                "content": "We can round down these SLIs to manageable numbers (e.g., two significant figures of availability, or up to 50 ms5 of latency) to obtain our starting SLOs. https://sre.google/workbook/implementing-slos/#continuous-improvement-of-slo-targets",
+                "upvote_count": "1",
+                "comment_id": "742369",
+                "poster": "hanweiCN",
+                "timestamp": "1670814900.0"
+              }
+            ],
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nfrom SRE book: start from a loosen SLO that u can tighten better than to choose an overly strict SLO that has to be relax after u discover it is unattainable.https://sre.google/sre-book/service-level-objectives/",
+            "comment_id": "742316",
+            "poster": "hanweiCN",
+            "timestamp": "1670810520.0"
+          },
+          {
+            "comment_id": "737067",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\ngoing with B)",
+            "timestamp": "1670348640.0",
+            "poster": "WhyIronMan"
+          },
+          {
+            "timestamp": "1670348580.0",
+            "poster": "WhyIronMan",
+            "comment_id": "737066",
+            "upvote_count": "1",
+            "content": "going with B)"
+          },
+          {
+            "poster": "DoodleDo",
+            "timestamp": "1670285580.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nHistorical trend dictates customers are happy at the current performance level.",
+            "comment_id": "736420"
+          },
+          {
+            "content": "Selected Answer: B\nAccording to this material, if the users are happy with the current not that stellar performance, the SLOs should be achievable, based on the historical values: \nhttps://cloud.google.com/blog/products/management-tools/practical-guide-to-setting-slos\n\"It’s important to set a target that is achievable so that alerts are meaningful. Normally, when choosing an SLO, it’s best to start from historical trends and assume if enough people are happy with the service now, you’re probably doing OK. Eventually, it’s ideal to converge those numbers with aspirational targets that your business may want you to meet.\"\n\nEven though the SRE book says to avoid picking target based on the current performance https://sre.google/sre-book/service-level-objectives/ , this is in a particular context: extremely stable and high performing apps with high cost.",
+            "upvote_count": "2",
+            "comment_id": "719111",
+            "poster": "enter_co",
+            "timestamp": "1668544620.0"
+          },
+          {
+            "poster": "zellck",
+            "timestamp": "1666527840.0",
+            "content": "Selected Answer: C\nC is the answer.",
+            "upvote_count": "1",
+            "comment_id": "702150"
+          },
+          {
+            "content": "Selected Answer: C\nAgree with C",
+            "upvote_count": "2",
+            "comment_id": "636289",
+            "poster": "joec",
+            "timestamp": "1658705460.0"
+          },
+          {
+            "comment_id": "548431",
+            "content": "Selected Answer: C\nSLI != SLO",
+            "upvote_count": "2",
+            "timestamp": "1645002480.0",
+            "poster": "buldas"
+          },
+          {
+            "comment_id": "528195",
+            "content": "C is correct",
+            "upvote_count": "2",
+            "timestamp": "1642660380.0",
+            "poster": "Sekierer"
+          },
+          {
+            "timestamp": "1636644360.0",
+            "poster": "Manh",
+            "comment_id": "476323",
+            "content": "Agree with answer C",
+            "upvote_count": "1"
+          },
+          {
+            "content": "SLO is selected well if User are happy. B is correct",
+            "upvote_count": "2",
+            "comment_id": "470100",
+            "poster": "giammydell",
+            "timestamp": "1635574200.0"
+          }
+        ],
+        "unix_timestamp": 1635213120,
+        "answers_community": [
+          "C (57%)",
+          "B (43%)"
+        ],
+        "topic": "1",
+        "question_id": 165,
+        "exam_id": 7,
+        "choices": {
+          "B": "90 percentile ג€\" 120ms th 95 percentile ג€\" 275ms th",
+          "A": "90 percentile ג€\" 100ms th 95 percentile ג€\" 250ms th",
+          "C": "90 percentile ג€\" 150ms th 95 percentile ג€\" 300ms th",
+          "D": "90 percentile ג€\" 250ms th 95 percentile ג€\" 400ms th"
+        },
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/64746-exam-professional-cloud-devops-engineer-topic-1-question-65/",
+        "answer_ET": "C",
+        "question_text": "You need to define Service Level Objectives (SLOs) for a high-traffic multi-region web application. Customers expect the application to always be available and have fast response times. Customers are currently happy with the application performance and availability. Based on current measurement, you observe that the\n90\npercentile of latency is 120ms and the 95\npercentile of latency is 275ms over a 28-day window. What latency SLO would you recommend to the team to th th publish?",
+        "answer_description": ""
+      }
+    ],
+    "exam": {
+      "numberOfQuestions": 202,
+      "isMCOnly": true,
+      "isBeta": false,
+      "provider": "Google",
+      "id": 7,
+      "lastUpdated": "05 Aug 2025",
+      "isImplemented": true,
+      "name": "Professional Cloud DevOps Engineer"
+    },
+    "currentPage": 33
+  },
+  "__N_SSP": true
+}

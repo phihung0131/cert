@@ -1,0 +1,1374 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "BffY6d3oSvUyz8D7Fjf7",
+        "url": "https://www.examtopics.com/discussions/google/view/113246-exam-associate-cloud-engineer-topic-1-question-199/",
+        "topic": "1",
+        "answer_description": "",
+        "choices": {
+          "D": "Store game statistics in a Bigtable database partitioned by username.",
+          "B": "Use Cloud Spanner to store user data mapped to the game statistics.",
+          "A": "Use Cloud SQL database with cross-region replication to store game statistics in the EU, US, and APAC regions.",
+          "C": "Use BigQuery to store game statistics with a Redis on Memorystore instance in the front to provide global consistency."
+        },
+        "answers_community": [
+          "B (77%)",
+          "D (23%)"
+        ],
+        "answer_ET": "B",
+        "unix_timestamp": 1687696860,
+        "question_id": 111,
+        "answer_images": [],
+        "question_text": "You are building a multi-player gaming application that will store game information in a database. As the popularity of the application increases, you are concerned about delivering consistent performance. You need to ensure an optimal gaming performance for global users, without increasing the management complexity. What should you do?",
+        "answer": "B",
+        "exam_id": 1,
+        "discussion": [
+          {
+            "poster": "gpais",
+            "timestamp": "1708619220.0",
+            "content": "Selected Answer: B\nhttps://cloud.google.com/solutions/databases/games",
+            "upvote_count": "7",
+            "comment_id": "987504"
+          },
+          {
+            "comment_id": "983482",
+            "upvote_count": "6",
+            "content": "global users = Cloud Spanner\nCorrect Answer is B",
+            "timestamp": "1708172760.0",
+            "poster": "tatyavinchu"
+          },
+          {
+            "comment_id": "1164257",
+            "content": "Selected Answer: B\nOption B, leveraging Cloud Spanner, provides a powerful solution specifically designed for globally distributed, consistently performant applications while keeping operational complexity low – making it the ideal choice for the multi-player gaming scenario.\n\nBigtable is well-suited for massive scale, but its NoSQL nature might require more data modeling effort compared to Cloud Spanner for gaming-related data.",
+            "upvote_count": "4",
+            "timestamp": "1725291720.0",
+            "poster": "PiperMe"
+          },
+          {
+            "comment_id": "1155056",
+            "upvote_count": "2",
+            "content": "Selected Answer: D\nBigtable",
+            "timestamp": "1724184000.0",
+            "poster": "DanBar"
+          },
+          {
+            "comment_id": "1108931",
+            "upvote_count": "3",
+            "content": "Selected Answer: D\nit's D because in this specific case cause Bigtable scales seamlessly to handle massive amounts of data and high read/write throughput,\n ideal for multiplayer gaming applications",
+            "timestamp": "1719673860.0",
+            "poster": "nudiiiir"
+          },
+          {
+            "poster": "3arle",
+            "timestamp": "1707138060.0",
+            "content": "Selected Answer: B\nSpanner should meet expectation",
+            "upvote_count": "2",
+            "comment_id": "972921"
+          },
+          {
+            "poster": "MrJkr",
+            "timestamp": "1703515260.0",
+            "content": "Selected Answer: B\nAmong the options provided, the better answer for ensuring optimal gaming performance for global users without increasing management complexity would be option B\n\nCloud Spanner is a globally distributed, horizontally scalable database service provided by Google Cloud Platform. It offers strong consistency guarantees, high availability, and automatic scaling. \n\n It offers the necessary features to ensure optimal gaming performance, global scalability, strong consistency, and automatic scaling, making it a suitable choice for storing user data mapped to game statistics.",
+            "upvote_count": "4",
+            "comment_id": "933589"
+          }
+        ],
+        "question_images": [],
+        "timestamp": "2023-06-25 14:41:00",
+        "isMC": true
+      },
+      {
+        "id": "7iPtiQqFa8PmisimFmHy",
+        "answer_description": "",
+        "topic": "1",
+        "url": "https://www.examtopics.com/discussions/google/view/16611-exam-associate-cloud-engineer-topic-1-question-2-discussion/",
+        "question_id": 112,
+        "unix_timestamp": 1584223200,
+        "answer_ET": "B",
+        "answers_community": [
+          "B (95%)",
+          "5%"
+        ],
+        "choices": {
+          "D": "192.168.0.0/16",
+          "B": "10.0.0.0/8",
+          "A": "0.0.0.0/0",
+          "C": "172.16.0.0/12"
+        },
+        "exam_id": 1,
+        "answer": "B",
+        "question_text": "You need to create a custom VPC with a single subnet. The subnet's range must be as large as possible. Which range should you use?",
+        "answer_images": [],
+        "isMC": true,
+        "timestamp": "2020-03-14 23:00:00",
+        "question_images": [],
+        "discussion": [
+          {
+            "comment_id": "88215",
+            "content": "B is correct\nto calculate the range size for a network:\n10.0.0.0/x for example\nrange= 2^(32-x)\nthen the smaller x, the larger the range\n0.0.0.0/0 is not a valid network ip but is the broadcast ip",
+            "upvote_count": "17",
+            "timestamp": "1726818060.0",
+            "poster": "Khaled_Rashwan"
+          },
+          {
+            "content": "Selected Answer: B\nIn Google Cloud Platform (GCP), when creating a VPC network, you should use the IP ranges that are reserved for private networks as defined by the RFC 1918. Here are the private IP address ranges defined by RFC 1918:\n\n10.0.0.0 to 10.255.255.255 (10.0.0.0/8)\n172.16.0.0 to 172.31.255.255 (172.16.0.0/12)\n192.168.0.0 to 192.168.255.255 (192.168.0.0/16)\nFrom the provided options:\n\nA. 0.0.0.0/0: This is not a private IP address range. It represents all possible IP addresses.\n\nB. 10.0.0.0/8: This is a private IP range that covers all IP addresses from 10.0.0.0 to 10.255.255.255. It's the largest range among the options.\n\nC. 172.16.0.0/12: This is a private IP range, but it's smaller than 10.0.0.0/8.\n\nD. 192.168.0.0/16: This is also a private IP range, but it's smaller than both B and C.\n\nSo, if you want the subnet's range to be as large as possible:\n\nThe correct answer is B. 10.0.0.0/8.",
+            "upvote_count": "9",
+            "comment_id": "1039851",
+            "poster": "ovokpus",
+            "timestamp": "1727158380.0"
+          },
+          {
+            "timestamp": "1751540640.0",
+            "poster": "Hismajesty",
+            "comment_id": "1582785",
+            "content": "Selected Answer: B\nbecause the right answer is B",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "SayujM",
+            "timestamp": "1749453900.0",
+            "content": "Selected Answer: B\nkey here is to understand 0.0.0.0/0 is not a valid private IP range, which leaves us with option-b 10.0.0.0/8 which is in the valid private IP range & spans from 10.0.0.0 to 10.255.255.255 ( 2^24) IPs.",
+            "upvote_count": "1",
+            "comment_id": "1575914"
+          },
+          {
+            "content": "Selected Answer: B\nThe correct answer is B",
+            "upvote_count": "1",
+            "comment_id": "1573637",
+            "poster": "Meera1986",
+            "timestamp": "1748665080.0"
+          },
+          {
+            "timestamp": "1735113480.0",
+            "poster": "MANGANDA",
+            "comment_id": "1331431",
+            "content": "Selected Answer: B\nThis CIDR notation provides the largest possible private subnet range. It allows for about 16 million IP addresses (from 10.0.0.0 to 10.255.255.255) and is a good choice for a VPC that may require a large IP address space.",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1727952300.0",
+            "poster": "rxvybgfbhlswfllbxa",
+            "comment_id": "1292763",
+            "upvote_count": "1",
+            "content": "I will become an Associate Cloud Engineer"
+          },
+          {
+            "comment_id": "1289709",
+            "content": "The correct answer is B. 10.0.0.0/8.\n\nHere's why:\n\nClass A: 10.0.0.0/8 provides the largest subnet range with 16,777,214 possible IP addresses. This is because it uses only the first 8 bits for the network address, leaving the remaining 24 bits for host addresses.\nClass B: 172.16.0.0/12 provides a smaller range with 1,048,574 possible IP addresses.\nClass C: 192.168.0.0/16 provides an even smaller range with 65,534 possible IP addresses.\n0.0.0.0/0: This is not a valid subnet range for a VPC. It represents the entire internet.\nTherefore, using the 10.0.0.0/8 range for your single subnet VPC will provide you with the maximum number of available IP addresses.",
+            "upvote_count": "1",
+            "timestamp": "1727378280.0",
+            "poster": "theanupmaurya"
+          },
+          {
+            "timestamp": "1727158440.0",
+            "poster": "Buruguduystunstugudunstuy",
+            "comment_id": "761254",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nOption B is the correct answer.\n\nTo create a custom VPC with a single subnet with the largest possible range, you should use the range 10.0.0.0/8. This range consists of 16,777,216 addresses, which is more than enough for most use cases."
+          },
+          {
+            "comment_id": "1014082",
+            "content": "B is the correct answer: 10.0.0.0/8.\n\nThis is the largest subnet range that you can use in a custom VPC. It has 16,777,216 addresses, which is more than enough for most organizations.\n\nThe other options are smaller subnet ranges:\n\n0.0.0.0/0 is the entire IPv4 address space. It is not recommended to use this range for a subnet, because it would give you too many IP addresses to manage.\n\n172.16.0.0/12 has 1,048,576 addresses.\n\n192.168.0.0/16 has 65,536 addresses.",
+            "upvote_count": "1",
+            "timestamp": "1727158380.0",
+            "poster": "YourCloudGuru"
+          },
+          {
+            "timestamp": "1727158380.0",
+            "poster": "JB28",
+            "comment_id": "1108345",
+            "upvote_count": "2",
+            "content": "The best option is **B. 10.0.0.0/8**.\n\nThis is because the `/8` in `10.0.0.0/8` denotes that only the first 8 bits (out of 32 bits in an IPv4 address) are reserved for identifying the network part of the address. The remaining 24 bits are available for host addresses within the network, which makes the subnet range as large as possible.\n\nOption A (`0.0.0.0/0`) represents all possible IPv4 addresses, which is not a valid or safe range for a single subnet. Options C (`172.16.0.0/12`) and D (`192.168.0.0/16`) have more bits reserved for the network part of the address, which leaves fewer bits for host addresses within the network, thus making the subnet range smaller than `10.0.0.0/8`. Therefore, option B is the best choice for a subnet with the largest possible range."
+          },
+          {
+            "comment_id": "1216706",
+            "upvote_count": "1",
+            "content": "Correct Answer is A",
+            "timestamp": "1716479940.0",
+            "poster": "subha.elumalai"
+          },
+          {
+            "comment_id": "1207498",
+            "upvote_count": "1",
+            "content": "A (0.0.0.0/0) is invalid. I tried creating a subnet with such a CIRD range and although the cloud console UI allowed it, I got an error at a later stage saying that I specified an invalid CIDR range for my subnet.",
+            "timestamp": "1715017860.0",
+            "poster": "azgi"
+          },
+          {
+            "comment_id": "1188362",
+            "content": "Selected Answer: B\nB is correct",
+            "upvote_count": "1",
+            "timestamp": "1712102100.0",
+            "poster": "7b00725"
+          },
+          {
+            "content": "even though option B (10.0.0.0/8) offers a larger total number of addresses, within a single subnet, the /12 prefix (172.16.0.0/12) provides more usable IP addresses due to a smaller network portion dedicated to the subnet itself. This allows you to assign more IP addresses to devices within that single subnet.",
+            "upvote_count": "1",
+            "comment_id": "1168178",
+            "poster": "Samii150406",
+            "timestamp": "1709829240.0"
+          },
+          {
+            "timestamp": "1702494780.0",
+            "poster": "MiscoMove",
+            "comment_id": "1095759",
+            "content": "Selected Answer: B\nB is Correct!",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "1092786",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nCustom VPC",
+            "timestamp": "1702236300.0",
+            "poster": "AndyMandy"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nB is correct",
+            "comment_id": "1076041",
+            "poster": "thewalker",
+            "timestamp": "1700544900.0"
+          },
+          {
+            "poster": "dev_gcp",
+            "timestamp": "1700223900.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nB is correct",
+            "comment_id": "1073301"
+          },
+          {
+            "comment_id": "1063269",
+            "upvote_count": "1",
+            "content": "The answer is B",
+            "timestamp": "1699217220.0",
+            "poster": "BAofBK"
+          },
+          {
+            "content": "Selected Answer: B\nA makes no sense, B is correct",
+            "upvote_count": "1",
+            "comment_id": "1042945",
+            "poster": "guicane",
+            "timestamp": "1697229420.0"
+          },
+          {
+            "timestamp": "1697014020.0",
+            "poster": "Evan7557",
+            "comment_id": "1040386",
+            "content": "B is correct",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1693581000.0",
+            "poster": "Captain1212",
+            "comment_id": "996155",
+            "upvote_count": "1",
+            "content": "b is the correct answer"
+          },
+          {
+            "comment_id": "981042",
+            "content": "B is correct ,",
+            "upvote_count": "1",
+            "timestamp": "1692040980.0",
+            "poster": "rrope"
+          },
+          {
+            "timestamp": "1690170720.0",
+            "poster": "Mogamat",
+            "comment_id": "961097",
+            "upvote_count": "1",
+            "content": "Answer B"
+          },
+          {
+            "comment_id": "931791",
+            "content": "Selected Answer: B\nB is correct.",
+            "upvote_count": "1",
+            "timestamp": "1687538640.0",
+            "poster": "georgesouzafarias"
+          },
+          {
+            "timestamp": "1687288380.0",
+            "poster": "zwill157",
+            "comment_id": "928729",
+            "content": "Selected Answer: B\nB Correta",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1686159480.0",
+            "poster": "cpnath",
+            "comment_id": "917454",
+            "content": "B is correct",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "JohnPhan",
+            "timestamp": "1683594540.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nB is correct\n10.0.0.0/8",
+            "comment_id": "892601"
+          },
+          {
+            "comment_id": "867131",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nB is correct",
+            "timestamp": "1681205400.0",
+            "poster": "sabrinakloud"
+          },
+          {
+            "poster": "Partha117",
+            "timestamp": "1679477640.0",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\n10.0.0.0/8 gives 16777216 ip address which is more than other options.\n0.0.0.0/0 means all ip address, this is invalid option",
+            "comment_id": "846885"
+          },
+          {
+            "poster": "raselsys",
+            "timestamp": "1678003440.0",
+            "content": "Selected Answer: B\nB is the correct answer. 0.0.0.0/0 means all ip address available in ipv4.",
+            "upvote_count": "2",
+            "comment_id": "829732"
+          },
+          {
+            "timestamp": "1678003320.0",
+            "poster": "raselsys",
+            "comment_id": "829730",
+            "upvote_count": "1",
+            "content": "B is the correct answer."
+          },
+          {
+            "timestamp": "1677148680.0",
+            "poster": "Windowsfreak",
+            "comment_id": "819072",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nYou should define subnets in a private address space so access to internet is still possible. Then, B is the most legit answer."
+          },
+          {
+            "content": "Selected Answer: B\nTo create a custom VPC with a single subnet that is as large as possible, you should use the \"10.0.0.0/8\" range.",
+            "upvote_count": "1",
+            "comment_id": "807711",
+            "poster": "nikila99",
+            "timestamp": "1676313900.0"
+          },
+          {
+            "poster": "rodrigo2186",
+            "timestamp": "1675188000.0",
+            "content": "Selected Answer: B\nB is correct",
+            "upvote_count": "1",
+            "comment_id": "794478"
+          },
+          {
+            "poster": "Neo29",
+            "timestamp": "1674174840.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nUse 10.0.0.0/8 CIDR range. is the right answer.",
+            "comment_id": "781731"
+          },
+          {
+            "comment_id": "758253",
+            "content": "Selected Answer: B\n0.0.0.0/0 is not a subnet, it's everything !! How could we think your website is serious, with such answers ?",
+            "upvote_count": "1",
+            "timestamp": "1672127580.0",
+            "poster": "processor"
+          },
+          {
+            "poster": "cslince",
+            "timestamp": "1670736360.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nB is correct",
+            "comment_id": "741431"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nB is correct \n0.0.0.0/0 can create but can't use",
+            "comment_id": "739233",
+            "poster": "topcho",
+            "timestamp": "1670514240.0"
+          },
+          {
+            "poster": "topcho",
+            "timestamp": "1670514060.0",
+            "content": "Selected Answer: A\nA is correct \nsubnet can create without RFC1918",
+            "upvote_count": "2",
+            "comment_id": "739231"
+          },
+          {
+            "timestamp": "1669649820.0",
+            "poster": "fragment137",
+            "comment_id": "729331",
+            "content": "Selected Answer: B\nB is the only answer. 0.0.0.0/0 is non-routable and the largest remaining option is 10.0.0.0/8 (24 host bits, 16m+ IP addresses)",
+            "upvote_count": "2"
+          },
+          {
+            "content": "I'd think A, but it's really B. A is not allowed on GCP",
+            "upvote_count": "1",
+            "comment_id": "705887",
+            "poster": "dennydream",
+            "timestamp": "1666899960.0"
+          },
+          {
+            "comment_id": "701886",
+            "upvote_count": "1",
+            "content": "0.0.0.0/0 -_-\nAns is B",
+            "timestamp": "1666496760.0",
+            "poster": "leogor"
+          },
+          {
+            "timestamp": "1666251540.0",
+            "poster": "hiromi",
+            "comment_id": "699648",
+            "content": "Selected Answer: B\nB is correct:\nhttps://cloud.google.com/vpc/docs/subnets#valid-ranges",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1664264640.0",
+            "poster": "Sgegmund",
+            "comment_id": "680491",
+            "content": "Selected Answer: B\n0.0.0.0/0 ??? Really ? B!",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nB is Correct",
+            "comment_id": "657505",
+            "poster": "braj1234",
+            "timestamp": "1662128040.0"
+          },
+          {
+            "poster": "kkrzakk",
+            "timestamp": "1662103020.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nEven checked in console to ensure that A is wrong",
+            "comment_id": "657107"
+          },
+          {
+            "timestamp": "1662081540.0",
+            "poster": "Arulkumar",
+            "comment_id": "656787",
+            "content": "Google doesn't allow subnets with ip range 0.0.0.0/0 Refer section https://cloud.google.com/vpc/docs/subnetsProhibited IPv4 subnet ranges",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "pkmdb66",
+            "timestamp": "1660015320.0",
+            "content": "Selected Answer: B\nIt's B",
+            "upvote_count": "1",
+            "comment_id": "644325"
+          },
+          {
+            "comment_id": "640887",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nB is correct, 10.0.0.0/8\nRef: RFC 1918",
+            "timestamp": "1659399900.0",
+            "poster": "imperadoor"
+          },
+          {
+            "timestamp": "1659399840.0",
+            "poster": "imperadoor",
+            "comment_id": "640886",
+            "upvote_count": "1",
+            "content": "B. 10.0.0.0/8 its correct\nRef: RFC 1918"
+          },
+          {
+            "poster": "abirroy",
+            "timestamp": "1658630400.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nAnswer is B",
+            "comment_id": "635852"
+          },
+          {
+            "content": "Selected Answer: A\nA is correct.\nPay attention to the question. You need the maximum IPs possible! There is any IP class constraint in the question. \nWhile 10.0.0.0/8 is per standard (RFC1918), the minimal CIDR for private subnetworks, It is possible to customize your IP range to 0.0.0.0/0 (non-RFC1918). However, any egress traffic will remain within the VPC.",
+            "upvote_count": "1",
+            "comment_id": "625132",
+            "poster": "orious",
+            "timestamp": "1656578460.0"
+          },
+          {
+            "comment_id": "620644",
+            "upvote_count": "1",
+            "content": "172.16.0.0/12 is not right /8 is biggest network so I option B is right ..",
+            "timestamp": "1655932140.0",
+            "poster": "AzureDP900"
+          },
+          {
+            "comment_id": "620642",
+            "content": "172.16.0.0/12",
+            "upvote_count": "1",
+            "comments": [],
+            "timestamp": "1655932080.0",
+            "poster": "AzureDP900"
+          },
+          {
+            "timestamp": "1653638400.0",
+            "poster": "WillPaaS",
+            "comment_id": "607980",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nhttps://cloud.google.com/vpc/docs/subnets#valid-ranges"
+          },
+          {
+            "comment_id": "607593",
+            "content": "Selected Answer: A\nA is correct",
+            "upvote_count": "1",
+            "timestamp": "1653561660.0",
+            "poster": "Shanu1520"
+          },
+          {
+            "timestamp": "1653210120.0",
+            "poster": "ravenor",
+            "comment_id": "605298",
+            "content": "Although B provides a maximum number of hosts, I see two issues\n1) A 10.0.0.0/8 Network is not really a \"Sub\"Net. It is largest Network u can get\n2) As per https://cloud.google.com/vpc/docs/vpc#manually_created_subnet_ip_ranges.\n\"all subnet ranges fit inside the 10.128.0.0/9 CIDR block.\" \nBased on that, I vote for C.",
+            "upvote_count": "1"
+          },
+          {
+            "content": "go for B.",
+            "upvote_count": "1",
+            "comment_id": "604162",
+            "poster": "haroldbenites",
+            "timestamp": "1653000000.0"
+          },
+          {
+            "content": "B is correct. A is generic network. B provide largest number of subnet.",
+            "upvote_count": "1",
+            "comment_id": "591768",
+            "poster": "kiemkhach",
+            "timestamp": "1650896460.0"
+          },
+          {
+            "poster": "vini26",
+            "timestamp": "1649264520.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\n10.0.0.0/8 is the most large private range",
+            "comment_id": "581938"
+          },
+          {
+            "timestamp": "1647711000.0",
+            "poster": "[Removed]",
+            "comment_id": "571189",
+            "content": "Selected Answer: B\n0.0.0.0/0 is among the ip subnets restricted as per: https://cloud.google.com/vpc/docs/subnets#restricted-ranges",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1647414960.0",
+            "poster": "Tx4free",
+            "comment_id": "568828",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nIts the right choice"
+          },
+          {
+            "timestamp": "1645794780.0",
+            "poster": "Tx4free",
+            "comment_id": "555969",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\n/8 is correct"
+          },
+          {
+            "comment_id": "555890",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nB estas bona",
+            "timestamp": "1645784700.0",
+            "poster": "ebrulato"
+          },
+          {
+            "timestamp": "1643169000.0",
+            "poster": "sarav182000",
+            "comment_id": "532605",
+            "upvote_count": "1",
+            "content": "B is correct"
+          },
+          {
+            "poster": "pranavdhopey",
+            "timestamp": "1643086200.0",
+            "content": "Selected Answer: B\nB is correct",
+            "upvote_count": "1",
+            "comment_id": "531836"
+          },
+          {
+            "timestamp": "1642868340.0",
+            "poster": "Beitran",
+            "comment_id": "529970",
+            "content": "Selected Answer: B\nDefinitely B",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1642538400.0",
+            "poster": "jainparveen",
+            "comment_id": "527004",
+            "content": "Selected Answer: B\n10.0.0.0/8 is the largest address space in Private Class IP ranges.",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nB is correct",
+            "comment_id": "505340",
+            "poster": "Sekierer",
+            "timestamp": "1639997100.0"
+          },
+          {
+            "poster": "pnVino27",
+            "timestamp": "1638972000.0",
+            "content": "Selected Answer: B\nCorrect Answer: B",
+            "upvote_count": "1",
+            "comment_id": "496871"
+          },
+          {
+            "timestamp": "1638924120.0",
+            "poster": "AltHexMax",
+            "comment_id": "496425",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nThe most wide CIDR range you can assign to a VPC is /16 as 0.0.0.0/0 represent all IPs and segments thus a VPC can't take a valid IP from here."
+          },
+          {
+            "timestamp": "1638888480.0",
+            "poster": "Mister_Negative",
+            "comment_id": "496108",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\n10.0.0.0/8 is the largest possible Subnet for GCP"
+          },
+          {
+            "content": "Selected Answer: B\nvalid range with max addresees",
+            "upvote_count": "1",
+            "comment_id": "488112",
+            "poster": "koxow74213",
+            "timestamp": "1638015360.0"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Yes.. Answer is B. If we give 0.0.0.0/0 in Subnet, the VPC is not created. Error comes as: Invalid value for field 'resource.ipCidrRange': '0.0.0.0/0'. Invalid IP address range.",
+            "comment_id": "487941",
+            "poster": "STomar",
+            "timestamp": "1637998200.0"
+          },
+          {
+            "timestamp": "1637955420.0",
+            "poster": "niklaus",
+            "comment_id": "487593",
+            "content": "Selected Answer: B\nAddress should be in RFC1989 range. and 10.0.0.0/8 is the largest address space in Private Class IP ranges.",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "486126",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nB is correct.",
+            "timestamp": "1637773980.0",
+            "poster": "sid0127"
+          },
+          {
+            "content": "Selected Answer: B\nB is correct like the other said",
+            "upvote_count": "1",
+            "comment_id": "485705",
+            "poster": "ariq01",
+            "timestamp": "1637740140.0"
+          },
+          {
+            "upvote_count": "1",
+            "content": "B is correct",
+            "comment_id": "481430",
+            "poster": "shawnkkk",
+            "timestamp": "1637305560.0"
+          },
+          {
+            "content": "Selected Answer: B\nAns - B",
+            "upvote_count": "2",
+            "comment_id": "481052",
+            "poster": "Jaira1256",
+            "timestamp": "1637270580.0"
+          },
+          {
+            "content": "B. 10.0.0.0/8",
+            "upvote_count": "1",
+            "comment_id": "480766",
+            "poster": "vishnukumartr",
+            "timestamp": "1637244360.0"
+          },
+          {
+            "content": "Selected Answer: B\nB is correct",
+            "upvote_count": "2",
+            "comment_id": "480043",
+            "poster": "Nkay17",
+            "timestamp": "1637155320.0"
+          },
+          {
+            "timestamp": "1634495520.0",
+            "poster": "moses101",
+            "comment_id": "463653",
+            "content": "b is the correct answer",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "content": "B is correct, I tried to create custom vpc with 0.0.0.0/0 but after creating it failed due to below error: \"invalid IP address range\"",
+            "comment_id": "457439",
+            "poster": "dhr21",
+            "timestamp": "1633402500.0"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Correct is B\nhttps://cloud.google.com/vpc/docs/vpc\nlook for \"Valid ranges\"",
+            "comment_id": "451840",
+            "poster": "MARMN",
+            "timestamp": "1632658560.0"
+          },
+          {
+            "poster": "wress",
+            "timestamp": "1629708480.0",
+            "content": "B is the right answer",
+            "upvote_count": "1",
+            "comment_id": "429824"
+          },
+          {
+            "poster": "Shruti_Pal",
+            "timestamp": "1629544320.0",
+            "content": "B is correct",
+            "upvote_count": "1",
+            "comment_id": "428619"
+          },
+          {
+            "poster": "rengs",
+            "timestamp": "1629145380.0",
+            "upvote_count": "1",
+            "content": "B is corret.\n0.0.0.0/0 it's a restricted range and cannot be used in subnet ranges.\n\nhttps://cloud.google.com/vpc/docs/vpc#restricted-ranges",
+            "comment_id": "425995"
+          },
+          {
+            "comment_id": "423481",
+            "upvote_count": "1",
+            "content": "B. 10.0.0.0/8 - this answer is correct",
+            "timestamp": "1628758860.0",
+            "poster": "beginnercloud"
+          },
+          {
+            "timestamp": "1625926920.0",
+            "poster": "Rafael991",
+            "comment_id": "403388",
+            "upvote_count": "1",
+            "content": "B is correct"
+          },
+          {
+            "content": "B is correct",
+            "upvote_count": "1",
+            "comment_id": "403112",
+            "poster": "kashi123",
+            "timestamp": "1625891460.0"
+          },
+          {
+            "poster": "tanito83",
+            "timestamp": "1623096960.0",
+            "content": "The correct answer is B. Please, modify it.",
+            "upvote_count": "3",
+            "comment_id": "377037"
+          },
+          {
+            "poster": "Finger41",
+            "timestamp": "1620861600.0",
+            "upvote_count": "1",
+            "content": "Answer is B, range is /8 to /32.",
+            "comment_id": "355834"
+          },
+          {
+            "timestamp": "1620695040.0",
+            "poster": "mcaromit",
+            "comment_id": "354199",
+            "upvote_count": "1",
+            "content": "B is correct"
+          },
+          {
+            "comment_id": "353475",
+            "upvote_count": "1",
+            "content": "Option A gives invalid even though it allow to provision but it fails eventually stating 0.0.0.0/0 invalid",
+            "timestamp": "1620626880.0",
+            "poster": "viswanand"
+          },
+          {
+            "upvote_count": "1",
+            "content": "B is correct answer ..10.0.0.0/8 CIDR range can be maximum in VPC subnet.",
+            "comment_id": "342542",
+            "poster": "SaPa2021",
+            "timestamp": "1619353980.0"
+          },
+          {
+            "comment_id": "340135",
+            "content": "B: Largest Private IP Range defined by IETF",
+            "upvote_count": "1",
+            "timestamp": "1618987920.0",
+            "poster": "meh009"
+          },
+          {
+            "upvote_count": "1",
+            "content": "B, https://cloud.google.com/vpc/docs/vpc#manually_created_subnet_ip_ranges",
+            "comment_id": "332802",
+            "poster": "kopper2019",
+            "timestamp": "1618086660.0"
+          },
+          {
+            "comment_id": "329723",
+            "content": "0.0.0.0/0 is not custom VPC and hence answer is B",
+            "upvote_count": "2",
+            "timestamp": "1617720660.0",
+            "poster": "kranti1020"
+          },
+          {
+            "timestamp": "1617228180.0",
+            "poster": "Pawar_Shah",
+            "comment_id": "325392",
+            "upvote_count": "2",
+            "content": "the correct answer is b.\n\nvalid ranges : \n10.0.0.0/8\n172.16.0.0/12\n192.168.0.0/16\n\nso 10.0.0.0/8 is have most ip ranges."
+          },
+          {
+            "upvote_count": "1",
+            "content": "The correct answer is B. It can be checked under https://cloud.google.com/vpc/docs/vpc, look for the \"valid ranges\" section, it's all in there.",
+            "comment_id": "317610",
+            "poster": "rgalfaro",
+            "timestamp": "1616452980.0"
+          },
+          {
+            "comment_id": "305759",
+            "content": "Answer is B",
+            "upvote_count": "1",
+            "timestamp": "1615213320.0",
+            "poster": "EABDAJA"
+          },
+          {
+            "content": "B is right: https://cloud.google.com/vpc/docs/vpc#manually_created_subnet_ip_ranges",
+            "upvote_count": "1",
+            "comment_id": "298680",
+            "poster": "JackGlemins",
+            "timestamp": "1614220320.0"
+          },
+          {
+            "timestamp": "1613623440.0",
+            "poster": "GCP_Student1",
+            "comment_id": "293087",
+            "content": "B. 10.0.0.0/8",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1611615600.0",
+            "poster": "INASR",
+            "comment_id": "276387",
+            "upvote_count": "1",
+            "content": "it is sure B, when you see a smaller number after the / , it means greater number of hosts."
+          },
+          {
+            "timestamp": "1606761420.0",
+            "poster": "robor97",
+            "comment_id": "231300",
+            "content": "B. This is a valid question. It is good practice to group applications into fewer subnets with larger address ranges. A subnet's primary and secondary IP address ranges are regional internal IP addresses. Of the 3 valid ranges shown, 10.0.0.0/8 offers the largest range.",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "203524",
+            "upvote_count": "1",
+            "content": "B. 10.0.0.0/8",
+            "timestamp": "1603254480.0",
+            "poster": "swatititame"
+          },
+          {
+            "timestamp": "1602060780.0",
+            "poster": "glam",
+            "comment_id": "195022",
+            "content": "B. 10.0.0.0/8",
+            "upvote_count": "3"
+          },
+          {
+            "poster": "JCGO",
+            "timestamp": "1601116920.0",
+            "content": "Actually if you will try to create custom VPC and add 0.0.0.0/0, google will alert that you are using all address space and will allow you to check checkbox. And will accept 0.0.0.0/0 at the end...",
+            "upvote_count": "2",
+            "comment_id": "187607"
+          },
+          {
+            "upvote_count": "2",
+            "content": "The answer is B, had this question on my exam today",
+            "comment_id": "157354",
+            "poster": "hozefa",
+            "timestamp": "1597325940.0"
+          },
+          {
+            "timestamp": "1595884920.0",
+            "poster": "someoneinthecloud",
+            "comment_id": "145278",
+            "content": "B is correct, for sure.",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "141060",
+            "upvote_count": "1",
+            "content": "B is my answer",
+            "timestamp": "1595414760.0",
+            "poster": "qafro"
+          },
+          {
+            "poster": "BennyDLee",
+            "timestamp": "1595002200.0",
+            "upvote_count": "1",
+            "content": "https://cloud.google.com/vpc/docs/vpc\nB",
+            "comment_id": "137329"
+          },
+          {
+            "timestamp": "1594044660.0",
+            "poster": "Bala0409",
+            "comment_id": "127876",
+            "upvote_count": "1",
+            "content": "B is correct. Large Number of subnet"
+          },
+          {
+            "comment_id": "124271",
+            "content": "pls see valid range: https://cloud.google.com/vpc/docs/vpc",
+            "upvote_count": "1",
+            "timestamp": "1593610200.0",
+            "poster": "filco72"
+          },
+          {
+            "content": "Ans is B",
+            "upvote_count": "1",
+            "comment_id": "119699",
+            "poster": "professor",
+            "timestamp": "1593109380.0"
+          },
+          {
+            "poster": "saurabh1805",
+            "timestamp": "1591272060.0",
+            "content": "B is correct answer",
+            "upvote_count": "2",
+            "comment_id": "102341"
+          },
+          {
+            "content": "B is right answer you can create more subnet in gcp",
+            "upvote_count": "2",
+            "comment_id": "98915",
+            "poster": "HD1803",
+            "timestamp": "1590853380.0"
+          },
+          {
+            "poster": "zukko78",
+            "timestamp": "1589206620.0",
+            "content": "B is correct",
+            "upvote_count": "2",
+            "comment_id": "87165"
+          },
+          {
+            "timestamp": "1588373940.0",
+            "poster": "ankit89",
+            "comment_id": "82395",
+            "upvote_count": "3",
+            "content": "B is correct"
+          },
+          {
+            "poster": "kabu_shawarib",
+            "timestamp": "1585778040.0",
+            "comments": [
+              {
+                "poster": "kabu_shawarib",
+                "timestamp": "1590238800.0",
+                "content": "CarlS is right",
+                "upvote_count": "2",
+                "comment_id": "94350"
+              }
+            ],
+            "content": "Correct answer is /16. GCP doesn't allow more than that for a subnet.",
+            "upvote_count": "4",
+            "comment_id": "70268"
+          }
+        ]
+      },
+      {
+        "id": "5PyExRvBeoPAWLztXgns",
+        "topic": "1",
+        "url": "https://www.examtopics.com/discussions/google/view/15899-exam-associate-cloud-engineer-topic-1-question-20-discussion/",
+        "answer_description": "",
+        "choices": {
+          "D": "Set a Windows username and password in the GCP Console. Verify that a firewall rule for port 3389 exists. Click the RDP button in the GCP Console, and supply the credentials to log in.",
+          "B": "Install a RDP client in your desktop. Set a Windows username and password in the GCP Console. Use the credentials to log in to the instance.",
+          "A": "Install a RDP client on your desktop. Verify that a firewall rule for port 3389 exists.",
+          "C": "Set a Windows password in the GCP Console. Verify that a firewall rule for port 22 exists. Click the RDP button in the GCP Console and supply the credentials to log in."
+        },
+        "answers_community": [
+          "D (52%)",
+          "B (48%)"
+        ],
+        "answer_ET": "D",
+        "unix_timestamp": 1583725620,
+        "question_id": 113,
+        "answer_images": [],
+        "question_text": "You created an instance of SQL Server 2017 on Compute Engine to test features in the new version. You want to connect to this instance using the fewest number of steps. What should you do?",
+        "answer": "D",
+        "exam_id": 1,
+        "discussion": [
+          {
+            "comments": [
+              {
+                "comments": [
+                  {
+                    "timestamp": "1638195300.0",
+                    "poster": "jabrrJ68w02ond1",
+                    "comment_id": "489952",
+                    "upvote_count": "20",
+                    "content": "Tested it myself. At least on my Machines, I was asked to First install a RDP Client."
+                  },
+                  {
+                    "timestamp": "1630569060.0",
+                    "poster": "UtsavDM",
+                    "comment_id": "437716",
+                    "content": "No, we can't connect using RDP directly in the GCP console. When we click on it, it asks us to install RDP client. So ultimately, B is more accurate.",
+                    "upvote_count": "27"
+                  }
+                ],
+                "timestamp": "1625597640.0",
+                "poster": "pas77",
+                "comment_id": "400255",
+                "upvote_count": "23",
+                "content": "Obviously, B is not the answer because you have to install an RDP client which is an extra step. D is the answer because you can connect directly using the RDP button in the GCP console."
+              },
+              {
+                "timestamp": "1659221880.0",
+                "comments": [
+                  {
+                    "comments": [
+                      {
+                        "upvote_count": "1",
+                        "content": "I disagree. The Q says that you have just created this VM, which means the FW rules for RDP has also been created. I believe the documentations says it a bit wonky as it is something to check if things aren't working after you've done everything right, as someone could have deleted that rule if this server has been up for a while, rather than having to check this right after you've made a new VM.\nI'd say B is better answer than D.",
+                        "comment_id": "1142163",
+                        "poster": "bubidubi",
+                        "timestamp": "1707225420.0"
+                      }
+                    ],
+                    "timestamp": "1666594440.0",
+                    "poster": "eledu1985",
+                    "comment_id": "702765",
+                    "content": "In the link you provided the first step is to verify firewall rule was created, even if it is the default option!, so D is the most accurate even by the link.",
+                    "upvote_count": "6"
+                  },
+                  {
+                    "timestamp": "1694357700.0",
+                    "poster": "Gregwaw",
+                    "comment_id": "1004073",
+                    "upvote_count": "1",
+                    "content": "You need firewall ingress rule for port 3398 in your VPC. It is not created by default."
+                  }
+                ],
+                "poster": "ryumada",
+                "comment_id": "639833",
+                "content": "The firewall rule for port 3389 is created by default if you create windows server on Compute Engine. So, no need to verify it.\n\nhttps://cloud.google.com/compute/docs/instances/connecting-to-windows#before-you-begin",
+                "upvote_count": "5"
+              }
+            ],
+            "timestamp": "1588475700.0",
+            "poster": "vnxt",
+            "comment_id": "82856",
+            "upvote_count": "56",
+            "content": "I would say B is correct. RDP is enabled by default when you crate a Windows instance (no need to chek on it). Just make sure you install an RDP client ( chrome ext or RDP) and set windows password."
+          },
+          {
+            "content": "D seems more correct",
+            "upvote_count": "35",
+            "comment_id": "82408",
+            "poster": "ankit89",
+            "timestamp": "1588375020.0",
+            "comments": [
+              {
+                "content": "I tested this on on Compute Engine today by deploying a new instance. D is not correct. When you click the RDP button, you are asked to install a client or use the Windows RDP client if you are running Windows. There is no option to enter credentials or get an RDP session through the web interface.",
+                "upvote_count": "21",
+                "comment_id": "557907",
+                "poster": "obeythefist",
+                "timestamp": "1646031120.0"
+              }
+            ]
+          },
+          {
+            "timestamp": "1743127800.0",
+            "poster": "Mobadarin",
+            "comment_id": "1411133",
+            "content": "Selected Answer: D\nyou need firewall ingress rule for port 3398 in your VPC. It is not created by default.",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nD looks good",
+            "comment_id": "1334834",
+            "poster": "d5dd70c",
+            "timestamp": "1735653840.0"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nThere is no additional need of installing rdp client which makes and b incorrect, you can directly log in from console. And even the firewall rule although it's default should be verified before establishing connections. D is the absolute answer",
+            "comment_id": "1333247",
+            "poster": "Arghadeep",
+            "timestamp": "1735436640.0"
+          },
+          {
+            "poster": "modaknarayan",
+            "timestamp": "1734685440.0",
+            "upvote_count": "2",
+            "content": "Selected Answer: D\nD. Set a Windows username and password in the GCP Console. Verify that a firewall rule for port 3389 exists. Click the RDP button in the GCP Console, and supply the credentials to log in.\n\nExplanation: For connecting to a SQL Server 2017 instance on Google Cloud Compute Engine using the fewest steps, you can use the RDP (Remote Desktop Protocol) connection, which is supported by default for Windows instances. The steps involved include:\n\nSetting a Windows username and password: You need to specify these credentials in the GCP Console to access the instance via RDP.\nVerifying the firewall rule for port 3389: Port 3389 is the default RDP port, so you need to ensure the appropriate firewall rule is in place.\nClicking the RDP button in the GCP Console: Once these settings are configured, you can use the RDP button in the console to connect to the instance. You'll then supply the credentials you set in the console.",
+            "comment_id": "1329371"
+          },
+          {
+            "timestamp": "1734545700.0",
+            "poster": "zAbuQasen",
+            "comment_id": "1328646",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nOption D correctly includes:\n Setting the Windows username and password in the GCP Console.\n Verifying the firewall rule for port 3389.\n Using the \"RDP\" button in the GCP Console to log in, ensuring the fewest number of steps."
+          },
+          {
+            "comments": [
+              {
+                "content": "Currently GCP support RDP Button at VM GCP https://www.google.com/search?sca_esv=636238c710bc0fc7&sxsrf=ADLYWIIE4h1x6wxfcCsUII3wGOJeLC5P5g:1733916710025&q=RDP+button+in+the+GCP+Console&udm=2&fbs=AEQNm0D7Nkus73mDfRiM-qGSEUWUGRlQvLHQV1vCo9BTpxTWdXf_Rth04xNqa7aHoD5yv9G64fmPfTi2VEH1A-4DF7EBxIPcUtslRrL9UyKNDbAjJZ4ogfz78wrk6C3LLbEGPWofK58Izae8SKteGXNQrtJbqmcwjyEKkFlr9j0j3HzRXs7H1iRv67Sx8M7um58mJG883G2H7e0gr16XyhQdWNKiT3YFzA&sa=X&ved=2ahUKEwj00siMz5-KAxUWRmcHHfmvOtYQtKgLegQIFhAB&biw=1920&bih=940&dpr=1.5#vhid=tU0HqiUlxKFSYM&vssid=mosaic",
+                "upvote_count": "1",
+                "comment_id": "1324979",
+                "poster": "mnasruul",
+                "timestamp": "1733913420.0"
+              }
+            ],
+            "timestamp": "1733913180.0",
+            "poster": "mnasruul",
+            "comment_id": "1324974",
+            "content": "Selected Answer: B\nB is Correct, because not option RDP button at Console GCP https://cloud.google.com/compute/docs/instances/connecting-to-windows#other",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Selected Answer: D\nD is correct because B doesn't mention *using the RDP button*, making the task less efficient. B assumes that you will be forced to implement the second task (install RDP)",
+            "upvote_count": "2",
+            "comment_id": "1320153",
+            "poster": "halifax",
+            "timestamp": "1732963020.0"
+          },
+          {
+            "content": "D is correct\nFor connecting to a SQL Server instance (which is running on a Windows Server on Google Compute Engine), using Remote Desktop Protocol (RDP) is the standard method.",
+            "upvote_count": "1",
+            "comment_id": "1308831",
+            "poster": "Makar",
+            "timestamp": "1731077700.0"
+          },
+          {
+            "upvote_count": "1",
+            "content": "D it is the correct for me",
+            "comment_id": "1307176",
+            "poster": "martin2099",
+            "timestamp": "1730773860.0"
+          },
+          {
+            "upvote_count": "1",
+            "content": "correct answer is D",
+            "comment_id": "1300090",
+            "poster": "rchowra",
+            "timestamp": "1729356240.0"
+          },
+          {
+            "comment_id": "1299569",
+            "content": "Option D is correct because it includes setting up a Windows username and password, verifying that port 3389 is open for RDP in the firewall, and then using the RDP button in the GCP Console to log in, ensuring all necessary steps for a successful connection are completed.",
+            "upvote_count": "1",
+            "timestamp": "1729232460.0",
+            "poster": "akki82782"
+          },
+          {
+            "content": "D ... direct connection, no client installation and simplified network configurations",
+            "upvote_count": "1",
+            "comment_id": "1298066",
+            "poster": "Chetantest07",
+            "timestamp": "1728976860.0"
+          },
+          {
+            "timestamp": "1727169780.0",
+            "poster": "sivakarthick16",
+            "comment_id": "1288516",
+            "content": "Selected Answer: D\nThis option provides a clear set of steps: you set the necessary credentials, ensure the firewall allows RDP traffic, and then use the built-in RDP feature of the GCP Console to connect directly to the instance.",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "Timfdklfajlksdjlakf",
+            "timestamp": "1724865600.0",
+            "content": "Selected Answer: D\nGoogle Cloud Console provides an easy-to-use RDP button that allows you to directly connect to your instance without needing to separately install and configure an RDP client. This reduces the steps required for connection.",
+            "upvote_count": "1",
+            "comment_id": "1274210"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nD is correct",
+            "comment_id": "1259875",
+            "poster": "kairosfc",
+            "timestamp": "1722601500.0"
+          }
+        ],
+        "question_images": [],
+        "timestamp": "2020-03-09 04:47:00",
+        "isMC": true
+      },
+      {
+        "id": "KAvjrX0dZRFsIgFbIbNC",
+        "answers_community": [
+          "C (100%)"
+        ],
+        "choices": {
+          "B": "Firestore",
+          "D": "Bigtable",
+          "C": "Cloud Spanner",
+          "A": "Cloud SQL"
+        },
+        "unix_timestamp": 1687634520,
+        "answer_ET": "C",
+        "question_id": 114,
+        "topic": "1",
+        "url": "https://www.examtopics.com/discussions/google/view/113200-exam-associate-cloud-engineer-topic-1-question-200/",
+        "answer_description": "",
+        "discussion": [
+          {
+            "comment_id": "942549",
+            "upvote_count": "5",
+            "content": "Selected Answer: C\nspanner- relational and global",
+            "timestamp": "1688460840.0",
+            "poster": "mapcio123"
+          },
+          {
+            "comment_id": "1285769",
+            "upvote_count": "2",
+            "content": "Selected Answer: C\nThe key phrase is \"with minimum configurations changes\". Cloud Spanner is the best choice.",
+            "timestamp": "1726668120.0",
+            "poster": "Ciupaz"
+          },
+          {
+            "poster": "3arle",
+            "timestamp": "1691233440.0",
+            "content": "Selected Answer: C\nand scales horizontally",
+            "upvote_count": "4",
+            "comment_id": "972929"
+          },
+          {
+            "timestamp": "1689755280.0",
+            "poster": "Husni_adam",
+            "comment_id": "956422",
+            "upvote_count": "4",
+            "content": "Selected Answer: C\nCloud Spanner because Relational database, scale across regions for workloads that have more stringent availability requirements, Handles large amounts of data and for high transactional consistency\n\nhttps://cloud.google.com/blog/topics/developers-practitioners/databases-google-cloud-part-2-options-glance/"
+          },
+          {
+            "timestamp": "1688198280.0",
+            "poster": "_F4LLEN_",
+            "comment_id": "939727",
+            "upvote_count": "1",
+            "content": "Spanner"
+          },
+          {
+            "comment_id": "932872",
+            "content": "I vote option C",
+            "upvote_count": "1",
+            "timestamp": "1687634520.0",
+            "poster": "gpais"
+          }
+        ],
+        "timestamp": "2023-06-24 21:22:00",
+        "question_images": [],
+        "isMC": true,
+        "exam_id": 1,
+        "answer": "C",
+        "question_text": "You are building an application that stores relational data from users. Users across the globe will use this application. Your CTO is concerned about the scaling requirements because the size of the user base is unknown. You need to implement a database solution that can scale with your user growth with minimum configuration changes. Which storage solution should you use?",
+        "answer_images": []
+      },
+      {
+        "id": "o15KDKanC3933t66Okvz",
+        "answer_description": "",
+        "url": "https://www.examtopics.com/discussions/google/view/113247-exam-associate-cloud-engineer-topic-1-question-201/",
+        "topic": "1",
+        "question_id": 115,
+        "answer_ET": "D",
+        "unix_timestamp": 1687696980,
+        "choices": {
+          "C": "In the Google Cloud console, use the export functionality of the Cost table. Create a Looker Studio dashboard on top of the CSV export.",
+          "A": "In the Google Cloud console, visualize the costs related to the projects in the Reports section.",
+          "B": "In the Google Cloud console, visualize the costs related to the projects in the Cost breakdown section.",
+          "D": "Configure Cloud Billing data export to BigQuery for the billing account. Create a Looker Studio dashboard on top of the BigQuery export."
+        },
+        "answers_community": [
+          "D (100%)"
+        ],
+        "answer_images": [],
+        "question_text": "Your company has multiple projects linked to a single billing account in Google Cloud. You need to visualize the costs with specific metrics that should be dynamically calculated based on company-specific criteria. You want to automate the process. What should you do?",
+        "answer": "D",
+        "exam_id": 1,
+        "isMC": true,
+        "question_images": [],
+        "timestamp": "2023-06-25 14:43:00",
+        "discussion": [
+          {
+            "content": "Selected Answer: D\nCloud Billing export to BigQuery enables you to export detailed Google Cloud billing data (such as usage, cost estimates, and pricing data) automatically throughout the day to a BigQuery dataset that you specify. Then you can access your Cloud Billing data from BigQuery for detailed analysis, or use a tool like Looker Studio to visualize your data.",
+            "upvote_count": "7",
+            "comment_id": "998052",
+            "poster": "scanner2",
+            "timestamp": "1709519760.0",
+            "comments": [
+              {
+                "timestamp": "1709521560.0",
+                "poster": "scanner2",
+                "comment_id": "998064",
+                "content": "https://cloud.google.com/billing/docs/how-to/export-data-bigquery",
+                "upvote_count": "3"
+              }
+            ]
+          },
+          {
+            "timestamp": "1703515380.0",
+            "poster": "MrJkr",
+            "comment_id": "933591",
+            "upvote_count": "6",
+            "content": "Selected Answer: D\nOption D closely aligns with the requirements mentioned in the question.\n\nBy configuring Cloud Billing data export to BigQuery, you can automate the process of exporting billing data to a BigQuery dataset. You can then use Looker Studio, a data visualization and exploration platform, to create a dashboard on top of the BigQuery export. This allows you to visualize costs with specific metrics that can be dynamically calculated based on company-specific criteria."
+          },
+          {
+            "poster": "PiperMe",
+            "timestamp": "1725292440.0",
+            "content": "Selected Answer: D\nThe key here is that the cost visualization goes beyond the standard metrics, implying a need to manipulate and aggregate the raw data which makes D the best solution",
+            "upvote_count": "2",
+            "comment_id": "1164278"
+          },
+          {
+            "comment_id": "990618",
+            "content": "Selected Answer: D\nD!\nKeys here are \"dynamically calculated\" and \"automate\".",
+            "upvote_count": "3",
+            "timestamp": "1708947240.0",
+            "poster": "mzchelino"
+          },
+          {
+            "upvote_count": "1",
+            "content": "why not A? can someone pls explain",
+            "comment_id": "975286",
+            "poster": "Shubha1",
+            "comments": [
+              {
+                "timestamp": "1717673040.0",
+                "poster": "Linhtinh603",
+                "comment_id": "1089365",
+                "upvote_count": "1",
+                "content": "Answer A is using default report with basic charts and trends, dose not customize as company-specific criteria. Therefore, answer D is correct."
+              }
+            ],
+            "timestamp": "1707384060.0"
+          },
+          {
+            "timestamp": "1705757340.0",
+            "comments": [
+              {
+                "upvote_count": "2",
+                "content": "https://cloud.google.com/billing/docs/how-to/export-data-bigquery",
+                "comment_id": "957480",
+                "poster": "Husni_adam",
+                "timestamp": "1705757460.0"
+              }
+            ],
+            "poster": "Husni_adam",
+            "comment_id": "957472",
+            "content": "Selected Answer: D\nD is the right answer because you can automate process with export billing data to bigquery and then using the bigquery export to create the Looker studio dashboard",
+            "upvote_count": "2"
+          }
+        ]
+      }
+    ],
+    "exam": {
+      "provider": "Google",
+      "isMCOnly": true,
+      "name": "Associate Cloud Engineer",
+      "numberOfQuestions": 302,
+      "lastUpdated": "05 Aug 2025",
+      "isBeta": false,
+      "id": 1,
+      "isImplemented": true
+    },
+    "currentPage": 23
+  },
+  "__N_SSP": true
+}

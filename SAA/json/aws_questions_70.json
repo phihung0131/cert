@@ -1,0 +1,1157 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "ZHlL5Y3RgRL2tMb62k4p",
+        "choices": {
+          "B": "Configure the security group for the web servers to allow inbound traffic on port 443 from the IP addresses of the customers. Configure the security group for the DB instance to allow inbound traffic on port 3306 from the security group of the web servers.",
+          "C": "Configure the security group for the web servers to allow inbound traffic on port 443 from the IP addresses of the customers. Configure the security group for the DB instance to allow inbound traffic on port 3306 from the IP addresses of the customers.",
+          "D": "Configure the security group for the web servers to allow inbound traffic on port 443 from 0.0.0.0/0. Configure the security group for the DB instance to allow inbound traffic on port 3306 from 0.0.0.0/0.",
+          "A": "Configure the security group for the web servers to allow inbound traffic on port 443 from 0.0.0.0/0. Configure the security group for the DB instance to allow inbound traffic on port 3306 from the security group of the web servers."
+        },
+        "topic": "1",
+        "question_text": "A company wants to deploy a new public web application on AWS. The application includes a web server tier that uses Amazon EC2 instances. The application also includes a database tier that uses an Amazon RDS for MySQL DB instance.\n\nThe application must be secure and accessible for global customers that have dynamic IP addresses.\n\nHow should a solutions architect configure the security groups to meet these requirements?",
+        "isMC": true,
+        "answers_community": [
+          "A (86%)",
+          "14%"
+        ],
+        "answer_ET": "A",
+        "timestamp": "2023-03-10 16:18:00",
+        "question_images": [],
+        "exam_id": 32,
+        "answer": "A",
+        "answer_description": "",
+        "question_id": 346,
+        "discussion": [
+          {
+            "comment_id": "1185871",
+            "timestamp": "1727665020.0",
+            "content": "The keyword is dynamic IPs from the customer, then B, C out, D out due to 0.0.0.0/0",
+            "poster": "Bhanu1992",
+            "upvote_count": "6"
+          },
+          {
+            "comment_id": "1126178",
+            "timestamp": "1721327940.0",
+            "content": "Selected Answer: A\n\"The application must be secure and accessible for global customers that have dynamic IP addresses.\" This just means \"anyone\" so BC are wrong as you cannot know in advance about the dynamic IP addresses. D is just opening the DB to the internet.\n\nA is most secure as web is open to internet and db is open to web only.",
+            "poster": "awsgeek75",
+            "upvote_count": "6"
+          },
+          {
+            "content": "Selected Answer: A\na is 100% correct.",
+            "upvote_count": "1",
+            "poster": "bora4motion",
+            "comment_id": "1567710",
+            "timestamp": "1746805200.0"
+          },
+          {
+            "timestamp": "1709233680.0",
+            "comment_id": "994338",
+            "upvote_count": "4",
+            "poster": "Guru4Cloud",
+            "content": "Selected Answer: A\nIt allows HTTPS access from any public IP address, meeting the requirement for global customer access.\nHTTPS provides encryption for secure communication.\nAnd for the database security group, only allowing inbound port 3306 from the web server security group properly restricts access to only the resources that need it."
+          },
+          {
+            "timestamp": "1701666240.0",
+            "comment_id": "914075",
+            "upvote_count": "2",
+            "poster": "jayce5",
+            "content": "Selected Answer: A\nShould be A since the customer IPs are dynamically."
+          },
+          {
+            "content": "Selected Answer: A\nA no doubt.",
+            "upvote_count": "3",
+            "poster": "antropaws",
+            "comment_id": "909978",
+            "timestamp": "1701332700.0"
+          },
+          {
+            "content": "BBBBBBBBBBBBBBBBBBBBBB\nfrom customers IPs",
+            "comments": [
+              {
+                "comment_id": "920888",
+                "timestamp": "1702323840.0",
+                "content": "Correct answer A, customer dynamic IPs ==>> 443 from 0.0.0.0/0",
+                "poster": "MostafaWardany",
+                "upvote_count": "3"
+              }
+            ],
+            "upvote_count": "1",
+            "poster": "omoakin",
+            "comment_id": "908955",
+            "timestamp": "1701228240.0"
+          },
+          {
+            "timestamp": "1700726100.0",
+            "comment_id": "904608",
+            "poster": "TariqKipkemei",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\ndynamic source ips = allow all traffic - Configure the security group for the web servers to allow inbound traffic on port 443 from 0.0.0.0/0. Configure the security group for the DB instance to allow inbound traffic on port 3306 from the security group of the web servers."
+          },
+          {
+            "poster": "elearningtakai",
+            "upvote_count": "4",
+            "content": "Selected Answer: A\nIf the customers have dynamic IP addresses, option A would be the most appropriate solution for allowing global access while maintaining security.",
+            "timestamp": "1696032660.0",
+            "comment_id": "856443"
+          },
+          {
+            "poster": "Kenzo",
+            "upvote_count": "4",
+            "content": "Correct answer is A. \nB and C are out.\nD is out because it is accepting traffic from every where instead of from webservers only",
+            "timestamp": "1695530340.0",
+            "comment_id": "849054"
+          },
+          {
+            "poster": "Grace83",
+            "upvote_count": "3",
+            "content": "A is correct",
+            "timestamp": "1695327120.0",
+            "comment_id": "846406"
+          },
+          {
+            "comment_id": "844516",
+            "timestamp": "1695175680.0",
+            "comments": [
+              {
+                "poster": "pentium75",
+                "upvote_count": "2",
+                "content": "Then why voted B?",
+                "timestamp": "1719722100.0",
+                "comment_id": "1110315"
+              }
+            ],
+            "content": "Selected Answer: B\nKeyword dynamic ...A is the right answer. If the IP were static and specific, B would be the right answer",
+            "poster": "WherecanIstart",
+            "upvote_count": "4"
+          },
+          {
+            "poster": "boxu03",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\naaaaaaa",
+            "timestamp": "1694869920.0",
+            "comment_id": "841095"
+          },
+          {
+            "timestamp": "1694449920.0",
+            "comment_id": "836397",
+            "upvote_count": "1",
+            "poster": "kprakashbehera",
+            "content": "Selected Answer: A\nAns - A"
+          }
+        ],
+        "unix_timestamp": 1678461480,
+        "answer_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/102160-exam-aws-certified-solutions-architect-associate-saa-c03/"
+      },
+      {
+        "id": "jWrp9BMzylwRE1bCo2D9",
+        "discussion": [
+          {
+            "upvote_count": "5",
+            "poster": "TariqKipkemei",
+            "content": "Selected Answer: C\nspeech to text = Amazon Transcribe",
+            "timestamp": "1729655220.0",
+            "comment_id": "1051409"
+          },
+          {
+            "timestamp": "1725036480.0",
+            "comment_id": "994322",
+            "poster": "Guru4Cloud",
+            "upvote_count": "5",
+            "content": "Selected Answer: C\nAmazon Transcribe is a service provided by Amazon Web Services (AWS) that converts speech to text using automatic speech recognition (ASR) technology"
+          },
+          {
+            "comment_id": "955147",
+            "timestamp": "1721291280.0",
+            "content": "Selected Answer: C\nAWS Transcribe https://aws.amazon.com/transcribe/ . Redacting or identifying (Personally identifiable instance) PII in real-time stream https://docs.aws.amazon.com/transcribe/latest/dg/pii-redaction-stream.html .",
+            "poster": "james2033",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "878713",
+            "timestamp": "1713895680.0",
+            "content": "C\nAmazon Transcribe is a service provided by Amazon Web Services (AWS) that converts speech to text using automatic speech recognition (ASR) technology. gtp",
+            "poster": "SimiTik",
+            "upvote_count": "4"
+          },
+          {
+            "timestamp": "1711854240.0",
+            "comment_id": "856565",
+            "poster": "elearningtakai",
+            "upvote_count": "4",
+            "content": "Selected Answer: C\nOption C is the most suitable solution as it suggests using Amazon Transcribe with PII redaction turned on. When an audio file is uploaded to the S3 bucket, an AWS Lambda function can be used to start the transcription job. The output can be stored in a separate S3 bucket to ensure that the PII redaction is applied to the transcript. Amazon Transcribe can redact PII such as credit card numbers, social security numbers, and phone numbers."
+          },
+          {
+            "comment_id": "844518",
+            "timestamp": "1710907740.0",
+            "content": "Selected Answer: C\nC for sure.....",
+            "upvote_count": "2",
+            "poster": "WherecanIstart"
+          },
+          {
+            "comment_id": "841097",
+            "timestamp": "1710602100.0",
+            "content": "Selected Answer: C\nccccccccc",
+            "upvote_count": "2",
+            "poster": "boxu03"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "Ruhi02",
+            "content": "answer c",
+            "timestamp": "1710219540.0",
+            "comment_id": "836724"
+          },
+          {
+            "timestamp": "1710169740.0",
+            "comment_id": "836196",
+            "poster": "KAUS2",
+            "upvote_count": "2",
+            "content": "Selected Answer: C\nOption C is correct.."
+          }
+        ],
+        "question_id": 347,
+        "unix_timestamp": 1678547340,
+        "url": "https://www.examtopics.com/discussions/amazon/view/102322-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer_images": [],
+        "exam_id": 32,
+        "question_images": [],
+        "answer": "C",
+        "answer_description": "",
+        "answer_ET": "C",
+        "timestamp": "2023-03-11 16:09:00",
+        "choices": {
+          "B": "When an audio file is uploaded to the S3 bucket, invoke an AWS Lambda function to start an Amazon Textract task to analyze the call recordings.",
+          "C": "Configure an Amazon Transcribe transcription job with PII redaction turned on. When an audio file is uploaded to the S3 bucket, invoke an AWS Lambda function to start the transcription job. Store the output in a separate S3 bucket.",
+          "D": "Create an Amazon Connect contact flow that ingests the audio files with transcription turned on. Embed an AWS Lambda function to scan for known PII patterns. Use Amazon EventBridge to start the contact flow when an audio file is uploaded to the S3 bucket.",
+          "A": "Process the audio files by using Amazon Kinesis Video Streams. Use an AWS Lambda function to scan for known PII patterns."
+        },
+        "question_text": "A payment processing company records all voice communication with its customers and stores the audio files in an Amazon S3 bucket. The company needs to capture the text from the audio files. The company must remove from the text any personally identifiable information (PII) that belongs to customers.\n\nWhat should a solutions architect do to meet these requirements?",
+        "topic": "1",
+        "isMC": true,
+        "answers_community": [
+          "C (100%)"
+        ]
+      },
+      {
+        "id": "VKN3QSqHouDgxR78xulr",
+        "answer_ET": "C",
+        "timestamp": "2023-03-10 16:29:00",
+        "choices": {
+          "C": "Replace the volume with a Provisioned IOPS SSD (io2) volume.",
+          "A": "Replace the volume with a magnetic volume.",
+          "D": "Replace the 2,000 GB gp3 volume with two 1,000 GB gp3 volumes.",
+          "B": "Increase the number of IOPS on the gp3 volume."
+        },
+        "topic": "1",
+        "question_text": "A company is running a multi-tier ecommerce web application in the AWS Cloud. The application runs on Amazon EC2 instances with an Amazon RDS for MySQL Multi-AZ DB instance. Amazon RDS is configured with the latest generation DB instance with 2,000 GB of storage in a General Purpose SSD (gp3) Amazon Elastic Block Store (Amazon EBS) volume. The database performance affects the application during periods of high demand.\n\nA database administrator analyzes the logs in Amazon CloudWatch Logs and discovers that the application performance always degrades when the number of read and write IOPS is higher than 20,000.\n\nWhat should a solutions architect do to improve the application performance?",
+        "isMC": true,
+        "answers_community": [
+          "C (38%)",
+          "D (33%)",
+          "B (29%)"
+        ],
+        "discussion": [
+          {
+            "content": "Selected Answer: D\nA - Magnetic Max IOPS 200 - Wrong\nB - gp3 Max IOPS 16000 per volume - Wrong\nC - RDS not supported io2 - Wrong\nD - Correct; 2 gp3 volume with 16 000 each 2*16000 = 32 000 IOPS",
+            "comments": [
+              {
+                "timestamp": "1733265120.0",
+                "comment_id": "1321573",
+                "poster": "FlyingHawk",
+                "upvote_count": "1",
+                "content": "gp3 Max IOPS 16000 per volume is for SQL server, for MySQL server it is 64000 per volume, so B should work. https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html"
+              },
+              {
+                "upvote_count": "6",
+                "poster": "dkw2342",
+                "content": "I really wonder how this answer can be the top answer. How would it even be possible to provision multiple gp3 volumes for RDS? RDS manages the storage, we have no influence on the number of volumes.\n\n*Striping* is something that RDS does automatically depending on storage class and volume size: \"When you select General Purpose SSD or Provisioned IOPS SSD, depending on the engine selected and the amount of storage requested, Amazon RDS automatically stripes across multiple volumes to enhance performance (...)\"\n\nFor MariaDB with 400 to 64,000 GiB of gp3 storage, RDS automatically provisions 4 volumes. This gives us 12,000 IOPS *baseline* and can be increased up to 64,000 *provisioned* IOPS.\n\nRDS does not support io2.\n\nTherefore: Option B",
+                "comments": [
+                  {
+                    "timestamp": "1709731380.0",
+                    "comment_id": "1167170",
+                    "upvote_count": "2",
+                    "poster": "dkw2342",
+                    "content": "PS: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html",
+                    "comments": [
+                      {
+                        "content": "It must be that io2 was originally not supported by RDS, because I see this untruth reposted everywhere. It totally is.",
+                        "upvote_count": "4",
+                        "poster": "zits88",
+                        "comment_id": "1189926",
+                        "timestamp": "1712321400.0"
+                      }
+                    ]
+                  }
+                ],
+                "timestamp": "1709731320.0",
+                "comment_id": "1167169"
+              },
+              {
+                "timestamp": "1686970440.0",
+                "comment_id": "925712",
+                "poster": "joechen2023",
+                "upvote_count": "3",
+                "comments": [
+                  {
+                    "comment_id": "930207",
+                    "timestamp": "1687415220.0",
+                    "content": "that Link is to EBS instead of RDS",
+                    "poster": "wRhlH",
+                    "upvote_count": "6"
+                  }
+                ],
+                "content": "https://repost.aws/knowledge-center/ebs-volume-type-differences\nRDS does support io2"
+              },
+              {
+                "upvote_count": "1",
+                "poster": "baba365",
+                "content": "‘the application performance always degrades when the number of read and write IOPS is higher than 20,000’ … question didn’t say read and write IOPs can’t be higher than 32,000. Answer: C if it’s based on performance and not cost related. \n\n‘Amazon RDS provides three storage types: General Purpose SSD (also known as gp2 and gp3), Provisioned IOPS SSD (also known as io1), and magnetic (also known as standard). They differ in performance characteristics and price, which means that you can tailor your storage performance and cost to the needs of your database workload.’\nhttps://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html",
+                "timestamp": "1695420480.0",
+                "comment_id": "1014537"
+              }
+            ],
+            "upvote_count": "37",
+            "poster": "Bezha",
+            "comment_id": "845246",
+            "timestamp": "1679346900.0"
+          },
+          {
+            "timestamp": "1678895640.0",
+            "comment_id": "840041",
+            "upvote_count": "15",
+            "poster": "Michal_L_95",
+            "content": "Selected Answer: B\nIt can not be option C as RDS does not support io2 storage type (only io1).\nHere is a link to the RDS storage documentation: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html\nAlso it is not the best option to take Magnetic storage as it supports max 1000 IOPS.\nI vote for option B as gp3 storage type supports up to 64 000 IOPS where question mentioned with problem at level of 20 000.",
+            "comments": [
+              {
+                "upvote_count": "2",
+                "poster": "joechen2023",
+                "content": "check the link below https://repost.aws/knowledge-center/ebs-volume-type-differences\nit states:\nGeneral Purpose SSD volumes are good for a wide variety of transactional workloads that require less than the following:\n\n16,000 IOPS\n1,000 MiB/s of throughput\n160-TiB volume size",
+                "timestamp": "1686970620.0",
+                "comment_id": "925714"
+              },
+              {
+                "poster": "GalileoEC2",
+                "upvote_count": "3",
+                "comments": [
+                  {
+                    "timestamp": "1704965940.0",
+                    "comment_id": "1119559",
+                    "upvote_count": "1",
+                    "poster": "1rob",
+                    "content": "Please add a reference where it states that io2 is supported by RDS.",
+                    "comments": [
+                      {
+                        "timestamp": "1712321340.0",
+                        "comment_id": "1189925",
+                        "upvote_count": "7",
+                        "poster": "zits88",
+                        "content": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html - Right there in the first paragraph: \"Amazon RDS provides three storage types: General Purpose SSD (also known as gp2 and gp3), Provisioned IOPS SSD (also known as io1 and io2 Block Express), and magnetic (also known as standard). They differ in performance characteristics and price, which means that you can tailor your storage performance and cost to the needs of your database workload. You can create Db2, MySQL, MariaDB, Oracle, and PostgreSQL RDS DB instances with up to 64 tebibytes (TiB) of storage. \""
+                      }
+                    ]
+                  }
+                ],
+                "content": "is this true? Amazon RDS (Relational Database Service) supports the Provisioned IOPS SSD (io2) storage type for its database instances. The io2 storage type is designed to deliver predictable performance for critical and highly demanding database workloads. It provides higher durability, higher IOPS, and lower latency compared to other Amazon EBS (Elastic Block Store) storage types. RDS offers the option to choose between the General Purpose SSD (gp3) and Provisioned IOPS SSD (io2) storage types for database instances.",
+                "timestamp": "1680118620.0",
+                "comment_id": "854877"
+              }
+            ]
+          },
+          {
+            "comment_id": "1351209",
+            "timestamp": "1738646460.0",
+            "content": "Selected Answer: C\nRDS now support io2",
+            "poster": "zdi561",
+            "upvote_count": "3"
+          },
+          {
+            "poster": "EllenLiu",
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nhttps://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html#Concepts.Storage.GeneralSSD",
+            "timestamp": "1734534900.0",
+            "comment_id": "1328581"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "FlyingHawk",
+            "content": "Selected Answer: B\nI selected C initially, but after read the doc https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html, noticed maximum IOPS for gp3 volume is 64K (16K for SQL server), For an RDS for MySQL workload, increasing the provisioned IOPS on the gp3 volume to exceed the application's peak demand (e.g., 30,000 IOPS) is a cost-effective and scalable solution.",
+            "timestamp": "1733265000.0",
+            "comment_id": "1321570"
+          },
+          {
+            "content": "Selected Answer: C\nHow on earth would the answer be D? Splitting the gp3 volume into two does not solve the IOPS limitation because each volume would still be subject to the gp3 performance cap. The core of the crux is still there!\n\nC - io2 volumes are exactly designed for workloads requiring consistent, high-performance storage.",
+            "upvote_count": "1",
+            "poster": "LeonSauveterre",
+            "comment_id": "1320930",
+            "timestamp": "1733141820.0"
+          },
+          {
+            "timestamp": "1731472140.0",
+            "comment_id": "1311086",
+            "upvote_count": "2",
+            "poster": "Mish",
+            "content": "Selected Answer: C\nProvisioned IOPS SSDs (io2) are specifically designed to deliver sustained high performance and low latency (RDS is supported in IO2). They can handle more than 20,000 IOPS."
+          },
+          {
+            "upvote_count": "4",
+            "poster": "studydue",
+            "content": "Updated 2024\nAnswer: C",
+            "timestamp": "1730703720.0",
+            "comment_id": "1306809"
+          },
+          {
+            "timestamp": "1727012640.0",
+            "comment_id": "1287740",
+            "upvote_count": "2",
+            "poster": "ashishs174",
+            "content": "Answer is C, io2 volumes are supported\nhttps://aws.amazon.com/blogs/aws/amazon-rds-now-supports-io2-block-express-volumes-for-mission-critical-database-workloads/"
+          },
+          {
+            "comment_id": "1282420",
+            "timestamp": "1726112760.0",
+            "content": "Nice to see that everyone just picked a different answer...",
+            "poster": "MatAlves",
+            "upvote_count": "3"
+          },
+          {
+            "comment_id": "1266640",
+            "timestamp": "1723750140.0",
+            "content": "Selected Answer: B\nB for sure",
+            "upvote_count": "1",
+            "poster": "ChymKuBoy"
+          },
+          {
+            "poster": "example_",
+            "upvote_count": "5",
+            "content": "Selected Answer: C\nhttps://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html",
+            "timestamp": "1722583500.0",
+            "comment_id": "1259760"
+          },
+          {
+            "content": "Selected Answer: C\nNow EBS support io2.",
+            "poster": "FrozenCarrot",
+            "upvote_count": "6",
+            "comment_id": "1244924",
+            "timestamp": "1720529640.0"
+          },
+          {
+            "comment_id": "1235416",
+            "timestamp": "1719063360.0",
+            "comments": [
+              {
+                "timestamp": "1733265240.0",
+                "comment_id": "1321574",
+                "upvote_count": "1",
+                "poster": "FlyingHawk",
+                "content": "C is more expensive and overkill."
+              }
+            ],
+            "content": "Selected Answer: C\nProvisioned IOPS SSDs (io2) are specifically designed to deliver sustained high performance and low latency (RDS is supported in IO2). They can handle more than 20,000 IOPS.",
+            "poster": "theamachine",
+            "upvote_count": "7"
+          },
+          {
+            "comment_id": "1231173",
+            "timestamp": "1718499780.0",
+            "content": "Selected Answer: C\nIt should be \"C\" right, now. \nhttps://aws.amazon.com/blogs/aws/amazon-rds-now-supports-io2-block-express-volumes-for-mission-critical-database-workloads/",
+            "poster": "Lin878",
+            "upvote_count": "5"
+          },
+          {
+            "upvote_count": "4",
+            "poster": "Scheldon",
+            "content": "Selected Answer: C\nPer the newest info it should be C right now\n\nhttps://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html",
+            "timestamp": "1716456120.0",
+            "comment_id": "1216428"
+          },
+          {
+            "comment_id": "1204374",
+            "timestamp": "1714459200.0",
+            "content": "ChatGpt says B",
+            "poster": "stalk98",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "zits88",
+            "upvote_count": "9",
+            "content": "Selected Answer: C\nio2 is now supported by RDS as of 2024. It wasn't at one point, but people need to check the docs when they start saying it's not supported. Just because it was once true does not mean that it still is.",
+            "timestamp": "1712321640.0",
+            "comment_id": "1189929"
+          },
+          {
+            "comments": [
+              {
+                "upvote_count": "4",
+                "poster": "zits88",
+                "content": "Thank you, I see people saying that it is not supported everywhere. Now, a whole 'nother thing is whether AWS has updated SAA to reflect these changes. Given how terribly a lot of the REAL EXAM QUESTIONS are written, I wouldn't be surprised if they have NOT updated the exam at all",
+                "timestamp": "1712321520.0",
+                "comment_id": "1189927"
+              }
+            ],
+            "content": "Hey I don't think the io2 restiction exist anymore, as from March 2024.\nSee below....\n\nhttps://aws.amazon.com/blogs/aws/amazon-rds-now-supports-io2-block-express-volumes-for-mission-critical-database-workloads/#:~:text=1%20io2%20Block%20Express%20volumes%20are%20available%20on,of%20IOPS%20to%20allocated%20storage%20is%20500%3A1.%20",
+            "poster": "Skip",
+            "upvote_count": "7",
+            "comment_id": "1173429",
+            "timestamp": "1710422220.0"
+          },
+          {
+            "content": "If you reached this discussion after March 5th, RDS supports io2 now:https://aws.amazon.com/blogs/aws/amazon-rds-now-supports-io2-block-express-volumes-for-mission-critical-database-workloads/",
+            "poster": "lprina",
+            "upvote_count": "4",
+            "comment_id": "1173216",
+            "timestamp": "1710401640.0"
+          },
+          {
+            "timestamp": "1709742300.0",
+            "comment_id": "1167344",
+            "poster": "pichipati",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nAnswer D"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "Uzbekistan",
+            "content": "Selected Answer: C\nOption C. Replace the volume with a Provisioned IOPS SSD (io2) volume.\n\nProvisioned IOPS SSD (io2) volumes allow you to specify a consistent level of IOPS to meet performance requirements. By provisioning the necessary IOPS, you can ensure that the database performance remains stable even during periods of high demand. This solution addresses the issue of performance degradation when the number of read and write IOPS exceeds 20,000.",
+            "comments": [
+              {
+                "comment_id": "1182238",
+                "timestamp": "1711346580.0",
+                "comments": [],
+                "content": "RDS does not support io2 volume",
+                "poster": "sidharthwader",
+                "upvote_count": "1"
+              }
+            ],
+            "timestamp": "1709684700.0",
+            "comment_id": "1166832"
+          },
+          {
+            "timestamp": "1707350280.0",
+            "comment_id": "1143914",
+            "upvote_count": "3",
+            "poster": "MikeJANG",
+            "content": "Selected Answer: C\nGPT4\nOption B is incorrect because it does not address the app's need for more than 20000 iops, which is the maximum capa of gp3 volmes.\nOption D might appear to be more economical, it does not address the core isuue of needing more than 20000 iops.\nProvisioned IOPS SSD(io2) volume resolves the perfomance issues without requiring additional management overhead or future scaling concerns, it may be the more cost-effective solution in th long run."
+          },
+          {
+            "upvote_count": "2",
+            "poster": "frmrkc",
+            "content": "Selected Answer: B\nhttps://aws.amazon.com/ebs/general-purpose/\n'For use cases where your application needs more performance than the baseline, you simply provision the IOPS or throughput you need, without having to add more capacity.'",
+            "timestamp": "1706032620.0",
+            "comment_id": "1129855"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "anikolov",
+            "content": "Selected Answer: B\nLooks that gp3 IOPS can be extend to provisioned 64k IOPS, based on RDS gp3 info on the below link: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html#Concepts.Storage.GeneralSSD",
+            "comments": [
+              {
+                "content": "however the IOPS is depends the DB storage size, it is 2000GB in this case, so it can be extended. \nBetween 1,336 and 3,999 GiB \n4008-11,997 IOPS",
+                "comments": [
+                  {
+                    "comment_id": "1138352",
+                    "timestamp": "1706865180.0",
+                    "content": "You are right, but it is for gp2. \nFor gp3 we have the followings (from above link second table)\nDB engine: MariaDB, MySQL, and PostgreSQL \nStorage size: 400 GiB and higher \nBaseline storage performance: 12,000 IOPS/500 MiB/s \nRange of Provisioned IOPS: 12,000–64,000 IOPS",
+                    "poster": "anikolov",
+                    "upvote_count": "2"
+                  }
+                ],
+                "upvote_count": "2",
+                "poster": "[Removed]",
+                "comment_id": "1123083",
+                "timestamp": "1705297200.0"
+              }
+            ],
+            "timestamp": "1705144380.0",
+            "comment_id": "1121541"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "1rob",
+            "content": "Selected Answer: B\nThe RDS has 2,000 GB of storage which means it is already striped automatically ( see table on https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html ) so this rules out option D.\nOption C will not work because RDS does not support io2. ( 6 jan 2024 ) \nB is feasible, you can modify the IOPS.\nA is not feasible as magnetic drives is for backwards compatibility and does not support high IOPS.",
+            "comments": [
+              {
+                "comment_id": "1126188",
+                "timestamp": "1705611000.0",
+                "content": "It is striped per volume which means 1 volume of 2000GB will give 12000iops whereas 2 volumes of 1000GB will give 2x12000 iops. This is because the threshold for striping is 400GB per volume.\n\nB is not at all possible as you CANNOT modify the iops. iops are defined based on capacity configuration as per the article in your link.",
+                "upvote_count": "2",
+                "poster": "awsgeek75"
+              }
+            ],
+            "timestamp": "1704549360.0",
+            "comment_id": "1115204"
+          },
+          {
+            "content": "Selected Answer: D\nhttps://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html\n\n\"When you select General Purpose SSD or Provisioned IOPS SSD, depending on the engine selected and the amount of storage requested, Amazon RDS automatically stripes across multiple volumes to enhance performance, as shown in the following table.\"\n\nIf you split the volume for GP3, the RDS will stripe (split across) for max performance. Hence choice is D.\n\nA: not an option\nB: Not possible to increase IOPS. These are determined by size of volume\nC: IO2 is not an option for RDS (any engine)",
+            "upvote_count": "2",
+            "poster": "awsgeek75",
+            "comment_id": "1114800",
+            "timestamp": "1704489600.0"
+          },
+          {
+            "comment_id": "1110323",
+            "timestamp": "1704005100.0",
+            "content": "Selected Answer: D\ngp3 (B) allows max 16000\nio2 (C) not supported by RDS",
+            "upvote_count": "2",
+            "poster": "pentium75"
+          },
+          {
+            "comment_id": "1105311",
+            "timestamp": "1703512740.0",
+            "comments": [
+              {
+                "upvote_count": "2",
+                "poster": "master9",
+                "content": "https://aws.amazon.com/ebs/provisioned-iops/",
+                "timestamp": "1703512800.0",
+                "comment_id": "1105312"
+              }
+            ],
+            "content": "Selected Answer: C\nProvisioned IOPS SSD (io2) volumes are supported for Amazon RDS for MySQL Multi-AZ DB instances. They are designed to meet the needs of I/O-intensive workloads, particularly database workloads, that require low I/O latency and consistent I/O throughput.\n\nFor I/O-intensive workloads, you can use Provisioned IOPS SSD io1 storage and achieve up to 256,000 I/O operations per second (IOPS). The throughput of io1 volumes varies based on the amount of IOPS provisioned per volume and on the size of the IO operations being executed.",
+            "poster": "master9",
+            "upvote_count": "2"
+          },
+          {
+            "content": "Selected Answer: D\nB is wrong since gp2/3 all has its IOPS limit as 16,000 which is against the requierment of question. D is feasible and for C, it seems RDS does not support io2 as the volume option yet but this can be easily verified in AWS console. Anyway B is wrong. D is feasible.",
+            "poster": "Marco_St",
+            "upvote_count": "2",
+            "comment_id": "1098453",
+            "timestamp": "1702753800.0"
+          },
+          {
+            "timestamp": "1702111800.0",
+            "comment_id": "1091614",
+            "poster": "theamisoft",
+            "upvote_count": "1",
+            "content": "I go for option B. References :- https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html#Concepts.Storage.GeneralSSD. \n\n MariaDB, MySQL, and PostgreSQL 400 GiB and higher 12,000 IOPS/500 MiB/s 12,000–64,000 IOPS 500–4,000 MiB/s"
+          },
+          {
+            "content": "Selected Answer: D\nGiven the max IOPS of GP3 , answer D make sense",
+            "poster": "JoseVincent68",
+            "upvote_count": "2",
+            "comment_id": "1089746",
+            "timestamp": "1701894600.0"
+          },
+          {
+            "content": "Selected Answer: B\nMYSQL for gp3 \n support with 12,000–64,000 IOPS\n\nWhen increase volume should increase the baseline 12000 to higher\n\nhttps://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html",
+            "upvote_count": "1",
+            "poster": "ahlofan",
+            "comment_id": "1061921",
+            "timestamp": "1699077660.0"
+          },
+          {
+            "poster": "TariqKipkemei",
+            "upvote_count": "2",
+            "content": "Selected Answer: D\n1 x gp3 volume = max IOPS 16000\n2 x gp3 volume = max IOPS 32000",
+            "timestamp": "1698035280.0",
+            "comment_id": "1051431"
+          },
+          {
+            "content": "Selected Answer: D\nIn this case, the database performance is degrading when the number of read and write IOPS is higher than 20,000. This indicates that the application is demanding more IOPS than the gp3 volume can provide.\n\nReplacing the gp3 volume with two 1,000 GB gp3 volumes will allow the application to achieve the required IOPS and improve its performance. This is because two 1,000 GB gp3 volumes can provide up to 40,000 IOPS, which is more than the 20,000 IOPS that the application is demanding.",
+            "upvote_count": "2",
+            "poster": "Guru4Cloud",
+            "comment_id": "994316",
+            "timestamp": "1693413660.0"
+          },
+          {
+            "poster": "Guru4Cloud",
+            "upvote_count": "5",
+            "content": "Selected Answer: C\nOption C, which involves replacing the gp3 volume with a Provisioned IOPS SSD (io2) volume and provisioning the necessary IOPS, is the most appropriate choice to improve application performance in this scenario. Your explanation is spot on, and it's essential to ensure that the provisioned IOPS exceed the 20,000 IOPS required to handle the database workload during periods of high demand.\n\nYour analysis effectively rules out the other options (A, B, and D) and provides a clear justification for selecting option C. Well done!",
+            "timestamp": "1693413300.0",
+            "comment_id": "994309"
+          },
+          {
+            "timestamp": "1691909400.0",
+            "comment_id": "979820",
+            "poster": "Sat897",
+            "upvote_count": "2",
+            "content": "Selected Answer: D\nGP3 - Max IOPS 16000, So D is correct when they required more than 20000 IOPS"
+          },
+          {
+            "poster": "Amycert",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nB is the only one that makes sense.\nA will actually be detrimental.\nC is not supported, only io1\nD is exactly the same",
+            "timestamp": "1691802300.0",
+            "comment_id": "979054"
+          },
+          {
+            "timestamp": "1691563800.0",
+            "comment_id": "976325",
+            "poster": "riccardoto",
+            "upvote_count": "2",
+            "comments": [
+              {
+                "timestamp": "1699540500.0",
+                "comment_id": "1066475",
+                "upvote_count": "1",
+                "poster": "Chef_couincouin",
+                "content": "General Purpose SSD gp3 storage is supported on Single-AZ and Multi-AZ DB instances, but isn't supported on Multi-AZ DB clusters"
+              }
+            ],
+            "content": "Selected Answer: D\nA: no, that would actually reduce the IOPS\nB GP3 is not supported on multi-AZ RDS. See https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html\nC: io2 is not supported in RDS (only io1)\nD: correct answer  that would result in aggregated IOPS of 16000+16000 = 320000"
+          },
+          {
+            "poster": "IlaS",
+            "upvote_count": "3",
+            "content": "Can anyone pls tell why B option is most voted ? For general purpose Ssd gp2 gp3 , the max oops can be 16000 only",
+            "timestamp": "1690353840.0",
+            "comment_id": "963460"
+          },
+          {
+            "content": "Selected Answer: D\n2 discos para multiplicar la cantidad de iops por disco, logrando mas de los 20k requeridos",
+            "upvote_count": "1",
+            "poster": "fuzzycr",
+            "comment_id": "953418",
+            "timestamp": "1689520320.0"
+          },
+          {
+            "upvote_count": "4",
+            "poster": "jaydesai8",
+            "content": "Selected Answer: B\nGP3 scales up to 64,000 IOPS - with an additional cost\nhttps://aws.amazon.com/about-aws/whats-new/2022/11/amazon-rds-general-purpose-gp3-storage-volumes/",
+            "comments": [],
+            "timestamp": "1688930700.0",
+            "comment_id": "947515"
+          },
+          {
+            "timestamp": "1688809140.0",
+            "comment_id": "946355",
+            "poster": "MNotABot",
+            "upvote_count": "1",
+            "comments": [
+              {
+                "content": "RDS does not support IO2, it not supports io1 currently\nhttps://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html",
+                "poster": "jaydesai8",
+                "upvote_count": "1",
+                "comment_id": "947513",
+                "timestamp": "1688930580.0"
+              }
+            ],
+            "content": "whoever has picked B and D, be ready to repeat your solution to readjust IOPS, when more scalability is required in future. With C, issue will get fixed better."
+          },
+          {
+            "content": "Selected Answer: B\nB-icrease GP3 IOPS\n DB storage size for gp3 above 400 G support up to 64,000 IOPS, please check the below link:\nhttps://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html",
+            "upvote_count": "3",
+            "poster": "samehpalass",
+            "comment_id": "929187",
+            "timestamp": "1687335120.0"
+          },
+          {
+            "content": "Answer B: For RDS Mysql -> 12,000–64,000 IOPS",
+            "poster": "mattcl",
+            "upvote_count": "1",
+            "comment_id": "928496",
+            "timestamp": "1687270260.0"
+          },
+          {
+            "comment_id": "922004",
+            "timestamp": "1686638100.0",
+            "content": "Selected Answer: B\nB- RDS gp3 max iops 64000\nC- RDS have only io1 disk type\nD- RDS not have menu for seperate EBS disk.\nhttps://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html",
+            "upvote_count": "2",
+            "poster": "secdgs"
+          },
+          {
+            "content": "Selected Answer: B\ngp3 Support flexible IOPS , tested 13th June 2023",
+            "poster": "AnishGS",
+            "upvote_count": "1",
+            "comment_id": "921871",
+            "timestamp": "1686621780.0"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "envest",
+            "content": "Answer C (from abylead)\nEBS is a low latency block storage, network attached to EC2 insts with single or multi-attach vols. like physical local disk drives. Prov IOPS vols, backed by SSDs, are the highest perf EBS storage vols designed for your critical, IOPS-& throughput-intensive workloads that require low latency. Prov. IOPS SSD vols use a consistent IOPS rate, which you specify when you create the vol, & EBS deliversion prov perf 99.9% of the time.\nEBS perf: https://aws.amazon.com/ebs/features/\n\nLess correct & incorrect (infeasible & inadequate) answers:\nA)magnetic vol. worsens perf: inadequate.\nB)increase number of IOPS on the gp3 vol is limited: infeasible.\nD)replace 2kGB vol with 2x 1kGB gp3 vols is limited: infeasible.",
+            "timestamp": "1685355540.0",
+            "comment_id": "909276"
+          },
+          {
+            "comment_id": "908957",
+            "timestamp": "1685323740.0",
+            "content": "CCCCCCCCCCCCCC",
+            "poster": "omoakin",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1684900560.0",
+            "comment_id": "905453",
+            "poster": "TariqKipkemei",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nI just tried this from the console (on 24 May 2023) and..\nB is the answer, simply increase the IOPS of the SSD gp3.\nProvisioned IOPS SSD (io2) is not supported by RDS but SSD (io1) is supported.\nOption D does not mention anything on the IOPS"
+          },
+          {
+            "upvote_count": "3",
+            "poster": "kruasan",
+            "content": "Selected Answer: B\n{C} - io2 is not supported\n{D} - ??\n{B} - definitely feasible\nAmazon RDS gp3 volumes give you the flexibility to provision storage performance independently of storage capacity, paying only for the resources you need. Every gp3 volume provides you the ability to select from 20 GiB to 64 TiB of storage capacity, with a baseline storage performance of 3,000 IOPS included with the price of storage. For workloads that need even more performance, you can scale up to 64,000 IOPS for an additional cost.\nhttps://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html",
+            "timestamp": "1682953380.0",
+            "comment_id": "886416"
+          },
+          {
+            "timestamp": "1682511180.0",
+            "comment_id": "881587",
+            "upvote_count": "1",
+            "poster": "ITbangk",
+            "content": "Selected Answer: C\nDisk IO causes performance problems, so you need to replace it with a better performance disk.\nhttps://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-volumetypes.html"
+          },
+          {
+            "content": "Selected Answer: B\nGp3 can be up to 64.000 IOPS",
+            "upvote_count": "2",
+            "poster": "QuangPham810",
+            "comment_id": "879346",
+            "timestamp": "1682340900.0"
+          },
+          {
+            "content": "Selected Answer: C\nCCCCCCCCCC",
+            "upvote_count": "1",
+            "poster": "neosis91",
+            "comment_id": "876156",
+            "timestamp": "1682046180.0"
+          },
+          {
+            "content": "Selected Answer: C\nC is correct",
+            "upvote_count": "1",
+            "poster": "neosis91",
+            "comment_id": "875260",
+            "timestamp": "1681962000.0"
+          },
+          {
+            "comment_id": "855311",
+            "timestamp": "1680156660.0",
+            "content": "Selected Answer: B\nRDS currently is not support io2\nGP3 up to 64,000 IOPS\nhttps://aws.amazon.com/about-aws/whats-new/2022/11/amazon-rds-general-purpose-gp3-storage-volumes/",
+            "poster": "elearningtakai",
+            "upvote_count": "5"
+          },
+          {
+            "timestamp": "1680127500.0",
+            "comment_id": "855007",
+            "upvote_count": "2",
+            "poster": "volkan4242",
+            "content": "C\nBased on the scenario described, the best solution to improve the application performance would be to replace the 2,000 GB gp3 volume with a Provisioned IOPS SSD (io2) volume.\n\nExplanation:\n\nThe performance degradation observed during periods of high demand is likely due to the database hitting the IOPS limit of the gp3 volume. While increasing the number of IOPS on the gp3 volume is an option, it may not be enough to handle the expected load and could also increase costs.\n\nUsing a Provisioned IOPS SSD (io2) volume would provide consistent and high-performance storage for the database. It allows the database administrator to specify the number of IOPS and throughput needed for the database, and the storage is automatically replicated in multiple Availability Zones for high availability.\n\nReplacing the volume with a magnetic volume or splitting the volume into two 1,000 GB gp3 volumes would not provide the required level of performance and may also introduce additional complexity and management overhead."
+          },
+          {
+            "content": "Selected Answer: D\nTo improve the application performance, you can replace the 2,000 GB gp3 volume with two 1,000 GB gp3 volumes. This will increase the number of IOPS available to the database and improve performance.",
+            "poster": "klayytech",
+            "upvote_count": "1",
+            "comment_id": "849953",
+            "timestamp": "1679736120.0"
+          },
+          {
+            "content": "D- this link confirms that.. https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html",
+            "upvote_count": "4",
+            "poster": "Santosh43",
+            "comment_id": "848402",
+            "timestamp": "1679586780.0"
+          },
+          {
+            "timestamp": "1679210400.0",
+            "comment_id": "843512",
+            "poster": "UnluckyDucky",
+            "upvote_count": "2",
+            "comments": [
+              {
+                "comment_id": "876086",
+                "timestamp": "1682036580.0",
+                "content": "WRONG, for mysql, due to data striping. you can set the iops to 64k as long as the volume is larger than 400GB\nSource: Tested it myself in the console. \nAlso https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html",
+                "poster": "eboehm2",
+                "upvote_count": "1"
+              }
+            ],
+            "content": "Maximum IOPS **FOR SQL** with gp3 is 16,000 not 64,000.\n\nPay attention when taking the test, the answer or the question here could be wrong."
+          },
+          {
+            "upvote_count": "4",
+            "poster": "Maximus007",
+            "content": "Selected Answer: B\nRDS does not support io2 storage type (only io1)",
+            "timestamp": "1678968240.0",
+            "comment_id": "840918"
+          },
+          {
+            "comment_id": "836179",
+            "timestamp": "1678546620.0",
+            "content": "Selected Answer: C\nOption \"C\" is the correct one - \nProvisioned IOPS (PIOPS) SSD - \n - Critical business applications with sustained IOPS performance Or applications that need more than 16,000 IOPS\n- Great for databases workloads (sensitive to storage perf and consistency)",
+            "poster": "KAUS2",
+            "upvote_count": "3"
+          },
+          {
+            "content": "Selected Answer: C\nProvisioned IOPS SSD provides predictable and consistent IOPS performance, which is necessary for database workloads.\n\nOption A of replacing the volume with a magnetic volume is not a suitable solution since magnetic volumes are designed for infrequent access and cannot provide the required performance for database workloads.\n\nOption B of increasing the number of IOPS on the gp3 volume may not solve the issue since gp3 volumes are designed to provide burstable IOPS performance, which means that they can provide high performance but for a limited duration.\n\nOption D of replacing the 2,000 GB gp3 volume with two 1,000 GB gp3 volumes is not an optimal solution because it does not address the underlying issue of inconsistent and unpredictable IOPS performance.",
+            "poster": "ktulu2602",
+            "upvote_count": "4",
+            "comment_id": "835811",
+            "timestamp": "1678529460.0"
+          },
+          {
+            "timestamp": "1678462140.0",
+            "comment_id": "835157",
+            "upvote_count": "1",
+            "poster": "[Removed]",
+            "content": "Selected Answer: C\ncccccccc"
+          }
+        ],
+        "question_id": 348,
+        "unix_timestamp": 1678462140,
+        "answer_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/102161-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "exam_id": 32,
+        "question_images": [],
+        "answer": "C",
+        "answer_description": ""
+      },
+      {
+        "id": "WbZTehC9oM19MI6bnVLb",
+        "answer_ET": "C",
+        "timestamp": "2023-03-10 16:37:00",
+        "choices": {
+          "B": "Amazon Inspector",
+          "C": "AWS CloudTrail",
+          "A": "Amazon GuardDuty",
+          "D": "AWS Config"
+        },
+        "topic": "1",
+        "question_text": "An IAM user made several configuration changes to AWS resources in their company's account during a production deployment last week. A solutions architect learned that a couple of security group rules are not configured as desired. The solutions architect wants to confirm which IAM user was responsible for making changes.\n\nWhich service should the solutions architect use to find the desired information?",
+        "isMC": true,
+        "answers_community": [
+          "C (100%)"
+        ],
+        "question_id": 349,
+        "discussion": [
+          {
+            "poster": "cegama543",
+            "upvote_count": "14",
+            "content": "Selected Answer: C\nC. AWS CloudTrail\n\nThe best option is to use AWS CloudTrail to find the desired information. AWS CloudTrail is a service that enables governance, compliance, operational auditing, and risk auditing of AWS account activities. CloudTrail can be used to log all changes made to resources in an AWS account, including changes made by IAM users, EC2 instances, AWS management console, and other AWS services. By using CloudTrail, the solutions architect can identify the IAM user who made the configuration changes to the security group rules.",
+            "timestamp": "1694369640.0",
+            "comment_id": "835395"
+          },
+          {
+            "comment_id": "1561121",
+            "timestamp": "1744803780.0",
+            "content": "Selected Answer: C\nwhich IAM user was responsible = CloudTrail",
+            "upvote_count": "1",
+            "poster": "Manimgh"
+          },
+          {
+            "content": "Selected Answer: C\nI was initially a bit confused on what Config and CloudTrail actually do, as both can be used to track configuration changes.\nHowever, this explanation is probably the best one I have come across so far:\n\"Config reports on what has changed, whereas CloudTrail reports on who made the change, when, and from which location\"\n\nSince the question is which IAM user was responsible for making the changes, the answer is CloudTrail.",
+            "upvote_count": "4",
+            "poster": "BatVanyo",
+            "comment_id": "1198594",
+            "timestamp": "1729339680.0"
+          },
+          {
+            "content": "Selected Answer: C\nCloudTrail = which user made which api calls. This is used for audit purpose.",
+            "poster": "d401c0d",
+            "upvote_count": "3",
+            "comment_id": "1186539",
+            "timestamp": "1727663340.0"
+          },
+          {
+            "comment_id": "1093233",
+            "timestamp": "1718086080.0",
+            "content": "This question is the same with the question 388, isn't it?",
+            "poster": "sheq",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1710659640.0",
+            "comment_id": "1009592",
+            "poster": "kambarami",
+            "upvote_count": "1",
+            "content": "This is how you know not to trust the moderators with their answers."
+          },
+          {
+            "timestamp": "1710027840.0",
+            "comment_id": "1003511",
+            "upvote_count": "3",
+            "poster": "Wayne23Fang",
+            "content": "There is an article \"How to use AWS Config and CloudTrail to find who made changes to a resource\" in aws blog. Given CloudTrail provided AWS config original info, it seems for this particular one, C is better than AWS config."
+          },
+          {
+            "content": "Selected Answer: C\nAWS CloudTrail is the correct service to use here to identify which user was responsible for the security group configuration changes",
+            "poster": "Guru4Cloud",
+            "upvote_count": "2",
+            "comment_id": "994288",
+            "timestamp": "1709230860.0"
+          },
+          {
+            "content": "Selected Answer: C\nAWS CloudTrail",
+            "upvote_count": "2",
+            "poster": "TariqKipkemei",
+            "comment_id": "905459",
+            "timestamp": "1700805900.0"
+          },
+          {
+            "poster": "Bezha",
+            "upvote_count": "2",
+            "content": "Selected Answer: C\nAWS CloudTrail",
+            "timestamp": "1695237420.0",
+            "comment_id": "845250"
+          },
+          {
+            "timestamp": "1694449980.0",
+            "comment_id": "836401",
+            "upvote_count": "3",
+            "poster": "kprakashbehera",
+            "content": "Selected Answer: C\nCloudTrail logs will tell who did that"
+          },
+          {
+            "comment_id": "836177",
+            "timestamp": "1694436840.0",
+            "content": "Selected Answer: C\nOption \"C\" AWS CloudTrail is correct.",
+            "upvote_count": "3",
+            "poster": "KAUS2"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "Nithin1119",
+            "content": "cccccc",
+            "timestamp": "1694398320.0",
+            "comment_id": "835648"
+          }
+        ],
+        "unix_timestamp": 1678462620,
+        "answer_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/102162-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_images": [],
+        "exam_id": 32,
+        "answer": "C",
+        "answer_description": ""
+      },
+      {
+        "id": "exCOGraquhYmkFZZv5id",
+        "exam_id": 32,
+        "question_images": [],
+        "answer": "A",
+        "answer_description": "",
+        "discussion": [
+          {
+            "poster": "WherecanIstart",
+            "upvote_count": "13",
+            "content": "Selected Answer: A\nDDoS attacks = AWS Shield Advance\nShield Advance protects Global Accelerator, NLB, ALB, etc",
+            "timestamp": "1695176160.0",
+            "comment_id": "844522"
+          },
+          {
+            "content": "Selected Answer: A\nDDoS attacks = AWS Shield Advance\nresource as Global Acc",
+            "upvote_count": "5",
+            "poster": "Abrar2022",
+            "comment_id": "921119",
+            "timestamp": "1702363620.0"
+          },
+          {
+            "content": "Selected Answer: A\nGlobal Accelerator is what is exposed to the Internet = where DDoS attacks could land = what must be protected by Shield Advanced",
+            "upvote_count": "5",
+            "poster": "pentium75",
+            "comment_id": "1110327",
+            "timestamp": "1719723000.0"
+          },
+          {
+            "poster": "Guru4Cloud",
+            "upvote_count": "1",
+            "comments": [
+              {
+                "timestamp": "1721328900.0",
+                "comment_id": "1126189",
+                "poster": "awsgeek75",
+                "upvote_count": "5",
+                "content": "Which EC2 instance? Global Accelerator works by providing anycast IP addresses for the underlying resource (our EC2 in this case) so every end user trying to reach the EC2 server HAS to go through the Global Accelerator which is why the Global Accelerator needs to be protected and not the EC2."
+              }
+            ],
+            "content": "Selected Answer: B\nSo, the correct option is:\n\nB. Subscribe to AWS Shield Advanced. Add the EC2 instances as resources to protect.\n\nHere's why this option is the most appropriate:\n\nA. While you can add the accelerator as a resource to protect with AWS Shield Advanced, it's generally more effective to protect the individual resources (in this case, the EC2 instances) because AWS Shield Advanced will automatically protect resources associated with Global Accelerator",
+            "timestamp": "1709228700.0",
+            "comment_id": "994260"
+          },
+          {
+            "comment_id": "905461",
+            "timestamp": "1700806200.0",
+            "content": "Selected Answer: A\nDDoS attacks = AWS Shield Advanced",
+            "poster": "TariqKipkemei",
+            "upvote_count": "3"
+          },
+          {
+            "poster": "nileshlg",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nAnswer is A\nhttps://docs.aws.amazon.com/waf/latest/developerguide/ddos-event-mitigation-logic-gax.html",
+            "timestamp": "1694920200.0",
+            "comment_id": "841599"
+          },
+          {
+            "timestamp": "1694420040.0",
+            "comment_id": "835814",
+            "poster": "ktulu2602",
+            "upvote_count": "4",
+            "content": "Selected Answer: A\nAWS Shield is a managed service that provides protection against Distributed Denial of Service (DDoS) attacks for applications running on AWS. AWS Shield Standard is automatically enabled to all AWS customers at no additional cost. AWS Shield Advanced is an optional paid service. AWS Shield Advanced provides additional protections against more sophisticated and larger attacks for your applications running on Amazon Elastic Compute Cloud (EC2), Elastic Load Balancing (ELB), Amazon CloudFront, AWS Global Accelerator, and Route 53."
+          },
+          {
+            "comment_id": "835171",
+            "timestamp": "1694353260.0",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "poster": "[Removed]",
+                "content": "bbbbbbbbb",
+                "comments": [
+                  {
+                    "comment_id": "837122",
+                    "timestamp": "1694522640.0",
+                    "content": "Your origin servers can be Amazon Simple Storage Service (S3), Amazon EC2, Elastic Load Balancing, or a custom server outside of AWS. You can also enable AWS Shield Advanced directly on Elastic Load Balancing or Amazon EC2 in the following AWS Regions - Northern Virginia, Ohio, Oregon, Northern California, Montreal, São Paulo, Ireland, Frankfurt, London, Paris, Stockholm, Singapore, Tokyo, Sydney, Seoul, Mumbai, Milan, and Cape Town.\nMy answer is B",
+                    "comments": [
+                      {
+                        "comment_id": "1110325",
+                        "timestamp": "1719722940.0",
+                        "content": "You CAN enable Shield Advanced directly on EC2. You CAN also expose EC2 instances directly to the Internet. But in this case, what is exposed to the Internet (= where DDoS attacks could land) is the Global Accelerator, not your EC2 instances.",
+                        "poster": "pentium75",
+                        "upvote_count": "3"
+                      },
+                      {
+                        "timestamp": "1694523120.0",
+                        "comment_id": "837128",
+                        "poster": "enzomv",
+                        "upvote_count": "3",
+                        "content": "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-event-mitigation-logic-gax.html\n\nSorry I meant A"
+                      }
+                    ],
+                    "upvote_count": "2",
+                    "poster": "enzomv"
+                  }
+                ],
+                "timestamp": "1694392260.0",
+                "comment_id": "835581"
+              }
+            ],
+            "content": "Selected Answer: A\naaaaa\naccelator can not be attached to shield",
+            "poster": "[Removed]",
+            "upvote_count": "2"
+          }
+        ],
+        "question_id": 350,
+        "unix_timestamp": 1678462860,
+        "answer_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/102164-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "choices": {
+          "C": "Create an AWS WAF web ACL that includes a rate-based rule. Associate the web ACL with the accelerator.",
+          "D": "Create an AWS WAF web ACL that includes a rate-based rule. Associate the web ACL with the EC2 instances.",
+          "A": "Subscribe to AWS Shield Advanced. Add the accelerator as a resource to protect.",
+          "B": "Subscribe to AWS Shield Advanced. Add the EC2 instances as resources to protect."
+        },
+        "topic": "1",
+        "question_text": "A company has implemented a self-managed DNS service on AWS. The solution consists of the following:\n\n• Amazon EC2 instances in different AWS Regions\n• Endpoints of a standard accelerator in AWS Global Accelerator\n\nThe company wants to protect the solution against DDoS attacks.\n\nWhat should a solutions architect do to meet this requirement?",
+        "answers_community": [
+          "A (97%)",
+          "3%"
+        ],
+        "isMC": true,
+        "answer_ET": "A",
+        "timestamp": "2023-03-10 16:41:00"
+      }
+    ],
+    "exam": {
+      "lastUpdated": "06 Aug 2025",
+      "isBeta": false,
+      "numberOfQuestions": 1019,
+      "id": 32,
+      "name": "AWS Certified Solutions Architect - Associate SAA-C03",
+      "isMCOnly": true,
+      "provider": "Amazon",
+      "isImplemented": true
+    },
+    "currentPage": 70
+  },
+  "__N_SSP": true
+}

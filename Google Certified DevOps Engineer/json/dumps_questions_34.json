@@ -1,0 +1,903 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "bi7QR9PMhXEr3XbCiV7O",
+        "question_text": "You support a large service with a well-defined Service Level Objective (SLO). The development team deploys new releases of the service multiple times a week.\nIf a major incident causes the service to miss its SLO, you want the development team to shift its focus from working on features to improving service reliability.\nWhat should you do before a major incident occurs?",
+        "answer_description": "",
+        "isMC": true,
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/64937-exam-professional-cloud-devops-engineer-topic-1-question-66/",
+        "topic": "1",
+        "answer_images": [],
+        "choices": {
+          "A": "Develop an appropriate error budget policy in cooperation with all service stakeholders.",
+          "B": "Negotiate with the product team to always prioritize service reliability over releasing new features.",
+          "D": "Add a plugin to your Jenkins pipeline that prevents new releases whenever your service is out of SLO.",
+          "C": "Negotiate with the development team to reduce the release frequency to no more than once a week."
+        },
+        "discussion": [
+          {
+            "timestamp": "1657967940.0",
+            "poster": "KyubiBlaze",
+            "comments": [
+              {
+                "timestamp": "1682390400.0",
+                "poster": "AzureDP900",
+                "upvote_count": "1",
+                "comment_id": "703506",
+                "content": "Good explanation"
+              }
+            ],
+            "content": "Selected Answer: A\nReason : Incident has not occurred yet, even when development team is already pushing new features multiple times a week.\nThe option A says, to define an error budget \"policy\", not to define error budget(It is already present). Just simple means to bring in all stakeholders, and decide how to consume the error budget effectively that could bring balance between feature deployment and reliability.",
+            "comment_id": "524940",
+            "upvote_count": "12"
+          },
+          {
+            "timestamp": "1717322340.0",
+            "poster": "jomonkp",
+            "content": "Selected Answer: A\nOption A",
+            "comment_id": "1086142",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1689381120.0",
+            "poster": "JonathanSJ",
+            "content": "Selected Answer: A\nA. Develop an appropriate error budget policy in cooperation with all service stakeholders. This will help to establish clear guidelines and expectations for service reliability, and ensure that the development team is aware of the importance of maintaining the SLO during periods of high traffic or other potential incidents. Additionally, the error budget policy will provide a clear framework for how to prioritize and respond to incidents, and ensure that the development team is able to quickly and effectively shift its focus to improving service reliability in the event of an incident.",
+            "comment_id": "776118",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: A\ngoing with A)",
+            "comment_id": "737069",
+            "timestamp": "1686066360.0",
+            "poster": "WhyIronMan"
+          },
+          {
+            "timestamp": "1683368340.0",
+            "poster": "mudot",
+            "content": "Selected Answer: A\nSLO Miss Policy\n\nIf the service is performing at or above its SLO, then releases (including data changes) will proceed according to the release policy.\n\nIf the service has exceeded its error budget for the preceding four-week window, we will halt all changes and releases other than P01 issues or security fixes until the service is back within its SLO.\n\nDepending upon the cause of the SLO miss, the team may devote additional resources to working on reliability instead of feature work.",
+            "comment_id": "712283",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1682245440.0",
+            "poster": "zellck",
+            "content": "Selected Answer: A\nA is the answer.",
+            "comment_id": "702078",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1670720100.0",
+            "poster": "eliC",
+            "content": "Selected Answer: A\nI vote for A",
+            "comment_id": "614749",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1658291640.0",
+            "poster": "Sekierer",
+            "comment_id": "528196",
+            "content": "Selected Answer: A\nI vote for A",
+            "upvote_count": "3"
+          },
+          {
+            "timestamp": "1656420060.0",
+            "poster": "smoaz",
+            "upvote_count": "1",
+            "comment_id": "511198",
+            "content": "Correct answer: A"
+          },
+          {
+            "timestamp": "1656369540.0",
+            "poster": "TNT87",
+            "upvote_count": "2",
+            "comment_id": "510702",
+            "content": "Selected Answer: A\nthe reason why A is the answer we want something that is in relation to A....Service reliability, and who needs that service to be reliable its the customer, remember as Devops engneer you must put yourself inthe shoes of a customer."
+          },
+          {
+            "content": "Selected Answer: A\nthats the enswer",
+            "comment_id": "510145",
+            "upvote_count": "2",
+            "timestamp": "1656312300.0",
+            "poster": "TNT87"
+          },
+          {
+            "upvote_count": "2",
+            "content": "I don't think the answer should be A. \nError Budget = 100% - SLO.\nSince the SLO is \"well defined\", ideally the Error Budget is going to already be well defined as well.",
+            "comment_id": "503766",
+            "timestamp": "1655473140.0",
+            "poster": "not_thanos"
+          },
+          {
+            "timestamp": "1655240700.0",
+            "poster": "Biden",
+            "comment_id": "501715",
+            "content": "Correct Answer - A\nError Budget Definition: A \"Quantitative\" measurement shared between SRE & product teams to balance innovation and stability. Hence first step is defining this \"quantitative\" error budget(Answer A). Only when there is risk of exceeding error budget then negotiate with product team (stakeholder) to prioritize reliability over features (option B)",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1654457100.0",
+            "poster": "ESP_SAP",
+            "comment_id": "494692",
+            "content": "Correct Answer is (B):\nWhen developing for your system, think of reliability as a feature, and in fact your most important feature, as customers simply expect that things ‘just work’. \nOnce you have your objectives, reliability engineering provides practices to help you reach them, including:\n• Redundancy systems: Such as contingencies for using backup servers\n• Fault tolerance: Such as error correction algorithms for incoming network data\n• Preventative maintenance: Such as cycling through hardware resources before failure through overuse\n• Human error prevention: Such as cleaning and validating human input into the system\n• Reliability optimization: Such as writing code optimized for quick and consistent loading\nKeeping these reliability practices in mind as you develop will make your code acceptably reliable. At the same time, you’re able to confidently accelerate development by evaluating it against SLOs.",
+            "upvote_count": "1"
+          },
+          {
+            "comments": [
+              {
+                "upvote_count": "1",
+                "comment_id": "1103274",
+                "content": "Ans B.\nTo define how is an error budget policy or how the error budget is being consumed is not going to avoid a major incident. The question here is: What should you do before a major incident occurs?. Nevertheless, to relase new features during a week is a bit heavy, the service realibitiy is being forgotten by that team.",
+                "timestamp": "1719041760.0",
+                "poster": "Feliphus"
+              }
+            ],
+            "poster": "TNT87",
+            "timestamp": "1654426380.0",
+            "upvote_count": "1",
+            "content": "Ans B\nhttps://www.fullstory.com/blog/bootstrapping-an-availability-program-using-sre-principles/\nLets not forget the principles of availbility & reliabilty",
+            "comment_id": "494333"
+          },
+          {
+            "comment_id": "476328",
+            "content": "Should be A",
+            "upvote_count": "3",
+            "timestamp": "1652275800.0",
+            "poster": "Manh"
+          },
+          {
+            "upvote_count": "2",
+            "content": "the key is \"shift its focus from working on features to improving service reliability\" which means to reduce risky deployment and the answer should be B",
+            "comment_id": "473764",
+            "timestamp": "1651896180.0",
+            "poster": "MF2C"
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "470266",
+            "content": "I think it should be A",
+            "timestamp": "1651327140.0",
+            "poster": "sindra"
+          },
+          {
+            "timestamp": "1651299420.0",
+            "poster": "giammydell",
+            "comments": [
+              {
+                "timestamp": "1663063560.0",
+                "poster": "maddy94",
+                "content": "Not D for sure.. D is preventing deployment if the service is running out of SLO already.. but the question here is to prevent before SLO miss..",
+                "comment_id": "566795",
+                "upvote_count": "1"
+              }
+            ],
+            "comment_id": "470102",
+            "content": "Could be A but also D: the request is preventing deployment of new release when SLO is missing",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "3",
+            "content": "A, error budget https://sre.google/sre-book/embracing-risk/#xref_risk-management_unreliability-budgets",
+            "comment_id": "468763",
+            "comments": [
+              {
+                "content": "why stakeholders are involved in the error budget definition",
+                "comment_id": "470103",
+                "upvote_count": "2",
+                "poster": "giammydell",
+                "timestamp": "1651299540.0",
+                "comments": [
+                  {
+                    "upvote_count": "1",
+                    "comment_id": "470996",
+                    "content": "Just provider can be involved.",
+                    "timestamp": "1651361280.0",
+                    "poster": "Dreamingjin"
+                  }
+                ]
+              }
+            ],
+            "poster": "job_search83",
+            "timestamp": "1651076880.0"
+          }
+        ],
+        "answer": "A",
+        "answer_ET": "A",
+        "exam_id": 7,
+        "answers_community": [
+          "A (100%)"
+        ],
+        "timestamp": "2021-10-27 18:28:00",
+        "question_id": 166,
+        "unix_timestamp": 1635352080
+      },
+      {
+        "id": "wSWnNBKSQBN25Y7hpSMr",
+        "unix_timestamp": 1635211680,
+        "question_id": 167,
+        "timestamp": "2021-10-26 03:28:00",
+        "answers_community": [
+          "D (100%)"
+        ],
+        "discussion": [
+          {
+            "timestamp": "1666947300.0",
+            "poster": "TNT87",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "content": "I think the en version is missing for some reason, translate page: https://cloud.google.com/architecture/prep-kubernetes-engine-for-prod?hl=fr#roles_and_groups",
+                "comment_id": "764242",
+                "timestamp": "1704259680.0",
+                "poster": "mburuian6"
+              }
+            ],
+            "comment_id": "469128",
+            "content": "https://cloud.google.com/architecture/prep-kubernetes-engine-for-prod#roles_and_groups\nAns D",
+            "upvote_count": "16"
+          },
+          {
+            "content": "Selected Answer: D\nOption D",
+            "comment_id": "1086143",
+            "upvote_count": "2",
+            "timestamp": "1733140920.0",
+            "poster": "jomonkp"
+          },
+          {
+            "timestamp": "1725611100.0",
+            "poster": "CloudKida",
+            "content": "Selected Answer: D\nGKE has two access control systems: Identity and Access Management (IAM) and role-based access control (RBAC). IAM is Google Cloud's access control system for managing authentication and authorization for Google Cloud resources. You use IAM to grant users access to GKE and Kubernetes resources. RBAC is built into Kubernetes and grants granular permissions for specific resources and operations within your clusters.",
+            "comment_id": "1000389",
+            "upvote_count": "3"
+          },
+          {
+            "content": "D is correct",
+            "comment_id": "997673",
+            "upvote_count": "1",
+            "timestamp": "1725373080.0",
+            "poster": "jacknguyen"
+          },
+          {
+            "timestamp": "1705341900.0",
+            "poster": "JonathanSJ",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nOption D is a good approach for creating the development and production environments for each team while minimizing costs and ensuring that different teams cannot access other teams' environments. This approach involves creating a Development and Production GKE cluster in separate GCP projects. In each cluster, a Kubernetes namespace is created per team. Then, Kubernetes Role-based access control (RBAC) is configured so that each team can only access its own namespace. This ensures that the teams are isolated from each other and can only access the resources they need, while minimizing costs by using the same clusters for different teams.",
+            "comment_id": "776904"
+          },
+          {
+            "comment_id": "713785",
+            "content": "Selected Answer: D\nAppeard in 7/11/2022 exam\n\nkeys : least no of clusters + separation",
+            "upvote_count": "1",
+            "timestamp": "1699443540.0",
+            "poster": "mudot"
+          },
+          {
+            "upvote_count": "1",
+            "content": "D is correct",
+            "comment_id": "703509",
+            "timestamp": "1698201780.0",
+            "poster": "AzureDP900"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "702075",
+            "content": "Selected Answer: D\nD is the answer.",
+            "timestamp": "1698056460.0",
+            "poster": "zellck"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "701190",
+            "content": "I vote for D as the correct answer, considering cost reduction is stated in the question.",
+            "timestamp": "1697924940.0",
+            "poster": "ssmb"
+          },
+          {
+            "timestamp": "1676293440.0",
+            "poster": "PhilipKoku",
+            "content": "Selected Answer: D\nD - Different project for Prod and UAT. RBAC to access each app team GKE area.",
+            "comment_id": "546455",
+            "upvote_count": "3"
+          },
+          {
+            "upvote_count": "2",
+            "content": "D is correct",
+            "comment_id": "528199",
+            "timestamp": "1674196800.0",
+            "poster": "Sekierer"
+          },
+          {
+            "comment_id": "507111",
+            "content": "The answer is D (enterprise multi-tenancy using GKE, reduce costs and control access by RBAC)",
+            "upvote_count": "2",
+            "timestamp": "1671715680.0",
+            "poster": "guid1984"
+          },
+          {
+            "timestamp": "1669197600.0",
+            "poster": "muk5658",
+            "content": "D -100%",
+            "comment_id": "484931",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "476333",
+            "content": "Sound like B is good ans\n\nB. Create one GCP Project per team. In each project, create a cluster with a Kubernetes namespace for Development and one for Production. Grant the teams IAM access to their respective clusters.\n\n1 project and 1 cluster per team with 2 namespace",
+            "upvote_count": "2",
+            "poster": "Manh",
+            "timestamp": "1668181080.0",
+            "comments": [
+              {
+                "comment_id": "480935",
+                "content": "Mate you have one project per app per environment. You explaination clearly violates this basic principle",
+                "upvote_count": "2",
+                "timestamp": "1668795540.0",
+                "poster": "PJ_2021"
+              },
+              {
+                "comment_id": "484766",
+                "content": "Re-read the question again....and we cant mix development and production project NO!",
+                "upvote_count": "1",
+                "timestamp": "1669181940.0",
+                "poster": "TNT87"
+              }
+            ]
+          },
+          {
+            "comments": [
+              {
+                "upvote_count": "2",
+                "comment_id": "479039",
+                "content": "I will go with A since PROD and DEV/TEST environments need to kept separate always. Having them in the same cluster, may impact the resources for PROD when there is a need to do a load testing spinning off multiple PODs and nodes",
+                "comments": [
+                  {
+                    "timestamp": "1672045260.0",
+                    "poster": "TNT87",
+                    "content": "https://www.google.com/search?q=For+almost+all+cases%2C+Kubernetes+RBAC+can+be+used+instead+of+IAM.+GKE+users+require+at+minimum%2C+the+container.clusters.get+IAM+permission+in+the+project+...&oq=For+almost+all+cases%2C+Kubernetes+RBAC+can+be+used+instead+of+IAM.+GKE+users+require+at+minimum%2C+the+container.clusters.get+IAM+permission+in+the+project+...&aqs=chrome..69i57.479j0j7&sourceid=chrome&ie=UTF-8",
+                    "comment_id": "509507",
+                    "upvote_count": "1"
+                  }
+                ],
+                "timestamp": "1668551100.0",
+                "poster": "Biden"
+              },
+              {
+                "timestamp": "1673388540.0",
+                "poster": "gcpz",
+                "upvote_count": "1",
+                "comment_id": "521166",
+                "content": "wrong."
+              },
+              {
+                "timestamp": "1667466120.0",
+                "poster": "giammydell",
+                "comment_id": "471992",
+                "content": "but you have to minimize the cost",
+                "upvote_count": "1"
+              }
+            ],
+            "poster": "NXD",
+            "timestamp": "1667255040.0",
+            "upvote_count": "2",
+            "comment_id": "470936",
+            "content": "I go with A."
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "469920",
+            "content": "Ans: D",
+            "timestamp": "1667066280.0",
+            "poster": "Alaaelanwr"
+          },
+          {
+            "timestamp": "1666747680.0",
+            "poster": "Nik22",
+            "upvote_count": "3",
+            "comment_id": "467757",
+            "content": "Will go with D"
+          }
+        ],
+        "answer": "D",
+        "answer_ET": "D",
+        "exam_id": 7,
+        "answer_images": [],
+        "choices": {
+          "B": "Create one GCP Project per team. In each project, create a cluster with a Kubernetes namespace for Development and one for Production. Grant the teams IAM access to their respective clusters.",
+          "A": "Create one GCP Project per team. In each project, create a cluster for Development and one for Production. Grant the teams IAM access to their respective clusters.",
+          "C": "Create a Development and a Production GKE cluster in separate projects. In each cluster, create a Kubernetes namespace per team, and then configure Identity Aware Proxy so that each team can only access its own namespace.",
+          "D": "Create a Development and a Production GKE cluster in separate projects. In each cluster, create a Kubernetes namespace per team, and then configure Kubernetes Role-based access control (RBAC) so that each team can only access its own namespace."
+        },
+        "topic": "1",
+        "isMC": true,
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/64742-exam-professional-cloud-devops-engineer-topic-1-question-67/",
+        "question_text": "Your company is developing applications that are deployed on Google Kubernetes Engine (GKE). Each team manages a different application. You need to create the development and production environments for each team, while minimizing costs. Different teams should not be able to access other teams' environments.\nWhat should you do?",
+        "answer_description": ""
+      },
+      {
+        "id": "5syFyuGN63FeaLjIiNrw",
+        "answer_description": "",
+        "question_text": "Some of your production services are running in Google Kubernetes Engine (GKE) in the eu-west-1 region. Your build system runs in the us-west-1 region. You want to push the container images from your build system to a scalable registry to maximize the bandwidth for transferring the images to the cluster. What should you do?",
+        "topic": "1",
+        "choices": {
+          "B": "Push the images to Google Container Registry (GCR) using the us.gcr.io hostname.",
+          "A": "Push the images to Google Container Registry (GCR) using the gcr.io hostname.",
+          "C": "Push the images to Google Container Registry (GCR) using the eu.gcr.io hostname.",
+          "D": "Push the images to a private image registry running on a Compute Engine instance in the eu-west-1 region."
+        },
+        "answer_images": [],
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/64743-exam-professional-cloud-devops-engineer-topic-1-question-68/",
+        "isMC": true,
+        "answer_ET": "C",
+        "exam_id": 7,
+        "answer": "C",
+        "discussion": [
+          {
+            "comment_id": "467758",
+            "content": "To maximize the bandwidth for transferring the images to the cluster, one needs the the registry to be closer to the production or system where it needs to be deployed. I would go with C, since the production system is in Europe.",
+            "upvote_count": "18",
+            "timestamp": "1635211800.0",
+            "poster": "Nik22"
+          },
+          {
+            "comments": [
+              {
+                "content": "Nope, you forgot about 'maximize the bandwidth' for transferring the images to the cluster, and the best option is allocate imagens in the same cluster region ;)",
+                "comment_id": "1259995",
+                "upvote_count": "1",
+                "timestamp": "1722625380.0",
+                "poster": "lucs1080p"
+              }
+            ],
+            "timestamp": "1702993620.0",
+            "poster": "Meyucho",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nIt says PUSH!!! The building system is in US so the best option to push is US.",
+            "comment_id": "1100667"
+          },
+          {
+            "content": "Selected Answer: C\nOption C",
+            "comment_id": "1086145",
+            "upvote_count": "1",
+            "timestamp": "1701518700.0",
+            "poster": "jomonkp"
+          },
+          {
+            "upvote_count": "1",
+            "content": "C is the answer.",
+            "comment_id": "997681",
+            "timestamp": "1693751040.0",
+            "poster": "jacknguyen"
+          },
+          {
+            "timestamp": "1673806800.0",
+            "poster": "JonathanSJ",
+            "content": "Selected Answer: C\nC. Pushing the images to Google Container Registry (GCR) using the eu.gcr.io hostname will allow the images to be transferred to the GKE cluster in the eu-west-1 region with the best possible network performance. This will minimize the latency when the cluster pulls the images from the registry, maximizing the bandwidth for transferring the images to the cluster.",
+            "comment_id": "776915",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "4",
+            "comment_id": "713788",
+            "content": "Appeard in 7/11/2022 exam\n\nthe answers were different in the exam. \nthey are like a) us-docker.pkg.dev , b)europe-docker.pkg.dev c)europe-west1-docker.dev.pkg 4)private registry. \nanswer : europe-docker.pkg.dev",
+            "comments": [
+              {
+                "content": "c)europe-west1-docker.dev.pkg \nlooks correct",
+                "comment_id": "752920",
+                "upvote_count": "2",
+                "timestamp": "1671675000.0",
+                "poster": "adasdsa"
+              },
+              {
+                "content": "I think you should answer C), because it exists the specific $LOCATION look at -> https://cloud.google.com/artifact-registry/docs/repositories/repo-locations\nAs well, you can find some examples how to use it -> https://cloud.google.com/artifact-registry/docs/docker/copy-images",
+                "comment_id": "1103289",
+                "upvote_count": "1",
+                "timestamp": "1703239140.0",
+                "poster": "Feliphus"
+              }
+            ],
+            "poster": "mudot",
+            "timestamp": "1667907660.0"
+          },
+          {
+            "content": "Selected Answer: C\nC is the answer.\n\nhttps://cloud.google.com/container-registry/docs/pushing-and-pulling#add-registry\n- eu.gcr.io -> Stores images in data centers within member states of the European Union",
+            "comment_id": "702070",
+            "upvote_count": "3",
+            "timestamp": "1666520280.0",
+            "poster": "zellck"
+          },
+          {
+            "timestamp": "1665967080.0",
+            "poster": "F1fans",
+            "content": "when i see this question,the option aren't those.The four option are eu.xxx,one of those, is eu-west-1.xxx,please notice.",
+            "comment_id": "696700",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1664285880.0",
+            "poster": "sid0127",
+            "comment_id": "680817",
+            "content": "Selected Answer: C\nc is the ans",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1658836140.0",
+            "poster": "Rupo7",
+            "content": "It seems possible to choose the GCR region (I didn't know) https://cloud.google.com/container-registry/docs/pushing-and-pulling, therefore to maximize bandwidth to the the cluster (in europe) we must choose C (eu.gcr.io).",
+            "comment_id": "637379",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "548438",
+            "content": "Selected Answer: C\nSame region.",
+            "upvote_count": "2",
+            "timestamp": "1645002960.0",
+            "poster": "buldas"
+          },
+          {
+            "timestamp": "1642660800.0",
+            "poster": "Sekierer",
+            "comment_id": "528198",
+            "content": "C is correct",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1636645860.0",
+            "poster": "Manh",
+            "comment_id": "476338",
+            "content": "C for sure",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "4",
+            "comment_id": "472892",
+            "content": "It's C - because of GDPR compliance.\n\nHostname Storage location\ngcr.io Stores images in data centers in the United States\nasia.gcr.io Stores images in data centers in Asia\neu.gcr.io Stores images in data centers within member states of the European Union\nus.gcr.io Stores images in data centers in the United States",
+            "timestamp": "1636091940.0",
+            "poster": "MBA_1"
+          },
+          {
+            "comment_id": "470114",
+            "content": "C could be correct, but also D is nearer because in the same zone. A and B are are both in US",
+            "upvote_count": "3",
+            "timestamp": "1635576120.0",
+            "poster": "giammydell"
+          }
+        ],
+        "answers_community": [
+          "C (90%)",
+          "10%"
+        ],
+        "unix_timestamp": 1635211800,
+        "timestamp": "2021-10-26 03:30:00",
+        "question_id": 168
+      },
+      {
+        "id": "Sga7UZI3190dBfcTDHq8",
+        "unix_timestamp": 1635267000,
+        "question_id": 169,
+        "timestamp": "2021-10-26 18:50:00",
+        "answers_community": [
+          "B (100%)"
+        ],
+        "discussion": [
+          {
+            "upvote_count": "14",
+            "comment_id": "469139",
+            "content": "https://cloud.google.com/billing/docs/how-to/export-data-bigquery; B",
+            "timestamp": "1666948080.0",
+            "poster": "TNT87"
+          },
+          {
+            "timestamp": "1733144340.0",
+            "poster": "jomonkp",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\noption B",
+            "comment_id": "1086173"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "1070467",
+            "content": "Selected Answer: B\nB is correct, it is the fastest solution and allows you to group by label",
+            "timestamp": "1731593940.0",
+            "poster": "maxdanny"
+          },
+          {
+            "timestamp": "1725423660.0",
+            "poster": "jacknguyen",
+            "upvote_count": "1",
+            "comment_id": "998188",
+            "content": "B is correct"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "776917",
+            "content": "Selected Answer: B\nB. Assign all instances a label specific to the system they run. Configure BigQuery billing export and query costs per label. is the correct answer.\nUsing labels to tag instances with the specific system they run allows you to easily filter and query costs by system in BigQuery. This allows you to see the costs associated with each system and make informed decisions about cost optimization.",
+            "timestamp": "1705342920.0",
+            "poster": "JonathanSJ"
+          },
+          {
+            "timestamp": "1698056100.0",
+            "poster": "zellck",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nB is the answer.\n\nhttps://cloud.google.com/billing/docs/how-to/bq-examples#query-with-labels",
+            "comment_id": "702064"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "674739",
+            "content": "Selected Answer: B\nB is the correct answer, labes are Google's best practices to break down costs per units",
+            "timestamp": "1695264960.0",
+            "poster": "ramzez4815"
+          },
+          {
+            "content": "Selected Answer: B\nB is correct",
+            "comment_id": "528202",
+            "upvote_count": "2",
+            "timestamp": "1674197220.0",
+            "poster": "Sekierer"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "503770",
+            "content": "Selected Answer: B\nhttps://cloud.google.com/billing/docs/how-to/export-data-bigquery",
+            "timestamp": "1671292260.0",
+            "poster": "not_thanos"
+          },
+          {
+            "timestamp": "1668182040.0",
+            "poster": "Manh",
+            "upvote_count": "4",
+            "comment_id": "476339",
+            "content": "B. U NEED TO ADD LABELS TO INSTANCE FOR COST visibility"
+          },
+          {
+            "timestamp": "1666803000.0",
+            "poster": "job_search83",
+            "content": "B, labels",
+            "comment_id": "468178",
+            "upvote_count": "3"
+          }
+        ],
+        "answer": "B",
+        "exam_id": 7,
+        "answer_ET": "B",
+        "answer_images": [],
+        "choices": {
+          "B": "Assign all instances a label specific to the system they run. Configure BigQuery billing export and query costs per label.",
+          "A": "In the Google Cloud Platform Console, use the Cost Breakdown section to visualize the costs per system.",
+          "C": "Enrich all instances with metadata specific to the system they run. Configure Stackdriver Logging to export to BigQuery, and query costs based on the metadata.",
+          "D": "Name each virtual machine (VM) after the system it runs. Set up a usage report export to a Cloud Storage bucket. Configure the bucket as a source in BigQuery to query costs based on VM name."
+        },
+        "topic": "1",
+        "isMC": true,
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/64830-exam-professional-cloud-devops-engineer-topic-1-question-69/",
+        "answer_description": "",
+        "question_text": "You manage several production systems that run on Compute Engine in the same Google Cloud Platform (GCP) project. Each system has its own set of dedicated Compute Engine instances. You want to know how must it costs to run each of the systems. What should you do?"
+      },
+      {
+        "id": "1XsEVlHIthCPvwyxbg0N",
+        "unix_timestamp": 1622644980,
+        "question_id": 170,
+        "timestamp": "2021-06-02 16:43:00",
+        "answers_community": [
+          "A (100%)"
+        ],
+        "discussion": [
+          {
+            "comment_id": "376403",
+            "content": "i guess A",
+            "upvote_count": "16",
+            "poster": "rinkeshgala1",
+            "timestamp": "1623026280.0",
+            "comments": [
+              {
+                "comments": [
+                  {
+                    "upvote_count": "2",
+                    "content": "Agree with - A is the correct one.\nhttps://cloud.google.com/architecture/automated-canary-analysis-kubernetes-engine-spinnaker",
+                    "comment_id": "378913",
+                    "timestamp": "1623317340.0",
+                    "poster": "akg001"
+                  }
+                ],
+                "poster": "DucLee3110",
+                "timestamp": "1623282840.0",
+                "upvote_count": "3",
+                "comment_id": "378598",
+                "content": "A is correct.\nhttps://cloud.google.com/architecture/automated-canary-analysis-kubernetes-engine-spinnaker\nhttps://spinnaker.io/guides/user/canary/best-practices/#compare-canary-against-baseline-not-against-production"
+              },
+              {
+                "timestamp": "1635403800.0",
+                "poster": "giammydell",
+                "upvote_count": "3",
+                "comment_id": "469043",
+                "content": "Correct in the link: \"You might be tempted to compare the canary deployment against your current production deployment. Instead always compare the canary against an equivalent baseline, deployed at the same time.\""
+              }
+            ]
+          },
+          {
+            "poster": "francisco_guerra",
+            "timestamp": "1624139880.0",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "content": "yes correct",
+                "comment_id": "471151",
+                "timestamp": "1635765360.0",
+                "poster": "MF2C"
+              },
+              {
+                "upvote_count": "1",
+                "content": "Agree with A",
+                "comment_id": "707451",
+                "timestamp": "1667073660.0",
+                "poster": "AzureDP900"
+              }
+            ],
+            "content": "Ans A\n\nhttps://spinnaker.io/guides/user/canary/best-practices/#compare-canary-against-baseline-not-against-production\nYou might be tempted to compare the canary deployment against your current production deployment. Instead always compare the canary against an equivalent baseline, deployed at the same time.\n\nThe baseline uses the same version and configuration that is currently running in production, but is otherwise identical to the canary:\n\nSame time of deployment\nSame size of deployment\nSame type and amount of traffic\nIn this way, you control for version and configuration only, and you reduce factors that could affect the analysis, like the cache warmup time, the heap size, and so on.",
+            "comment_id": "385806",
+            "upvote_count": "10"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1261017",
+            "content": "Selected Answer: A\nExplanation taking into account the in-memory cache:\n\nIn-memory Cache Impact: The in-memory cache loading at start time means that both the canary and the current production version could have different data in their caches. This difference could skew the comparison if you compare the canary directly to the existing production version (Option C).\n\nLeveling the Playing Field: By deploying a fresh instance of the current production version (Option A), you ensure that both the canary and the comparison baseline have the same starting point in terms of cache data. This makes the comparison more accurate and reliable.",
+            "timestamp": "1727342280.0",
+            "poster": "RuchiMishra"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nAnswer A",
+            "comment_id": "772020",
+            "timestamp": "1673411820.0",
+            "poster": "JonathanSJ"
+          },
+          {
+            "timestamp": "1671865800.0",
+            "poster": "floppino",
+            "upvote_count": "1",
+            "comment_id": "754744",
+            "content": "Selected Answer: A\nAns: A"
+          },
+          {
+            "timestamp": "1668996780.0",
+            "poster": "hanweiCN",
+            "upvote_count": "1",
+            "content": "and apply \" a new deployment production \" for analysis is against canary test purpose.",
+            "comment_id": "723131"
+          },
+          {
+            "timestamp": "1668996660.0",
+            "poster": "hanweiCN",
+            "upvote_count": "1",
+            "content": "i think i will go with D\nthe baseline version must have : \nEnsure that the baseline and production versions of your application are identical.\nDeploy the baseline version at the same time that you deploy the canary.\nEnsure that the baseline deployment (such as the number of application instances and autoscaling policies) matches the canary deployment.\nUse the baseline version to serve the same traffic as the canary.\n\nin this case , the \" new deployment of production\" as a baseline version is violating the third rules ? the new deployment of production is not matching canary deployment",
+            "comment_id": "723129"
+          },
+          {
+            "upvote_count": "1",
+            "content": "A is correct",
+            "comment_id": "716771",
+            "timestamp": "1668265980.0",
+            "poster": "abhishrek"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "707861",
+            "content": "A is right\nYou might be tempted to compare the canary deployment against your current production deployment. Instead always compare the canary against an equivalent baseline, deployed at the same time.\n\nThe baseline uses the same version and configuration that is currently running in production, but is otherwise identical to the canary:\n\nSame time of deployment\nSame size of deployment\nSame type and amount of traffic\nIn this way, you control for version and configuration only, and you reduce factors that could affect the analysis, like the cache warmup time, the heap size, and so on.",
+            "timestamp": "1667140680.0",
+            "poster": "AzureDP900"
+          },
+          {
+            "content": "Selected Answer: A\nA is the answer.\n\nhttps://cloud.google.com/architecture/application-deployment-and-testing-strategies#canary_test_pattern\nWe recommend that you compare the canary against an equivalent baseline and not the live production environment.",
+            "comment_id": "703000",
+            "upvote_count": "1",
+            "timestamp": "1666614120.0",
+            "poster": "zellck"
+          },
+          {
+            "comment_id": "684757",
+            "content": "Selected Answer: A\nanswer is A",
+            "upvote_count": "1",
+            "timestamp": "1664708460.0",
+            "poster": "Vlad_dryha"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nAns : A",
+            "comment_id": "635888",
+            "timestamp": "1658641020.0",
+            "poster": "GCP72"
+          },
+          {
+            "comment_id": "628423",
+            "content": "Selected Answer: A\nCorrect with most comments here. It must be A.",
+            "upvote_count": "1",
+            "timestamp": "1657211820.0",
+            "poster": "Halimb"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "608380",
+            "content": "Selected Answer: A\nA is ok",
+            "timestamp": "1653738360.0",
+            "poster": "americoleonardo"
+          },
+          {
+            "content": "A is correct!!!",
+            "comment_id": "588447",
+            "upvote_count": "1",
+            "timestamp": "1650431700.0",
+            "poster": "gomezzang"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "516073",
+            "content": "Selected Answer: A\nA is the correct answer",
+            "timestamp": "1641245820.0",
+            "poster": "gcpz"
+          },
+          {
+            "timestamp": "1638705480.0",
+            "poster": "alaahakim",
+            "upvote_count": "1",
+            "content": "Ans : A",
+            "comment_id": "494293"
+          },
+          {
+            "timestamp": "1638084840.0",
+            "poster": "lucabinc",
+            "comment_id": "488931",
+            "content": "Selected Answer: A\n100% A",
+            "upvote_count": "1"
+          },
+          {
+            "content": "I have submitted A",
+            "comment_id": "393252",
+            "upvote_count": "6",
+            "timestamp": "1624915800.0",
+            "poster": "Charun"
+          },
+          {
+            "timestamp": "1622644980.0",
+            "poster": "devopsbatch",
+            "upvote_count": "1",
+            "comment_id": "372792",
+            "content": "i think B"
+          }
+        ],
+        "answer": "A",
+        "exam_id": 7,
+        "answer_ET": "A",
+        "answer_images": [],
+        "choices": {
+          "A": "Compare the canary with a new deployment of the current production version.",
+          "B": "Compare the canary with a new deployment of the previous production version.",
+          "D": "Compare the canary with the average performance of a sliding window of previous production versions.",
+          "C": "Compare the canary with the existing deployment of the current production version."
+        },
+        "topic": "1",
+        "isMC": true,
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/54231-exam-professional-cloud-devops-engineer-topic-1-question-7/",
+        "answer_description": "",
+        "question_text": "You use Spinnaker to deploy your application and have created a canary deployment stage in the pipeline. Your application has an in-memory cache that loads objects at start time. You want to automate the comparison of the canary version against the production version. How should you configure the canary analysis?"
+      }
+    ],
+    "exam": {
+      "isMCOnly": true,
+      "numberOfQuestions": 202,
+      "isImplemented": true,
+      "isBeta": false,
+      "name": "Professional Cloud DevOps Engineer",
+      "provider": "Google",
+      "lastUpdated": "05 Aug 2025",
+      "id": 7
+    },
+    "currentPage": 34
+  },
+  "__N_SSP": true
+}

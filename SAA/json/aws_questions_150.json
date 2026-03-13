@@ -1,0 +1,608 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "eaKLmdHCn5XDlvtVxZ50",
+        "answer_description": "",
+        "answers_community": [
+          "AD (100%)"
+        ],
+        "timestamp": "2024-02-08 23:00:00",
+        "exam_id": 32,
+        "isMC": true,
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/133405-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer_images": [],
+        "unix_timestamp": 1707429600,
+        "choices": {
+          "A": "Use AWS Lambda for the compute layers in the architecture.",
+          "D": "Use Amazon Simple Queue Service (Amazon SQS) FIFO queues as the messaging component between the compute layers.",
+          "E": "Use containers that are based on Amazon Elastic Kubernetes Service (Amazon EKS) for the compute layers in the architecture.",
+          "C": "Use Amazon Simple Notification Service (Amazon SNS) as the messaging component between the compute layers.",
+          "B": "Use Amazon EC2 instances for the compute layers in the architecture."
+        },
+        "question_text": "A company has a multi-tier payment processing application that is based on virtual machines (VMs). The communication between the tiers occurs asynchronously through a third-party middleware solution that guarantees exactly-once delivery.\n\nThe company needs a solution that requires the least amount of infrastructure management. The solution must guarantee exactly-once delivery for application messaging.\n\nWhich combination of actions will meet these requirements? (Choose two.)",
+        "question_id": 746,
+        "topic": "1",
+        "answer": "AD",
+        "answer_ET": "AD",
+        "discussion": [
+          {
+            "comment_id": "1152998",
+            "timestamp": "1708222200.0",
+            "poster": "osmk",
+            "content": "Selected Answer: AD\nhttps://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html",
+            "upvote_count": "6"
+          },
+          {
+            "poster": "Scheldon",
+            "timestamp": "1719300420.0",
+            "comment_id": "1236733",
+            "content": "Selected Answer: AD\nAnswerAD,\n\nSQS FIFO will guarantee exactly one time execution for each operation. The problem is with processing as we do not know if whole process will be closed in 15 min (TTL for Lambda).\nI'm choosing Lambda as it is natural thing for Payment procesing in AWS but I'm not 100% sure",
+            "upvote_count": "5"
+          },
+          {
+            "content": "Selected Answer: AD\nSQS is helpful for Asynchronous processing workflows.",
+            "comment_id": "1330638",
+            "timestamp": "1734916320.0",
+            "poster": "tch",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1726695060.0",
+            "comment_id": "1286002",
+            "poster": "MatAlves",
+            "content": "Selected Answer: AD\n\"As its name suggests, exactly-once semantics means that each message is delivered precisely once. The message can neither be lost nor delivered twice (or more times).\"\n\n- SNS doesn't provide exactly-once delivery. Thus, we need SQS.\n- To achieve \"least amount of intra management\", we go with Lambda for compute layer.",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "4",
+            "poster": "Sivaeas",
+            "timestamp": "1710068640.0",
+            "comment_id": "1170270",
+            "content": "Selected Answer: AD\nLamdba+SQS FIFO"
+          },
+          {
+            "upvote_count": "2",
+            "comments": [
+              {
+                "upvote_count": "2",
+                "content": "because qn says 'least amount of infrastructure management'.\nE is not.",
+                "poster": "stephensimudemy",
+                "comments": [
+                  {
+                    "upvote_count": "1",
+                    "content": "While EKS can provide scalability, it still requires managing container infrastructure. This adds complexity (more overhead in infra mgmt than A) to the solution",
+                    "poster": "JA2018",
+                    "timestamp": "1732896000.0",
+                    "comment_id": "1319793"
+                  }
+                ],
+                "timestamp": "1708431900.0",
+                "comment_id": "1154701"
+              }
+            ],
+            "poster": "PolarFox",
+            "timestamp": "1708341180.0",
+            "comment_id": "1153865",
+            "content": "someone please explain why the combination of D and E is not the correct?"
+          },
+          {
+            "upvote_count": "2",
+            "content": "option A for payment processing.\noption D for exactly once delivery.",
+            "comment_id": "1152265",
+            "timestamp": "1708123440.0",
+            "poster": "jaswantn"
+          },
+          {
+            "upvote_count": "1",
+            "content": "CD IS THE BEST ANSWER",
+            "poster": "Umuntu",
+            "timestamp": "1707439980.0",
+            "comment_id": "1145124"
+          },
+          {
+            "upvote_count": "3",
+            "content": "a and d",
+            "poster": "hajra313",
+            "timestamp": "1707429600.0",
+            "comment_id": "1145061"
+          }
+        ]
+      },
+      {
+        "id": "QEeXAqhQ72qFBW51Wql8",
+        "choices": {
+          "D": "Deploy AWS Transfer for SFTP and an Amazon S3 bucket for storage. Modify the application to pull the batch files from Amazon S3 to an Amazon EC2 instance for processing. Use an EC2 instance in an Auto Scaling group with a scheduled scaling policy to run the batch operation.",
+          "C": "Deploy an Amazon EC2 instance that runs Linux and an SFTP service. Use an Amazon Elastic File System (Amazon EFS) file system for storage. Use an Auto Scaling group with the minimum number of instances and desired number of instances set to 1.",
+          "B": "Deploy an Amazon EC2 instance that runs Linux and an SFTP service. Use an Amazon Elastic Block Store (Amazon EBS) volume for storage. Use an Auto Scaling group with the minimum number of instances and desired number of instances set to 1.",
+          "A": "Deploy AWS Transfer for SFTP and an Amazon Elastic File System (Amazon EFS) file system for storage. Use an Amazon EC2 instance in an Auto Scaling group with a scheduled scaling policy to run the batch operation."
+        },
+        "unix_timestamp": 1707165000,
+        "question_text": "A company has a nightly batch processing routine that analyzes report files that an on-premises file system receives daily through SFTP. The company wants to move the solution to the AWS Cloud. The solution must be highly available and resilient. The solution also must minimize operational effort.\n\nWhich solution meets these requirements?",
+        "question_id": 747,
+        "answer_ET": "A",
+        "answer": "A",
+        "topic": "1",
+        "discussion": [
+          {
+            "content": "Selected Answer: A\nThe Answer should be A not D because ...\nModify the application to pull the batch files from Amazon S3 to an Amazon EC2 instance for processing.--Why we need to do this when we can move the file directly to EFS in EC2 system\n\nAWS Transfer Family now also supports file transfers to Amazon Elastic File System (Amazon EFS) file systems as well as Amazon S3.",
+            "poster": "Sivaeas",
+            "timestamp": "1710068940.0",
+            "comment_id": "1170273",
+            "upvote_count": "8"
+          },
+          {
+            "content": "Selected Answer: A\nA should be enough. EFS can be mounted to ASG directly, and there is no need to use S3 in the middle.",
+            "timestamp": "1714546680.0",
+            "comment_id": "1204901",
+            "poster": "BBR01",
+            "upvote_count": "5"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nA and D both work , but EFS is more natural file system for original batch routing, and could be faster than S3",
+            "timestamp": "1739244540.0",
+            "comment_id": "1354820",
+            "poster": "zdi561"
+          },
+          {
+            "upvote_count": "2",
+            "content": "Selected Answer: A\n\"... an on-premises file system receives\" = file system > EFS.\nSFT in AWS = AWS Transfer family\n\nEven though D works, that would require changes in the current architecture.",
+            "poster": "MatAlves",
+            "timestamp": "1726696680.0",
+            "comment_id": "1286015"
+          },
+          {
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nAnswerA\n\nOption A and D will work, but taking into consideration requirements I would go with A",
+            "comment_id": "1236736",
+            "timestamp": "1719300780.0",
+            "poster": "Scheldon"
+          },
+          {
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nFile system = efs, fsx, ....",
+            "comment_id": "1227333",
+            "timestamp": "1717938000.0",
+            "poster": "Franjly"
+          },
+          {
+            "upvote_count": "2",
+            "content": "Selected Answer: D\nOption D, I'm not 100% sure.. Always prefer S3 over EFS",
+            "timestamp": "1715889360.0",
+            "comment_id": "1212573",
+            "comments": [
+              {
+                "upvote_count": "2",
+                "comment_id": "1286013",
+                "timestamp": "1726696560.0",
+                "poster": "MatAlves",
+                "content": "\"... an on-premises file system receives\" = file system > EFS."
+              }
+            ],
+            "poster": "7fb06b3"
+          },
+          {
+            "upvote_count": "4",
+            "content": "I think the ans is A as well, option D require \"Modify the application\" which is not \"minimize operational effort\"",
+            "poster": "JackyCCK",
+            "comment_id": "1187318",
+            "timestamp": "1711960620.0"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "khoantd",
+            "timestamp": "1711699140.0",
+            "comment_id": "1185286",
+            "content": "Selected Answer: C\nOption D"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1710608220.0",
+            "comment_id": "1175125",
+            "poster": "Ipergorta",
+            "content": "Option D"
+          },
+          {
+            "upvote_count": "3",
+            "content": "Selected Answer: D\ntrasnfer + S3 = HA, scheduled scaling = resilient",
+            "timestamp": "1708343280.0",
+            "comment_id": "1153885",
+            "poster": "PolarFox"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nI'm not 100% sure, but D looks like the right flow to me",
+            "comments": [
+              {
+                "upvote_count": "2",
+                "comment_id": "1213319",
+                "timestamp": "1716037260.0",
+                "poster": "TwinSpark",
+                "content": "I agree on a professional level, that's will make the company save money, that is the only things company care about. But for the exam i will go for A"
+              }
+            ],
+            "poster": "NayeraB",
+            "timestamp": "1708333380.0",
+            "comment_id": "1153797"
+          },
+          {
+            "content": "Selected Answer: A\nThe service is designed to be highly scalable, highly available, and highly durable. Amazon EFS offers the following file system types to meet your availability and durability needs\n->https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html\nAmazon S3 achieves high availability by replicating data across multiple servers within AWS data centers->https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+            "comment_id": "1152994",
+            "timestamp": "1708222020.0",
+            "poster": "osmk",
+            "comments": [
+              {
+                "upvote_count": "2",
+                "poster": "NayeraB",
+                "comment_id": "1153796",
+                "timestamp": "1708333320.0",
+                "content": "But option A doesn't address the need for the application to pull the batch jobs from the new storage, also is the use of EFS needed here? In terms of it being a shared storage and whatnot.."
+              }
+            ],
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "content": "A>>>>>",
+            "comments": [
+              {
+                "upvote_count": "3",
+                "content": "The service is designed to be highly scalable, highly available, and highly durable. Amazon EFS offers the following file system types to meet your availability and durability needs \n->https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html\nAmazon S3 achieves high availability by replicating data across multiple servers within AWS data centers->https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+                "timestamp": "1708221960.0",
+                "comment_id": "1152992",
+                "poster": "osmk"
+              }
+            ],
+            "poster": "osmk",
+            "timestamp": "1708221840.0",
+            "comment_id": "1152991"
+          },
+          {
+            "timestamp": "1707165000.0",
+            "comment_id": "1141447",
+            "poster": "Andy_09",
+            "content": "Option D",
+            "upvote_count": "3"
+          }
+        ],
+        "timestamp": "2024-02-05 21:30:00",
+        "answer_description": "",
+        "answers_community": [
+          "A (76%)",
+          "D (21%)",
+          "3%"
+        ],
+        "exam_id": 32,
+        "isMC": true,
+        "question_images": [],
+        "answer_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/132944-exam-aws-certified-solutions-architect-associate-saa-c03/"
+      },
+      {
+        "id": "o2q7EVLbWSwpVhrGmpDF",
+        "timestamp": "2024-02-05 21:32:00",
+        "answer_description": "",
+        "answers_community": [
+          "B (84%)",
+          "D (16%)"
+        ],
+        "exam_id": 32,
+        "isMC": true,
+        "question_images": [],
+        "answer_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/132945-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "unix_timestamp": 1707165120,
+        "choices": {
+          "D": "Put the EC2 instances behind Application Load Balancers (ALBs) in each Region. Create an Amazon CloudFront distribution with an origin that uses Amazon Route 53 latency-based routing to route requests to the ALBs. Deploy AWS WAF on the CloudFront distribution.",
+          "B": "Put the EC2 instances behind Application Load Balancers (ALBs) in each Region. Deploy AWS WAF on the ALBs. Create an accelerator using AWS Global Accelerator and register the ALBs as endpoints.",
+          "C": "Put the EC2 instances behind Network Load Balancers (NLBs) in each Region. Deploy AWS WAF on the NLBs. Create an Amazon CloudFront distribution with an origin that uses Amazon Route 53 latency-based routing to route requests to the NLBs.",
+          "A": "Put the EC2 instances behind Network Load Balancers (NLBs) in each Region. Deploy AWS WAF on the NLBs. Create an accelerator using AWS Global Accelerator and register the NLBs as endpoints."
+        },
+        "question_text": "A company has users all around the world accessing its HTTP-based application deployed on Amazon EC2 instances in multiple AWS Regions. The company wants to improve the availability and performance of the application. The company also wants to protect the application against common web exploits that may affect availability, compromise security, or consume excessive resources. Static IP addresses are required.\n\nWhat should a solutions architect recommend to accomplish this?",
+        "question_id": 748,
+        "answer_ET": "B",
+        "topic": "1",
+        "answer": "B",
+        "discussion": [
+          {
+            "upvote_count": "13",
+            "comment_id": "1153133",
+            "timestamp": "1723963980.0",
+            "poster": "ogerber",
+            "content": "Selected Answer: B\nHTTP based application so ALB is required.\nbecause static IP addresses are required, we should use global accelerator:\n\"By default, Global Accelerator provides you with static IP addresses that you associate with your accelerator.\""
+          },
+          {
+            "upvote_count": "5",
+            "content": "Option D",
+            "comment_id": "1141452",
+            "timestamp": "1722882720.0",
+            "poster": "Andy_09",
+            "comments": [
+              {
+                "timestamp": "1723787880.0",
+                "comment_id": "1151811",
+                "poster": "Typewriter101",
+                "comments": [
+                  {
+                    "content": "than cloudfront*",
+                    "timestamp": "1723787940.0",
+                    "comment_id": "1151813",
+                    "poster": "Typewriter101",
+                    "upvote_count": "1"
+                  }
+                ],
+                "content": "Why D cause i think global accelerator will do a better job an cloudfront to increase availability and performance",
+                "upvote_count": "2"
+              }
+            ]
+          },
+          {
+            "upvote_count": "1",
+            "poster": "ln2718",
+            "comment_id": "1592035",
+            "timestamp": "1753895580.0",
+            "content": "Selected Answer: D\nThe best answer is now D - this is an HTTP based app and Cloudfront currently supports static IPs - https://aws.amazon.com/about-aws/whats-new/2024/11/amazon-cloudfront-anycast-static-ips/ Either this is a trick question - or it is now outdated and needs revision."
+          },
+          {
+            "upvote_count": "3",
+            "poster": "f07ed8f",
+            "comment_id": "1217068",
+            "timestamp": "1732408740.0",
+            "content": "Selected Answer: B\nCloudFront doesn't support assigning a static IP address to distributions"
+          },
+          {
+            "content": "Selected Answer: B\nHttp based app=ALB \nstatic IP= AWS global accelerator \nfor those who choice ''A'' NLB doesn't support Http based traffic it is just used for TCP/UDP based traffic.",
+            "timestamp": "1729934760.0",
+            "comment_id": "1202508",
+            "poster": "zinabu",
+            "upvote_count": "4"
+          },
+          {
+            "timestamp": "1728010200.0",
+            "comment_id": "1189040",
+            "comments": [
+              {
+                "upvote_count": "4",
+                "content": "Changing my answer to B \n\nStatic IP addresses are required --> We can use Global Accelerator for fixed IP and WAF on the ALB",
+                "timestamp": "1728010500.0",
+                "comment_id": "1189042",
+                "poster": "mohammadthainat"
+              }
+            ],
+            "poster": "mohammadthainat",
+            "content": "Selected Answer: D\nSomething wrong in the question, here is why: \n\nStatic IP addresses are required --> NLB \nprotect against common web exploits --> WAF (But you can't use WAF directly with NLB)\nHTTP-based application --> Cloudfront (using CloudFront with NLB is not recommended)\nEC2s in multiple AWS Regions --> Route 53 latency-based",
+            "upvote_count": "3"
+          },
+          {
+            "content": "Option A \nStatic IP --> NLB\nagainst common web exploits --> WAF\nperformance --> Global Accelerator is best choice in this situation.",
+            "timestamp": "1727324460.0",
+            "comment_id": "1183077",
+            "comments": [
+              {
+                "upvote_count": "3",
+                "poster": "dkw2342",
+                "comment_id": "1184262",
+                "timestamp": "1727451480.0",
+                "content": "No, option B is correct.\n\n* WAF (L7) does not work with NLB (L4)\n* Traffic enters via the Global Accelerator, so that's the customer-facing (static) IP - https://docs.aws.amazon.com/global-accelerator/latest/dg/about-accelerators.eip-accelerator.html"
+              }
+            ],
+            "poster": "TruthWS",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "jackky3123213",
+            "timestamp": "1727050560.0",
+            "comment_id": "1180470",
+            "content": "Selected Answer: D\nOption D",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "alawada",
+            "timestamp": "1727025840.0",
+            "comment_id": "1180275",
+            "content": "Selected Answer: B\nCloudFront uses multiple sets of dynamically changing IP addresses while Global Accelerator will provide you a set of static IP addresses as a fixed entry point to your applications",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "Ipergorta",
+            "comment_id": "1175133",
+            "timestamp": "1726498920.0",
+            "content": "Option D"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1156026",
+            "timestamp": "1724285700.0",
+            "poster": "Naveena_Devanga",
+            "content": "Correct Answer is C.\nStatic IP addresses are required specific to the requirement."
+          },
+          {
+            "content": "Selected Answer: B\nCloudFront uses multiple sets of dynamically changing IP addresses while Global Accelerator will provide you a set of static IP addresses as a fixed entry point to your applications",
+            "comment_id": "1154713",
+            "timestamp": "1724151360.0",
+            "poster": "stephensimudemy",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1723941840.0",
+            "comment_id": "1153004",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "content": "The company wants to improve the availability and performance of the application",
+                "comment_id": "1153007",
+                "timestamp": "1723942020.0",
+                "poster": "osmk"
+              }
+            ],
+            "poster": "osmk",
+            "content": "Selected Answer: B\nNetwork Load Balancer (NLB): NLB operates at layer 4 and does not support AWS WAF directly \nhttps://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "3",
+            "content": "Static IP addresses are required, so option B....global accelerator with ALB",
+            "comment_id": "1152269",
+            "timestamp": "1723841340.0",
+            "poster": "jaswantn"
+          },
+          {
+            "content": "B is correct",
+            "poster": "Dhokal",
+            "comment_id": "1145767",
+            "timestamp": "1723227660.0",
+            "upvote_count": "3"
+          }
+        ]
+      },
+      {
+        "id": "MHdR8zu7VikR4NJdSvg1",
+        "question_images": [],
+        "answer_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/132946-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "timestamp": "2024-02-05 21:37:00",
+        "answers_community": [
+          "B (100%)"
+        ],
+        "answer_description": "",
+        "exam_id": 32,
+        "isMC": true,
+        "answer_ET": "B",
+        "answer": "B",
+        "topic": "1",
+        "discussion": [
+          {
+            "upvote_count": "10",
+            "timestamp": "1723944060.0",
+            "comment_id": "1153017",
+            "poster": "osmk",
+            "content": "Selected Answer: B\nBy using Amazon RDS Proxy, your applications can pool and share database connections. This pooling improves scalability by allowing multiple application instances to reuse existing connections.\nIt also makes your applications more resilient to database failures. When a primary database instance fails, RDS Proxy automatically connects to a standby DB instance while preserving application connections. =>https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/rds-proxy.html"
+          },
+          {
+            "upvote_count": "4",
+            "poster": "Umuntu",
+            "comment_id": "1145134",
+            "timestamp": "1723158720.0",
+            "content": "Option B"
+          },
+          {
+            "upvote_count": "4",
+            "comment_id": "1141457",
+            "timestamp": "1722883020.0",
+            "poster": "Andy_09",
+            "content": "Option B"
+          }
+        ],
+        "choices": {
+          "A": "Switch from Aurora to Amazon RDS with Multi-AZ cluster deployment.",
+          "C": "Switch to Amazon DynamoDB with DynamoDB Accelerator (DAX) for read connections.",
+          "B": "Use Amazon RDS Proxy in front of the Aurora database.",
+          "D": "Switch to Amazon Redshift with relocation capability."
+        },
+        "unix_timestamp": 1707165420,
+        "question_id": 749,
+        "question_text": "A company’s data platform uses an Amazon Aurora MySQL database. The database has multiple read replicas and multiple DB instances across different Availability Zones. Users have recently reported errors from the database that indicate that there are too many connections. The company wants to reduce the failover time by 20% when a read replica is promoted to primary writer.\n\nWhich solution will meet this requirement?"
+      },
+      {
+        "id": "6b2AULzBKj8B4OQxbgOQ",
+        "answer_ET": "A",
+        "answer": "A",
+        "topic": "1",
+        "discussion": [
+          {
+            "timestamp": "1708226640.0",
+            "comment_id": "1153019",
+            "comments": [
+              {
+                "upvote_count": "2",
+                "content": "thanks",
+                "poster": "Sergiuss95",
+                "timestamp": "1714659180.0",
+                "comment_id": "1205629"
+              }
+            ],
+            "poster": "osmk",
+            "content": "Selected Answer: A\nhttps://docs.aws.amazon.com/AmazonS3/latest/userguide/tutorial-s3-object-lambda-redact-pii.html",
+            "upvote_count": "13"
+          },
+          {
+            "upvote_count": "5",
+            "timestamp": "1707165540.0",
+            "comment_id": "1141459",
+            "poster": "Andy_09",
+            "content": "Option A"
+          },
+          {
+            "content": "Selected Answer: A\nIf you want to achieve the goal stipulated in the question, all 4 options work, but only option A minimizes operational overhead and ensures scalability while redacting PII dynamically.",
+            "comment_id": "1331039",
+            "timestamp": "1735020540.0",
+            "poster": "LeonSauveterre",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "1236031",
+            "timestamp": "1719182880.0",
+            "poster": "trinh_le",
+            "content": "Selected Answer: A\nUse AWS Lambda functions to change the Object before it is retrieved by the caller application. Only one S3 bucket is needed, on top of which we create S3 Access Point And S3 Object Lambda Access Points\nUse case: \n1. Redact PII for analytics or non-production environment\n2. Convert across data formats ex: XML to Json\n3. Resizing and watermaking images on fly using caller-specific details ex: user who requested the object"
+          },
+          {
+            "content": "Selected Answer: D\nCreating a RAID 0 array allows you to achieve a higher level of performance for a file system than you can provision on a single Amazon EBS volume. Use RAID 0 when I/O performance is of the utmost importance. With RAID 0, I/O is distributed across the volumes in a stripe.\nhttps://docs.aws.amazon.com/AWSEC2/latest/UserGuide/raid-config.html",
+            "comment_id": "1202518",
+            "timestamp": "1714124160.0",
+            "poster": "zinabu",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "3",
+            "content": "A is the correct choice.",
+            "poster": "VIad",
+            "timestamp": "1707683880.0",
+            "comment_id": "1147657"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1707441420.0",
+            "comment_id": "1145137",
+            "poster": "Umuntu",
+            "content": "A is the best choice"
+          }
+        ],
+        "choices": {
+          "B": "Create a batch process on an Amazon EC2 instance that regularly reads all new files, redacts the PII from the files, and writes the redacted files to a different S3 bucket. Instruct the external service provider to access the bucket that does not contain the PII.\nB. Create a web application on an Amazon EC2 instance that presents a list of the files, redacts the PII from the files, and allows the external service provider to download new versions of the files that have the PII redacted.",
+          "C": "Create an Amazon DynamoDB table. Create an AWS Lambda function that reads only the data in the files that does not contain PII. Configure the Lambda function to store the non-PII data in the DynamoDB table when a new file is written to Amazon S3. Grant the external service provider access to the DynamoDB table.",
+          "A": "Create an Object Lambda Access Point. Create an AWS Lambda function that redacts the PII when the function reads the file. Instruct the external service provider to access the Object Lambda Access Point."
+        },
+        "unix_timestamp": 1707165540,
+        "question_id": 750,
+        "question_text": "A company stores text files in Amazon S3. The text files include customer chat messages, date and time information, and customer personally identifiable information (PII).\n\nThe company needs a solution to provide samples of the conversations to an external service provider for quality control. The external service provider needs to randomly pick sample conversations up to the most recent conversation. The company must not share the customer PII with the external service provider. The solution must scale when the number of customer conversations increases.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
+        "question_images": [],
+        "answer_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/132947-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "timestamp": "2024-02-05 21:39:00",
+        "answers_community": [
+          "A (94%)",
+          "6%"
+        ],
+        "answer_description": "",
+        "exam_id": 32,
+        "isMC": true
+      }
+    ],
+    "exam": {
+      "numberOfQuestions": 1019,
+      "provider": "Amazon",
+      "isMCOnly": true,
+      "lastUpdated": "06 Aug 2025",
+      "isBeta": false,
+      "isImplemented": true,
+      "name": "AWS Certified Solutions Architect - Associate SAA-C03",
+      "id": 32
+    },
+    "currentPage": 150
+  },
+  "__N_SSP": true
+}

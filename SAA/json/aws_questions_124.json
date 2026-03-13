@@ -1,0 +1,706 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "4ue9fpOaUZRoVn6MuH5s",
+        "unix_timestamp": 1699319940,
+        "discussion": [
+          {
+            "timestamp": "1705142880.0",
+            "comments": [
+              {
+                "upvote_count": "2",
+                "content": "Agree, thus it said \"replicated in the secondary Region\" only, not create a backup infrastructure in other region for failover, i don't think we need to use Backup feature",
+                "comment_id": "1231606",
+                "poster": "KennethNg923",
+                "timestamp": "1718586780.0"
+              }
+            ],
+            "poster": "awsgeek75",
+            "content": "Selected Answer: C\nThis is a very rare usage scenario so here are the docs related to the product:\nhttps://docs.aws.amazon.com/fsx/latest/ONTAPGuide/scheduled-replication.html\n\nAD: Not compatible solutions\nB: Either wrongly worded or missing something but if I read it correctly, it means just take a backup and restore whereas the question is about continuous replication. If B was scheduled then it would have made sense\nC is correct as SnapMirror is a managed solution to replicate the data",
+            "comment_id": "1121522",
+            "upvote_count": "9"
+          },
+          {
+            "comment_id": "1111955",
+            "upvote_count": "3",
+            "content": "Selected Answer: C\nNot A, no access with CIFS (SMB) or NFS\nNot B, one-time copy\nNot D, EFS does not offer SMB",
+            "poster": "pentium75",
+            "timestamp": "1704205260.0"
+          },
+          {
+            "poster": "SHAAHIBHUSHANAWS",
+            "timestamp": "1701717720.0",
+            "comment_id": "1087892",
+            "upvote_count": "2",
+            "content": "C \nhttps://aws.amazon.com/blogs/storage/cross-region-disaster-recovery-with-amazon-fsx-for-netapp-ontap/"
+          },
+          {
+            "upvote_count": "3",
+            "content": "Selected Answer: C\nAmazon FSx for NetApp ONTAP supports NetApp SnapMirror, a replication technology that you can use to replicate data between two ONTAP file systems. You can configure automatic NetApp SnapMirror replication of your data to another Amazon FSx for NetApp ONTAP file system, including a file system in another AWS Region. If needed, you can fail over your applications and users to use the other Amazon FSx for NetApp ONTAP file system. With SnapMirror, you can configure replication with a Recovery Point Objective (RPO) of as low as 5 minutes, and a Recovery Time Objective (RTO) in single-digit minutes. You can configure SnapMirror using the ONTAP CLI or REST API.",
+            "comment_id": "1084287",
+            "timestamp": "1701343200.0",
+            "poster": "TariqKipkemei"
+          },
+          {
+            "poster": "Oblako",
+            "timestamp": "1700570460.0",
+            "upvote_count": "2",
+            "comment_id": "1076289",
+            "content": "Selected Answer: C\nSnapMirror enables you to configure replication with an RPO of as low as five minutes, and an RTO in single digit minutes. It is the recommended solution for DR when using FSx for ONTAP: https://aws.amazon.com/blogs/storage/cross-region-disaster-recovery-with-amazon-fsx-for-netapp-ontap/"
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "1064398",
+            "content": "Selected Answer: C\nYou can use NetApp SnapMirror to schedule periodic replication of your FSx for ONTAP file system to or from a second file system. This capability is available for both in-Region and cross-Region deployments.\n\nhttps://docs.aws.amazon.com/fsx/latest/ONTAPGuide/scheduled-replication.html",
+            "poster": "potomac",
+            "timestamp": "1699319940.0"
+          }
+        ],
+        "answers_community": [
+          "C (100%)"
+        ],
+        "question_id": 616,
+        "exam_id": 32,
+        "question_text": "A company uses Amazon FSx for NetApp ONTAP in its primary AWS Region for CIFS and NFS file shares. Applications that run on Amazon EC2 instances access the file shares. The company needs a storage disaster recovery (DR) solution in a secondary Region. The data that is replicated in the secondary Region needs to be accessed by using the same protocols as the primary Region.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
+        "isMC": true,
+        "url": "https://www.examtopics.com/discussions/amazon/view/125545-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "timestamp": "2023-11-07 02:19:00",
+        "answer_ET": "C",
+        "question_images": [],
+        "answer_description": "",
+        "choices": {
+          "C": "Create an FSx for ONTAP instance in the secondary Region. Use NetApp SnapMirror to replicate data from the primary Region to the secondary Region.",
+          "D": "Create an Amazon Elastic File System (Amazon EFS) volume. Migrate the current data to the volume. Replicate the volume to the secondary Region.",
+          "B": "Create a backup of the FSx for ONTAP volumes by using AWS Backup. Copy the volumes to the secondary Region. Create a new FSx for ONTAP instance from the backup.",
+          "A": "Create an AWS Lambda function to copy the data to an Amazon S3 bucket. Replicate the S3 bucket to the secondary Region."
+        },
+        "answer": "C",
+        "topic": "1",
+        "answer_images": []
+      },
+      {
+        "id": "PsB5MHAH591Rcr6usiXg",
+        "isMC": true,
+        "exam_id": 32,
+        "question_text": "A development team is creating an event-based application that uses AWS Lambda functions. Events will be generated when files are added to an Amazon S3 bucket. The development team currently has Amazon Simple Notification Service (Amazon SNS) configured as the event target from Amazon S3.\n\nWhat should a solutions architect do to process the events from Amazon S3 in a scalable way?",
+        "question_id": 617,
+        "answers_community": [
+          "C (100%)"
+        ],
+        "discussion": [
+          {
+            "content": "Selected Answer: C\nAmazon SQS is designed for event-driven and scalable message processing. It can handle large volumes of messages and automatically scales based on the incoming workload. This allows for better load distribution and scaling as compared to direct Lambda invocation.",
+            "comment_id": "1064399",
+            "upvote_count": "6",
+            "poster": "potomac",
+            "timestamp": "1699320180.0"
+          },
+          {
+            "upvote_count": "5",
+            "comment_id": "1087393",
+            "content": "Selected Answer: C\nscalable service = serverless = Amazon SQS implemented with FAN-OUT.\nHowever SQS is a pull based event distribution service, it does not trigger other services.\nC is the closest option.",
+            "poster": "TariqKipkemei",
+            "timestamp": "1701675180.0"
+          },
+          {
+            "timestamp": "1718586840.0",
+            "poster": "KennethNg923",
+            "content": "Selected Answer: C\nSQS + SNS standard solution",
+            "comment_id": "1231607",
+            "upvote_count": "2"
+          },
+          {
+            "content": "Selected Answer: C\nAB are way too complicated to scale without more specifics (no idea about number of events)\nD SMS is not for this, it's for server migrations\nC SNS is notified on file creation in S3. SNS publishes to SQS which can scale according to the input load automatically. Lambda execution can scale a lot when attached to SQS.\n\nABC have scaling limits each but C's scaling limit is much better than AB",
+            "upvote_count": "3",
+            "comment_id": "1121526",
+            "timestamp": "1705143180.0",
+            "poster": "awsgeek75"
+          }
+        ],
+        "unix_timestamp": 1699320180,
+        "answer": "C",
+        "topic": "1",
+        "answer_images": [],
+        "choices": {
+          "D": "Create an SNS subscription that sends the event to AWS Server Migration Service (AWS SMS). Configure the Lambda function to poll from the SMS event.",
+          "B": "Create an SNS subscription that processes the event in Amazon Elastic Kubernetes Service (Amazon EKS) before the event runs in Lambda",
+          "C": "Create an SNS subscription that sends the event to Amazon Simple Queue Service (Amazon SQS). Configure the SOS queue to trigger a Lambda function.",
+          "A": "Create an SNS subscription that processes the event in Amazon Elastic Container Service (Amazon ECS) before the event runs in Lambda."
+        },
+        "answer_description": "",
+        "timestamp": "2023-11-07 02:23:00",
+        "answer_ET": "C",
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/125546-exam-aws-certified-solutions-architect-associate-saa-c03/"
+      },
+      {
+        "id": "YlLHM4hAFUUVeJrE2GQL",
+        "answers_community": [
+          "BC (100%)"
+        ],
+        "discussion": [
+          {
+            "upvote_count": "11",
+            "comment_id": "1064400",
+            "content": "Selected Answer: BC\nB and C",
+            "poster": "potomac",
+            "timestamp": "1699320360.0"
+          },
+          {
+            "content": "Selected Answer: BC\nScalable, unpredictable request patterns = AWS Lambda\nScalable, key-value data = Amazon DynamoDB",
+            "comment_id": "1087398",
+            "upvote_count": "11",
+            "poster": "TariqKipkemei",
+            "timestamp": "1701675780.0"
+          },
+          {
+            "timestamp": "1718586960.0",
+            "poster": "KennethNg923",
+            "upvote_count": "2",
+            "comment_id": "1231609",
+            "content": "Selected Answer: BC\nAuto Scaling cannot handle \"suddenly from 0 requests to over 500 per second\", use Lambda and Dynamo which for Key-value pair."
+          },
+          {
+            "upvote_count": "2",
+            "content": "Why not AC? Size of the data has unpredictable future growth and Lambda may not be able to handle it.",
+            "comment_id": "1190615",
+            "timestamp": "1712435700.0",
+            "poster": "Phi143",
+            "comments": [
+              {
+                "content": "Lambda is fully managed by AWS, fully scalable to meet actual spikes in demand",
+                "comment_id": "1317332",
+                "upvote_count": "1",
+                "poster": "JA2018",
+                "timestamp": "1732511220.0"
+              }
+            ]
+          },
+          {
+            "timestamp": "1705143600.0",
+            "poster": "awsgeek75",
+            "upvote_count": "4",
+            "comment_id": "1121530",
+            "content": "Selected Answer: BC\nUnpredictable scaling of API load = Lambda + SPI Gateway\nUnpredictable growth of key/value DB = DynamoDB\n\nFargate behind API requires EKS/ECS setup which is not suitable for 0-500 varying load. Same with EC2 autoscaling.\nAurora MySQL is not ideal for key/value and is better suited for relational databases"
+          },
+          {
+            "poster": "Ashhher",
+            "timestamp": "1703745600.0",
+            "content": "Selected Answer: BC\nwhy not Fargate?",
+            "comment_id": "1107512",
+            "upvote_count": "3"
+          }
+        ],
+        "unix_timestamp": 1699320360,
+        "isMC": true,
+        "question_text": "A solutions architect is designing a new service behind Amazon API Gateway. The request patterns for the service will be unpredictable and can change suddenly from 0 requests to over 500 per second. The total size of the data that needs to be persisted in a backend database is currently less than 1 GB with unpredictable future growth. Data can be queried using simple key-value requests.\n\nWhich combination ofAWS services would meet these requirements? (Choose two.)",
+        "exam_id": 32,
+        "question_id": 618,
+        "question_images": [],
+        "timestamp": "2023-11-07 02:26:00",
+        "answer_ET": "BC",
+        "url": "https://www.examtopics.com/discussions/amazon/view/125547-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer_images": [],
+        "answer": "BC",
+        "topic": "1",
+        "choices": {
+          "E": "MySQL-compatible Amazon Aurora",
+          "B": "AWS Lambda",
+          "D": "Amazon EC2 Auto Scaling",
+          "C": "Amazon DynamoDB",
+          "A": "AWS Fargate"
+        },
+        "answer_description": ""
+      },
+      {
+        "id": "bTn6UDg1qTtEUS5DRzbY",
+        "url": "https://www.examtopics.com/discussions/amazon/view/125574-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_images": [],
+        "answer_ET": "A",
+        "timestamp": "2023-11-07 14:21:00",
+        "choices": {
+          "A": "Use an AWS Lambda function to create an S3 presigned URL. Instruct employees to use the URL.",
+          "D": "Configure AWS Transfer Family SFTP endpoints. Select the custom identity provider options. Use AWS Secrets Manager to manage the user credentials Instruct employees to use Transfer Family.",
+          "B": "Create an IAM user for each employee. Create an IAM policy for each employee to allow S3 access. Instruct employees to use the AWS Management Console.",
+          "C": "Create an S3 File Gateway. Create a share for uploading and a share for downloading. Allow employees to mount shares on their local computers to use S3 File Gateway."
+        },
+        "answer_description": "",
+        "answer_images": [],
+        "topic": "1",
+        "answer": "A",
+        "unix_timestamp": 1699363260,
+        "discussion": [
+          {
+            "timestamp": "1700726100.0",
+            "comments": [
+              {
+                "timestamp": "1704206940.0",
+                "comments": [
+                  {
+                    "timestamp": "1719531540.0",
+                    "poster": "xxichlas",
+                    "upvote_count": "2",
+                    "content": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/integrating_FTPlong.html",
+                    "comment_id": "1238428"
+                  }
+                ],
+                "poster": "pentium75",
+                "upvote_count": "8",
+                "content": "\"Use AWS Secrets Manager to manage the user credentials\", so manage separate credentials for every user in Secrets Manager? And \"instruct employees to use Transfer Family\", actually Transfer Family is the server component, employees would use an SFTP client.",
+                "comment_id": "1111975"
+              }
+            ],
+            "poster": "t0nx",
+            "upvote_count": "16",
+            "content": "Selected Answer: D\nAWS Transfer Family (Option D)\n\nBy configuring AWS Transfer Family SFTP endpoints, you can provide a secure and convenient way for employees to access and transfer data to and from the S3 bucket.\nUsing custom identity provider options allows you to integrate with existing identity systems, and AWS Secrets Manager can be used to manage user credentials securely.\n\nA suggests using an AWS Lambda function to create an S3 presigned URL. While this can work, it involves manual generation of URLs and sharing them, which may not be as scalable or user-friendly.\n\nB suggests creating an IAM user for each employee with IAM policies for S3 access. This involves more operational overhead, as managing IAM users for each employee can be cumbersome and less scalable.\n\nC suggests using an S3 File Gateway. While this can work, it introduces additional components and may not be as straightforward or as efficient as using AWS Transfer Family for SFTP access.",
+            "comment_id": "1078209"
+          },
+          {
+            "content": "Selected Answer: C\nNot A - S3 presigned URLs are temporary (max. 7 days); you'd need to create a new URL at least every 7 days and \"instruct employees\" to use it. Definitely NOT 'minimizing operational overhead'.\n\nNot B - \"Instruct employees to use the AWS Management Console\", using Management console to up- and download files is complex\n\nNot D - Secrets Manager is not for managing user credentials, and employees would not \"use Transfer Family\", they would use an (S)FTP client to access the files.\n\nC grants simple access for up/downloading, no operational overhead.",
+            "comment_id": "1111974",
+            "upvote_count": "13",
+            "comments": [
+              {
+                "timestamp": "1746244200.0",
+                "poster": "bora4motion",
+                "content": "but then you will have to manage the S3 File Gateway in the long run, which could be a VM, patching etc. I am tempted to go with D.",
+                "comment_id": "1565847",
+                "upvote_count": "1"
+              },
+              {
+                "comment_id": "1231610",
+                "upvote_count": "5",
+                "content": "Agree, Use an AWS Lambda function to create an S3 presigned URL for 7 days limits, create URL every 7 days have operational overhead more than use Secret Manager",
+                "timestamp": "1718587200.0",
+                "poster": "KennethNg923"
+              },
+              {
+                "poster": "awsgeek75",
+                "timestamp": "1705144500.0",
+                "content": "Glad that someone else also sees what I see in this question!",
+                "upvote_count": "4",
+                "comment_id": "1121544"
+              }
+            ],
+            "poster": "pentium75",
+            "timestamp": "1704206880.0"
+          },
+          {
+            "timestamp": "1753382940.0",
+            "poster": "ln2718",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nI agree with t0nx - good explanation, good job. Answer D has the security, access both internal an internet, if some employees do not have AWS access, and is more secure than A, and less overhead than B. Not sure if D would be the answer on the test, but it would be more in line with doing this in real life.",
+            "comment_id": "1590105"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nI think is C",
+            "comment_id": "1573773",
+            "poster": "ODRAMIREZ",
+            "timestamp": "1748708640.0"
+          },
+          {
+            "poster": "Dz1990",
+            "timestamp": "1747951260.0",
+            "content": "Selected Answer: A\nOption A is correct because:\n\nLowest operational overhead - just one Lambda function vs managing many users/systems\nSecure - presigned URLs expire automatically\nSimple for employees - just click a link, no special software needed\nWorks globally - URLs work from anywhere\nScalable - handles any number of employees easily\n\nThink of it like this: Instead of giving everyone a key to your house (IAM users), you give them a temporary visitor pass (presigned URL) that expires after a set time.\n\nOption D: Transfer Family SFTP\n\nHow it works: SFTP service with custom identity provider\nSecurity: ✅ Secure\nOperational overhead: ❌ MEDIUM-HIGH - managing SFTP endpoints, user credentials in Secrets Manager\nGlobal access: ✅ Works globally",
+            "upvote_count": "1",
+            "comment_id": "1571419"
+          },
+          {
+            "timestamp": "1747409640.0",
+            "poster": "srcntpc",
+            "comment_id": "1569410",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nWhy A is Correct:\n S3 presigned URLs allow secure, time-limited access to S3 objects without needing to manage user credentials or IAM permissions for each employee.\n AWS Lambda function can dynamically generate presigned URLs based on request parameters or business logic.\n Simple, secure, and minimizes operational overhead."
+          },
+          {
+            "timestamp": "1739052300.0",
+            "poster": "zdi561",
+            "upvote_count": "1",
+            "comment_id": "1353659",
+            "content": "Selected Answer: A\nSharing S3 access with one who has no amazon credential is to provide presigned URL. C is not right becasue S3 File Gateway is for on-premise access(corporate) to S3."
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nI will vote for C. For A, the S3 presigned URL is expired in 7 days, you need to implement a process to allow user send an access request, then validate the user, then trigger the lamdba to generate the resigned URL and send it back to the user. For D, using AWS secret manager to manage the user credentials does not sound practical unless it uses Active Directory.",
+            "comment_id": "1332187",
+            "timestamp": "1735267140.0",
+            "poster": "FlyingHawk",
+            "comments": [
+              {
+                "timestamp": "1746244380.0",
+                "poster": "bora4motion",
+                "content": "With C, in the long run you will have to manage the s3 gateway which is more for on prem use. So this means you have to patch it, update it, reboot it etc. I am tempted to go with D. With pre-signed url you will have to lean on users to regenerate the links, D - yes, AD for auth and that's it.",
+                "comment_id": "1565848",
+                "upvote_count": "1"
+              }
+            ]
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1329507",
+            "content": "Selected Answer: A\nS3 File Gateway is designed for hybrid cloud use cases where on-premises applications need to interact with S3. It introduces additional infrastructure complexity and costs, making it less suitable for the described requirements.",
+            "poster": "EllenLiu",
+            "timestamp": "1734705660.0"
+          },
+          {
+            "content": "Selected Answer: C\nA - Definitely not ideal. Presigned URLs have a maximum expiration time of 7 days, which might be limiting for ongoing or long-term data sharing. If employees require frequent or dynamic access to multiple files (which is likely the case because this is a research-type company), they’d need a new URL each time.\n\nB - This is cumbersome and tiresome.\n\nC - This is better, but still not ideal for global employees unless the gateway is highly distributed.\n\nD - Secrets Manager stores sensitive information like passwords or API keys but is not a user directory, so they cannot \"manage\" credentials.",
+            "upvote_count": "2",
+            "comment_id": "1326036",
+            "poster": "LeonSauveterre",
+            "timestamp": "1734072720.0"
+          },
+          {
+            "content": "Selected Answer: C\nIt is not operationally eficient to manage, for example, 1000 signed URLs or user credentials. In addition, it is sometimes dificult to instruct that many people.\n\nIt's easier to create an S3 File Gateway and allow the users to mount it locally to access the bucket.\n\nIt could be D if the answer said to use IAM roles instead of managing user credentials in Secrets Manager",
+            "comment_id": "1238277",
+            "upvote_count": "5",
+            "timestamp": "1719504720.0",
+            "poster": "Rhydian25"
+          },
+          {
+            "content": "Selected Answer: C\nbut they didnt mention access in for daily use of occasional.\nIf its occasional A works well but its permanant thing them mouting drive is solution.",
+            "comment_id": "1232652",
+            "upvote_count": "4",
+            "timestamp": "1718754480.0",
+            "poster": "MandAsh"
+          },
+          {
+            "timestamp": "1715682120.0",
+            "poster": "stalk98",
+            "content": "Selected Answer: D\ni think is d",
+            "comment_id": "1211327",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1715365740.0",
+            "poster": "TwinSpark",
+            "content": "Selected Answer: C\nLess operational overheade is C\nhttps://docs.aws.amazon.com/filegateway/latest/files3/GettingStartedAccessFileShare.html\non client pc is easily mounted. I remain with some doubts but i will go for C",
+            "upvote_count": "3",
+            "comment_id": "1209484"
+          },
+          {
+            "content": "i would go with A",
+            "upvote_count": "1",
+            "comment_id": "1179758",
+            "poster": "alawada",
+            "timestamp": "1711071240.0"
+          },
+          {
+            "timestamp": "1709897040.0",
+            "poster": "seetpt",
+            "content": "Selected Answer: D\nD seems right",
+            "upvote_count": "1",
+            "comment_id": "1168749"
+          },
+          {
+            "comment_id": "1163675",
+            "upvote_count": "9",
+            "content": "Selected Answer: A\nA. Use an AWS Lambda function to create an S3 presigned URL.\n\nThis solution meets the requirements by providing a secure way for employees to access the data stored in the Amazon S3 bucket. Here's how it works:\n\nWhen an employee needs to access the data, they request access from the company's system.\nThe company's system triggers an AWS Lambda function.\nThe Lambda function generates a presigned URL with a limited validity period.\nThe employee uses the presigned URL to access the data directly from the S3 bucket.\nOnce the presigned URL expires, access to the data is no longer possible, enhancing security.\nThis solution minimizes operational overhead because it leverages AWS Lambda, which is a fully managed service. There is no need to manage servers or infrastructure, and the solution provides a secure and temporary access mechanism for sharing data stored in Amazon S3.",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "content": "if you use this method, when a user request to access, you need to implement the request validation, aka the employee validation, such as integrated with Active Directory.",
+                "comment_id": "1332183",
+                "poster": "FlyingHawk",
+                "timestamp": "1735266840.0"
+              }
+            ],
+            "poster": "Ravan",
+            "timestamp": "1709317560.0"
+          },
+          {
+            "comment_id": "1154290",
+            "upvote_count": "5",
+            "content": "I legitimately get worried every time we have a tie",
+            "poster": "NayeraB",
+            "timestamp": "1708375500.0"
+          },
+          {
+            "poster": "1Alpha1",
+            "timestamp": "1707361620.0",
+            "upvote_count": "5",
+            "comment_id": "1144012",
+            "content": "Selected Answer: A\nAnswer: *A* (Lambda + S3 pre-signed URL = automatic access)\n*You can use the pre-signed URL multiple times, up to the expiration date and time.*\nhttps://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html"
+          },
+          {
+            "comment_id": "1127422",
+            "content": "Couldn't find any options that's good for the question. D is most operation efficient but not using AWS Secret Manager as managing credentials, should integrate with IAM or AD instead",
+            "upvote_count": "1",
+            "poster": "upliftinghut",
+            "timestamp": "1705771800.0"
+          },
+          {
+            "comment_id": "1121539",
+            "upvote_count": "3",
+            "content": "Selected Answer: C\nMinimise op overhead:\nA: Lambdas and signed url will need to be managed and distributed to each employee every 7 days. So need database of employees and connect to lambda etc\nB: Too much work (imagine doing that for large number of employees!)\nD: Incomplete solution. SFTP endpoints need SFTP client and credential approach in Secrets Manager is not going to work",
+            "timestamp": "1705144380.0",
+            "comments": [
+              {
+                "comment_id": "1121542",
+                "upvote_count": "3",
+                "content": "C: is correct as File Gateway can be mounted on each employee's machine as a network share. Think of it as a network drive on employee's laptop.",
+                "timestamp": "1705144440.0",
+                "poster": "awsgeek75"
+              }
+            ],
+            "poster": "awsgeek75"
+          },
+          {
+            "content": "Selected Answer: D\nsecure and stable connection",
+            "comment_id": "1119294",
+            "upvote_count": "2",
+            "timestamp": "1704942120.0",
+            "comments": [
+              {
+                "timestamp": "1705752540.0",
+                "poster": "awsgeek75",
+                "content": "\"Use AWS Secrets Manager to manage the user credentials Instruct employees to use Transfer Family.\" This is a lot of operational overhead",
+                "comment_id": "1127253",
+                "upvote_count": "2"
+              }
+            ],
+            "poster": "Marco_St"
+          },
+          {
+            "comment_id": "1107805",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\ni would go with A, storing secret for each employ does not seem to me as minimizing operational overhead...",
+            "poster": "ale_brd_111",
+            "comments": [],
+            "timestamp": "1703770440.0"
+          },
+          {
+            "timestamp": "1703080740.0",
+            "poster": "Cyberkayu",
+            "comments": [
+              {
+                "timestamp": "1704206580.0",
+                "poster": "pentium75",
+                "content": "Because presigned URLs are temporary. Customer logs in -> get presigned URL -> can download data. This is a different use case than your own employees who need permanent access.",
+                "upvote_count": "2",
+                "comment_id": "1111967"
+              }
+            ],
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nquestions earlier can generate (lambda) presigned URL/cookies to customers who pay the subscription, or decouple image uploading from social media users. i dont see why Lambda+S3 presigned URL dont work with employees around the world here.\n\nAnswer A.",
+            "comment_id": "1101583"
+          },
+          {
+            "comment_id": "1098193",
+            "upvote_count": "2",
+            "content": "it's A! \nThis is the most efficient and secure way to share data with employees. It eliminates the need for employees to create their own AWS accounts or manage their own access credentials. It also provides a centralized way to manage the data, so the company can ensure that the data is always up-to-date and secure.",
+            "timestamp": "1702732920.0",
+            "poster": "evelynsun",
+            "comments": []
+          },
+          {
+            "comments": [],
+            "poster": "SHAAHIBHUSHANAWS",
+            "timestamp": "1701719760.0",
+            "upvote_count": "2",
+            "content": "D \nTransfer family give secure SFTP way to transfer data. \nA is wrong as it needs someone to create presigned urls for both upload and download. Not a workable solution.",
+            "comment_id": "1087928"
+          },
+          {
+            "poster": "TariqKipkemei",
+            "comments": [
+              {
+                "timestamp": "1704207000.0",
+                "poster": "pentium75",
+                "content": "Presigned URLs are temporary",
+                "comment_id": "1111979",
+                "upvote_count": "2"
+              }
+            ],
+            "timestamp": "1701675960.0",
+            "content": "Selected Answer: A\na secure solution that minimizes operational overhead = AWS Lambda + S3 presigned URL",
+            "comment_id": "1087401",
+            "upvote_count": "3"
+          },
+          {
+            "content": "Selected Answer: A\nA is simple",
+            "comment_id": "1079247",
+            "upvote_count": "2",
+            "comments": [],
+            "poster": "AwsZora",
+            "timestamp": "1700828400.0"
+          },
+          {
+            "content": "Selected Answer: B\nC and D are incorrect as the data will be processed in AWS, no need to download, transfer.\n\nA, I believe is also incorrect. As it it not operationally efficient to use use a lambda function to generate Presigned URLs when using the data within AWS. Let's say an employee of that company wants to process millions of those files in SageMaker for a study. This would mean they`d have to invoke this lambda function millions of times to generate pre-signed URLs for all of these files. Not really efficient.\n\nNothing is really wrong with answer B. As it is the employees will process the data in the AWS Cloud, they need an IAM user anyway. It seems a bit odd that the answer states: \"Create an IAM policy for each employee to allow S3 access\". As this should be done using a group. But Still I am going with B.",
+            "comment_id": "1076300",
+            "upvote_count": "1",
+            "timestamp": "1700572020.0",
+            "poster": "Oblako",
+            "comments": [
+              {
+                "upvote_count": "2",
+                "comment_id": "1111970",
+                "content": "\"Data will be processed in AWS\" AND \"the company will share the data with the company's employees\" [who need to access it]",
+                "poster": "pentium75",
+                "timestamp": "1704206640.0"
+              }
+            ]
+          },
+          {
+            "poster": "potomac",
+            "comments": [],
+            "timestamp": "1699363260.0",
+            "content": "Selected Answer: A\nD is not for minimizing operational overhead",
+            "comment_id": "1064813",
+            "upvote_count": "5"
+          }
+        ],
+        "answers_community": [
+          "A (37%)",
+          "C (37%)",
+          "D (24%)",
+          "1%"
+        ],
+        "question_id": 619,
+        "question_text": "A company collects and shares research data with the company's employees all over the world. The company wants to collect and store the data in an Amazon S3 bucket and process the data in the AWS Cloud. The company will share the data with the company's employees. The company needs a secure solution in the AWS Cloud that minimizes operational overhead.\n\nWhich solution will meet these requirements?",
+        "exam_id": 32,
+        "isMC": true
+      },
+      {
+        "id": "hhXyvp5SKZpTHALshuWc",
+        "answers_community": [
+          "A (88%)",
+          "13%"
+        ],
+        "unix_timestamp": 1699363440,
+        "discussion": [
+          {
+            "content": "Selected Answer: A\nThis is a terrible question. You don't just remove sticky sessions because of this issue, especially if the application relies on sticky sessions in the first place! Unfortunately no other answer is adequate, and you would not replace a network load balancer because you would lose some functionality that only the application load balancer has. This may be one of the worst questions so far.",
+            "upvote_count": "1",
+            "comment_id": "1590111",
+            "timestamp": "1753384020.0",
+            "poster": "ln2718"
+          },
+          {
+            "poster": "KennethNg923",
+            "timestamp": "1718587320.0",
+            "upvote_count": "2",
+            "comment_id": "1231612",
+            "content": "Selected Answer: A\n\"favor one EC2 instance\" it is because you enable the sticky session feature, so you have to disable it"
+          },
+          {
+            "poster": "1Alpha1",
+            "timestamp": "1707361920.0",
+            "comment_id": "1144014",
+            "content": "Selected Answer: A\nAnswer: *A*\nEnabling stickiness may bring imbalance to the load over the backend EC2 instances since sticky sessions help the same client to always redirect to the same instance behind a load balancer.",
+            "upvote_count": "3"
+          },
+          {
+            "comment_id": "1121556",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nThe question is too vague. Doesn't say much about the application or EC2 instance setup. So: \nIf you assume that application uses session management then A is correct. \nIf you think application is crashing then D is correct for health checks\nIf you don't assume anything about the application then B is also correct\nSMH, I'll go with B... happy to discuss",
+            "poster": "awsgeek75",
+            "comments": [
+              {
+                "poster": "awsgeek75",
+                "timestamp": "1705145400.0",
+                "content": "I'm not entirely happy with any choice but since others have chosen A, I'm just throwing B for discussion.",
+                "upvote_count": "2",
+                "comment_id": "1121561"
+              }
+            ],
+            "timestamp": "1705145100.0"
+          },
+          {
+            "timestamp": "1703709780.0",
+            "comments": [
+              {
+                "poster": "mr123dd",
+                "timestamp": "1705397400.0",
+                "content": "nope, if the sticky season is on, no matter how many instances you have in AZ or region, it will only send traffic to you favor session",
+                "upvote_count": "2",
+                "comment_id": "1124055"
+              }
+            ],
+            "poster": "MikeSWA",
+            "upvote_count": "2",
+            "content": "what about c?\nit actually helps distribute traffic equally across instances in all enabled AZs.",
+            "comment_id": "1107197"
+          },
+          {
+            "content": "it's A!!\nSession affinity is a feature of the Application Load Balancer that keeps client requests on the same EC2 instance for the duration of the session. This can cause latency issues if one EC2 instance is overloaded while others are not, as the overloaded instance will handle all subsequent requests until it is taken offline.\n\nTo resolve this issue, the solutions architect should disable session affinity on the ALB. This can be done by setting the \"Session affinity\" parameter to \"Off\" in the ALB's configuration.\n\nDisabling session affinity will cause the ALB to distribute requests across all EC2 instances in the target group, rather than keeping them on a single instance. This will help to balance the load and reduce latency for all requests.",
+            "comment_id": "1098199",
+            "upvote_count": "3",
+            "timestamp": "1702733220.0",
+            "comments": [
+              {
+                "content": "I agree with A but it assumes that ALB has session affinity enabled and app doesn't require it. What if the EC2 instances are running an application that requires session affinity? I think the question is missing some important context",
+                "comment_id": "1121557",
+                "upvote_count": "2",
+                "timestamp": "1705145280.0",
+                "poster": "awsgeek75"
+              }
+            ],
+            "poster": "evelynsun"
+          },
+          {
+            "poster": "TariqKipkemei",
+            "timestamp": "1701676200.0",
+            "comment_id": "1087404",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nDisable session affinity (sticky sessions) on the ALB"
+          },
+          {
+            "content": "Selected Answer: A\nA\n\nhttps://repost.aws/knowledge-center/elb-fix-unequal-traffic-routing",
+            "comment_id": "1066896",
+            "upvote_count": "3",
+            "comments": [
+              {
+                "content": "The same article says to check health of instances. This makes D as a good candidate too.\n\"Available healthy instances aren’t evenly distributed across Availability Zones.\"",
+                "comment_id": "1121559",
+                "upvote_count": "4",
+                "timestamp": "1705145340.0",
+                "poster": "awsgeek75"
+              }
+            ],
+            "poster": "NickGordon",
+            "timestamp": "1699583280.0"
+          },
+          {
+            "upvote_count": "3",
+            "content": "Selected Answer: A\nA makes more sense than others",
+            "comment_id": "1064814",
+            "poster": "potomac",
+            "timestamp": "1699363440.0"
+          }
+        ],
+        "isMC": true,
+        "question_id": 620,
+        "exam_id": 32,
+        "question_text": "A company is building a new furniture inventory application. The company has deployed the application on a fleet ofAmazon EC2 instances across multiple Availability Zones. The EC2 instances run behind an Application Load Balancer (ALB) in their VPC.\n\nA solutions architect has observed that incoming traffic seems to favor one EC2 instance, resulting in latency for some requests.\n\nWhat should the solutions architect do to resolve this issue?",
+        "answer_ET": "A",
+        "timestamp": "2023-11-07 14:24:00",
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/125575-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "topic": "1",
+        "answer": "A",
+        "answer_images": [],
+        "answer_description": "",
+        "choices": {
+          "A": "Disable session affinity (sticky sessions) on the ALB",
+          "D": "Adjust the frequency of the health checks on the ALB's target group",
+          "C": "Increase the number of EC2 instances in each Availability Zone",
+          "B": "Replace the ALB with a Network Load Balancer"
+        }
+      }
+    ],
+    "exam": {
+      "name": "AWS Certified Solutions Architect - Associate SAA-C03",
+      "isBeta": false,
+      "lastUpdated": "06 Aug 2025",
+      "numberOfQuestions": 1019,
+      "id": 32,
+      "isMCOnly": true,
+      "isImplemented": true,
+      "provider": "Amazon"
+    },
+    "currentPage": 124
+  },
+  "__N_SSP": true
+}

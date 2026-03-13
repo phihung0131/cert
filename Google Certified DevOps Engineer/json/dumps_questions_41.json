@@ -1,0 +1,190 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "kULhTwH1tJblYDvba2Y9",
+        "answer_description": "",
+        "question_text": "Your company runs services by using multiple globally distributed Google Kubernetes Engine (GKE) clusters. Your operations team has set up workload monitoring that uses Prometheus-based tooling for metrics, alerts, and generating dashboards. This setup does not provide a method to view metrics globally across all clusters. You need to implement a scalable solution to support global Prometheus querying and minimize management overhead. What should you do?",
+        "answer_images": [],
+        "choices": {
+          "D": "Configure Google Cloud Managed Service for Prometheus.",
+          "C": "Configure Prometheus hierarchical federation for centralized data access.",
+          "A": "Configure Prometheus cross-service federation for centralized data access.",
+          "B": "Configure workload metrics within Cloud Operations for GKE."
+        },
+        "topic": "1",
+        "isMC": true,
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/122383-exam-professional-cloud-devops-engineer-topic-1-question-98/",
+        "answers_community": [
+          "D (100%)"
+        ],
+        "answer": "D",
+        "discussion": [
+          {
+            "content": "D options is looking more sutaible.\nhttps://cloud.google.com/stackdriver/docs/managed-prometheus",
+            "comment_id": "1045941",
+            "upvote_count": "7",
+            "timestamp": "1729165800.0",
+            "poster": "Skadian"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1088936",
+            "content": "Selected Answer: D\nThe most effective solution for achieving scalable global Prometheus querying while minimizing management complexity is Option D, \"Configure Google Cloud Managed Service for Prometheus.\"\n\nThis approach involves leveraging the fully managed service offered by Google Cloud for Prometheus, which streamlines the collection, querying, and alerting on metrics. With this service, you can effortlessly centralize metrics from various globally distributed GKE clusters, eliminating the need for intricate configurations or federation mechanisms.\n\nBy opting for the Google Cloud Managed Service for Prometheus, you simplify operational tasks, reduce administrative overhead, and gain a unified and straightforward method for monitoring and analyzing metrics on a global scale across all clusters within the Google Cloud environment.",
+            "timestamp": "1733448900.0",
+            "poster": "xhilmi"
+          },
+          {
+            "content": "Selected Answer: D\nhttps://cloud.google.com/stackdriver/docs/managed-prometheus",
+            "comment_id": "1056322",
+            "upvote_count": "2",
+            "timestamp": "1730139180.0",
+            "poster": "koo_kai"
+          },
+          {
+            "content": "Answer D is the best.",
+            "comment_id": "1052417",
+            "upvote_count": "1",
+            "timestamp": "1729734720.0",
+            "poster": "activist"
+          },
+          {
+            "comments": [
+              {
+                "upvote_count": "1",
+                "comment_id": "1026174",
+                "content": "@PrayasMohanty : Could you please review the questions set all the way to the end",
+                "comments": [
+                  {
+                    "timestamp": "1728613500.0",
+                    "poster": "PrayasMohanty",
+                    "upvote_count": "2",
+                    "comment_id": "1040098",
+                    "content": "Google Cloud Managed Service for Prometheus is Google Cloud's fully managed, multi-cloud, cross-project solution for Prometheus metrics. It lets you globally monitor and alert on your workloads, using Prometheus, without having to manually manage and operate Prometheus at scale.\n\nManaged Service for Prometheus collects metrics from Prometheus exporters and lets you query the data globally using PromQL, meaning that you can keep using any existing Grafana dashboards, PromQL-based alerts, and workflows. It is hybrid- and multi-cloud compatible, can monitor both Kubernetes and VM workloads, retains data for 24 months, and maintains portability by staying compatible with upstream Prometheus.\n\nReference: https://cloud.google.com/stackdriver/docs/managed-prometheus"
+                  }
+                ],
+                "timestamp": "1728182760.0",
+                "poster": "Trueeye"
+              }
+            ],
+            "timestamp": "1728045300.0",
+            "poster": "PrayasMohanty",
+            "upvote_count": "4",
+            "comment_id": "1024749",
+            "content": "Appear D is right"
+          }
+        ],
+        "exam_id": 7,
+        "answer_ET": "D",
+        "unix_timestamp": 1696422900,
+        "question_id": 201,
+        "timestamp": "2023-10-04 14:35:00"
+      },
+      {
+        "id": "fL78ZHkMzRsXLzilH0Gc",
+        "discussion": [
+          {
+            "upvote_count": "6",
+            "comment_id": "1026227",
+            "content": "I vote for B",
+            "timestamp": "1696565940.0",
+            "poster": "PrayasMohanty"
+          },
+          {
+            "timestamp": "1697949540.0",
+            "poster": "nhiguchi",
+            "upvote_count": "5",
+            "content": "Selected Answer: D\nI think D",
+            "comment_id": "1050207"
+          },
+          {
+            "timestamp": "1723397280.0",
+            "poster": "surfer111",
+            "content": "D, you need a container to be built so you can run the tests against it folks. D is the right answer.",
+            "comment_id": "1264251",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "1088937",
+            "content": "Selected Answer: D\nThe optimal approach for establishing a CI/CD pipeline for a containerized application in Google Cloud is (Option D).\n\nIn this method, unit tests are seamlessly integrated into the initial stages of the pipeline, automatically triggered when code is pushed. Successful unit tests then prompt Cloud Build to construct and push the application container to a central registry. The pipeline subsequently orchestrates the deployment of the container to a testing environment, where comprehensive integration and acceptance tests are executed. Only when all tests pass successfully does the pipeline advance to deploying the application to the production environment, accompanied by the execution of smoke tests.\n\nThis systematic and thorough process ensures that any code changes undergo rigorous testing at various stages, ensuring high-quality standards and instilling confidence in the deployment process to production.",
+            "timestamp": "1701826800.0",
+            "poster": "xhilmi"
+          },
+          {
+            "comment_id": "1052143",
+            "content": "You can use Cloud Build to build a container. A is correct.",
+            "upvote_count": "1",
+            "timestamp": "1698084240.0",
+            "poster": "PGontijo"
+          },
+          {
+            "upvote_count": "3",
+            "content": "Selected Answer: D\nI would chose D as question states that we want to run all tests in the pipeline, which is not the case with a hook for unit tests. Option D also adds smoke tests in production env.",
+            "comment_id": "1039173",
+            "comments": [
+              {
+                "timestamp": "1722556680.0",
+                "poster": "surfer111",
+                "content": "D is fully automated. \"The pipeline deploys...\"",
+                "comment_id": "1259602",
+                "upvote_count": "1"
+              },
+              {
+                "comment_id": "1040115",
+                "content": "Smoke testing is the practice of testing fundamental and core elements of a software program in the early phases of development to identify minor issues that might delay the product's release. At its core, smoke testing is used to establish whether the released software build is reliable or not.",
+                "upvote_count": "2",
+                "timestamp": "1696991940.0",
+                "poster": "PrayasMohanty"
+              }
+            ],
+            "poster": "florian_cartron",
+            "timestamp": "1696915200.0"
+          },
+          {
+            "upvote_count": "2",
+            "content": "Answer Should be B",
+            "comment_id": "1022148",
+            "timestamp": "1696152720.0",
+            "poster": "ManishKS"
+          }
+        ],
+        "answer": "D",
+        "answer_ET": "D",
+        "exam_id": 7,
+        "answers_community": [
+          "D (100%)"
+        ],
+        "timestamp": "2023-10-01 11:32:00",
+        "question_id": 202,
+        "unix_timestamp": 1696152720,
+        "answer_description": "",
+        "question_text": "You need to build a CI/CD pipeline for a containerized application in Google Cloud. Your development team uses a central Git repository for trunk-based development. You want to run all your tests in the pipeline for any new versions of the application to improve the quality. What should you do?",
+        "isMC": true,
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/122021-exam-professional-cloud-devops-engineer-topic-1-question-99/",
+        "topic": "1",
+        "answer_images": [],
+        "choices": {
+          "D": "1. Trigger Cloud Build to run unit tests when the code is pushed. If all unit tests are successful, build and push the application container to a central registry.\n2. Trigger Cloud Build to deploy the container to a testing environment, and run integration tests and acceptance tests.\n3. If all tests are successful, the pipeline deploys the application to the production environment and runs smoke tests",
+          "C": "1. Trigger Cloud Build to build the application container, and run unit tests with the container.\n2. If unit tests are successful, deploy the application container to a testing environment, and run integration tests.\n3. If the integration tests are successful, the pipeline deploys the application container to the production environment. After that, run acceptance tests.",
+          "A": "1. Install a Git hook to require developers to run unit tests before pushing the code to a central repository.\n2. Trigger Cloud Build to build the application container. Deploy the application container to a testing environment, and run integration tests.\n3. If the integration tests are successful, deploy the application container to your production environment, and run acceptance tests.",
+          "B": "1. Install a Git hook to require developers to run unit tests before pushing the code to a central repository. If all tests are successful, build a container.\n2. Trigger Cloud Build to deploy the application container to a testing environment, and run integration tests and acceptance tests.\n3. If all tests are successful, tag the code as production ready. Trigger Cloud Build to build and deploy the application container to the production environment."
+        }
+      }
+    ],
+    "exam": {
+      "isBeta": false,
+      "name": "Professional Cloud DevOps Engineer",
+      "id": 7,
+      "lastUpdated": "05 Aug 2025",
+      "provider": "Google",
+      "isMCOnly": true,
+      "isImplemented": true,
+      "numberOfQuestions": 202
+    },
+    "currentPage": 41
+  },
+  "__N_SSP": true
+}

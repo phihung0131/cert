@@ -1,0 +1,620 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "lZA9IqIqRRUQSbv8EFpf",
+        "answer_images": [],
+        "discussion": [
+          {
+            "poster": "BillaRanga",
+            "comment_id": "1148280",
+            "timestamp": "1723470060.0",
+            "content": "GP2 - • Size of the volume and IOPS are linked, max IOPS is 16,000\nGP3 - Can increase IOPS up to 16,000 and throughput up to 1000 MiB/s independently\n\nGP3 is 20% cheaper than GP2",
+            "upvote_count": "6"
+          },
+          {
+            "upvote_count": "5",
+            "poster": "Oblako",
+            "comment_id": "1076317",
+            "timestamp": "1716291540.0",
+            "content": "Selected Answer: C\nBoth gp2 and gp3 can provision up to 16.000 IOPS. gp3 is cheaper than gp2."
+          },
+          {
+            "upvote_count": "4",
+            "poster": "TariqKipkemei",
+            "comment_id": "1088262",
+            "timestamp": "1717567440.0",
+            "content": "Selected Answer: C\nMOST cost-effective =GP3"
+          },
+          {
+            "content": "C\nhttps://aws.amazon.com/ebs/general-purpose/",
+            "timestamp": "1717529280.0",
+            "comment_id": "1087995",
+            "poster": "SHAAHIBHUSHANAWS",
+            "upvote_count": "3"
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "1069149",
+            "poster": "lagorb",
+            "content": "gp2 and gp3 can provision up to 16.000 IOPS, and gp3 is cheaper than gp2",
+            "timestamp": "1715581260.0"
+          },
+          {
+            "timestamp": "1715085960.0",
+            "content": "Selected Answer: C\nGP3 is better and cheaper than GP2",
+            "poster": "potomac",
+            "comment_id": "1064893",
+            "upvote_count": "4"
+          }
+        ],
+        "topic": "1",
+        "answer_description": "",
+        "answers_community": [
+          "C (100%)"
+        ],
+        "question_images": [],
+        "question_id": 631,
+        "unix_timestamp": 1699368360,
+        "answer_ET": "C",
+        "question_text": "An ecommerce company runs a PostgreSQL database on premises. The database stores data by using high IOPS Amazon Elastic Block Store (Amazon EBS) block storage. The daily peak I/O transactions per second do not exceed 15,000 IOPS. The company wants to migrate the database to Amazon RDS for PostgreSQL and provision disk IOPS performance independent of disk storage capacity.\n\nWhich solution will meet these requirements MOST cost-effectively?",
+        "timestamp": "2023-11-07 15:46:00",
+        "exam_id": 32,
+        "isMC": true,
+        "answer": "C",
+        "choices": {
+          "A": "Configure the General Purpose SSD (gp2) EBS volume storage type and provision 15,000 IOPS.",
+          "B": "Configure the Provisioned IOPS SSD (io1) EBS volume storage type and provision 15,000 IOPS.",
+          "C": "Configure the General Purpose SSD (gp3) EBS volume storage type and provision 15,000 IOPS.",
+          "D": "Configure the EBS magnetic volume type to achieve maximum IOPS."
+        },
+        "url": "https://www.examtopics.com/discussions/amazon/view/125588-exam-aws-certified-solutions-architect-associate-saa-c03/"
+      },
+      {
+        "id": "3Y8gFMAueya8VQ3jjMFq",
+        "answer_description": "",
+        "topic": "1",
+        "question_images": [],
+        "answers_community": [
+          "C (100%)"
+        ],
+        "answer_images": [],
+        "discussion": [
+          {
+            "comments": [
+              {
+                "upvote_count": "8",
+                "comment_id": "751297",
+                "poster": "Buruguduystunstugudunstuy",
+                "content": "Option A: Using existing Python libraries to extract the text and identify the PHI from the text would require the hospital to maintain and update the libraries as needed. This would involve operational overhead in terms of keeping the libraries up to date and debugging any issues that may arise.\n\nOption B: Using Amazon SageMaker to identify the PHI from the extracted text would involve additional operational overhead in terms of setting up and maintaining a SageMaker model, as well as potentially incurring additional costs for using SageMaker.\n\nOption D: Using Amazon Rekognition to extract the text from the reports would not be an effective solution, as Rekognition is primarily designed for image recognition and would not be able to accurately extract text from PDF or JPEG files.",
+                "timestamp": "1671558480.0"
+              }
+            ],
+            "poster": "Buruguduystunstugudunstuy",
+            "comment_id": "751296",
+            "timestamp": "1671558480.0",
+            "content": "Selected Answer: C\nThe correct solution is C: Use Amazon Textract to extract the text from the reports. Use Amazon Comprehend Medical to identify the PHI from the extracted text.\n\nOption C: Using Amazon Textract to extract the text from the reports, and Amazon Comprehend Medical to identify the PHI from the extracted text, would be the most efficient solution as it would involve the least operational overhead. Textract is specifically designed for extracting text from documents, and Comprehend Medical is a fully managed service that can accurately identify PHI in medical text. This solution would require minimal maintenance and would not incur any additional costs beyond the usage fees for Textract and Comprehend Medical.",
+            "upvote_count": "21"
+          },
+          {
+            "comment_id": "1583968",
+            "poster": "Clouddon",
+            "content": "Selected Answer: C\nUse Textract to extract text from medical reports (PDFs, JPEGs) and Comprehend Medical to detect PHI — with minimal code and maximum accuracy.",
+            "timestamp": "1751874720.0",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1335714",
+            "poster": "satyaammm",
+            "content": "Selected Answer: C\nTextract is more suitable than Rekognition as it is build to scan text documents and Comprehend helps identify PHI.",
+            "timestamp": "1735843680.0"
+          },
+          {
+            "upvote_count": "2",
+            "content": "Selected Answer: C\nAns C - Textract to 'read' data; Comprehend to assess whether its PHI",
+            "timestamp": "1726059840.0",
+            "comment_id": "1282117",
+            "poster": "PaulGa"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1705250040.0",
+            "content": "Selected Answer: C\nTextract = Extract text from PDF/iamges\nComprehend Medical = PHI\n\nABD are wrong products for this requirement so won't achieve the results",
+            "poster": "awsgeek75",
+            "comment_id": "1122676"
+          },
+          {
+            "upvote_count": "4",
+            "content": "Selected Answer: C\nBoth Rekognition and Textract possess the ability to detect text within images, yet they are optimized for differing applications.\n\nRekognition specializes in identifying text located spatially within an image, for instance, words displayed on street signs, t-shirts, or license plates. Its typical use cases encompass visual search, content filtering, deriving insights from content, among others. However, it's not the ideal choice for images containing more than 100 words, as this exceeds its limitation.\n\nOn the other hand, Textract is tailored more towards processing documents and PDFs, offering a comprehensive suite for Optical Character Recognition (OCR). It proves useful in scenarios involving financial reports, medical records, receipts, ID documents, and more.",
+            "timestamp": "1702800240.0",
+            "comment_id": "1098736",
+            "poster": "djgodzilla"
+          },
+          {
+            "poster": "Ruffyit",
+            "comment_id": "1055575",
+            "timestamp": "1698408420.0",
+            "content": "The correct solution is C: Use Amazon Textract to extract the text from the reports. Use Amazon Comprehend Medical to identify the PHI from the extracted text.\n\nOption C: Using Amazon Textract to extract the text from the reports, and Amazon Comprehend Medical to identify the PHI from the extracted text, would be the most efficient solution as it would involve the least operational overhead. Textract is specifically designed for extracting text from documents, and Comprehend Medical is a fully managed service that can accurately identify PHI in medical text. This solution would require minimal maintenance and would not incur any additional costs beyond the usage fees for Textract and Comprehend Medical.",
+            "upvote_count": "2"
+          },
+          {
+            "content": "Selected Answer: C\n• Amazon Textract: This program is made to extract text and data from scanned documents, such as pictures and PDFs. It helps to retain the formatting of the report by automatically extracting text while preserving the document's layout.\n\n Identifying and extracting medical information, including protected health information (PHI), from unstructured text is the specialty of Amazon Comprehend Medical. Medical entities that are frequently included in reporting on healthcare, such as ailments, drugs, and more, can be recognized by it.",
+            "timestamp": "1697818440.0",
+            "comment_id": "1048945",
+            "poster": "AWSStudyBuddy",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1693681680.0",
+            "content": "with the choices here, I would go with C, but if offered, I would use amazon textract for the text and use Macie to do the scanning of text files, not comprehend.",
+            "poster": "Chiquitabandita",
+            "comment_id": "997084",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1691687580.0",
+            "content": "Selected Answer: C\nHere's why:\n\nAmazon Textract has built-in support to extract text from PDFs and images, eliminating the need to build this yourself with Python libraries.\nAmazon Comprehend Medical has pre-trained machine learning models to identify PHI entities out-of-the-box, avoiding the need to train your own SageMaker model.\nUsing these fully managed AWS services minimizes operational overhead of maintaining machine learning models yourself.",
+            "poster": "Guru4Cloud",
+            "comment_id": "977939"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "956802",
+            "poster": "miki111",
+            "content": "Option C is the right answer.",
+            "timestamp": "1689783000.0"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "929483",
+            "poster": "cookieMr",
+            "content": "Selected Answer: C\nC leverages capabilities of Textract, which is a service that automatically extracts text and data from documents, including PDF and JPEG. By using Textract, hospital can extract text content from reports without need for additional custom code or libraries.\n\nOnce text is extracted, hospital can then use Comprehend Medical, a natural language processing service specifically designed for medical text, to analyze and identify PHI. It can recognize medical entities such as medical conditions, treatments, and patient information.\n\nA. suggests using existing Python libraries, which would require hospital to develop and maintain custom code for text extraction and PHI identification.\n\nB and D involve using Textract along with SageMaker or Rekognition, respectively, for PHI identification. While these options could work, they introduce additional complexity by incorporating machine learning models and training.",
+            "timestamp": "1687350480.0"
+          },
+          {
+            "poster": "channn",
+            "comment_id": "858672",
+            "timestamp": "1680426060.0",
+            "content": "Key word: hospital!",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Answer C:",
+            "timestamp": "1680057900.0",
+            "comment_id": "853931",
+            "poster": "alexiscloud",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1671997620.0",
+            "content": "Selected Answer: C\nAmazon Textract is a machine learning (ML) service that automatically extracts text, handwriting, and data from scanned documents.",
+            "poster": "Chirantan",
+            "comment_id": "755965",
+            "upvote_count": "3"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "career360guru",
+            "comment_id": "749390",
+            "timestamp": "1671417540.0",
+            "content": "Selected Answer: C\nOption C"
+          },
+          {
+            "timestamp": "1671081900.0",
+            "content": "WHY OPTION D IS WRONG",
+            "comments": [
+              {
+                "poster": "s_fun",
+                "comment_id": "761879",
+                "timestamp": "1672400220.0",
+                "content": "D is wrong only because Amazon Rekognition doesn't read text, only explicit image contents.",
+                "upvote_count": "3"
+              },
+              {
+                "comment_id": "780622",
+                "poster": "mj61",
+                "content": "B/C you use TextTract to extract text not Rekognition.",
+                "timestamp": "1674092460.0",
+                "upvote_count": "1"
+              }
+            ],
+            "poster": "SONA_M_",
+            "comment_id": "745716",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nAgreed",
+            "timestamp": "1671025200.0",
+            "comment_id": "745119",
+            "poster": "k1kavi1"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1670001120.0",
+            "content": "C is correct\nTextract- for extracting the text and Comprehend to identify the medical info\nhttps://aws.amazon.com/comprehend/medical/",
+            "poster": "Rameez1",
+            "comment_id": "733935"
+          },
+          {
+            "comment_id": "723605",
+            "poster": "Wpcorgan",
+            "content": "C is correct",
+            "timestamp": "1669040820.0",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1666471800.0",
+            "content": "Selected Answer: C\nTextract -to extract textand Comprehend -to identify Medical info",
+            "poster": "bansalhp",
+            "comment_id": "701773"
+          },
+          {
+            "comment_id": "700293",
+            "poster": "JesseeS",
+            "content": "Textract and Comprehend is HIPPA compliant\n https://aws.amazon.com/blogs/machine-learning/amazon-textract-is-now-hipaa-eligible/",
+            "timestamp": "1666298700.0",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "3",
+            "content": "Selected Answer: C\nTextract - Comprehend Medical for PHI info",
+            "timestamp": "1665911100.0",
+            "comment_id": "696120",
+            "poster": "KVK16"
+          }
+        ],
+        "answer": "C",
+        "isMC": true,
+        "exam_id": 32,
+        "timestamp": "2022-10-13 10:14:00",
+        "choices": {
+          "A": "Use existing Python libraries to extract the text from the reports and to identify the PHI from the extracted text.",
+          "B": "Use Amazon Textract to extract the text from the reports. Use Amazon SageMaker to identify the PHI from the extracted text.",
+          "D": "Use Amazon Rekognition to extract the text from the reports. Use Amazon Comprehend Medical to identify the PHI from the extracted text.",
+          "C": "Use Amazon Textract to extract the text from the reports. Use Amazon Comprehend Medical to identify the PHI from the extracted text."
+        },
+        "url": "https://www.examtopics.com/discussions/amazon/view/85367-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "unix_timestamp": 1665648840,
+        "question_id": 632,
+        "answer_ET": "C",
+        "question_text": "A hospital recently deployed a RESTful API with Amazon API Gateway and AWS Lambda. The hospital uses API Gateway and Lambda to upload reports that are in PDF format and JPEG format. The hospital needs to modify the Lambda code to identify protected health information (PHI) in the reports.\nWhich solution will meet these requirements with the LEAST operational overhead?"
+      },
+      {
+        "id": "5MpyOcKeUEAnhnIjckgV",
+        "answer_images": [],
+        "discussion": [
+          {
+            "upvote_count": "7",
+            "content": "Selected Answer: A\nB - Not the LEAST operational Overhead.\nC - It is No-Sql - Not compatible with SQL server which is SQL\nD - MS Sql Server to MySQL may miss out some SQL Server functionalities.\n\nA - Read replicas for RDS is easy to create and also it is Asynchronous which should not be a problem for the analytics teams as they can bear 2-3 minutes delay",
+            "timestamp": "1723470540.0",
+            "comment_id": "1148290",
+            "poster": "BillaRanga"
+          },
+          {
+            "content": "Selected Answer: A\nYou can migrate with both A&B but option A is LEAST operational overhead/\nA: https://aws.amazon.com/tutorials/move-to-managed/migrate-sql-server-to-amazon-rds/\nB: https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/migrate-a-microsoft-sql-server-database-to-aurora-mysql-by-using-aws-dms-and-aws-sct.html",
+            "timestamp": "1718624160.0",
+            "comment_id": "1098951",
+            "poster": "superalaga",
+            "upvote_count": "6"
+          },
+          {
+            "poster": "Firdous586",
+            "comment_id": "1126851",
+            "timestamp": "1721403420.0",
+            "content": "A is the correct answer since RDS supports OLAP \nAnd aurora OLTP",
+            "upvote_count": "5"
+          },
+          {
+            "upvote_count": "4",
+            "content": "Selected Answer: A\nOnly Amazon RDS allows the creation of readable standby DB instances.",
+            "timestamp": "1717567920.0",
+            "comment_id": "1088267",
+            "poster": "TariqKipkemei"
+          },
+          {
+            "upvote_count": "6",
+            "content": "Selected Answer: A\nA is the only choice",
+            "timestamp": "1715086020.0",
+            "comment_id": "1064895",
+            "poster": "potomac"
+          }
+        ],
+        "answer_description": "",
+        "topic": "1",
+        "question_images": [],
+        "answers_community": [
+          "A (100%)"
+        ],
+        "unix_timestamp": 1699368420,
+        "question_id": 633,
+        "answer_ET": "A",
+        "question_text": "A company wants to migrate its on-premises Microsoft SQL Server Enterprise edition database to AWS. The company's online application uses the database to process transactions. The data analysis team uses the same production database to run reports for analytical processing. The company wants to reduce operational overhead by moving to managed services wherever possible.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
+        "timestamp": "2023-11-07 15:47:00",
+        "answer": "A",
+        "isMC": true,
+        "exam_id": 32,
+        "choices": {
+          "C": "Migrate to Amazon DynamoDB. Use DynamoDB on-demand replicas for reporting purposes",
+          "D": "Migrate to Amazon Aurora MySQL. Use Aurora read replicas for reporting purposes",
+          "A": "Migrate to Amazon RDS for Microsoft SOL Server. Use read replicas for reporting purposes",
+          "B": "Migrate to Microsoft SQL Server on Amazon EC2. Use Always On read replicas for reporting purposes"
+        },
+        "url": "https://www.examtopics.com/discussions/amazon/view/125589-exam-aws-certified-solutions-architect-associate-saa-c03/"
+      },
+      {
+        "id": "lediKcXqG0y614FaDFnM",
+        "choices": {
+          "A": "Transition the objects to S3 One Zone-Infrequent Access (S3 One Zone-IA) after 180 days. S3 Glacier Instant Retrieval after 360 days, and S3 Glacier Deep Archive after 5 years.",
+          "B": "Transition the objects to S3 One Zone-Infrequent Access (S3 One Zone-IA) after 180 days. S3 Glacier Flexible Retrieval after 360 days, and S3 Glacier Deep Archive after 5 years.",
+          "C": "Transition the objects to S3 Standard-Infrequent Access (S3 Standard-IA) after 180 days, S3 Glacier Instant Retrieval after 360 days, and S3 Glacier Deep Archive after 5 years.",
+          "D": "Transition the objects to S3 Standard-Infrequent Access (S3 Standard-IA) after 180 days, S3 Glacier Flexible Retrieval after 360 days, and S3 Glacier Deep Archive after 5 years."
+        },
+        "answer": "C",
+        "isMC": true,
+        "exam_id": 32,
+        "timestamp": "2023-11-03 08:41:00",
+        "url": "https://www.examtopics.com/discussions/amazon/view/125244-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer_ET": "C",
+        "unix_timestamp": 1698997260,
+        "question_id": 634,
+        "question_text": "A company stores a large volume of image files in an Amazon S3 bucket. The images need to be readily available for the first 180 days. The images are infrequently accessed for the next 180 days. After 360 days, the images need to be archived but must be available instantly upon request. After 5 years, only auditors can access the images. The auditors must be able to retrieve the images within 12 hours. The images cannot be lost during this process.\n\nA developer will use S3 Standard storage for the first 180 days. The developer needs to configure an S3 Lifecycle rule.\n\nWhich solution will meet these requirements MOST cost-effectively?",
+        "answer_description": "",
+        "topic": "1",
+        "question_images": [],
+        "answers_community": [
+          "C (85%)",
+          "Other"
+        ],
+        "discussion": [
+          {
+            "poster": "TariqKipkemei",
+            "comment_id": "1090149",
+            "timestamp": "1717748460.0",
+            "content": "Selected Answer: C\nImages cannot be lost = high availability.\n Transition the objects to S3 Standard-Infrequent Access (S3 Standard-IA) after 180 days, S3 Glacier Instant Retrieval after 360 days, and S3 Glacier Deep Archive after 5 years.",
+            "upvote_count": "11"
+          },
+          {
+            "upvote_count": "6",
+            "content": "Selected Answer: C\nhttps://aws.amazon.com/s3/storage-classes/glacier/",
+            "timestamp": "1714714860.0",
+            "comment_id": "1061155",
+            "poster": "dilaaziz"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1332967",
+            "poster": "Salilgen",
+            "content": "Selected Answer: C\nIMO answer is C",
+            "timestamp": "1735391940.0"
+          },
+          {
+            "upvote_count": "3",
+            "content": "Selected Answer: C\n\"The developer needs to configure an S3 Lifecycle rule.\"--->One Zone-IA can't transfer to Glacier Instant Retrieval--->A is out.\nCheck - Unsupported lifecycle transitions\nhttps://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html\n\"Images cannot be lost = high availability\"--->Can't be One Zone-IA--->B is out.\n\"the images need to be archived but must be available instantly upon request\"--->Can't be \"Flexible\" Retrieval--->D is out.\n\nOnly C is the correct answer.",
+            "timestamp": "1731552540.0",
+            "comment_id": "1211159",
+            "poster": "Linuslin"
+          },
+          {
+            "comments": [
+              {
+                "poster": "Salilgen",
+                "comment_id": "1332966",
+                "timestamp": "1735391880.0",
+                "content": "A is wrong because \"The images cannot be lost during this process\" then you can use OneZone",
+                "upvote_count": "1"
+              }
+            ],
+            "comment_id": "1164813",
+            "poster": "Neung983",
+            "content": "Selected Answer: A\nA. \nHere's why this option is the most cost-effective:\n+S3 One Zone-IA (after 180 days): Offers lower storage costs compared to S3 Standard for infrequently accessed data (180 - 360 days) while maintaining good availability for retrieval.\n+S3 Glacier Instant Retrieval (after 360 days): Provides immediate access to archived images (360 - 5 years) at a significantly lower cost than S3 Standard storage. Retrieval costs are incurred but typically lower than keeping the data in S3 Standard.\n+S3 Glacier Deep Archive (after 5 years): Offers the lowest storage cost for long-term archival (beyond 5 years) with retrieval times within 12 hours, meeting the auditor access requirement and minimizing ongoing storage costs.",
+            "timestamp": "1725363720.0",
+            "upvote_count": "1"
+          },
+          {
+            "comments": [
+              {
+                "comment_id": "1121694",
+                "poster": "awsgeek75",
+                "content": "\"The images cannot be lost during this process\" is a core requirement. \nThe design cares about data loss and 5 years is a long time and AZ failure will result in data loss.",
+                "timestamp": "1720871160.0",
+                "upvote_count": "4"
+              }
+            ],
+            "poster": "Antitouch",
+            "comment_id": "1115406",
+            "timestamp": "1720288140.0",
+            "content": "Selected Answer: B\nhttps://aws.amazon.com/s3/storage-classes/glacier/#:~:text=S3%20Glacier%20Flexible%20Retrieval%20delivers,year%20and%20is%20retrieved%20asynchronously.\nS3 Glacier Flexible Retrieval delivers low-cost storage, up to 10% lower cost than S3 Glacier Instant Retrieval. Flexible retrieval is cheaper than Instant retrieval.\nS3 Glacier Flexible retrieval storage class provides minutes to 12 hours retrieval of data. Which is within the required time by auditors. \n--> We should select flexible retrieval.\n\nThe design is not caring about the high availability. The design is caring about cost. One zone-IA is cheaper than standard IA. \n--> We should select One Zone IA.",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "pentium75",
+            "comment_id": "1112548",
+            "timestamp": "1719979140.0",
+            "content": "Selected Answer: C\nA, B impose risk of the images being lost in case of AZ failure\nD does not allow instant access after 180 days",
+            "upvote_count": "4"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "ale_brd_111",
+            "comment_id": "1107781",
+            "timestamp": "1719571980.0",
+            "content": "Selected Answer: C\nImages cannot be lost = high availability. A exposes images to risk"
+          },
+          {
+            "upvote_count": "3",
+            "content": "Selected Answer: C\nThe images cannot be lost during this process.",
+            "timestamp": "1716278460.0",
+            "comment_id": "1076174",
+            "poster": "Alex1atd"
+          },
+          {
+            "comment_id": "1075443",
+            "poster": "1rob",
+            "content": "Selected Answer: C\n\"The images cannot be lost during this process\" , imho this rules out S3 One zone infrequent access. S3 Glacier Instant Retrieval gives immediate access. S3 Glacier Flexible Retrieval does not give immediate access. so C.",
+            "timestamp": "1716205680.0",
+            "upvote_count": "5"
+          },
+          {
+            "content": "Selected Answer: A\nhigh availability is not mentioned, thus I go for A",
+            "timestamp": "1716032340.0",
+            "comments": [
+              {
+                "content": "That's not HA",
+                "timestamp": "1726652580.0",
+                "comment_id": "1176416",
+                "poster": "TheLaPlanta",
+                "upvote_count": "1"
+              }
+            ],
+            "comment_id": "1074018",
+            "poster": "EdenWang",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "3",
+            "content": "Selected Answer: A\nI'll go for A as it doesn't talk about High availability. Considering cost. I'll go for A",
+            "timestamp": "1715097900.0",
+            "poster": "cciesam",
+            "comments": [
+              {
+                "timestamp": "1715170380.0",
+                "content": "\"The images cannot be lost during this process.\"",
+                "poster": "ekisako",
+                "comment_id": "1065684",
+                "upvote_count": "5"
+              }
+            ],
+            "comment_id": "1065061"
+          }
+        ],
+        "answer_images": []
+      },
+      {
+        "id": "GAWkveBm59mELpKmVaKG",
+        "answer_description": "",
+        "topic": "1",
+        "question_images": [],
+        "answers_community": [
+          "B (100%)"
+        ],
+        "answer_images": [],
+        "discussion": [
+          {
+            "upvote_count": "55",
+            "content": "Relax man. take a break since you have made this far so far.",
+            "timestamp": "1699496100.0",
+            "poster": "louisaok",
+            "comment_id": "1066067",
+            "comments": [
+              {
+                "comment_id": "1274426",
+                "poster": "AWSSURI",
+                "content": "Rest at the end NOT in the middle \n -- Kobe Bryant",
+                "timestamp": "1724921280.0",
+                "upvote_count": "11"
+              }
+            ]
+          },
+          {
+            "upvote_count": "14",
+            "poster": "potomac",
+            "comment_id": "1064907",
+            "timestamp": "1699369080.0",
+            "content": "Selected Answer: B\nA transient cluster provides cost savings because it runs only during the computation time, and it provides scalability and flexibility in a cloud environment. \n\nOption C (transient cluster with On-Demand primary node and Spot core and task nodes) exposes the core nodes to Spot Instance interruptions, which may not be acceptable for a workload that cannot lose any data."
+          },
+          {
+            "timestamp": "1734750600.0",
+            "content": "Selected Answer: B\ntake a break and feel better now. thanks for encouraging with each other!\ndaily batch handling within several hours => transient cluster\ndata-critical application => spot for task node only",
+            "poster": "EllenLiu",
+            "comment_id": "1329789",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "6",
+            "poster": "awsgeek75",
+            "comment_id": "1127266",
+            "timestamp": "1705754580.0",
+            "content": "Selected Answer: B\nAD are long-running so don't fit in with 6 hours schedule\nBC are ideal for scheduled EMR activities\nC is wrong as running core node on Spot instance has a risk of data loss https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-master-core-task-nodes.html\nB is correct because primary, core will be stable on on-demand as recommended by AWS and task can go on spot instances as task nodes are short lived by nature anyway"
+          },
+          {
+            "upvote_count": "10",
+            "poster": "pentium75",
+            "comment_id": "1112551",
+            "timestamp": "1704261960.0",
+            "content": "Selected Answer: B\n\"Long-running cluster\" = runs until you shut it down\n\"Transient cluster\" = runs until the workload is completed\nThis runs only 6 hours each day -> transient -> B or C\n\n\"Cannot lose any data while the process is running\" -> Primary and core nodes cannot be Spot instances -> A or B\nhttps://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-plan-longrunning-transient.html\nhttps://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-plan-instances-guidelines.html"
+          },
+          {
+            "timestamp": "1701945000.0",
+            "content": "Selected Answer: B\nCannot loose data = ondemand primary + core nodes\nSave on costs = spot task nodes\nRuns for 6 hours = transient cluster",
+            "poster": "TariqKipkemei",
+            "comment_id": "1090159",
+            "upvote_count": "6"
+          },
+          {
+            "content": "A\nhttps://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-plan-instances-guidelines.html\nIt's long running and no data loss is needed.",
+            "timestamp": "1701725880.0",
+            "poster": "SHAAHIBHUSHANAWS",
+            "comments": [
+              {
+                "content": "The link says you can lose data if you are running a transient cluster WITH ONLY Spot instances. \"Long-running\" = runs until you shut it down, \"Transient\" = Runs until the workload is completed",
+                "timestamp": "1704261840.0",
+                "poster": "pentium75",
+                "comments": [
+                  {
+                    "poster": "whiterick",
+                    "comment_id": "1133890",
+                    "timestamp": "1706424960.0",
+                    "content": "Option A suggests a long-running cluster, which continues to run until manually terminated. This means that even if tasks are rerouted due to Spot Instance interruptions, the cluster itself remains active, allowing the rerouted tasks to complete on other nodes.\n\nOption B suggests a transient cluster, which is terminated after all steps are completed. If the Spot Instances are interrupted and tasks are not completed, the cluster might still terminate after the steps are deemed complete, potentially leading to incomplete processing of data.",
+                    "upvote_count": "1"
+                  }
+                ],
+                "comment_id": "1112550",
+                "upvote_count": "1"
+              }
+            ],
+            "comment_id": "1088000",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "3",
+            "content": "Get up Stand up",
+            "timestamp": "1700209200.0",
+            "comment_id": "1073103",
+            "poster": "MFKang"
+          }
+        ],
+        "answer": "B",
+        "isMC": true,
+        "exam_id": 32,
+        "timestamp": "2023-11-07 15:58:00",
+        "choices": {
+          "A": "Configure a long-running cluster that runs the primary node and core nodes on On-Demand Instances and the task nodes on Spot Instances.",
+          "B": "Configure a transient cluster that runs the primary node and core nodes on On-Demand Instances and the task nodes on Spot Instances.",
+          "D": "Configure a long-running cluster that runs the primary node on an On-Demand Instance, the core nodes on Spot Instances, and the task nodes on Spot Instances.",
+          "C": "Configure a transient cluster that runs the primary node on an On-Demand Instance and the core nodes and task nodes on Spot Instances."
+        },
+        "url": "https://www.examtopics.com/discussions/amazon/view/125591-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "unix_timestamp": 1699369080,
+        "question_id": 635,
+        "answer_ET": "B",
+        "question_text": "A company has a large data workload that runs for 6 hours each day. The company cannot lose any data while the process is running. A solutions architect is designing an Amazon EMR cluster configuration to support this critical data workload.\n\nWhich solution will meet these requirements MOST cost-effectively?"
+      }
+    ],
+    "exam": {
+      "name": "AWS Certified Solutions Architect - Associate SAA-C03",
+      "numberOfQuestions": 1019,
+      "isBeta": false,
+      "isMCOnly": true,
+      "lastUpdated": "06 Aug 2025",
+      "isImplemented": true,
+      "id": 32,
+      "provider": "Amazon"
+    },
+    "currentPage": 127
+  },
+  "__N_SSP": true
+}

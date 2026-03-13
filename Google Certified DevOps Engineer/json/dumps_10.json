@@ -1,0 +1,30 @@
+[
+    {
+        "qid": "427s",
+        "questionId": "",
+        "query": "Which Google Cloud feature provides continuous low overhead production profiling for an App Engine Standard Go service to identify slow code paths with minimal administration?",
+        "answer": "<p>The correct option is <b>Enable Cloud Profiler and use the Go profiler agent in the service<\/b>.<\/p><p>Cloud Profiler provides continuous low overhead production profiling that samples CPU and memory to highlight hot paths in Go code. On App Engine Standard you enable Profiler and include the Go agent and it runs with minimal administration. It aggregates profiles across instances so you can identify slow functions and optimize performance without disrupting live traffic.<\/p><p><i>Cloud Monitoring charts<\/i> display metrics and dashboards for infrastructure and application telemetry, yet they do not collect code level profiles or attribute CPU time to specific functions, so they cannot identify hot code paths in production.<\/p><p><i>Cloud Debugger snapshots<\/i> capture application state at breakpoints to help with logic errors, but they are not designed for continuous statistical profiling in production. It has been retired, which also makes it less likely to be the right choice on newer exams.<\/p><p><i>Cloud Trace<\/i> records request latency and distributed traces across services, which helps find slow requests and service boundaries, but it does not profile CPU or memory usage inside a process or pinpoint hot functions within your Go code.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question emphasizes <i>continuous<\/i> and <i>low overhead<\/i> production analysis of code paths, map it to <i>Cloud Profiler<\/i>. Differentiate <i>metrics<\/i>, <i>tracing<\/i>, and <i>debugging<\/i> from profiling because each targets a distinct performance or diagnostics need.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/profiler\/docs\">https:\/\/cloud.google.com\/profiler\/docs<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/profiler\/docs\/profiling-go\">https:\/\/cloud.google.com\/profiler\/docs\/profiling-go<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/profiler\/docs\/profiling-app-engine\">https:\/\/cloud.google.com\/profiler\/docs\/profiling-app-engine<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/trace\/docs\/overview\">https:\/\/cloud.google.com\/trace\/docs\/overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/monitoring\">https:\/\/cloud.google.com\/monitoring<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/debugger\/docs\/\">https:\/\/cloud.google.com\/debugger\/docs\/<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Cloud Monitoring charts",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Enable Cloud Profiler and use the Go profiler agent in the service",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Cloud Debugger snapshots",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Cloud Trace",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    }
+]

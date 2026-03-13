@@ -1,0 +1,277 @@
+[
+    {
+        "qid": "6",
+        "questionId": "",
+        "query": "You are asked to configure lifecycle management for a Cloud Storage Regional bucket that stores security camera footage for Riverfront Markets. Objects should move to Coldline after 4 months which is 120 days and they must be deleted exactly one year after their original creation time. Which configuration should you implement?",
+        "answer": "<p>The correct configuration is <b>Use Object Lifecycle Management on the bucket with a SetStorageClass action at 120 days and a Delete action at 365 days<\/b>.<\/p><p>With <b>Object Lifecycle Management<\/b> you define rules that act on object age so the policy runs automatically for all current and future objects. A <b>SetStorageClass<\/b> rule at 120 days moves the footage to Coldline on schedule. A <b>Delete<\/b> rule at 365 days evaluates age from the original creation time which ensures the objects are removed exactly one year after they were created.<\/p><p><i>Enable Autoclass on the bucket and configure a 365 day retention policy<\/i> is not correct because Autoclass changes storage classes based on access patterns rather than a fixed age and a retention policy only prevents deletion before 365 days and it does not trigger deletion exactly at that time.<\/p><p><i>Use gsutil rewrite from Cloud Shell to move objects to Coldline and set deletion to 365 days<\/i> is not correct because gsutil rewrite is a one time or scripted operation for existing objects and it does not provide ongoing automatic transitions or deletions for new objects and deletion timing still requires lifecycle rules.<\/p><p><i>Use Object Lifecycle Management on the bucket with a SetStorageClass action at 120 days and a Delete action at 245 days<\/i> is not correct because the requirement is deletion exactly one year after creation which is 365 days and not 245 days after the storage class transition.<\/p><p><b>Exam Tip<\/b><\/p><p>When a scenario specifies age based transitions and <i>exact deletion<\/i>, select <i>Object Lifecycle Management<\/i> with explicit actions. Use a <i>retention policy<\/i> only to enforce a minimum keep period and remember <i>Autoclass<\/i> reacts to access patterns rather than a fixed age.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/lifecycle\">https:\/\/cloud.google.com\/storage\/docs\/lifecycle<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/using-lifecycle-config\">https:\/\/cloud.google.com\/storage\/docs\/using-lifecycle-config<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/retention-policy\">https:\/\/cloud.google.com\/storage\/docs\/retention-policy<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/autoclass\">https:\/\/cloud.google.com\/storage\/docs\/autoclass<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/changing-storage-classes\">https:\/\/cloud.google.com\/storage\/docs\/changing-storage-classes<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/gsutil\/commands\/rewrite\">https:\/\/cloud.google.com\/storage\/docs\/gsutil\/commands\/rewrite<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Enable Autoclass on the bucket and configure a 365 day retention policy",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Use Object Lifecycle Management on the bucket with a SetStorageClass action at 120 days and a Delete action at 365 days",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Use gsutil rewrite from Cloud Shell to move objects to Coldline and set deletion to 365 days",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Use Object Lifecycle Management on the bucket with a SetStorageClass action at 120 days and a Delete action at 245 days",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "1s",
+        "questionId": "",
+        "query": "You need to ingest continuous time-series data from sensors with very low write latency, retain approximately 8 PB of data, and enable cost-effective analytics. What should you implement?",
+        "answer": "<p>The correct option is <b>Cloud Bigtable for time-series storage with analytics in Dataflow or BigQuery<\/b>.<\/p><p><b>Cloud Bigtable<\/b> is built for high throughput and very low write latency which is ideal for continuous sensor time series. It scales to petabytes while maintaining predictable performance and it uses a wide column design that fits time series keys and access patterns. You can use <b>Dataflow<\/b> to process and aggregate streams from Bigtable and then load curated data into <b>BigQuery<\/b> for cost efficient analytics. This design separates hot ingest from analytical querying which keeps costs under control while meeting strict latency requirements.<\/p><p><i>Cloud Spanner with Cloud Memorystore<\/i> is not a good fit because the stack targets strongly consistent relational workloads and in memory caching does not provide durable long term storage. Retaining eight petabytes in that combination would be very costly and it does not align with the access patterns of time series data.<\/p><p><i>BigQuery streaming inserts as primary store<\/i> is not appropriate because streaming incurs extra costs and quotas and the service optimizes for analytical queries rather than ultra low latency point writes at very high volume. It works better when <b>Dataflow<\/b> prepares the data and loads it into <b>BigQuery<\/b> after ingestion.<\/p><p><i>Cloud SQL with sharded tables<\/i> cannot approach eight petabytes due to storage limits per instance and the operational overhead of sharding. It also does not deliver the sustained write throughput at very low latency that time series ingestion needs.<\/p><p><b>Exam Tip<\/b><\/p><p>When you see <i>time series<\/i>, <i>very low write latency<\/i>, and <i>petabytes<\/i>, map ingestion to Bigtable and use Dataflow or BigQuery for analytics. Eliminate relational choices and primary BigQuery streaming when scale and cost efficiency are key.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/bigtable\/docs\/overview\">https:\/\/cloud.google.com\/bigtable\/docs\/overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/bigtable\/docs\/performance\">https:\/\/cloud.google.com\/bigtable\/docs\/performance<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/bigtable\/docs\/schema-design-time-series\">https:\/\/cloud.google.com\/bigtable\/docs\/schema-design-time-series<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/bigtable\/docs\/using-bigtable-dataflow\">https:\/\/cloud.google.com\/bigtable\/docs\/using-bigtable-dataflow<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/bigquery\/docs\/streaming-data-into-bigquery\">https:\/\/cloud.google.com\/bigquery\/docs\/streaming-data-into-bigquery<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/sql\/docs\/quotas-limits\">https:\/\/cloud.google.com\/sql\/docs\/quotas-limits<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/spanner\/docs\/overview\">https:\/\/cloud.google.com\/spanner\/docs\/overview<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Cloud Spanner with Cloud Memorystore",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Cloud Bigtable for time-series storage with analytics in Dataflow or BigQuery",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "BigQuery streaming inserts as primary store",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Cloud SQL with sharded tables",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "4",
+        "questionId": "",
+        "query": "Rana Outfitters is launching a new retail platform on Google Cloud. They run application services on Compute Engine, store product media in Cloud Storage, and rely on BigQuery for reporting and dashboards. Data analysts must be able to work with BigQuery, the engineering team needs administrative control of Compute Engine, and the creative team should only read objects in Cloud Storage. You want a simple and scalable way to grant access that keeps management overhead low while following least privilege practices. What should you do?",
+        "answer": "<p>The correct option is <b>Grant predefined roles to Google Groups that map to each team and apply them at the narrowest resource level for BigQuery, Compute Engine, and Cloud Storage<\/b>.<\/p><p>This approach maps access to team responsibilities and keeps membership management simple as people join or leave. You assign predefined roles that match each job and you apply them only where needed. Give data analysts BigQuery roles such as BigQuery Data Viewer and BigQuery Job User on the datasets they use. Give the engineering team Compute Engine administrator roles at the project level if they manage all compute resources for the project. Give the creative team Storage Object Viewer on the specific buckets that hold product media. Using predefined roles maintained by Google enforces least privilege and scales well while keeping overhead low.<\/p><p><i>Create one Google Group that includes every user and give the Editor role at the project level<\/i> is overly permissive and violates least privilege because it grants broad write access across many services and it does not separate duties between teams. It also increases risk and is discouraged.<\/p><p><i>Build a single custom role that contains permissions for BigQuery, Compute Engine, and Cloud Storage and grant it to all users<\/i> bundles unrelated permissions and gives every user far more access than needed. Custom roles are meant to address specific gaps when predefined roles are insufficient and they are not a replacement for well scoped roles per team.<\/p><p><i>Assign predefined roles directly to each individual user for the specific datasets, instances, and buckets they use<\/i> can satisfy least privilege but it creates high management overhead and does not scale as teams change. Granting to groups is the recommended pattern for long term maintainability.<\/p><p><b>Exam Tip<\/b><\/p><p>Map duties to <i>predefined roles<\/i> and bind them to <i>Google Groups<\/i> rather than individuals. Prefer the smallest scope that meets the need such as dataset or bucket to enforce <i>least privilege<\/i> and avoid primitive project wide roles.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/iam\/docs\/best-practices-for-using-groups\">https:\/\/cloud.google.com\/iam\/docs\/best-practices-for-using-groups<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/iam\/docs\/understanding-roles\">https:\/\/cloud.google.com\/iam\/docs\/understanding-roles<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/iam\/docs\/best-practices-for-using-iam\">https:\/\/cloud.google.com\/iam\/docs\/best-practices-for-using-iam<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/iam\/docs\/creating-custom-roles\">https:\/\/cloud.google.com\/iam\/docs\/creating-custom-roles<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/bigquery\/docs\/access-control\">https:\/\/cloud.google.com\/bigquery\/docs\/access-control<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/access-control\/iam-roles\">https:\/\/cloud.google.com\/storage\/docs\/access-control\/iam-roles<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/access\/iam\">https:\/\/cloud.google.com\/compute\/docs\/access\/iam<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Create one Google Group that includes every user and give the Editor role at the project level",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Build a single custom role that contains permissions for BigQuery, Compute Engine, and Cloud Storage and grant it to all users",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Grant predefined roles to Google Groups that map to each team and apply them at the narrowest resource level for BigQuery, Compute Engine, and Cloud Storage",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Assign predefined roles directly to each individual user for the specific datasets, instances, and buckets they use",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "3s",
+        "questionId": "",
+        "query": "Which Google Cloud load balancer provides global Anycast termination for non HTTP TLS traffic over TCP to deliver the lowest latency for users worldwide?",
+        "answer": "<p>The correct option is <b>External SSL Proxy Load Balancer<\/b> because it provides global Anycast termination for non HTTP TLS over TCP so users are routed to the nearest Google edge for the lowest latency.<\/p><p><b>External SSL Proxy Load Balancer<\/b> is a global proxy load balancer that terminates TLS at the edge and forwards traffic to backends over TCP. It supports encrypted non HTTP protocols and uses a single global Anycast virtual IP so clients worldwide connect to the closest point of presence which minimizes latency.<\/p><p><i>Network TCP\/UDP Load Balancer<\/i> is regional and pass through and it does not provide global Anycast nor TLS termination, so it cannot meet the requirement for worldwide lowest latency with TLS offload.<\/p><p><i>TCP Proxy Load Balancer<\/i> offers global Anycast and proxy termination for plain TCP traffic, yet it does not terminate TLS, so it does not satisfy the non HTTP TLS requirement.<\/p><p><b>Exam Tip<\/b><\/p><p>Match keywords to products. <i>Non HTTP TLS<\/i> with <i>global Anycast<\/i> indicates SSL Proxy, while <i>plain TCP<\/i> suggests TCP Proxy and <i>regional pass through<\/i> points to the Network TCP or UDP load balancer.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/load-balancing\/docs\/ssl\">https:\/\/cloud.google.com\/load-balancing\/docs\/ssl<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/load-balancing\/docs\/tcp\">https:\/\/cloud.google.com\/load-balancing\/docs\/tcp<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/load-balancing\/docs\/network\">https:\/\/cloud.google.com\/load-balancing\/docs\/network<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Network TCP\/UDP Load Balancer",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "External SSL Proxy Load Balancer",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "TCP Proxy Load Balancer",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "8",
+        "questionId": "",
+        "query": "A compliance document is stored as a single object in Google Cloud Storage for a company named Harbor Point Analytics. An external review team must read the file, but they do not use Google accounts. The file is confidential, and you want their access to last for only three hours. You prefer a secure approach that uses the fewest possible steps. What should you do?",
+        "answer": "<p>The correct answer is <b>Create a signed URL for the object with a three hour expiration and share that link with the reviewers<\/b>.<\/p><p>This method creates a time bound, cryptographically signed link for a single object and it does not require the recipients to have Google accounts. It limits access to the specified window and keeps the object private outside that window. It is quick to generate and distribute which satisfies the requirement to use the fewest steps.<\/p><p><i>Add an IAM binding with a time-based condition for the reviewers and set it to expire after three hours<\/i> is not suitable because the reviewers do not use Google accounts and IAM requires identifiable principals. Even if you established external identities, that setup would add complexity and steps compared to a single expiring link.<\/p><p><i>Configure the bucket for static website hosting and send the object URL to the reviewers, then delete the object after three hours<\/i> is not appropriate because website hosting makes content publicly accessible. Relying on manual deletion after the review period is risky and does not enforce a strict three hour window.<\/p><p><i>Grant allUsers read access on the object and add a lifecycle rule that deletes it after three hours<\/i> exposes confidential data to the public immediately. Lifecycle management cannot express an expiration in hours as it works with day based conditions, therefore it cannot meet the three hour requirement.<\/p><p><b>Exam Tip<\/b><\/p><p>When the scenario mentions external users without <i>Google accounts<\/i> and a strict short-lived window, think of <i>signed URLs<\/i>. If you see hour-level access needs and minimal steps, IAM conditions or lifecycle rules are usually not the best fit.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/access-control\/signed-urls\">https:\/\/cloud.google.com\/storage\/docs\/access-control\/signed-urls<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/gsutil\/commands\/signurl\">https:\/\/cloud.google.com\/storage\/docs\/gsutil\/commands\/signurl<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/iam\/docs\/conditions-overview\">https:\/\/cloud.google.com\/iam\/docs\/conditions-overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/hosting-static-website\">https:\/\/cloud.google.com\/storage\/docs\/hosting-static-website<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/lifecycle\">https:\/\/cloud.google.com\/storage\/docs\/lifecycle<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Add an IAM binding with a time-based condition for the reviewers and set it to expire after three hours",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Create a signed URL for the object with a three hour expiration and share that link with the reviewers",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Configure the bucket for static website hosting and send the object URL to the reviewers, then delete the object after three hours",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Grant allUsers read access on the object and add a lifecycle rule that deletes it after three hours",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "5s",
+        "questionId": "",
+        "query": "Which Google Cloud service should be used to orchestrate approximately 25 containerized microservices that require reliable service to service communication, regional high availability across three zones, and the ability to scale to 500 instances within five minutes?",
+        "answer": "<p>The correct option is <b>Google Kubernetes Engine<\/b>.<\/p><p>This service is designed to orchestrate many containerized microservices with mature service discovery and load balancing for reliable service to service communication. You can run a regional cluster that spans three zones to achieve high availability and resilience to zonal failures. Horizontal Pod Autoscaling together with the Cluster Autoscaler can expand capacity quickly so the platform can reach hundreds of replicas in a short time when node pools are sized and configured appropriately.<\/p><p><i>Cloud Run<\/i> runs containerized services without managing servers and is regional across multiple zones and can autoscale quickly, yet it is request driven and does not provide full cluster level orchestration or the granular networking and scheduling controls that complex multi service systems often require.<\/p><p><i>Compute Engine<\/i> offers virtual machines rather than a managed container orchestrator. You would need to build and operate your own orchestration layer to coordinate 25 services and to achieve cross zone high availability and rapid automated scaling, which makes it a weaker fit.<\/p><p><i>Cloud Functions<\/i> targets event driven, single purpose functions and not long running containerized microservices. It does not provide multi service orchestration or reliable service to service networking needed for this scenario.<\/p><p><b>Exam Tip<\/b><\/p><p>Map requirements to platform signals. When you see <i>many microservices<\/i>, explicit <i>service to service<\/i> communication, and <i>regional<\/i> high availability across zones, think Kubernetes. If the question stresses <i>orchestration<\/i> of containers rather than only running them, prefer GKE over serverless or VM options.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/kubernetes-engine\">https:\/\/cloud.google.com\/kubernetes-engine<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/types-of-clusters#multi-zonal_and_regional_clusters\">https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/types-of-clusters#multi-zonal_and_regional_clusters<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/kubernetes-engine\/docs\/how-to\/horizontal-pod-autoscaling\">https:\/\/cloud.google.com\/kubernetes-engine\/docs\/how-to\/horizontal-pod-autoscaling<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/cluster-autoscaler\">https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/cluster-autoscaler<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/service\">https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/service<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/run\/docs\/overview\">https:\/\/cloud.google.com\/run\/docs\/overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\">https:\/\/cloud.google.com\/compute<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/functions\/docs\/concepts\/overview\">https:\/\/cloud.google.com\/functions\/docs\/concepts\/overview<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Cloud Run",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Compute Engine",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Google Kubernetes Engine",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Cloud Functions",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "9s",
+        "questionId": "",
+        "query": "Which Google Cloud load balancer supports global HTTP and HTTPS traffic management with URL path based routing to GKE services across three regions?",
+        "answer": "<p><b>External HTTP(S) Load Balancer<\/b> is correct because it provides global HTTP and HTTPS traffic management and supports URL path based routing to backends such as GKE services that are deployed across multiple regions.<\/p><p>It offers a single anycast IP for worldwide access and uses URL maps for host and path based routing. With GKE you can use multi cluster Ingress to front services in different regions while using this load balancer to distribute traffic globally and match on URL paths.<\/p><p><i>Internal HTTP(S) Load Balancer<\/i> is regional and serves traffic on internal IP addresses only. It can do path based routing but it does not provide a global anycast entry point for internet clients and it does not span regions for external traffic.<\/p><p><i>External TCP\/UDP Network Load Balancer<\/i> operates at the transport layer and is regional. It does not understand HTTP and therefore cannot perform URL path based routing.<\/p><p><i>External SSL Proxy Load Balancer<\/i> is for non HTTP encrypted TCP traffic and does not provide HTTP layer features like URL path based routing. It is not intended for routing to HTTP based GKE services by URL path.<\/p><p><b>Exam Tip<\/b><\/p><p>Link the requirement for <i>global<\/i> scope and <i>URL path based<\/i> routing to the external HTTP and HTTPS load balancer. If you see internal only or layer four only features then eliminate those options quickly.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/load-balancing\/docs\/https\">https:\/\/cloud.google.com\/load-balancing\/docs\/https<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/load-balancing\/docs\/https\/url-map\">https:\/\/cloud.google.com\/load-balancing\/docs\/https\/url-map<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/multi-cluster-ingress\">https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/multi-cluster-ingress<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/load-balancing\/docs\/network\">https:\/\/cloud.google.com\/load-balancing\/docs\/network<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Internal HTTP(S) Load Balancer",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "External HTTP(S) Load Balancer",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "External TCP\/UDP Network Load Balancer",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "External SSL Proxy Load Balancer",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "2",
+        "questionId": "",
+        "query": "At Riverton Labs each engineer uses a separate Google Cloud development project that rolls up to one shared billing account. Finance wants to receive a notification if any single developer&apos;s charges exceed $700 in a calendar month. What should you set up to meet this requirement?",
+        "answer": "<p>The correct answer is <b>Set up a separate budget on the billing account for each development project and configure an alert at $700 for each budget<\/b>.<\/p><p>This approach uses Cloud Billing budgets which are designed to monitor spend and send notifications based on thresholds. You can create multiple budgets on the same billing account and filter each one to a specific project so each developer\u2019s project has its own $700 threshold. Budgets evaluate spend on a monthly calendar period and can send email notifications or publish to Pub\/Sub when the actual cost crosses the set amount. This directly satisfies the requirement to notify Finance when any single developer exceeds $700 in a month.<\/p><p><i>Export Cloud Billing data from every development project to an individual BigQuery dataset and create a Looker Studio report that flags projects over $700<\/i> is not appropriate because it relies on reporting rather than purpose built alerts. It adds complexity and does not provide native, timely budget alerts without additional custom automation.<\/p><p><i>Create a Cloud Monitoring alerting policy on the billing account that triggers when monthly spend exceeds $700<\/i> is incorrect because it targets the entire billing account rather than individual projects. Cost alerts are handled by Cloud Billing budgets and Monitoring does not provide a simple per project monthly spend alert that meets this requirement.<\/p><p><i>Configure a single consolidated budget for all development projects and set the alert threshold to $700 multiplied by the number of developers<\/i> is incorrect because it monitors aggregate spend. One developer could exceed $700 while others remain low and the combined total would not cross the larger threshold, so you would miss the required notification.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question asks for cost alerts at a specific granularity, think about <i>scope<\/i>. Use Cloud Billing budgets with filters for the exact resource scope such as per project and set fixed amount thresholds for predictable notifications.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/billing\/docs\/how-to\/budgets\">https:\/\/cloud.google.com\/billing\/docs\/how-to\/budgets<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/billing\/docs\/how-to\/budgets-notifications\">https:\/\/cloud.google.com\/billing\/docs\/how-to\/budgets-notifications<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/billing\/docs\/how-to\/monitoring-billing-data\">https:\/\/cloud.google.com\/billing\/docs\/how-to\/monitoring-billing-data<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/billing\/docs\/how-to\/export-data-bigquery\">https:\/\/cloud.google.com\/billing\/docs\/how-to\/export-data-bigquery<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Export Cloud Billing data from every development project to an individual BigQuery dataset and create a Looker Studio report that flags projects over $700",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Create a Cloud Monitoring alerting policy on the billing account that triggers when monthly spend exceeds $700",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Set up a separate budget on the billing account for each development project and configure an alert at $700 for each budget",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Configure a single consolidated budget for all development projects and set the alert threshold to $700 multiplied by the number of developers",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "10",
+        "questionId": "",
+        "query": "Blue Harbor Robotics reimburses employees every 45 days for charges on personal credit cards used to pay for Google Cloud projects. Leadership now wants to consolidate all projects under one company owned Cloud Billing account that is managed centrally. What should you do?",
+        "answer": "<p>The correct option is <b>In the Google Cloud console, open Resource Manager and move all existing projects into your Organization so that billing can be governed in one place<\/b>. This establishes centralized ownership and governance across all projects. Once projects are under the Organization you can attach a single company owned Cloud Billing account and manage IAM, policies, budgets, and alerts consistently. The step to <b>move all existing projects into your Organization<\/b> is the foundation for consolidating billing and enforcing central management.<\/p><p>Bringing projects into the Organization lets you control who can change billing, where new projects can be created, and how budgets and alerts apply across the fleet. After this migration you can link each project to the corporate billing account and manage the payment method and cost controls in one place.<\/p><p><i>Using the Google Cloud console, create a new Cloud Billing account and add a company credit card then reassign every existing project to that billing account<\/i> is not sufficient because it only changes the payment instrument and does not ensure organizational governance or consistent IAM and policy. Projects outside your Organization can still be created or modified without central control.<\/p><p><i>Enable Cloud Billing export to BigQuery and set up budgets and alerts to track costs then continue to let teams pay with their own cards<\/i> does not meet the requirement to consolidate billing under a company account. Exports and budgets provide visibility and alerts but they do not change who pays or centralize control.<\/p><p><i>Open a support case with Google Cloud Support and be prepared to share the corporate card information over the phone to request a corporate billing account<\/i> is incorrect because you create and manage billing accounts in the console and you should not share payment card details over the phone. Support does not provision corporate billing accounts on your behalf.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question asks to consolidate billing under one company account, look for actions that bring projects under the Organization and enable centralized IAM and policies. Features like budgets, alerts, and exports are for visibility while <i>organizational placement<\/i> and <i>billing account linkage<\/i> drive control.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/resource-manager\/docs\/migrating-projects-organizations\">https:\/\/cloud.google.com\/resource-manager\/docs\/migrating-projects-organizations<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/resource-manager\/docs\/creating-managing-organization\">https:\/\/cloud.google.com\/resource-manager\/docs\/creating-managing-organization<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/billing\/docs\/how-to\/manage-billing-account\">https:\/\/cloud.google.com\/billing\/docs\/how-to\/manage-billing-account<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/billing\/docs\/how-to\/modify-project\">https:\/\/cloud.google.com\/billing\/docs\/how-to\/modify-project<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/billing\/docs\/how-to\/budgets\">https:\/\/cloud.google.com\/billing\/docs\/how-to\/budgets<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/billing\/docs\/how-to\/export-data-bigquery\">https:\/\/cloud.google.com\/billing\/docs\/how-to\/export-data-bigquery<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Using the Google Cloud console, create a new Cloud Billing account and add a company credit card then reassign every existing project to that billing account",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Enable Cloud Billing export to BigQuery and set up budgets and alerts to track costs then continue to let teams pay with their own cards",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "In the Google Cloud console, open Resource Manager and move all existing projects into your Organization so that billing can be governed in one place",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Open a support case with Google Cloud Support and be prepared to share the corporate card information over the phone to request a corporate billing account",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "7",
+        "questionId": "",
+        "query": "Larkspur Travel is launching an API across three Google Cloud regions and wants each regional backend to use its own public hostname such as us.api.mcnz.com and eu.api.mcnz.com. They own the mcnz.com domain. What should they configure so each hostname resolves to the correct regional service IP address?",
+        "answer": "<p>The correct option is <b>Create a public DNS zone in Cloud DNS and add records that map each regional hostname to its static external IP address<\/b>.<\/p><p>Since Larkspur Travel owns the domain, they can create a public managed zone for the domain or delegate a subdomain and then publish A or AAAA records such as us.api.mcnz.com and eu.api.mcnz.com that point to the static external IP addresses of the respective regional services. Public authoritative DNS answers queries from internet clients, so each hostname resolves to the correct regional address.<\/p><p><i>Create a private DNS zone in Cloud DNS and let VPC DNS advertise the regional service IPs<\/i> is incorrect because private zones are only resolvable from within authorized VPC networks and they do not serve records to the public internet. VPC DNS does not publish records externally.<\/p><p><i>Enable Cloud CDN on the services and allow Cloud CDN to manage and serve the DNS names<\/i> is incorrect because Cloud CDN accelerates content delivery and relies on existing DNS, and it is not an authoritative DNS service that manages your domain records.<\/p><p><i>Assign alias IP ranges to the regional VMs and configure an external registrar to resolve those alias addresses<\/i> is incorrect because alias IP ranges are internal secondary addresses on VM interfaces and they are not publicly routable. A registrar can host your delegation but you still need public DNS records that point to valid external IPs.<\/p><p><b>Exam Tip<\/b><\/p><p>When a hostname must be reachable from the internet choose a <i>public DNS zone<\/i> and map records to <i>static external IPs<\/i>. Remember that private zones resolve only inside VPCs and CDN features do not replace authoritative DNS.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/dns\/docs\/zones#public-vs-private\">https:\/\/cloud.google.com\/dns\/docs\/zones#public-vs-private<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/dns\/docs\/records\">https:\/\/cloud.google.com\/dns\/docs\/records<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/compute\/docs\/ip-addresses\/reserve-static-external-ip-address\">https:\/\/cloud.google.com\/compute\/docs\/ip-addresses\/reserve-static-external-ip-address<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/cdn\/docs\/overview\">https:\/\/cloud.google.com\/cdn\/docs\/overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/vpc\/docs\/alias-ip\">https:\/\/cloud.google.com\/vpc\/docs\/alias-ip<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Create a private DNS zone in Cloud DNS and let VPC DNS advertise the regional service IPs",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Enable Cloud CDN on the services and allow Cloud CDN to manage and serve the DNS names",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Create a public DNS zone in Cloud DNS and add records that map each regional hostname to its static external IP address",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Assign alias IP ranges to the regional VMs and configure an external registrar to resolve those alias addresses",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    }
+]

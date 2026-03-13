@@ -1,0 +1,1158 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "GRU6VUOFip7znKPMzEmF",
+        "unix_timestamp": 1597321260,
+        "question_text": "You have a Compute Engine instance hosting an application used between 9 AM and 6 PM on weekdays. You want to back up this instance daily for disaster recovery purposes. You want to keep the backups for 30 days. You want the Google-recommended solution with the least management overhead and the least number of services. What should you do?",
+        "choices": {
+          "B": "1. In the Cloud Console, go to the Compute Engine Disks page and select your instance's disk. 2. In the Snapshot Schedule section, select Create Schedule and configure the following parameters: - Schedule frequency: Daily - Start time: 1:00 AM ג€\" 2:00 AM - Autodelete snapshots after: 30 days",
+          "A": "1. Update your instances' metadata to add the following value: snapshotג€\"schedule: 0 1 * * * 2. Update your instances' metadata to add the following value: snapshotג€\"retention: 30",
+          "C": "1. Create a Cloud Function that creates a snapshot of your instance's disk. 2. Create a Cloud Function that deletes snapshots that are older than 30 days. 3. Use Cloud Scheduler to trigger both Cloud Functions daily at 1:00 AM.",
+          "D": "1. Create a bash script in the instance that copies the content of the disk to Cloud Storage. 2. Create a bash script in the instance that deletes data older than 30 days in the backup Cloud Storage bucket. 3. Configure the instance's crontab to execute these scripts daily at 1:00 AM."
+        },
+        "answer_description": "",
+        "isMC": true,
+        "question_id": 51,
+        "question_images": [],
+        "discussion": [
+          {
+            "timestamp": "1613974080.0",
+            "comment_id": "163330",
+            "poster": "ESP_SAP",
+            "content": "Correct Answer is (B):\n\nCreating scheduled snapshots for persistent disk\nThis document describes how to create a snapshot schedule to regularly and automatically back up your zonal and regional persistent disks. Use snapshot schedules as a best practice to back up your Compute Engine workloads. After creating a snapshot schedule, you can apply it to one or more persistent disks.\n\nhttps://cloud.google.com/compute/docs/disks/scheduled-snapshots",
+            "upvote_count": "44"
+          },
+          {
+            "upvote_count": "5",
+            "content": "it is b. we cannot define snapshot config in instance metadata.\nVM instance metadata is used only for:\nstartup and shutdown scripts\nhost maintanence\nguest attributes",
+            "poster": "Ridhanya",
+            "comment_id": "496611",
+            "timestamp": "1654666560.0"
+          },
+          {
+            "poster": "ccpmad",
+            "content": "Now in 2024, use backup&DR for this. But in 2020 it was B",
+            "timestamp": "1732551660.0",
+            "comment_id": "1218367",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1211333",
+            "timestamp": "1731587700.0",
+            "poster": "Jonassamr",
+            "content": "Selected Answer: B\nhttps://cloud.google.com/compute/docs/instances/schedule-instance-start-stop",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "poster": "ccpmad",
+                "content": "No, it is not about schedule start-stop, is about snapshot schedule of the disks...\nbut yes, it is B.",
+                "timestamp": "1732551720.0",
+                "comment_id": "1218369"
+              }
+            ]
+          },
+          {
+            "timestamp": "1721642220.0",
+            "comment_id": "1128564",
+            "poster": "idk_4",
+            "content": "Selected Answer: B\nI think when we think about best practice, we should always think about being practical. The most practical method is usually the best practice with a few exceptions. In this scenario, Answers C and D require a lot of effort. Answer A seems not quite relevant. Answer B is the only correct option.",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "998555",
+            "timestamp": "1709564160.0",
+            "content": "Selected Answer: B\nB is the correct answer",
+            "poster": "Captain1212",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1691147460.0",
+            "comment_id": "797969",
+            "poster": "Rajat2309sharma",
+            "content": "Selected Answer: B\nB is ans"
+          },
+          {
+            "comment_id": "760605",
+            "timestamp": "1688009040.0",
+            "content": "Selected Answer: B\ngot this question 2 days ago. B is right.",
+            "poster": "slcvlctetri",
+            "upvote_count": "3"
+          },
+          {
+            "poster": "AzureDP900",
+            "content": "B is more appropriate",
+            "timestamp": "1671839640.0",
+            "comment_id": "621339",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "605034",
+            "timestamp": "1669072860.0",
+            "content": "Selected Answer: B\nCorrect Answer B",
+            "poster": "nhadi82",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1643401320.0",
+            "comment_id": "416380",
+            "content": "why not C?",
+            "poster": "gcpengineer",
+            "comments": [
+              {
+                "upvote_count": "3",
+                "content": "The question calls for \"Google-recommended solution with the least management overhead and the least number of services\"",
+                "poster": "Gianfry",
+                "comment_id": "489689",
+                "timestamp": "1653804600.0"
+              }
+            ]
+          },
+          {
+            "comment_id": "362226",
+            "timestamp": "1637422080.0",
+            "content": "B is correct",
+            "poster": "arsh1916",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1631875620.0",
+            "comment_id": "313244",
+            "poster": "Hi2ALL",
+            "content": "B is more realistic approach",
+            "upvote_count": "3"
+          },
+          {
+            "upvote_count": "2",
+            "content": "B is the best option so far. However just wonder this: Schedule frequency: Daily \" Start time: 1:00 AM \" 2:00 AM\" Autodelete snapshots: after 30 days; For Saturday and Sunday it will be a waste of resource to create snapshots since the instance is running during weekdays.",
+            "poster": "GCP_user",
+            "comment_id": "312502",
+            "timestamp": "1631799960.0"
+          },
+          {
+            "comment_id": "300523",
+            "timestamp": "1630103100.0",
+            "content": "B. 1. In the Cloud Console, go to the Compute Engine Disks page and select your instance's disk. 2. In the Snapshot Schedule section, select Create Schedule and configure the following parameters: \"\" Schedule frequency: Daily \"\" Start time: 1:00 AM \"\" 2:00 AM \"\" Autodelete snapshots after 30 days",
+            "poster": "GCP_Student1",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "DucSiu",
+            "content": "It's B",
+            "timestamp": "1627446780.0",
+            "comment_id": "278336"
+          },
+          {
+            "poster": "Bhagirathi",
+            "content": "B for sure, any doubt?",
+            "timestamp": "1621851120.0",
+            "comment_id": "226634",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "2",
+            "content": "• B. 1. In the Cloud Console, go to the Compute Engine Disks page and select your instance's disk. 2. In the Snapshot Schedule section, select Create Schedule and configure the following parameters: \"\" Schedule frequency: Daily \"\" Start time: 1:00 AM \"\" 2:00 AM \"\" Autodelete snapshots after 30 days",
+            "poster": "swatititame",
+            "comment_id": "224948",
+            "timestamp": "1621680300.0"
+          },
+          {
+            "poster": "hiteshrup",
+            "content": "Has to B... \n- scripting which means overhead and maintenance So Option D neglected. \n- Cloud function, adding another service which not require.\n- MetaData, I am not sure if meta data have something to define as cron job schedule. So not be an option.",
+            "timestamp": "1615459980.0",
+            "comment_id": "177576",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "stepkurniawan",
+            "content": "Either A or B, I am not sure. \nI have tested B and it works, but I dont know the name of the key to do A.",
+            "timestamp": "1614370740.0",
+            "comment_id": "166973"
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "163547",
+            "timestamp": "1613999160.0",
+            "content": "B is right https://www.cloudbooklet.com/backup-google-cloud-vm-automatically-with-snapshot-schedules",
+            "poster": "juliandm"
+          },
+          {
+            "upvote_count": "4",
+            "content": "The Ans is B.\nChecked on my GCP account.",
+            "poster": "baonguyen",
+            "comment_id": "163371",
+            "timestamp": "1613980140.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1613670060.0",
+            "comment_id": "160989",
+            "poster": "SSPC",
+            "content": "I would go with the answer \"D\" but I don't totally sure"
+          },
+          {
+            "timestamp": "1613226060.0",
+            "comment_id": "157297",
+            "content": "B?? I think is \"D\". https://cloud.google.com/solutions/dr-scenarios-planning-guide#design_for_end-to-end_recovery",
+            "poster": "SSPC",
+            "comments": [
+              {
+                "content": "It's B - question asks for Google-recommended and with the least management overhead what makes D the wrong answer.",
+                "poster": "Eshkrkrkr",
+                "comment_id": "216873",
+                "timestamp": "1620665820.0",
+                "upvote_count": "3"
+              },
+              {
+                "poster": "francisco_guerra",
+                "content": "Yes maybe A or D",
+                "timestamp": "1613256960.0",
+                "comment_id": "157608",
+                "upvote_count": "1"
+              }
+            ],
+            "upvote_count": "1"
+          }
+        ],
+        "answer_ET": "B",
+        "answer": "B",
+        "topic": "1",
+        "answer_images": [],
+        "timestamp": "2020-08-13 14:21:00",
+        "exam_id": 1,
+        "url": "https://www.examtopics.com/discussions/google/view/28464-exam-associate-cloud-engineer-topic-1-question-144/",
+        "answers_community": [
+          "B (100%)"
+        ]
+      },
+      {
+        "id": "djGnRJlZj9EGCSHv460X",
+        "answer_images": [],
+        "topic": "1",
+        "answers_community": [
+          "B (78%)",
+          "D (22%)"
+        ],
+        "url": "https://www.examtopics.com/discussions/google/view/46376-exam-associate-cloud-engineer-topic-1-question-145/",
+        "exam_id": 1,
+        "timestamp": "2021-03-11 15:00:00",
+        "question_images": [],
+        "isMC": true,
+        "answer_description": "",
+        "question_id": 52,
+        "choices": {
+          "A": "Use gcloud container clusters upgrade. Deploy the new services.",
+          "B": "Create a new Node Pool and specify machine type n2ג€\"highmemג€\"16. Deploy the new pods.",
+          "D": "Create a new cluster with both n1ג€\"standardג€\"2 and n2ג€\"highmemג€\"16 nodes. Redeploy the pods and delete the old cluster.",
+          "C": "Create a new cluster with n2ג€\"highmemג€\"16 nodes. Redeploy the pods and delete the old cluster."
+        },
+        "question_text": "Your existing application running in Google Kubernetes Engine (GKE) consists of multiple pods running on four GKE n1`\"standard`\"2 nodes. You need to deploy additional pods requiring n2`\"highmem`\"16 nodes without any downtime. What should you do?",
+        "unix_timestamp": 1615471200,
+        "answer": "B",
+        "answer_ET": "B",
+        "discussion": [
+          {
+            "timestamp": "1647443340.0",
+            "comment_id": "312463",
+            "poster": "GCP_Student1",
+            "content": "B is correct answer, read below form google docs;\n\nThis tutorial demonstrates how to migrate workloads running on a Google Kubernetes Engine (GKE) cluster to a new set of nodes within the same cluster without incurring downtime for your application. Such a migration can be useful if you want to migrate your workloads to nodes with a different machine type.\n\nBackground\nA node pool is a subset of machines that all have the same configuration, including machine type (CPU and memory) authorization scopes. Node pools represent a subset of nodes within a cluster; a container cluster can contain one or more node pools.\n\nWhen you need to change the machine profile of your Compute Engine cluster, you can create a new node pool and then migrate your workloads over to the new node pool.\n\nTo migrate your workloads without incurring downtime, you need to:\n\nMark the existing node pool as unschedulable.\nDrain the workloads running on the existing node pool.\nDelete the existing node pool.\n\nhttps://cloud.google.com/kubernetes-engine/docs/tutorials/migrating-node-pool#creating_a_node_pool_with_large_machine_type",
+            "upvote_count": "33"
+          },
+          {
+            "comment_id": "998559",
+            "timestamp": "1725454680.0",
+            "content": "Selected Answer: B\nB is the right answer , if you need the new, and if you want to old one also then its D",
+            "poster": "Captain1212",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Selected Answer: B\nB is correct, creating another cluster just doesnt make any sense, node pools are intended for this situations",
+            "poster": "ashtonez",
+            "comment_id": "837410",
+            "timestamp": "1710278880.0",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nAnswer is obviously B (read @GCP_Student1 and @Bobbybash replies)",
+            "poster": "Chiunara",
+            "comment_id": "832459",
+            "timestamp": "1709864100.0"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1707899280.0",
+            "comment_id": "808206",
+            "poster": "Bobbybash",
+            "content": "Selected Answer: B\nB. Create a new Node Pool and specify machine type n2\"highmem\"16. Deploy the new pods.\n\nCreating a new Node Pool with the required machine type is the correct approach to deploy additional pods without any downtime. This approach allows you to scale the cluster horizontally by adding more nodes to the existing cluster. By creating a new Node Pool, you can add n2\"highmem\"16 nodes to the existing cluster, and deploy new pods on these nodes without affecting the existing services running on the n1\"standard\"2 nodes. This way, you can ensure high availability and zero downtime during the deployment. Option A (gcloud container clusters upgrade) upgrades the entire cluster, and Option C and D (creating a new cluster) involve deleting the existing cluster, which may cause downtime."
+          },
+          {
+            "upvote_count": "2",
+            "content": "Selected Answer: D\nThe keyword is \"additional\". Answer B is good if you want to replace with the new VMs. In this case you want the existing ones as well as the new ones. Therefore D.",
+            "poster": "BlueJay20",
+            "timestamp": "1707017340.0",
+            "comment_id": "797566",
+            "comments": [
+              {
+                "upvote_count": "4",
+                "poster": "swa99",
+                "content": "The keyword is \"additional\", in option D you are deleting the old cluster. SO the answer is B",
+                "timestamp": "1707403980.0",
+                "comment_id": "802140"
+              }
+            ]
+          },
+          {
+            "content": "B makes perfect sense.",
+            "poster": "AzureDP900",
+            "comment_id": "621341",
+            "timestamp": "1687557360.0",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1686305880.0",
+            "comment_id": "613821",
+            "poster": "Tirthankar17",
+            "content": "Selected Answer: B\nB is correct"
+          },
+          {
+            "upvote_count": "4",
+            "content": "B is correct",
+            "poster": "arsh1916",
+            "comment_id": "362227",
+            "timestamp": "1653053340.0"
+          },
+          {
+            "content": "ANS : B\n\n1. The title did not say to delete four GKE n1.",
+            "poster": "Jacky_YO",
+            "comment_id": "328514",
+            "timestamp": "1649149920.0",
+            "upvote_count": "4"
+          },
+          {
+            "upvote_count": "3",
+            "poster": "pondai",
+            "content": "B,You need to create new node pool for cluster",
+            "timestamp": "1648018320.0",
+            "comment_id": "317830"
+          },
+          {
+            "content": "I guess it's B. I couldn't find resize parameter under cluster upgrade. C and D are incorrect because it's no need to create new cluster.",
+            "poster": "dunhill",
+            "comment_id": "310368",
+            "timestamp": "1647244260.0",
+            "upvote_count": "2"
+          },
+          {
+            "poster": "GCP_Student1",
+            "content": "A. Use gcloud container clusters upgrade. Deploy the new services.",
+            "comment_id": "310011",
+            "timestamp": "1647208020.0",
+            "comments": [
+              {
+                "upvote_count": "2",
+                "timestamp": "1647443280.0",
+                "comment_id": "312462",
+                "poster": "GCP_Student1",
+                "content": "I take it back, the correct answer is \"B\"\nB. Create a new Node Pool and specify machine type n2ג€\"highmemג€\"16. Deploy the new pods."
+              }
+            ],
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "307906",
+            "timestamp": "1647007200.0",
+            "content": "Answer is B - When you need to change the machine profile of your Compute Engine cluster, you can create a new node pool and then migrate your workloads over to the new node pool.",
+            "poster": "Jamaal_a"
+          }
+        ]
+      },
+      {
+        "id": "g2Eb3zC5TtogV5wyDm9i",
+        "question_id": 53,
+        "isMC": true,
+        "answer_description": "",
+        "question_images": [],
+        "question_text": "You have an application that uses Cloud Spanner as a database backend to keep current state information about users. Cloud Bigtable logs all events triggered by users. You export Cloud Spanner data to Cloud Storage during daily backups. One of your analysts asks you to join data from Cloud Spanner and Cloud\nBigtable for specific users. You want to complete this ad hoc request as efficiently as possible. What should you do?",
+        "unix_timestamp": 1597320120,
+        "choices": {
+          "D": "Create two separate BigQuery external tables on Cloud Storage and Cloud Bigtable. Use the BigQuery console to join these tables through user fields, and apply appropriate filters.",
+          "C": "Create a Cloud Dataproc cluster that runs a Spark job to extract data from Cloud Bigtable and Cloud Storage for specific users.",
+          "B": "Create a dataflow job that copies data from Cloud Bigtable and Cloud Spanner for specific users.",
+          "A": "Create a dataflow job that copies data from Cloud Bigtable and Cloud Storage for specific users."
+        },
+        "answer": "D",
+        "discussion": [
+          {
+            "comments": [
+              {
+                "comments": [
+                  {
+                    "poster": "Eshkrkrkr",
+                    "content": "Oh my god, SSPC read you your links!\nThe process uses Dataflow and exports data to a folder in a Cloud Storage bucket. The resulting folder contains a set of Avro files and JSON manifest files. And what next? I will tell - next you read below: Compute Engine: Before running your export job, you must set up initial quotas for Recommended starting values are:\n\n CPUs: 200\n In-use IP addresses: 200\n Standard persistent disk: 50 TB\nStill think its A?",
+                    "timestamp": "1605038820.0",
+                    "comment_id": "216920",
+                    "upvote_count": "4"
+                  }
+                ],
+                "poster": "SSPC",
+                "content": "The question says: \" Join data from Cloud Spanner and Cloud Bigtable for specific users\" You can see the Google documentation in the link https://cloud.google.com/spanner/docs/export",
+                "timestamp": "1597926660.0",
+                "comment_id": "162221",
+                "upvote_count": "3"
+              }
+            ],
+            "comment_id": "161899",
+            "timestamp": "1597886820.0",
+            "poster": "AmitKM",
+            "content": "I think it should be D. https://cloud.google.com/bigquery/external-data-sources",
+            "upvote_count": "38"
+          },
+          {
+            "comments": [
+              {
+                "upvote_count": "6",
+                "timestamp": "1598070960.0",
+                "comment_id": "163342",
+                "poster": "ESP_SAP",
+                "content": "BigQuery offers support for querying data directly from:\n\nBigtable\nCloud Storage\nGoogle Drive\nCloud SQL (beta)",
+                "comments": [
+                  {
+                    "upvote_count": "1",
+                    "comments": [
+                      {
+                        "upvote_count": "3",
+                        "timestamp": "1623611580.0",
+                        "comment_id": "381292",
+                        "poster": "djgodzilla",
+                        "content": "\"The Cloud Spanner to Cloud Storage Text template is a batch pipeline that reads in data from a Cloud Spanner table, optionally transforms the data via a JavaScript User Defined Function (UDF) that you provide, and writes it to Cloud Storage as CSV text files.\"\nhttps://cloud.google.com/dataflow/docs/guides/templates/provided-batch#cloudspannertogcstext\n\n\"The Dataflow connector for Cloud Spanner lets you read data from and write data to Cloud Spanner in a Dataflow pipeline\"\nhttps://cloud.google.com/spanner/docs/dataflow-connector"
+                      }
+                    ],
+                    "poster": "djgodzilla",
+                    "content": "but here we're not talking about joining Cloud Storage and Cloud Bigtable external tables.\nthe join happens between a distributed relational database (Spanner) and key-value NoSQL Database (BigTable) . how's converting Spanner to cloud storage an implicit and trivial step.",
+                    "comment_id": "381283",
+                    "timestamp": "1623610440.0"
+                  },
+                  {
+                    "timestamp": "1646661600.0",
+                    "comment_id": "562664",
+                    "poster": "ryzior",
+                    "content": "update:\nBigQuery supports the following external data sources:\n Bigtable\n Cloud Spanner\n Cloud SQL\n Cloud Storage\n Drive",
+                    "upvote_count": "6"
+                  }
+                ]
+              }
+            ],
+            "content": "Correct Answer is (D):\n\nIntroduction to external data sources\nThis page provides an overview of querying data stored outside of BigQuery.\n\nhttps://cloud.google.com/bigquery/external-data-sources",
+            "poster": "ESP_SAP",
+            "timestamp": "1598070900.0",
+            "comment_id": "163341",
+            "upvote_count": "29"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1732413780.0",
+            "comment_id": "1316879",
+            "poster": "Ice_age",
+            "content": "Interesting how most people are choosing D, yet that answer makes no reference to Cloud Spanner. I'm going to have to go with B since it specifically mentions Cloud Spanner and Cloud Bigtable."
+          },
+          {
+            "comment_id": "1151061",
+            "timestamp": "1708008000.0",
+            "content": "Selected Answer: B\nThe Q says that an analyst wants to analyze data about a user from 2 different sources, which Dataflow will give you, plus as Google states, it allows you more time analyzing stuff and less time fiddling with setting things up, which option D is talking about, which is wrong per the asked Q.",
+            "poster": "kuracpalac",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1700755680.0",
+            "comment_id": "1078556",
+            "poster": "thewalker",
+            "content": "Selected Answer: D\nD is apt and possible.",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1686113220.0",
+            "comment_id": "916865",
+            "poster": "KC_go_reply",
+            "content": "Selected Answer: D\nBigQuery is powerful. If you have data in one of the popular sources like Cloud Storage or Bigtable, it is much more efficient - both for cost and computation - to create an external table on those data sources, than to copy their data around.\n\nBesides that, also keep in mind that table clones and snapshots are much more efficient than full table copy etc."
+          },
+          {
+            "timestamp": "1682884800.0",
+            "comment_id": "885581",
+            "poster": "Praxii",
+            "content": "Selected Answer: B\nI go for option B. As in option D, the data is backed up data and not the most recent data.",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "808218",
+            "timestamp": "1676364000.0",
+            "content": "Selected Answer: B\nB. Create a dataflow job that copies data from Cloud Bigtable and Cloud Spanner for specific users.\n\nTo join data from Cloud Spanner and Cloud Bigtable for specific users, creating a dataflow job that copies data from both sources is the most efficient option. This approach allows you to process the data in parallel, and you can take advantage of Cloud Dataflow's autoscaling feature to handle large volumes of data. You can use Cloud Dataflow to read data from Cloud Bigtable and Cloud Spanner, join the data based on the user fields, and write the output to a new location or send it to the analyst. Option A (copying data from Cloud Storage) does not provide data from Cloud Spanner, and option C (running a Spark job on a Dataproc cluster) involves higher overhead costs. Option D (using BigQuery external tables) is not efficient for ad hoc requests, as data is exported from Spanner to Cloud Storage during backups, so there may be a delay in data availability.",
+            "poster": "Bobbybash",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "709934",
+            "timestamp": "1667407440.0",
+            "content": "Selected Answer: D\nI thinks is D, but not 100% sure, because D does not have any infomation about the specific user like others options.",
+            "poster": "anolive"
+          },
+          {
+            "poster": "Charumathi",
+            "content": "Selected Answer: D\nD is the correct answer,\nAn external data source is a data source that you can query directly from BigQuery, even though the data is not stored in BigQuery storage.\n\nBigQuery supports the following external data sources:\n\nAmazon S3\nAzure Storage\nCloud Bigtable\nCloud Spanner\nCloud SQL\nCloud Storage\nDrive",
+            "timestamp": "1665283380.0",
+            "comment_id": "689884",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "DualCore573",
+            "content": "Selected Answer: D\nD makes sense as the BigQuery external tables are made for such use cases. and \"efficient\" keyword makes sense to use this way as resources used are less.",
+            "timestamp": "1665044880.0",
+            "comment_id": "687613"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1659835260.0",
+            "comment_id": "643557",
+            "poster": "soaresleo",
+            "content": "First of all, using Dataflow can perhaps be effective, but NOT efficient, specially because of costs.\n\nSecond:\n\n“To query Cloud Bigtable data using a permanent external table, you: Create a table definition file (for the API or bq command-line tool); Create a table in BigQuery linked to the external data source; Query the data using the permanent table.”\n\nSource: https://cloud.google.com/bigquery/docs/external-data-bigtable#:~:text=To%20query%20Cloud%20Bigtable%20data,data%20using%20the%20permanent%20table\n\nThird:\n\n“To query a Cloud Storage external data source, provide the Cloud Storage URI path to your data and create a table that references the data source.”\n\nSource:\nhttps://cloud.google.com/bigquery/docs/external-data-cloud-storage\n\nCorrect answer: D."
+          },
+          {
+            "upvote_count": "1",
+            "poster": "jeffangel28",
+            "content": "Selected Answer: D\n\"efficiently as possible\" -> use the least amount of resources and achieve the same result... so I think it's D",
+            "timestamp": "1658933940.0",
+            "comment_id": "638158"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "629539",
+            "timestamp": "1657452060.0",
+            "content": "Selected Answer: D\nMost \"cloud\" solution is D",
+            "poster": "tomis2"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "sabbella",
+            "content": "Selected Answer: D\noption d",
+            "timestamp": "1647695580.0",
+            "comment_id": "571060"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nOption is D",
+            "poster": "sabbella",
+            "comment_id": "570408",
+            "timestamp": "1647594000.0"
+          },
+          {
+            "upvote_count": "3",
+            "poster": "rljjhk",
+            "content": "Selected Answer: B\nI think it is B. \nThe data in Cloud storage is not up to date as backup window is daily. SO, there are chances is missing one day worth of data.\nAs it is mentioned as \"efficiently\" instead of quickly, I would choose \"B\".",
+            "comment_id": "540680",
+            "timestamp": "1644014160.0",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "comment_id": "559327",
+                "timestamp": "1646215800.0",
+                "content": "How does this create a \"join\" between the two tables?",
+                "poster": "obeythefist",
+                "comments": [
+                  {
+                    "upvote_count": "1",
+                    "comment_id": "569001",
+                    "timestamp": "1647426840.0",
+                    "content": "why do you think one cannot join 2 subsets of data in dataflow Its meant for processing sets of data.",
+                    "poster": "BigQuery"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "comment_id": "540262",
+            "timestamp": "1643961480.0",
+            "content": "B is correct",
+            "poster": "sasithra",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "539747",
+            "timestamp": "1643898000.0",
+            "content": "Selected Answer: D\nAn external data source is a data source that you can query directly from BigQuery, even though the data is not stored in BigQuery storage.\n\nBigQuery supports the following external data sources:\n\nBigtable\nCloud Spanner\nCloud SQL\nCloud Storage\nDrive",
+            "poster": "raaj_p",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "comments": [
+              {
+                "timestamp": "1638949500.0",
+                "comment_id": "496616",
+                "poster": "Ridhanya",
+                "content": "Um, the questions says \"join\" so D seems right. I take back my previous",
+                "upvote_count": "2"
+              }
+            ],
+            "content": "I think it has to be option A because Dataflow needs to be used for bigtable export and cloud spanner data is already backed up in cloud storage on a daily basis",
+            "poster": "Ridhanya",
+            "timestamp": "1638949260.0",
+            "comment_id": "496614"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "maggieli",
+            "content": "I vote D.",
+            "timestamp": "1636415580.0",
+            "comment_id": "474542"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "vamgcp",
+            "content": "Option B - https://cloud.google.com/bigquery/external-data-sources",
+            "timestamp": "1632699840.0",
+            "comment_id": "452075"
+          },
+          {
+            "timestamp": "1625989140.0",
+            "comment_id": "403760",
+            "poster": "BalSan",
+            "content": "One of the key word here is \"ad hoc\" request.... It doesn't make sense to create Dataflow Job for an adhoc request, ruling out A & B. C doesn't make sense for this use case and hence the answer is D",
+            "upvote_count": "3"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "362229",
+            "timestamp": "1621517340.0",
+            "content": "D is best option",
+            "poster": "arsh1916"
+          },
+          {
+            "comment_id": "350423",
+            "timestamp": "1620229860.0",
+            "content": "Ans B, simple they are asking about Cloud bigtable & spanner",
+            "poster": "arsh1916",
+            "upvote_count": "2"
+          },
+          {
+            "content": "A. Create a dataflow job that copies data from Cloud Bigtable and Cloud Storage for specific users.",
+            "poster": "GCP_Student1",
+            "timestamp": "1615682940.0",
+            "comment_id": "310124",
+            "comments": [
+              {
+                "comment_id": "347217",
+                "timestamp": "1619898840.0",
+                "content": "Can you please confirm why you choose Option A over D",
+                "poster": "Amu89",
+                "upvote_count": "1"
+              }
+            ],
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "EABDAJA",
+            "content": "D is correct",
+            "timestamp": "1615372200.0",
+            "comment_id": "307084"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "300528",
+            "timestamp": "1614473700.0",
+            "content": "D. Create two separate BigQuery external tables on Cloud Storage and Cloud Bigtable. Use the BigQuery console to join these tables through user fields, and apply appropriate filters.",
+            "poster": "GCP_Student1"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "245168",
+            "timestamp": "1608091380.0",
+            "content": "Answer will be D",
+            "poster": "jamesET209"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "226639",
+            "timestamp": "1606220160.0",
+            "content": "D for for sure. it fits well to the ask.",
+            "poster": "Bhagirathi"
+          },
+          {
+            "timestamp": "1606049340.0",
+            "comment_id": "224954",
+            "poster": "swatititame",
+            "content": "You have an application that uses Cloud Spanner as a database backend to keep current state information about users. Cloud Bigtable logs all events triggered by users. You export Cloud Spanner data to Cloud Storage during daily backups. One of your analysts asks you to join data from Cloud Spanner and Cloud\nBigtable for specific users. You want to complete this ad hoc request as efficiently as possible. What should you do?",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "194763",
+            "timestamp": "1602035700.0",
+            "content": "BigQuery supports:\nCloud Bigtable\nCloud Storage\nGoogle Drive\nCloud SQL\n\nD",
+            "poster": "cpd"
+          },
+          {
+            "poster": "RockAJ",
+            "content": "D for me",
+            "timestamp": "1601928360.0",
+            "comment_id": "193766",
+            "upvote_count": "2"
+          },
+          {
+            "content": "I cant decide between A or B",
+            "poster": "stepkurniawan",
+            "comment_id": "166985",
+            "timestamp": "1598466780.0",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "technicalguru",
+            "content": "D is the correct answer! Agreed to AmitKM",
+            "timestamp": "1598095620.0",
+            "comment_id": "163554"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "SSPC",
+            "content": "What do you think the correct answer is A?",
+            "timestamp": "1597676400.0",
+            "comment_id": "160125"
+          },
+          {
+            "upvote_count": "1",
+            "content": "https://cloud.google.com/spanner/docs/export\nI think that A is correct",
+            "poster": "SSPC",
+            "comment_id": "157277",
+            "timestamp": "1597320120.0"
+          }
+        ],
+        "answer_ET": "D",
+        "answer_images": [],
+        "topic": "1",
+        "answers_community": [
+          "D (67%)",
+          "B (33%)"
+        ],
+        "exam_id": 1,
+        "timestamp": "2020-08-13 14:02:00",
+        "url": "https://www.examtopics.com/discussions/google/view/28459-exam-associate-cloud-engineer-topic-1-question-146/"
+      },
+      {
+        "id": "f032aIhwH3i9V3mIVgUB",
+        "answers_community": [
+          "A (100%)"
+        ],
+        "timestamp": "2021-03-13 11:11:00",
+        "exam_id": 1,
+        "url": "https://www.examtopics.com/discussions/google/view/46861-exam-associate-cloud-engineer-topic-1-question-147/",
+        "answer_images": [],
+        "topic": "1",
+        "answer": "A",
+        "answer_ET": "A",
+        "discussion": [
+          {
+            "upvote_count": "18",
+            "content": "A. Create Compute Engine resources in us \"central1 \"b. \" Balance the load across both us \"central1\"a and us \"central1\"b.",
+            "poster": "GCP_Student1",
+            "comment_id": "310131",
+            "timestamp": "1631573520.0"
+          },
+          {
+            "poster": "obeythefist",
+            "content": "This seems straightforward. \"A\" is the only answer that involves putting instances in more than one zone!\n\nA. Yes, creating instances in another zone and balancing the loads will fix this problem\nB. Wrong. This keeps all the instances in one zone, but the question says we want to protect against zone failures.\nC. Wrong. This keeps all the instances in one zone, but the question says we want to protect against zone failures.\nD. Wrong. This keeps all the instances in one zone, but the question says we want to protect against zone failures.",
+            "timestamp": "1662008760.0",
+            "comment_id": "558632",
+            "upvote_count": "14"
+          },
+          {
+            "comment_id": "1329711",
+            "timestamp": "1734729720.0",
+            "content": "Selected Answer: A\nThe ideal solution would be to have a 'regional' instance group with a Load Balancer",
+            "poster": "JoseCloudEng1994",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "content": "the Answer is B. the 2 Main ask are 1. Single Zone and Minimizes Cost \n\noption B is a cost-effective solution that can provide high availability within a single zone. By creating a Managed Instance Group in us-central1-a and configuring a Health Check with a short Health Interval, you can ensure that if one instance becomes unavailable, the Managed Instance Group will automatically create a new instance to replace it. This can help minimize downtime and ensure that your application remains available within the us-central1-a zone.",
+            "poster": "accd3fd",
+            "timestamp": "1729340880.0",
+            "comment_id": "1198600",
+            "comments": [
+              {
+                "comment_id": "1218359",
+                "timestamp": "1732551120.0",
+                "content": "No, it is not B.",
+                "poster": "ccpmad",
+                "upvote_count": "1"
+              }
+            ]
+          },
+          {
+            "upvote_count": "3",
+            "content": "Selected Answer: A\nA seems more right as it help with the Zone failure, all other create the same in same zone",
+            "poster": "Captain1212",
+            "comment_id": "998570",
+            "timestamp": "1709564880.0"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "DrLegendgun",
+            "content": "Selected Answer: A\nThe Answer is B",
+            "timestamp": "1696316700.0",
+            "comment_id": "859615"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nA is best option",
+            "poster": "Angel_99",
+            "comment_id": "648722",
+            "timestamp": "1676788380.0"
+          },
+          {
+            "content": "Selected Answer: A\nA is the best option",
+            "poster": "abirroy",
+            "comment_id": "643095",
+            "timestamp": "1675638180.0",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "content": "A is fine.",
+            "poster": "AzureDP900",
+            "comment_id": "621343",
+            "timestamp": "1671839880.0"
+          },
+          {
+            "comment_id": "496625",
+            "timestamp": "1654668420.0",
+            "content": "A is correct because we have to eliminate single zone failure problem",
+            "poster": "Ridhanya",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "4",
+            "content": "Why not \"B\" selecting \"Regional (multi zone)\" ?\n\"Regional (multiple zone) coverage. Regional MIGs let you spread app load across multiple zones. This replication protects against zonal failures. If that happens, your app can continue serving traffic from instances running in the remaining available zones in the same region.\"\nhttps://cloud.google.com/compute/docs/instance-groups/",
+            "poster": "Gianfry",
+            "comment_id": "489711",
+            "timestamp": "1653806760.0"
+          },
+          {
+            "content": "it should be B , but because it specify the one Zone we can't pick this answer , the closest other option is A",
+            "poster": "kimharsh",
+            "comment_id": "488178",
+            "timestamp": "1653652080.0",
+            "upvote_count": "1"
+          },
+          {
+            "content": "A is best option",
+            "poster": "arsh1916",
+            "comment_id": "362230",
+            "timestamp": "1637422140.0",
+            "upvote_count": "6"
+          },
+          {
+            "comments": [
+              {
+                "timestamp": "1634586960.0",
+                "comment_id": "338421",
+                "poster": "tifo16",
+                "content": "in order to remediate to the problem of single point of failure, we have to replicate VMs within multiple zones. Only A choice consider this concern",
+                "upvote_count": "10"
+              },
+              {
+                "comment_id": "486620",
+                "timestamp": "1653472740.0",
+                "content": "Other options do not prepare you for zonal outages",
+                "poster": "jabrrJ68w02ond1",
+                "upvote_count": "1"
+              }
+            ],
+            "content": "Can someone explain how A?",
+            "poster": "mj98",
+            "timestamp": "1633866180.0",
+            "comment_id": "332494",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "nzexamtopics",
+            "content": "A? Really? how?",
+            "timestamp": "1633703220.0",
+            "comment_id": "331276"
+          },
+          {
+            "upvote_count": "4",
+            "timestamp": "1633283580.0",
+            "comment_id": "327527",
+            "poster": "NARWAL",
+            "content": "A is correct."
+          },
+          {
+            "comment_id": "309613",
+            "timestamp": "1631520660.0",
+            "content": "A - ג€\" Create Compute Engine resources in usג€\"central1ג€\"b. ג€\" Balance the load across both usג€\"central1ג€\"a and usג€\"central1ג€\"b.",
+            "poster": "victory108",
+            "upvote_count": "2"
+          }
+        ],
+        "question_id": 54,
+        "answer_description": "",
+        "isMC": true,
+        "question_images": [],
+        "unix_timestamp": 1615630260,
+        "question_text": "You are hosting an application from Compute Engine virtual machines (VMs) in us`\"central1`\"a. You want to adjust your design to support the failure of a single\nCompute Engine zone, eliminate downtime, and minimize cost. What should you do?",
+        "choices": {
+          "C": "ג€\" Create an HTTP(S) Load Balancer. ג€\" Create one or more global forwarding rules to direct traffic to your VMs.",
+          "D": "ג€\" Perform regular backups of your application. ג€\" Create a Cloud Monitoring Alert and be notified if your application becomes unavailable. ג€\" Restore from backups when notified.",
+          "B": "ג€\" Create a Managed Instance Group and specify usג€\"central1ג€\"a as the zone. ג€\" Configure the Health Check with a short Health Interval.",
+          "A": "ג€\" Create Compute Engine resources in usג€\"central1ג€\"b. ג€\" Balance the load across both usג€\"central1ג€\"a and usג€\"central1ג€\"b."
+        }
+      },
+      {
+        "id": "hE4BbRsie8uYHiMp6DIJ",
+        "answer_images": [],
+        "topic": "1",
+        "answers_community": [
+          "D (100%)"
+        ],
+        "url": "https://www.examtopics.com/discussions/google/view/28240-exam-associate-cloud-engineer-topic-1-question-148/",
+        "exam_id": 1,
+        "timestamp": "2020-08-12 10:24:00",
+        "question_images": [],
+        "answer_description": "",
+        "isMC": true,
+        "question_id": 55,
+        "choices": {
+          "B": "Navigate to Identity-Aware Proxy and check the permissions for these resources.",
+          "A": "In the console, validate which SSH keys have been stored as project-wide keys.",
+          "C": "Enable Audit Logs on the IAM & admin page for all resources, and validate the results.",
+          "D": "Use the command gcloud projects getג€\"iamג€\"policy to view the current role assignments."
+        },
+        "unix_timestamp": 1597220640,
+        "question_text": "A colleague handed over a Google Cloud Platform project for you to maintain. As part of a security checkup, you want to review who has been granted the Project\nOwner role. What should you do?",
+        "answer": "D",
+        "discussion": [
+          {
+            "comment_id": "163346",
+            "timestamp": "1613976480.0",
+            "content": "Correct Answer is (D):\n\nA simple approach would be to use the command flags available when listing all the IAM policy for a given project. For instance, the following command:\n\n`gcloud projects get-iam-policy $PROJECT_ID --flatten=\"bindings[].members\" --format=\"table(bindings.members)\" --filter=\"bindings.role:roles/owner\"`\n\noutputs all the users and service accounts associated with the role ‘roles/owner’ in the project in question. \n\nhttps://groups.google.com/g/google-cloud-dev/c/Z6sZs7TvygQ?pli=1",
+            "poster": "ESP_SAP",
+            "upvote_count": "46"
+          },
+          {
+            "content": "I chose D by a process of elimination. Here's my take: \n\nA. There's more than one way to access an instance than just the SSH keys, and SSH keys have nothing to do with Project Owner role.\nB. Barking up the wrong tree here, Identity-Aware Proxy is more for remotely accessing resources, rather than Project Owner IAM roles. \nC. This will only work if everyone who is a Project Owner accesses the system so you can see them in the logs. What if a Project Owner doesn't access the Project for a while? How long will you wait? Nope. \nD. By elimination, this is the best result.",
+            "poster": "obeythefist",
+            "timestamp": "1662009000.0",
+            "comment_id": "558634",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "timestamp": "1663318440.0",
+                "comment_id": "569014",
+                "poster": "BigQuery",
+                "content": "NICE EXPLANATION; WAY TO G0 D"
+              }
+            ],
+            "upvote_count": "13"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "blackBeard33",
+            "content": "Selected Answer: D\nThe Answer is D. Per documentation: https://cloud.google.com/sdk/gcloud/reference/projects/get-iam-policy.\n\nAlso, just tried in my own account and it brought a list if all users and their roles.",
+            "timestamp": "1723126320.0",
+            "comment_id": "1144683"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nD seems, more correct",
+            "poster": "Captain1212",
+            "comment_id": "998573",
+            "timestamp": "1709564940.0"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "tomis2",
+            "content": "Selected Answer: D\ngcloud iam get-iam-policy",
+            "timestamp": "1673357100.0",
+            "comment_id": "629540"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "AzureDP900",
+            "content": "D is right",
+            "timestamp": "1671840000.0",
+            "comment_id": "621344"
+          },
+          {
+            "timestamp": "1669288620.0",
+            "comment_id": "606591",
+            "poster": "Rutu_98",
+            "content": "Selected Answer: D\nAnswer is D",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1663942560.0",
+            "comment_id": "573756",
+            "poster": "somenick",
+            "content": "Selected Answer: D\ngcloud projects get-iam-policy $PROJECT_ID",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1659444120.0",
+            "comment_id": "538797",
+            "poster": "HansKloss611",
+            "content": "Selected Answer: D\nD is correct"
+          },
+          {
+            "timestamp": "1653251220.0",
+            "comment_id": "484602",
+            "content": "how can the admin be so inconsistent throughout with the answers..not good ..its so confusing",
+            "poster": "PR0704",
+            "comments": [
+              {
+                "comment_id": "496245",
+                "timestamp": "1654619880.0",
+                "content": "Confusion!! that's the main goal here so that we all go to the docs and Study hard xD",
+                "poster": "tvinay",
+                "upvote_count": "1"
+              }
+            ],
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1648579500.0",
+            "comment_id": "454399",
+            "poster": "mohamedmahmoudf97",
+            "content": "D is the correct answer",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1637422140.0",
+            "comment_id": "362231",
+            "poster": "arsh1916",
+            "content": "D is correct"
+          },
+          {
+            "poster": "GCP_Student1",
+            "content": "D. Use the command gcloud projects get\"\"iam\"\"policy to view the current role assignments.",
+            "timestamp": "1630166160.0",
+            "comment_id": "300920",
+            "upvote_count": "3"
+          },
+          {
+            "content": "D 200%",
+            "poster": "Bhagirathi",
+            "comment_id": "249917",
+            "timestamp": "1624338360.0",
+            "upvote_count": "3"
+          },
+          {
+            "poster": "Bhagirathi",
+            "content": "anyone will be confused - solution says one answer \n same time, all you guys have different choices here. what to take from this ?",
+            "timestamp": "1621851780.0",
+            "comment_id": "226647",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "224956",
+            "timestamp": "1621680660.0",
+            "content": "D. Use the command gcloud projects get\"\"iam\"\"policy to view the current role assignments.",
+            "poster": "swatititame"
+          },
+          {
+            "timestamp": "1618250520.0",
+            "comment_id": "198656",
+            "poster": "adeyemi5700",
+            "content": "C is the likely answer. With D you see the current users with permission. With audit log you see those with prev. and current permission.",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "comments": [
+              {
+                "poster": "[Removed]",
+                "content": "You need to wait until all of them access to determine who has access.",
+                "timestamp": "1615576080.0",
+                "comment_id": "178325",
+                "comments": [
+                  {
+                    "content": "No, you don't. With the command you'll see the current list of Owners (and all the other assignments as well).",
+                    "poster": "Eshkrkrkr",
+                    "comment_id": "216888",
+                    "timestamp": "1620666720.0",
+                    "upvote_count": "3"
+                  }
+                ],
+                "upvote_count": "1"
+              },
+              {
+                "poster": "francisco_guerra",
+                "content": "Because D is a easy way to do the same",
+                "timestamp": "1614533760.0",
+                "comment_id": "168570",
+                "upvote_count": "2"
+              }
+            ],
+            "poster": "stepkurniawan",
+            "content": "Why C is not the answer?",
+            "comment_id": "166998",
+            "timestamp": "1614372840.0"
+          },
+          {
+            "timestamp": "1613125440.0",
+            "comment_id": "156259",
+            "content": "D: is the answer",
+            "poster": "MohammedGhouse",
+            "comments": [
+              {
+                "comments": [
+                  {
+                    "upvote_count": "4",
+                    "timestamp": "1624421940.0",
+                    "comment_id": "250689",
+                    "poster": "yurstev",
+                    "content": "D IS THE ANSWER"
+                  }
+                ],
+                "timestamp": "1613223780.0",
+                "comment_id": "157256",
+                "poster": "SSPC",
+                "content": "D is the correct.",
+                "upvote_count": "3"
+              }
+            ],
+            "upvote_count": "13"
+          }
+        ],
+        "answer_ET": "D"
+      }
+    ],
+    "exam": {
+      "lastUpdated": "05 Aug 2025",
+      "numberOfQuestions": 302,
+      "name": "Associate Cloud Engineer",
+      "provider": "Google",
+      "isMCOnly": true,
+      "id": 1,
+      "isBeta": false,
+      "isImplemented": true
+    },
+    "currentPage": 11
+  },
+  "__N_SSP": true
+}

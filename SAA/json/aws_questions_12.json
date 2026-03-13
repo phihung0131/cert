@@ -1,0 +1,919 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "R2oZM1fDK08dE2bKP9WI",
+        "choices": {
+          "B": "Use a target tracking policy to dynamically scale the Auto Scaling group.",
+          "D": "Use scheduled scaling actions to scale up and scale down the Auto Scaling group.",
+          "A": "Use a simple scaling policy to dynamically scale the Auto Scaling group.",
+          "C": "Use an AWS Lambda function ta update the desired Auto Scaling group capacity."
+        },
+        "answer": "B",
+        "answer_images": [],
+        "answers_community": [
+          "B (100%)"
+        ],
+        "discussion": [
+          {
+            "upvote_count": "22",
+            "timestamp": "1672208160.0",
+            "content": "Selected Answer: B\nThe correct answer is B. To maintain the desired performance across all instances in the Amazon EC2 Auto Scaling group, the solutions architect should use a target tracking policy to dynamically scale the Auto Scaling group.\n\nA target tracking policy allows the Auto Scaling group to automatically adjust the number of EC2 instances in the group based on a target value for a metric. In this case, the target value for the CPU utilization metric could be set to 40% to maintain the desired performance of the application. The Auto Scaling group would then automatically scale the number of instances up or down as needed to maintain the target value for the metric.\n\nhttps://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-simple-step.html",
+            "comment_id": "759433",
+            "poster": "Buruguduystunstugudunstuy"
+          },
+          {
+            "upvote_count": "6",
+            "timestamp": "1697045040.0",
+            "poster": "tom_cruise",
+            "comment_id": "1040963",
+            "content": "Selected Answer: B\ntarget tracking policy = maintain"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1736873340.0",
+            "comment_id": "1340447",
+            "content": "Selected Answer: B\nJustificativa:\nO que é uma política de rastreamento de destino?\nUma política de rastreio de destino (Target Tracking Scaling Policy) ajusta automaticamente o tamanho do grupo de Auto Scaling para manter uma métrica-alvo específica, como a utilização da CPU, próxima a um valor desejado.\nNesse caso, a métrica-alvo seria 40% de utilização da CPU.\nPor que a opção B é ideal?\nAutomação baseada em métricas:\nO rastreamento de destino monitora continuamente a utilização da CPU das instâncias e ajusta a capacidade do grupo para manter o desempenho próximo ao alvo configurado (40%).",
+            "poster": "Rcosmos"
+          },
+          {
+            "comment_id": "1337931",
+            "content": "Selected Answer: B\nSince it is mentioned that it works best when CPU usage is around 40% hence using target tracking within ASG's is the most suitable option here.",
+            "poster": "satyaammm",
+            "upvote_count": "1",
+            "timestamp": "1736338320.0"
+          },
+          {
+            "poster": "jaradat02",
+            "comments": [
+              {
+                "poster": "1e22522",
+                "comment_id": "1259917",
+                "content": "Useful, jaradat02. Thanks.",
+                "timestamp": "1722606420.0",
+                "upvote_count": "1"
+              }
+            ],
+            "content": "Selected Answer: B\nB is the correct answer, since target scaling monitors cloudwatch metrics, while simple/step scaling monitors cloudwatch alarms.",
+            "comment_id": "1253527",
+            "upvote_count": "3",
+            "timestamp": "1721724180.0"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1705426980.0",
+            "comment_id": "1124394",
+            "content": "Selected Answer: B\n40% CPU for best performance is a \"target tracking\" policy for scaling so B is correct.\nA: Wrong policy\nCD: Won't achieve 40% CPU",
+            "poster": "awsgeek75"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1698639960.0",
+            "comment_id": "1057343",
+            "content": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-simple-step.html",
+            "poster": "Ruffyit"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1696806540.0",
+            "content": "Selected Answer: B\nI really don't get what kind of software running like a car with the most economical fuel speed range, but well, the answer is B",
+            "comment_id": "1028340",
+            "poster": "youdelin"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1693544340.0",
+            "poster": "TariqKipkemei",
+            "comment_id": "995696",
+            "content": "Selected Answer: B\nThe application performs best when the CPU utilization of the EC2 instances is at or near 40%. \nTarget tracking will maintain CPU utilization at 40%. When CloudWatch detects that the average CPU utilization is beyond 40%, it will trigger the target tracking policy to scale out the auto scaling group to meet this target utilization. Once everything is settled and the average CPU utilization has gone below 40%, another scale in action will kick in and reduce the number of auto scaling instances in the auto scaling group."
+          },
+          {
+            "poster": "Guru4Cloud",
+            "comment_id": "982834",
+            "content": "Selected Answer: B\nThe key reasons are:\n\nA target tracking policy allows defining a specific target metric value to maintain, in this case 40% CPU utilization.\nAuto Scaling will automatically add or remove instances to keep utilization at the target level, without manual intervention.\nThis will dynamically scale the group to maintain performance as load changes.\nA simple scaling policy only responds to breaching thresholds, not maintaining a target.\nScheduled actions and Lambda would require manual calculation and updates to track utilization.\nTarget tracking policies are the native Auto Scaling feature designed to maintain a metric at a target value.",
+            "upvote_count": "4",
+            "timestamp": "1692208560.0"
+          },
+          {
+            "poster": "cookieMr",
+            "comment_id": "931314",
+            "content": "Selected Answer: B\nTarget tracking policy is the most appropriate choice. This policy allows ASG to automatically adjust the desired capacity based on a target metric, such as CPU utilization. By setting the target metric to 40%, ASG will scale the number of instances up or down as needed to maintain the desired CPU utilization level. This ensures that the application's performance remains optimal.\n\nA suggests using a simple scaling policy, which allows for scaling based on a fixed metric or threshold. However, it may not be as effective as a target tracking policy in dynamically adjusting the capacity to maintain a specific CPU utilization level.\n\nC suggests using an Lambda to update the desired capacity. While this can be done programmatically, it would require custom scripting and may not provide the same level of automation and responsiveness as a target tracking policy.\n\nD suggests using scheduled scaling actions to scale up and down ASG at predefined times. This approach is not suitable for maintaining the desired performance in real-time based on actual CPU utilization.",
+            "upvote_count": "3",
+            "timestamp": "1687505520.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1681755780.0",
+            "content": "Selected Answer: B\nB of course.",
+            "comment_id": "872971",
+            "poster": "Robrobtutu"
+          },
+          {
+            "content": "Selected Answer: B\nB seem to the correct response.\n\nWith a target tracking scaling policy, you can increase or decrease the current capacity of the group based on a target value for a specific metric. This policy will help resolve the over-provisioning of your resources. The scaling policy adds or removes capacity as required to keep the metric at, or close to, the specified target value. In addition to keeping the metric close to the target value, a target tracking scaling policy also adjusts to changes in the metric due to a changing load pattern.",
+            "comment_id": "764697",
+            "poster": "aba2s",
+            "upvote_count": "4",
+            "timestamp": "1672753380.0"
+          },
+          {
+            "poster": "orionizzie",
+            "comment_id": "754817",
+            "content": "Selected Answer: B\ntarget tracking - CPU at 40%",
+            "upvote_count": "2",
+            "timestamp": "1671879120.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1671340620.0",
+            "content": "Selected Answer: B\nOption B",
+            "comment_id": "748618",
+            "poster": "career360guru"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1669066560.0",
+            "poster": "Wpcorgan",
+            "content": "B is correct",
+            "comment_id": "723954"
+          },
+          {
+            "content": "Selected Answer: B\nOption B. Target tracking policy.\n\nhttps://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html",
+            "comment_id": "713914",
+            "poster": "ArielSchivo",
+            "upvote_count": "5",
+            "timestamp": "1667919600.0"
+          },
+          {
+            "content": "B\n\nCPU utilization = target tracking",
+            "comment_id": "713571",
+            "poster": "Nigma",
+            "upvote_count": "3",
+            "timestamp": "1667893140.0"
+          },
+          {
+            "content": "Selected Answer: B\nB is the answer",
+            "comment_id": "707625",
+            "poster": "SimonPark",
+            "upvote_count": "1",
+            "timestamp": "1667107800.0"
+          }
+        ],
+        "unix_timestamp": 1667107800,
+        "timestamp": "2022-10-30 06:30:00",
+        "exam_id": 32,
+        "question_images": [],
+        "isMC": true,
+        "topic": "1",
+        "question_id": 56,
+        "answer_description": "",
+        "url": "https://www.examtopics.com/discussions/amazon/view/86659-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_text": "An application runs on Amazon EC2 instances across multiple Availability Zonas. The instances run in an Amazon EC2 Auto Scaling group behind an Application Load Balancer. The application performs best when the CPU utilization of the EC2 instances is at or near 40%.\nWhat should a solutions architect do to maintain the desired performance across all instances in the group?",
+        "answer_ET": "B"
+      },
+      {
+        "id": "PupXczCRAfc2wEw3iiFY",
+        "question_id": 57,
+        "topic": "1",
+        "answer_ET": "D",
+        "question_text": "A company is developing a file-sharing application that will use an Amazon S3 bucket for storage. The company wants to serve all the files through an Amazon CloudFront distribution. The company does not want the files to be accessible through direct navigation to the S3 URL.\nWhat should a solutions architect do to meet these requirements?",
+        "answer_description": "",
+        "url": "https://www.examtopics.com/discussions/amazon/view/85992-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answers_community": [
+          "D (100%)"
+        ],
+        "answer": "D",
+        "choices": {
+          "B": "Create an IAM user. Grant the user read permission to objects in the S3 bucket. Assign the user to CloudFront.",
+          "A": "Write individual policies for each S3 bucket to grant read permission for only CloudFront access.",
+          "C": "Write an S3 bucket policy that assigns the CloudFront distribution ID as the Principal and assigns the target S3 bucket as the Amazon Resource Name (ARN).",
+          "D": "Create an origin access identity (OAI). Assign the OAI to the CloudFront distribution. Configure the S3 bucket permissions so that only the OAI has read permission."
+        },
+        "answer_images": [],
+        "question_images": [],
+        "isMC": true,
+        "discussion": [
+          {
+            "upvote_count": "40",
+            "timestamp": "1697783760.0",
+            "comments": [
+              {
+                "timestamp": "1698644100.0",
+                "upvote_count": "1",
+                "poster": "SimonPark",
+                "content": "Thanks it convinces me",
+                "comment_id": "707626"
+              }
+            ],
+            "poster": "123jhl0",
+            "comment_id": "699608",
+            "content": "Selected Answer: D\nI want to restrict access to my Amazon Simple Storage Service (Amazon S3) bucket so that objects can be accessed only through my Amazon CloudFront distribution. How can I do that?\nCreate a CloudFront origin access identity (OAI)\nhttps://aws.amazon.com/premiumsupport/knowledge-center/cloudfront-access-to-amazon-s3/"
+          },
+          {
+            "upvote_count": "10",
+            "timestamp": "1723831260.0",
+            "poster": "Guru4Cloud",
+            "comment_id": "982838",
+            "content": "Selected Answer: D\nThe key reasons are:\n\nAn OAI provides secure access between CloudFront and S3 without exposing the S3 bucket publicly.\nThe OAI is associated with the CloudFront distribution.\nThe S3 bucket policy limits access only to that OAI.\nThis ensures only CloudFront can access the objects, not direct S3 access.\nOption A is complex to manage individual bucket policies.\nOption B exposes credentials that aren't needed.\nOption C works but OAI is the preferred method.\nSo using an origin access identity provides the most secure way to serve private S3 content through CloudFront. The OAI prevents direct public access to the S3 bucket."
+          },
+          {
+            "poster": "satyaammm",
+            "comment_id": "1337933",
+            "content": "Selected Answer: D\nOAI's are designed specifically for S3 origins. It helps provide security for CloudFront.",
+            "upvote_count": "1",
+            "timestamp": "1736338560.0"
+          },
+          {
+            "upvote_count": "4",
+            "timestamp": "1730808960.0",
+            "poster": "xdkonorek2",
+            "content": "Selected Answer: D\nC would also work but missing important details in the answer\nD is legacy and architect should not recommend it",
+            "comment_id": "1062863"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1728669240.0",
+            "content": "Selected Answer: D\n\"If your users try to access objects using Amazon S3 URLs, they're denied access. The origin access identity has permission to access objects in your Amazon S3 bucket, but users don't.\"\nhttps://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html",
+            "comment_id": "1041004",
+            "poster": "tom_cruise"
+          },
+          {
+            "upvote_count": "4",
+            "timestamp": "1719128040.0",
+            "comment_id": "931316",
+            "content": "Selected Answer: D\nTo meet the requirements of serving files through CloudFront while restricting direct access to the S3 bucket URL, the recommended approach is to use an origin access identity (OAI). By creating an OAI and assigning it to the CloudFront distribution, you can control access to the S3 bucket.\nThis setup ensures that the files stored in the S3 bucket are only accessible through CloudFront and not directly through the S3 bucket URL. Requests made directly to the S3 URL will be blocked.\n\n\nOption A suggests writing individual policies for each S3 bucket, which can be cumbersome and difficult to manage, especially if there are multiple buckets involved.\n\nOption B suggests creating an IAM user and assigning it to CloudFront, but this does not address restricting direct access to the S3 bucket URL.\n\nOption C suggests writing an S3 bucket policy with CloudFront distribution ID as the Principal, but this alone does not provide the necessary restrictions to prevent direct access to the S3 bucket URL.",
+            "poster": "cookieMr"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1717225080.0",
+            "comment_id": "911835",
+            "content": "DECEMBER 2022 UPDATE:\n\nRestricting access to an Amazon S3 origin:\n\nCloudFront provides two ways to send authenticated requests to an Amazon S3 origin: origin access control (OAC) and origin access identity (OAI). We recommend using OAC because it supports:\n\nAll Amazon S3 buckets in all AWS Regions, including opt-in Regions launched after December 2022\nAmazon S3 server-side encryption with AWS KMS (SSE-KMS)\nDynamic requests (PUT and DELETE) to Amazon S3\n\nOAI doesn't work for the scenarios in the preceding list, or it requires extra workarounds in those scenarios.\n\nhttps://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html",
+            "poster": "antropaws"
+          },
+          {
+            "comment_id": "759452",
+            "content": "Selected Answer: D\nThe correct answer is D. To meet the requirements, the solutions architect should create an origin access identity (OAI) and assign it to the CloudFront distribution. The S3 bucket permissions should be configured so that only the OAI has read permission.\n\nAn OAI is a special CloudFront user that is associated with a CloudFront distribution and is used to give CloudFront access to the files in an S3 bucket. By using an OAI, the company can serve the files through the CloudFront distribution while preventing direct access to the S3 bucket.\n\nhttps://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html",
+            "poster": "Buruguduystunstugudunstuy",
+            "upvote_count": "6",
+            "timestamp": "1703745900.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1702876740.0",
+            "poster": "career360guru",
+            "comment_id": "748619",
+            "content": "Selected Answer: D\nD is the right answer"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1702495260.0",
+            "comments": [
+              {
+                "content": "Thanks, I didn't know about OAC.",
+                "comment_id": "872977",
+                "poster": "Robrobtutu",
+                "timestamp": "1713378480.0",
+                "upvote_count": "1"
+              }
+            ],
+            "poster": "gloritown",
+            "comment_id": "744398",
+            "content": "Selected Answer: D\nD is correct but instead of OAI using OAC would be better since OAI is legacy"
+          },
+          {
+            "poster": "Wpcorgan",
+            "comment_id": "724300",
+            "content": "D is correct",
+            "upvote_count": "1",
+            "timestamp": "1700655060.0"
+          }
+        ],
+        "exam_id": 32,
+        "timestamp": "2022-10-20 08:36:00",
+        "unix_timestamp": 1666247760
+      },
+      {
+        "id": "vKltj0F0L6VNBSYbC1Zc",
+        "question_id": 58,
+        "topic": "1",
+        "answer_ET": "A",
+        "question_text": "A company’s website provides users with downloadable historical performance reports. The website needs a solution that will scale to meet the company’s website demands globally. The solution should be cost-effective, limit the provisioning of infrastructure resources, and provide the fastest possible response time.\nWhich combination should a solutions architect recommend to meet these requirements?",
+        "url": "https://www.examtopics.com/discussions/amazon/view/86654-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer_description": "",
+        "answers_community": [
+          "A (96%)",
+          "2%"
+        ],
+        "answer_images": [],
+        "answer": "A",
+        "choices": {
+          "D": "Amazon Route 53 with internal Application Load Balancers",
+          "A": "Amazon CloudFront and Amazon S3",
+          "C": "Application Load Balancer with Amazon EC2 Auto Scaling",
+          "B": "AWS Lambda and Amazon DynamoDB"
+        },
+        "isMC": true,
+        "question_images": [],
+        "exam_id": 32,
+        "timestamp": "2022-10-30 05:42:00",
+        "unix_timestamp": 1667104920,
+        "discussion": [
+          {
+            "upvote_count": "22",
+            "timestamp": "1675024200.0",
+            "poster": "G3",
+            "comment_id": "792040",
+            "content": "Selected Answer: A\nHistorical reports = Static content = S3"
+          },
+          {
+            "poster": "dokaedu",
+            "content": "A is the correct answer\n The solution should be cost-effective, limit the provisioning of infrastructure resources, and provide the fastest possible response time.",
+            "comment_id": "707602",
+            "upvote_count": "11",
+            "timestamp": "1667104920.0"
+          },
+          {
+            "content": "Selected Answer: A\nQuestion mentioned cost effective and S3 is the most cost effective answer",
+            "comment_id": "1559811",
+            "poster": "Manimgh",
+            "upvote_count": "1",
+            "timestamp": "1744358160.0"
+          },
+          {
+            "comment_id": "1285740",
+            "content": "Selected Answer: A\nAns A - S3 is designed to optimise costs, highly scalable and can store static content such as website. CloudFront is designed to securely deliver content with low latency and high transfer rate.",
+            "poster": "PaulGa",
+            "upvote_count": "2",
+            "timestamp": "1726664640.0"
+          },
+          {
+            "poster": "huaze_lei",
+            "comment_id": "1278935",
+            "content": "Selected Answer: A\nHistorical data will not change, and hence they are static content. So the answer is S3 with distributed content (Cloudfront)",
+            "upvote_count": "2",
+            "timestamp": "1725540600.0"
+          },
+          {
+            "comment_id": "1253575",
+            "content": "Selected Answer: A\nA is the most suitable choice because the content is static and downloadable",
+            "poster": "jaradat02",
+            "upvote_count": "2",
+            "timestamp": "1721727600.0"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1720311840.0",
+            "comment_id": "1243620",
+            "content": "Selected Answer: A\nA. S3 is designed to optimize storage costs, is highly scalable and can hold static content e.g. a website. CloudFront is designed to securely deliver content with low latency and high transfer speeds.",
+            "poster": "KTEgghead"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1705318440.0",
+            "poster": "MrPCarrot",
+            "comment_id": "1123289",
+            "content": "Bringing content closer to users, Answer is A"
+          },
+          {
+            "poster": "TariqKipkemei",
+            "comment_id": "998178",
+            "content": "Selected Answer: A\nGlobal, cost-effective, serverless, low latency = CloudFront with S3\nStatic content = S3",
+            "upvote_count": "6",
+            "timestamp": "1693800240.0"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1692208980.0",
+            "content": "Selected Answer: A\nHistorical reports = Static content = S3",
+            "comment_id": "982841",
+            "poster": "Guru4Cloud"
+          },
+          {
+            "comments": [
+              {
+                "timestamp": "1689146640.0",
+                "upvote_count": "1",
+                "poster": "Bmarodi",
+                "comment_id": "949565",
+                "content": "Very good explanations!"
+              }
+            ],
+            "poster": "cookieMr",
+            "comment_id": "931319",
+            "content": "By using CloudFront, the website can leverage the global network of edge locations to cache and deliver the performance reports to users from the nearest edge location, reducing latency and providing fast response times. Amazon S3 serves as the origin for the files, where the reports are stored.\n\nOption B is incorrect because AWS Lambda and Amazon DynamoDB are not the most suitable services for serving downloadable files and meeting the website demands globally.\n\nOption C is incorrect because using an Application Load Balancer with Amazon EC2 Auto Scaling may require more infrastructure provisioning and management compared to the CloudFront and S3 combination. Additionally, it may not provide the same level of global scalability and fast response times as CloudFront.\n\nOption D is incorrect because while Amazon Route 53 is a global DNS service, it alone does not provide the caching and content delivery capabilities required for serving the downloadable reports. Internal Application Load Balancers do not address the global scalability and caching requirements specified in the scenario.",
+            "upvote_count": "5",
+            "timestamp": "1687505820.0"
+          },
+          {
+            "content": "Selected Answer: A\nThe correct answer is Option A. To meet the requirements, the solutions architect should recommend using Amazon CloudFront and Amazon S3.\n\nBy combining Amazon CloudFront and Amazon S3, the solutions architect can provide a scalable and cost-effective solution that limits the provisioning of infrastructure resources and provides the fastest possible response time.\n\nhttps://aws.amazon.com/cloudfront/\n\nhttps://aws.amazon.com/s3/",
+            "comment_id": "759463",
+            "poster": "Buruguduystunstugudunstuy",
+            "upvote_count": "4",
+            "timestamp": "1672211160.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1672076760.0",
+            "content": "A is correct",
+            "comment_id": "757704",
+            "poster": "techhb"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1671340920.0",
+            "poster": "career360guru",
+            "content": "Selected Answer: A\nA is the best and most cost effective option if only download of the static pre-created report(no data processing before downloading) is a requirement.",
+            "comment_id": "748620"
+          },
+          {
+            "poster": "Wpcorgan",
+            "content": "A is correct",
+            "comment_id": "724301",
+            "upvote_count": "1",
+            "timestamp": "1669119120.0"
+          },
+          {
+            "poster": "sdasdawa",
+            "comment_id": "717410",
+            "content": "Selected Answer: A\nhttps://www.examtopics.com/discussions/amazon/view/27935-exam-aws-certified-solutions-architect-associate-saa-c02/",
+            "upvote_count": "2",
+            "timestamp": "1668355020.0"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1668348480.0",
+            "poster": "Nirmal3331",
+            "content": "Selected Answer: A\nhttps://www.examtopics.com/discussions/amazon/view/27935-exam-aws-certified-solutions-architect-associate-saa-c02/",
+            "comment_id": "717343"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1668326460.0",
+            "poster": "samplunk",
+            "content": "Selected Answer: A\nSee this discussion:\nhttps://www.examtopics.com/discussions/amazon/view/27935-exam-aws-certified-solutions-architect-associate-saa-c02/",
+            "comment_id": "717166"
+          },
+          {
+            "poster": "manu427",
+            "comments": [
+              {
+                "poster": "pentium75",
+                "content": "Why use EC2 instances to serve historical report files? Those belong in S3. No need to run in VM to let users download static content.",
+                "comment_id": "1105827",
+                "timestamp": "1703579280.0",
+                "upvote_count": "4"
+              }
+            ],
+            "content": "Selected Answer: C\nload balancing + scalability + cost effective",
+            "comment_id": "717054",
+            "upvote_count": "1",
+            "timestamp": "1668304800.0"
+          },
+          {
+            "poster": "MyNameIsJulien",
+            "comments": [],
+            "content": "Selected Answer: B\nI think the answer is B",
+            "comment_id": "716880",
+            "upvote_count": "1",
+            "timestamp": "1668279900.0"
+          }
+        ]
+      },
+      {
+        "id": "SvfcFcdX7wRssv6V9N8c",
+        "topic": "1",
+        "question_id": 59,
+        "answer_description": "",
+        "url": "https://www.examtopics.com/discussions/amazon/view/85423-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer_ET": "C",
+        "question_text": "A company runs an Oracle database on premises. As part of the company’s migration to AWS, the company wants to upgrade the database to the most recent available version. The company also wants to set up disaster recovery (DR) for the database. The company needs to minimize the operational overhead for normal operations and DR setup. The company also needs to maintain access to the database's underlying operating system.\nWhich solution will meet these requirements?",
+        "answer": "C",
+        "choices": {
+          "B": "Migrate the Oracle database to Amazon RDS for Oracle. Activate Cross-Region automated backups to replicate the snapshots to another AWS Region.",
+          "D": "Migrate the Oracle database to Amazon RDS for Oracle. Create a standby database in another Availability Zone.",
+          "C": "Migrate the Oracle database to Amazon RDS Custom for Oracle. Create a read replica for the database in another AWS Region.",
+          "A": "Migrate the Oracle database to an Amazon EC2 instance. Set up database replication to a different AWS Region."
+        },
+        "answer_images": [],
+        "answers_community": [
+          "C (50%)",
+          "A (40%)",
+          "9%"
+        ],
+        "discussion": [
+          {
+            "comment_id": "714519",
+            "content": "Option C since RDS Custom has access to the underlying OS and it provides less operational overhead. Also, a read replica in another Region can be used for DR activities.\n\nhttps://aws.amazon.com/blogs/database/implementing-a-disaster-recovery-strategy-with-amazon-rds/",
+            "comments": [
+              {
+                "timestamp": "1686810600.0",
+                "upvote_count": "23",
+                "poster": "KalarAzar",
+                "comment_id": "923781",
+                "content": "You can't create cross-Region replicas in RDS Custom for Oracle: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/custom-rr.html#custom-rr.limitations"
+              }
+            ],
+            "poster": "ArielSchivo",
+            "upvote_count": "45",
+            "timestamp": "1667994180.0"
+          },
+          {
+            "upvote_count": "21",
+            "timestamp": "1665688800.0",
+            "content": "Selected Answer: C\nIt should be C:\n\nhttps://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-custom.html\nand\nhttps://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/working-with-custom-oracle.html",
+            "comment_id": "694231",
+            "poster": "brushek",
+            "comments": [
+              {
+                "timestamp": "1696060500.0",
+                "upvote_count": "3",
+                "content": "how it is C when the read replica is not meant for DR",
+                "comment_id": "1021334",
+                "comments": [
+                  {
+                    "upvote_count": "12",
+                    "timestamp": "1698399540.0",
+                    "poster": "wsdasdasdqwdaw",
+                    "content": "If the source DB instance fails, you can promote your Read Replica to a standalone source server.",
+                    "comment_id": "1055392"
+                  }
+                ],
+                "poster": "bhgt"
+              }
+            ]
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1743863460.0",
+            "poster": "CloudExpert01",
+            "comment_id": "1539315",
+            "content": "Selected Answer: C\nhttps://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/working-with-custom-oracle.html"
+          },
+          {
+            "comment_id": "1352878",
+            "content": "Selected Answer: C\nThe company also needs to maintain access to the database's underlying operating system --> only RDS Custom can provide this facility",
+            "poster": "AshishDhole",
+            "upvote_count": "1",
+            "timestamp": "1738912620.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1738207920.0",
+            "content": "Selected Answer: C\nyou can create a read replica in another region which is less operational cost for DR",
+            "comment_id": "1348895",
+            "poster": "zdi561"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1732236420.0",
+            "poster": "0de7d1b",
+            "content": "Selected Answer: C\nAmazon RDS Custom for Oracle:\n\nAmazon RDS Custom for Oracle provides a managed database service while also allowing access to the underlying operating system, which is required in this scenario.\nThis option strikes a balance between minimizing operational overhead (as AWS manages backups, patching, and scaling) and retaining flexibility for customizations or specific access requirements.",
+            "comment_id": "1316079"
+          },
+          {
+            "poster": "TheTeaBoy",
+            "content": "A: Incorrect - Question states to minimise operational overhead, building an EC2 instance and managing that doesn't reduce the operational overhead.\nB: Incorrect - Yes that ticks the DR aspect, but Amazon RDS for Oracle doesn't provide access to the underlying operating system of the database server.\nC: Correct - Amazon RDS Custom provides a limited amount of operating system access of the database server(s), so that's good. Creating a read replica in another AWS Region covers DR. Its not asking for High Availability (HA) in this case.\nD: Incorrect - Amazon RDS for Oracle doesn't provide access to the underlying operating system of the database server. A standby database in another availability, could be considered as covering DR.",
+            "comment_id": "1310225",
+            "upvote_count": "3",
+            "timestamp": "1731346800.0"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1729791000.0",
+            "poster": "mzeynalli",
+            "content": "Selected Answer: C\nAmazon RDS Custom for Oracle is the best choice because it allows access to the underlying OS, provides an easier path for upgrades, minimizes operational overhead, and supports setting up cross-region read replicas for a DR solution.",
+            "comment_id": "1302567"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1729607460.0",
+            "poster": "19d92c7",
+            "comment_id": "1301620",
+            "content": "It should be standby:\n. When the primary database fails, \nAmazon RDS promotes the secondary database to primary. Because it assumes the primary databases endpoint, \nthe EC2 instances can resume traffic with the new primary database. Meanwhile, a new standby database is \ncreated in the other Availability Zone."
+          },
+          {
+            "comments": [
+              {
+                "content": "D is out since DR is more about \"different region\", not just \"different AZ\"",
+                "comment_id": "1302313",
+                "poster": "LuongTo",
+                "timestamp": "1729747500.0",
+                "upvote_count": "2"
+              }
+            ],
+            "poster": "PaulGa",
+            "comment_id": "1285742",
+            "content": "Selected Answer: D\nAns D - use regular RDS Oracle; no need for RDS Custom because the question doesn't state and special customisations... the only bit unanswered is \"...maintain access to company's underlying o/s\"",
+            "upvote_count": "2",
+            "timestamp": "1726664940.0"
+          },
+          {
+            "poster": "bignatov",
+            "comment_id": "1275002",
+            "content": "Selected Answer: C\nOption C provides the right balance of managed service convenience, access to the underlying OS, and effective disaster recovery with cross-region read replicas",
+            "upvote_count": "2",
+            "timestamp": "1725009300.0"
+          },
+          {
+            "poster": "MatAlves",
+            "comment_id": "1273212",
+            "content": "Selected Answer: A\n\"You can't create cross-Region RDS Custom for Oracle replicas.\" So it can't be C.\nhttps://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/custom-rr.html\n\nB and D don't provide access to underlying OS. So the only option left is A, which won't help minimize the operational overhead though.",
+            "upvote_count": "5",
+            "timestamp": "1724739540.0"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1723521000.0",
+            "poster": "scaredSquirrel",
+            "comments": [
+              {
+                "timestamp": "1724739420.0",
+                "upvote_count": "1",
+                "poster": "MatAlves",
+                "content": "\"You can't create cross-Region RDS Custom for Oracle replicas.\"\n\nhttps://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/custom-rr.html",
+                "comment_id": "1273211"
+              }
+            ],
+            "content": "Selected Answer: C\nB, D - do not have access to underlying OS.\nBoth A and C could work, but C is less Overhead.\n\nC - Amazon RDS Custom for Oracle actually supports creating read replicas. \"Creating an RDS Custom for Oracle replica is similar to creating an RDS for Oracle replica, but with important differences.\" (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/custom-rr.html). The read replica is not meant for disaster recovery, but it could work as such when no better options are available.",
+            "comment_id": "1264961"
+          },
+          {
+            "comment_id": "1263574",
+            "content": "Selected Answer: A\nYou can't create cross-Region RDS Custom for Oracle replicas.",
+            "poster": "Abbas_Abi_AWS",
+            "upvote_count": "4",
+            "timestamp": "1723304880.0"
+          },
+          {
+            "comment_id": "1253577",
+            "content": "Selected Answer: C\nSince we need to have access to the underlying infrastructure, C makes sense.",
+            "poster": "jaradat02",
+            "upvote_count": "1",
+            "timestamp": "1721727660.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1721665020.0",
+            "poster": "ChinthaGurumurthi",
+            "comment_id": "1253178",
+            "content": "Selected Answer: C\nIts C\nKey : Access to underlying O.S - RDS custom can give you this feature\nGeneral RDS for Oracle( or any) - you can't access underlying O.S\nSo, definitely C considering this point in the question"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1720742460.0",
+            "poster": "freedafeng",
+            "comment_id": "1246378",
+            "content": "Defintely not C. You cannot create a read replica of RDS custom for Oracle in a different region: https://aws.amazon.com/blogs/database/build-high-availability-for-amazon-rds-custom-for-oracle-using-read-replicas/"
+          }
+        ],
+        "exam_id": 32,
+        "timestamp": "2022-10-13 21:20:00",
+        "unix_timestamp": 1665688800,
+        "question_images": [],
+        "isMC": true
+      },
+      {
+        "id": "IDBYPHnRRz9UZNmeKLPG",
+        "question_id": 60,
+        "topic": "1",
+        "question_text": "A company wants to move its application to a serverless solution. The serverless solution needs to analyze existing and new data by using SL. The company stores the data in an Amazon S3 bucket. The data requires encryption and must be replicated to a different AWS Region.\nWhich solution will meet these requirements with the LEAST operational overhead?",
+        "answer_ET": "C",
+        "url": "https://www.examtopics.com/discussions/amazon/view/85993-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer_description": "",
+        "answers_community": [
+          "C (53%)",
+          "A (47%)",
+          "0%"
+        ],
+        "answer_images": [],
+        "choices": {
+          "B": "Create a new S3 bucket. Load the data into the new S3 bucket. Use S3 Cross-Region Replication (CRR) to replicate encrypted objects to an S3 bucket in another Region. Use server-side encryption with AWS KMS multi-Region keys (SSE-KMS). Use Amazon RDS to query the data.",
+          "D": "Load the data into the existing S3 bucket. Use S3 Cross-Region Replication (CRR) to replicate encrypted objects to an S3 bucket in another Region. Use server-side encryption with Amazon S3 managed encryption keys (SSE-S3). Use Amazon RDS to query the data.",
+          "A": "Create a new S3 bucket. Load the data into the new S3 bucket. Use S3 Cross-Region Replication (CRR) to replicate encrypted objects to an S3 bucket in another Region. Use server-side encryption with AWS KMS multi-Region kays (SSE-KMS). Use Amazon Athena to query the data.",
+          "C": "Load the data into the existing S3 bucket. Use S3 Cross-Region Replication (CRR) to replicate encrypted objects to an S3 bucket in another Region. Use server-side encryption with Amazon S3 managed encryption keys (SSE-S3). Use Amazon Athena to query the data."
+        },
+        "answer": "C",
+        "isMC": true,
+        "question_images": [],
+        "unix_timestamp": 1666250280,
+        "exam_id": 32,
+        "timestamp": "2022-10-20 09:18:00",
+        "discussion": [
+          {
+            "upvote_count": "66",
+            "timestamp": "1666250280.0",
+            "content": "Selected Answer: C\nSSE-KMS vs SSE-S3 - The last seems to have less overhead (as the keys are automatically generated by S3 and applied on data at upload, and don't require further actions. KMS provides more flexibility, but in turn involves a different service, which finally is more \"complex\" than just managing one (S3). So A and B are excluded. If you are in doubt, you are having 2 buckets in A and B, while just keeping one in C and D.\nhttps://s3browser.com/server-side-encryption-types.aspx \nDecide between C and D is deciding on Athena or RDS. RDS is a relational db, and we have documents on S3, which is the use case for Athena. Athena is also serverless, which eliminates the need of controlling the underlying infrastructure and capacity. So C is the answer.\nhttps://aws.amazon.com/athena/",
+            "comment_id": "699631",
+            "poster": "123jhl0",
+            "comments": [
+              {
+                "timestamp": "1686958860.0",
+                "upvote_count": "2",
+                "poster": "markw92",
+                "comment_id": "925613",
+                "content": "See comment from Nicknameinvalid below. You get your answer."
+              },
+              {
+                "poster": "MutiverseAgent",
+                "comments": [
+                  {
+                    "poster": "Chiznitz",
+                    "content": "Answer A has you move the data before you enable replication, therefore there is no difference between A and C when it comes to the point in time you enable replication. I agree A would be a better choice if the order of operations said, create a bucket->Enable encryption->move files...but it doesn't. It has you create the bucket and move the files.",
+                    "comment_id": "1066704",
+                    "upvote_count": "3",
+                    "timestamp": "1699561320.0"
+                  }
+                ],
+                "comment_id": "952396",
+                "content": "It'a since replication works for new objects but not for the existing ones, untless you use batch replication which is not the case.",
+                "timestamp": "1689426000.0",
+                "upvote_count": "1"
+              }
+            ]
+          },
+          {
+            "comments": [
+              {
+                "poster": "AKBM7829",
+                "comments": [
+                  {
+                    "upvote_count": "1",
+                    "timestamp": "1715814360.0",
+                    "comment_id": "1212158",
+                    "content": "\"you manage the multi-Region key in each Region independently. Neither AWS nor AWS KMS ever automatically creates or replicates multi-Region keys into any Region on your behalf. AWS managed keys, the KMS keys that AWS services create in your account for you, are always single-Region keys.\"\n\nhttps://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-overview.html",
+                    "comments": [
+                      {
+                        "content": "from your link you missed this part: \n\nyou can encrypt data in one AWS Region and decrypt it in a different AWS Region without re-encrypting or making a cross-Region call to AWS KMS",
+                        "comment_id": "1245678",
+                        "poster": "SAgang",
+                        "timestamp": "1720635960.0",
+                        "upvote_count": "2"
+                      }
+                    ],
+                    "poster": "NSA_Poker"
+                  }
+                ],
+                "comment_id": "991738",
+                "content": "But in server side encryption Multi Region Keys is not possible which leaves to Option C",
+                "timestamp": "1693186560.0",
+                "upvote_count": "3"
+              },
+              {
+                "comments": [
+                  {
+                    "upvote_count": "1",
+                    "timestamp": "1686229860.0",
+                    "poster": "Bmarodi",
+                    "comment_id": "918306",
+                    "content": "Kays = keys, mistype i think."
+                  }
+                ],
+                "poster": "s50600822",
+                "content": "Don't know what \"kays\" are, could they be a trap?",
+                "comment_id": "895491",
+                "timestamp": "1683849120.0",
+                "upvote_count": "2"
+              },
+              {
+                "timestamp": "1670565540.0",
+                "upvote_count": "2",
+                "poster": "RBSK",
+                "content": "Cost reduction is in comparison bet Bucket level KMS key and object level KMS key. Not between SSE-KMS and SSE-S3. Hence its a wrong comparison",
+                "comment_id": "739828"
+              },
+              {
+                "content": "Reducing cost was never the target, it's LEAST operational. In that regard SSE-S3 AWS fully managed.",
+                "comment_id": "713354",
+                "poster": "RODROSKAR",
+                "timestamp": "1667864700.0",
+                "upvote_count": "6"
+              }
+            ],
+            "poster": "dokaedu",
+            "comment_id": "707618",
+            "content": "Answer is A: \nAmazon S3 Bucket Keys reduce the cost of Amazon S3 server-side encryption using AWS Key Management Service (SSE-KMS). This new bucket-level key for SSE can reduce AWS KMS request costs by up to 99 percent by decreasing the request traffic from Amazon S3 to AWS KMS. With a few clicks in the AWS Management Console, and without any changes to your client applications, you can configure your bucket to use an S3 Bucket Key for AWS KMS-based encryption on new objects.\nThe Existing S3 bucket might have uncrypted data - encryption will apply new data received after the applying of encryption on the new bucket.",
+            "upvote_count": "31",
+            "timestamp": "1667107200.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1753900800.0",
+            "comment_id": "1592061",
+            "content": "Selected Answer: A\n- Serverless Analysis: Amazon Athena is a serverless query service that lets you analyze data directly in S3 using SQL — no infrastructure to manage.\n- Encryption: SSE-KMS with multi-Region keys provides strong encryption and seamless replication support across Regions.\n- Replication: S3 CRR handles replication automatically once configured, minimizing manual effort.\n- Operational Simplicity: Creating a new bucket ensures clean configuration and avoids legacy settings or permissions issues.",
+            "poster": "607d657"
+          },
+          {
+            "poster": "3386cca",
+            "content": "Selected Answer: A\nIt's A. or C because of athena. But can't be C because ❌ SSE-S3 encryption is not supported with CRR by default. You need SSE-KMS or unencrypted data for CRR.",
+            "comment_id": "1590916",
+            "upvote_count": "1",
+            "timestamp": "1753668540.0"
+          },
+          {
+            "poster": "Clouddon",
+            "comment_id": "1584195",
+            "content": "Selected Answer: A\nA. Create a new S3 bucket. Load the data into the new S3 bucket. Use S3 Cross-Region Replication (CRR) to replicate encrypted objects to an S3 bucket in another Region. Use server-side encryption with AWS KMS multi-Region keys (SSE-KMS). Use Amazon Athena to query the data.",
+            "upvote_count": "1",
+            "timestamp": "1751908200.0"
+          },
+          {
+            "poster": "MortisG",
+            "comment_id": "1571424",
+            "content": "Selected Answer: A\nCorrect answer is A. SSE-S3 is not supported for CRR.",
+            "upvote_count": "1",
+            "timestamp": "1747952160.0"
+          },
+          {
+            "content": "Selected Answer: C\nsince the requirement is \"The serverless solution needs to analyze existing and new data\", the answer C seems to be more appropriate since all the data will be in 1 bucket",
+            "comment_id": "1539457",
+            "poster": "CloudExpert01",
+            "upvote_count": "1",
+            "timestamp": "1743863640.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1743818880.0",
+            "comment_id": "1505041",
+            "content": "Selected Answer: A\nAmazon S3 + Athena is a fully serverless data analytics solution (no infrastructure to manage).\n\nS3 Cross-Region Replication (CRR) enables automatic, asynchronous replication of objects across AWS Regions, satisfying the replication requirement.\n\nSSE-KMS with multi-Region keys ensures that the data is encrypted and can be decrypted in the destination Region, which is crucial for cross-region analytics and compliance.\n\nAthena is used for analyzing data directly in S3 using SQL, which meets the requirement to analyze existing and new data using SQL (SL was a typo).\n\nThis option delivers everything with the least operational overhead — no server provisioning, no DB management, and built-in encryption + replication.",
+            "poster": "Mimine87"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1743417840.0",
+            "content": "Selected Answer: A\nyou can apply cross-region replication to an existing Amazon S3 bucket, but it will only replicate new objects after the replication rule is configured. To replicate existing objects, you'll need to use S3 Batch Replication.",
+            "comment_id": "1414791",
+            "poster": "Faraz999"
+          },
+          {
+            "content": "Selected Answer: A\nI went for A because, if you start to encrypt only new data then \n1. You will have an inconsistently solution for security. I think it fair to assume that if they want all new data encrypted, then all data should be encrypted\n2. the serverless function will become more complex as it will have to establish whether the data is encrypted or not every time it retrieves an object. \n\nTherefore you need to create a new S3 bucket so that all data will be encrypted",
+            "comment_id": "1410860",
+            "poster": "MPG1970",
+            "upvote_count": "1",
+            "timestamp": "1743074580.0"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1742549340.0",
+            "poster": "SirDNS",
+            "content": "Selected Answer: C\nfewer services = less operational overhead\nmanaged services/serverless = less operational overhead",
+            "comment_id": "1401489"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1741704780.0",
+            "poster": "tch",
+            "content": "Selected Answer: A\nIf you want a straightforward approach to encrypting your S3 data without managing your own encryption keys, SSE-S3 is a good option. \n\nyou need AWS KMS for this complex solution",
+            "comment_id": "1387477"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1738376760.0",
+            "comment_id": "1349729",
+            "content": "Selected Answer: A\nA new bucket is needed to encrypt objects. C uses existing bucket.",
+            "poster": "zdi561"
+          },
+          {
+            "comment_id": "1340614",
+            "content": "Selected Answer: A\nAbout typos: \"kays\" should be \"keys\", and \"SL\" should be \"SQL\". So you gotta choose between A and C (We need Athena!).\n\nAbout option C: SSE-S3 is a valid encryption method, just not as suitable as SSE-KMS with multi-Region keys for CRR. SSE-KMS with multi-Region keys simplifies key management in the destination Region.",
+            "poster": "LeonSauveterre",
+            "upvote_count": "2",
+            "timestamp": "1736907600.0"
+          },
+          {
+            "content": "Selected Answer: U\nA melhor opção para atender aos requisitos com a menor sobrecarga operacional é a opção A:\n\nA. Crie um novo bucket do S3. Carregue os dados no novo bucket do S3. Use a replicação entre regiões (CRR) do S3 para replicar objetos criptografados para um bucket do S3 em outra região. Use a criptografia no lado do servidor com chaves multirregionais do AWS KMS (SSE-KMS). Use o Amazon Athena para consultar os dados.Conclusão:\nA opção A é a escolha ideal, pois combina os recursos sem servidor do Amazon Athena, a segurança avançada do SSE-KMS com chaves multirregionais, e a replicação automática entre regiões com o S3 CRR, tudo com a menor sobrecarga operacional.",
+            "comment_id": "1340465",
+            "poster": "Rcosmos",
+            "upvote_count": "1",
+            "timestamp": "1736875320.0"
+          },
+          {
+            "content": "Selected Answer: A\nwhat is the different between create a new S3 bucket and load data into the existing S3 bucket? I don't get it this. Please..",
+            "comment_id": "1331634",
+            "poster": "skylerwhite",
+            "upvote_count": "1",
+            "timestamp": "1735142880.0"
+          },
+          {
+            "comment_id": "1330671",
+            "content": "Selected Answer: A\nOption A provides a serverless solution, advanced encryption with AWS KMS multi-region keys and cross-region replication with CRR, all with the lowest operational overhead. Amazon Athena is the ideal tool for analyzing data in S3 without the need for additional infrastructure.",
+            "poster": "Mischi",
+            "upvote_count": "1",
+            "timestamp": "1734928380.0"
+          }
+        ]
+      }
+    ],
+    "exam": {
+      "provider": "Amazon",
+      "numberOfQuestions": 1019,
+      "isBeta": false,
+      "isMCOnly": true,
+      "isImplemented": true,
+      "lastUpdated": "06 Aug 2025",
+      "id": 32,
+      "name": "AWS Certified Solutions Architect - Associate SAA-C03"
+    },
+    "currentPage": 12
+  },
+  "__N_SSP": true
+}

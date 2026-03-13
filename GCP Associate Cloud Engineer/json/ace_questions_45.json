@@ -1,0 +1,437 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "vjJ7xLN8bCKlqNgenFfK",
+        "unix_timestamp": 1747570260,
+        "answer": "C",
+        "answer_images": [],
+        "answers_community": [
+          "C (100%)"
+        ],
+        "answer_description": "",
+        "exam_id": 1,
+        "isMC": true,
+        "question_id": 221,
+        "answer_ET": "C",
+        "question_images": [],
+        "topic": "1",
+        "timestamp": "2025-05-18 14:11:00",
+        "choices": {
+          "B": "Ingest your application logs to Cloud Logging by using Ops Agent, and explore your logs in Logs Explorer.",
+          "C": "Ingest your application logs to Cloud Logging by using Ops Agent, and explore your logs with Log Analytics.",
+          "A": "Use a custom script to push your application logs to BigQuery for exploration.",
+          "D": "Use a custom script to push your application logs to Cloud SQL for exploration."
+        },
+        "url": "https://www.examtopics.com/discussions/google/view/303708-exam-associate-cloud-engineer-topic-1-question-300/",
+        "discussion": [
+          {
+            "poster": "MohannadSamir",
+            "upvote_count": "2",
+            "content": "Selected Answer: C\nSQL Queries --> Log Analytics",
+            "timestamp": "1747570260.0",
+            "comment_id": "1569820"
+          }
+        ],
+        "question_text": "Your company is seeking a scalable solution to retain and explore application logs hosted on Compute Engine. You must be able to analyze your logs with SQL queries, and you want to be able to create charts to identify patterns and trends in your logs over time. You want to follow Google-recommended practices and minimize your operational costs. What should you do?"
+      },
+      {
+        "id": "qqr9bxlFuemIVx6CGXLv",
+        "question_text": "You are deploying an application to Google Kubernetes Engine (GKE). The application needs to make API calls to a private Cloud Storage bucket. You need to configure your application Pods to authenticate to the Cloud Storage API, but your organization policy prevents the usage of service account keys. You want to follow Google-recommended practices. What should you do?",
+        "discussion": [
+          {
+            "comment_id": "1569824",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nWorkload Identity is Google's recommended way to access Google Cloud services from within GKE applications. It's more secure than using service account keys and follows security best practices.",
+            "timestamp": "1747570500.0",
+            "poster": "MohannadSamir"
+          }
+        ],
+        "url": "https://www.examtopics.com/discussions/google/view/303709-exam-associate-cloud-engineer-topic-1-question-301/",
+        "timestamp": "2025-05-18 14:15:00",
+        "choices": {
+          "D": "Create the GKE cluster and deploy the application. Request a security exception to create a Google service account key. Set the constraints/iam.serviceAccountKeyExpiryHours organization policy to 8 hours.",
+          "A": "Create the GKE cluster with Workload Identity Federation. Configure the default node service account to access the bucket. Deploy the application into the cluster so the application can use the node service account permissions. Use Identity and Access Management (IAM) to grant the service account access to the bucket.",
+          "C": "Create the GKE cluster and deploy the application. Request a security exception to create a Google service account key. Set the constraints/iam.serviceAccountKeyExpiryHours organization policy to 24 hours.",
+          "B": "Create the GKE cluster with Workload Identity Federation. Create a Google service account and a Kubernetes ServiceAccount, and configure both service accounts to use Workload Identity Federation. Attach the Kubernetes ServiceAccount to the application Pods and configure the Google service account to access the bucket with Identity and Access Management (IAM)."
+        },
+        "answer_ET": "B",
+        "question_images": [],
+        "topic": "1",
+        "question_id": 222,
+        "isMC": true,
+        "exam_id": 1,
+        "answer_description": "",
+        "answers_community": [
+          "B (100%)"
+        ],
+        "answer_images": [],
+        "unix_timestamp": 1747570500,
+        "answer": "B"
+      },
+      {
+        "id": "kviERYZOsjSQADGuV3HZ",
+        "timestamp": "2025-05-18 14:21:00",
+        "choices": {
+          "D": "Grant the team the IAM roles of Kubernetes Engine Admin and Cloud SQL Admin.",
+          "A": "Create a custom IAM role that combines the permissions from the two relevant predefined roles.",
+          "C": "Create a custom IAM role that includes only the required permissions from the predefined roles.",
+          "B": "Grant the team the two predefined IAM roles."
+        },
+        "url": "https://www.examtopics.com/discussions/google/view/303710-exam-associate-cloud-engineer-topic-1-question-303/",
+        "question_text": "You are managing the security configuration of your company’s Google Cloud organization. The Operations team needs specific permissions on both a Google Kubernetes Engine (GKE) cluster and a Cloud SQL instance. Two predefined Identity and Access Management (IAM) roles exist that contain a subset of the permissions needed by the team. You need to configure the necessary IAM permissions for this team while following Google-recommended practices. What should you do?",
+        "discussion": [
+          {
+            "comment_id": "1569825",
+            "upvote_count": "5",
+            "timestamp": "1747570860.0",
+            "content": "Selected Answer: C\ncontain a subset of the permissions needed --> Can't use predefined IAM roles \nFor least privilege take the neccesary permission only \nThat's why it's C \n\"In collaboration with Tito\"",
+            "poster": "MohannadSamir"
+          },
+          {
+            "content": "Selected Answer: C\nCorrect answer is C",
+            "upvote_count": "1",
+            "timestamp": "1753699980.0",
+            "poster": "b02d5eb",
+            "comment_id": "1591000"
+          }
+        ],
+        "answer_images": [],
+        "unix_timestamp": 1747570860,
+        "answer": "C",
+        "exam_id": 1,
+        "answer_description": "",
+        "answers_community": [
+          "C (100%)"
+        ],
+        "question_id": 223,
+        "isMC": true,
+        "answer_ET": "C",
+        "topic": "1",
+        "question_images": []
+      },
+      {
+        "id": "JM94LCco9WzD95eHmw1C",
+        "url": "https://www.examtopics.com/discussions/google/view/303711-exam-associate-cloud-engineer-topic-1-question-305/",
+        "choices": {
+          "C": "Deploy your code to GKE. Use Eventarc for event delivery.",
+          "B": "Deploy your code to Compute Engine. Use Pub/Sub for event delivery.",
+          "D": "Deploy your code to Cloud Run. Use Eventarc for event delivery.",
+          "A": "Deploy your code to GKE. Use Pub/Sub for event delivery."
+        },
+        "timestamp": "2025-05-18 14:26:00",
+        "question_text": "You are planning to deploy an application to Google Cloud. Your application processes asynchronous events from Google services and must be accessible from the public Internet. You need to identify how to deploy your application. You want to follow a standardized process while minimizing development costs. You also want to have no costs when your workloads are not in use. What should you do?",
+        "discussion": [
+          {
+            "timestamp": "1752338280.0",
+            "content": "Selected Answer: D\nCloud Run and Evenarc are the serverless solutions.\nAlso, Eventarc should be used for public internet.",
+            "upvote_count": "1",
+            "poster": "toasty",
+            "comment_id": "1585863"
+          },
+          {
+            "comment_id": "1569826",
+            "poster": "MohannadSamir",
+            "timestamp": "1747571160.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nPublic internet --> Eventarc"
+          }
+        ],
+        "exam_id": 1,
+        "answers_community": [
+          "D (100%)"
+        ],
+        "answer_description": "",
+        "answer_images": [],
+        "answer": "D",
+        "unix_timestamp": 1747571160,
+        "question_images": [],
+        "topic": "1",
+        "answer_ET": "D",
+        "question_id": 224,
+        "isMC": true
+      },
+      {
+        "id": "5kdjIHdYYdiDqESZjeta",
+        "timestamp": "2020-05-22 00:15:00",
+        "choices": {
+          "B": "Rely on the automatic enablement of the Cloud Pub/Sub API when the Service Account accesses it.",
+          "C": "Use Deployment Manager to deploy your application. Rely on the automatic enablement of all APIs used by the application being deployed.",
+          "A": "Enable the Cloud Pub/Sub API in the API Library on the GCP Console.",
+          "D": "Grant the App Engine Default service account the role of Cloud Pub/Sub Admin. Have your application enable the API on the first connection to Cloud Pub/ Sub."
+        },
+        "url": "https://www.examtopics.com/discussions/google/view/21111-exam-associate-cloud-engineer-topic-1-question-31-discussion/",
+        "question_text": "You want to send and consume Cloud Pub/Sub messages from your App Engine application. The Cloud Pub/Sub API is currently disabled. You will use a service account to authenticate your application to the API. You want to make sure your application can use Cloud Pub/Sub. What should you do?",
+        "discussion": [
+          {
+            "timestamp": "1629683940.0",
+            "content": "Correct Answer is (A)\n\nQuickstart: using the Google Cloud Console\nThis page shows you how to perform basic tasks in Pub/Sub using the Google Cloud Console.\n\nNote: If you are new to Pub/Sub, we recommend that you start with the interactive tutorial.\nBefore you begin\nSet up a Cloud Console project.\nSet up a project\n\nClick to:\n\nCreate or select a project.\nEnable the Pub/Sub API for that project.\nYou can view and manage these resources at any time in the Cloud Console.\n\nInstall and initialize the Cloud SDK.\nNote: You can run the gcloud tool in the Cloud Console without installing the Cloud SDK. To run the gcloud tool in the Cloud Console, use Cloud Shell .\n\nhttps://cloud.google.com/pubsub/docs/quickstart-console",
+            "upvote_count": "33",
+            "poster": "ESP_SAP",
+            "comment_id": "164039"
+          },
+          {
+            "comment_id": "93629",
+            "poster": "Bharathy",
+            "upvote_count": "25",
+            "content": "We need to enable the pub/sub API, if we are going to use it in your project... then APP engine can able to access it with required ServiceAccount",
+            "timestamp": "1621635300.0"
+          },
+          {
+            "comment_id": "1354582",
+            "poster": "Cloudmoh",
+            "upvote_count": "1",
+            "timestamp": "1739206500.0",
+            "content": "Selected Answer: A\nYes, the Cloud pub/sub-API should be enabled."
+          },
+          {
+            "comment_id": "1081708",
+            "poster": "Romio2023",
+            "content": "hello test",
+            "timestamp": "1732721700.0",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "996223",
+            "poster": "Captain1212",
+            "upvote_count": "1",
+            "timestamp": "1725206640.0",
+            "content": "Yes A, is more correct as first you need to enable the API itself"
+          },
+          {
+            "comment_id": "909311",
+            "poster": "bidyut123",
+            "upvote_count": "2",
+            "timestamp": "1716980520.0",
+            "content": "Selected Answer: A\nANSWER SHOULD BE A."
+          },
+          {
+            "upvote_count": "9",
+            "content": "Selected Answer: A\nAnswer A is correct. Enable the Cloud Pub/Sub API in the API Library on the GCP Console.\n\nSince the Cloud Pub/Sub API is currently disabled, the first step is to enable it. This can be done through the API Library on the GCP Console. Once the API is enabled, the service account can be used to authenticate the App Engine application to the Cloud Pub/Sub API.\n\nAnswer B is incorrect because there is no automatic enablement of APIs when a service account accesses them. The API needs to be enabled manually in the API Library or through the command-line interface.\n\nAnswer C is incorrect because enabling APIs through Deployment Manager requires that the APIs be enabled in the project before Deployment Manager can use them.\n\nAnswer D is incorrect because granting the App Engine Default service account the Cloud Pub/Sub Admin role could be a security risk, and it is not necessary to enable the API.",
+            "timestamp": "1708319460.0",
+            "poster": "Buruguduystunstugudunstuy",
+            "comment_id": "813767"
+          },
+          {
+            "poster": "AzureDP900",
+            "timestamp": "1687465260.0",
+            "upvote_count": "1",
+            "content": "A is right",
+            "comment_id": "620611"
+          },
+          {
+            "poster": "sedado77",
+            "timestamp": "1685714280.0",
+            "content": "Selected Answer: A\nYup its A",
+            "upvote_count": "3",
+            "comment_id": "610629"
+          },
+          {
+            "upvote_count": "1",
+            "content": "go for A",
+            "timestamp": "1684978380.0",
+            "poster": "haroldbenites",
+            "comment_id": "606970"
+          },
+          {
+            "comment_id": "605912",
+            "poster": "haroldbenites",
+            "timestamp": "1684828380.0",
+            "upvote_count": "1",
+            "content": "Go for A"
+          },
+          {
+            "comment_id": "603013",
+            "poster": "Schladde",
+            "content": "Selected Answer: A\nA is correct, although there are options to activate APIs programmatically (gcloud, curl) https://cloud.google.com/service-usage/docs/enable-disable\nB and C are incorrect because \"rely on ...\" is never a good option\nD could be possible, but to much permissions are given to the app",
+            "timestamp": "1684348080.0",
+            "upvote_count": "2"
+          },
+          {
+            "poster": "gielda211",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nA is correct",
+            "timestamp": "1680629340.0",
+            "comment_id": "580862"
+          },
+          {
+            "comment_id": "571789",
+            "poster": "flashlight01",
+            "timestamp": "1679337000.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nEnable the Cloud Pub/Sub API in the API Library on the GCP Console."
+          },
+          {
+            "comment_id": "558659",
+            "poster": "obeythefist",
+            "content": "This question seems to be asking \"Can you automatically enable the API or do you have to do it manually?\" and I think the answer is that there's no automatic enablement of the API.",
+            "upvote_count": "2",
+            "timestamp": "1677657060.0"
+          },
+          {
+            "comment_id": "481480",
+            "upvote_count": "2",
+            "content": "A. Enable the Cloud Pub/Sub API in the API Library on the GCP Console.",
+            "timestamp": "1668845040.0",
+            "poster": "shawnkkk"
+          },
+          {
+            "comment_id": "481401",
+            "upvote_count": "1",
+            "content": "A. Enable the Cloud Pub/Sub API in the API Library on the GCP Console.",
+            "timestamp": "1668839460.0",
+            "poster": "vishnukumartr"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1668810480.0",
+            "content": "A is correct",
+            "poster": "Jaira1256",
+            "comment_id": "481159"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Enabling API is the first step before using it, Ans A",
+            "timestamp": "1661766180.0",
+            "poster": "vikram___",
+            "comment_id": "434437"
+          },
+          {
+            "comment_id": "409203",
+            "poster": "Kaushik_Mallick",
+            "comments": [
+              {
+                "poster": "BAGCP",
+                "timestamp": "1659886860.0",
+                "content": "Even i also want this information",
+                "upvote_count": "1",
+                "comments": [
+                  {
+                    "comment_id": "422337",
+                    "upvote_count": "1",
+                    "timestamp": "1660085160.0",
+                    "content": "I am also looking for it.",
+                    "poster": "Nick334"
+                  }
+                ],
+                "comment_id": "421277"
+              }
+            ],
+            "timestamp": "1658186280.0",
+            "content": "Does anyone has latest questions & answers. Also if you guide me the reading material/blog/portal to pass this exam.",
+            "upvote_count": "4"
+          },
+          {
+            "comment_id": "354433",
+            "poster": "mcaromit",
+            "content": "As a first step A is the correct answer",
+            "timestamp": "1652254020.0",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "content": "In the question - \"You want to make sure your application can use Cloud Pub/Sub\"\nSince we want to make sure that our application uses pub/sub, enabling it manually is the best option.\nHence, option A is correct",
+            "timestamp": "1650526320.0",
+            "poster": "gspb",
+            "comment_id": "340157"
+          },
+          {
+            "comment_id": "332397",
+            "poster": "ggalvez",
+            "upvote_count": "2",
+            "content": "Es A. Nunca esta habilitada la API PUB/SUB",
+            "timestamp": "1649580180.0"
+          },
+          {
+            "comment_id": "298541",
+            "poster": "nliaustemac",
+            "upvote_count": "1",
+            "timestamp": "1645733700.0",
+            "content": "A. is the correct answer:\nEnable the Cloud Pub/Sub API in the API Library on the GCP Console."
+          },
+          {
+            "comment_id": "295467",
+            "upvote_count": "2",
+            "content": "A. Enable the Cloud Pub/Sub API in the API Library on the GCP Console.",
+            "timestamp": "1645403820.0",
+            "poster": "GCP_Student1"
+          },
+          {
+            "comment_id": "292404",
+            "poster": "iPablo26",
+            "upvote_count": "1",
+            "content": "Enable the Cloud Pub/Sub Api",
+            "timestamp": "1645089540.0"
+          },
+          {
+            "content": "Not all API are enabled by default so you have to manually enable the API you'll need.",
+            "upvote_count": "2",
+            "timestamp": "1643764980.0",
+            "poster": "Gohs",
+            "comment_id": "281530"
+          },
+          {
+            "timestamp": "1643159880.0",
+            "content": "Sure A , you need to enable API for any service you want to use in google",
+            "upvote_count": "1",
+            "poster": "INASR",
+            "comment_id": "276476"
+          },
+          {
+            "comment_id": "235725",
+            "content": "A is correct",
+            "timestamp": "1638709800.0",
+            "upvote_count": "1",
+            "poster": "Dineshvon"
+          },
+          {
+            "poster": "swatititame",
+            "timestamp": "1637040300.0",
+            "upvote_count": "1",
+            "content": "• A. Enable the Cloud Pub/Sub API in the API Library on the GCP Console.",
+            "comment_id": "220071"
+          },
+          {
+            "comment_id": "194957",
+            "poster": "glam",
+            "content": "A. Enable the Cloud Pub/Sub API in the API Library on the GCP Console.",
+            "upvote_count": "2",
+            "timestamp": "1633591920.0"
+          },
+          {
+            "comment_id": "164190",
+            "upvote_count": "1",
+            "content": "A is correct",
+            "timestamp": "1629700080.0",
+            "poster": "SSPC"
+          }
+        ],
+        "answer_images": [],
+        "unix_timestamp": 1590099300,
+        "answer": "A",
+        "exam_id": 1,
+        "answer_description": "",
+        "answers_community": [
+          "A (100%)"
+        ],
+        "question_id": 225,
+        "isMC": true,
+        "answer_ET": "A",
+        "topic": "1",
+        "question_images": []
+      }
+    ],
+    "exam": {
+      "provider": "Google",
+      "isBeta": false,
+      "numberOfQuestions": 302,
+      "isMCOnly": true,
+      "id": 1,
+      "lastUpdated": "05 Aug 2025",
+      "isImplemented": true,
+      "name": "Associate Cloud Engineer"
+    },
+    "currentPage": 45
+  },
+  "__N_SSP": true
+}

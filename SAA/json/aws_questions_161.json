@@ -1,0 +1,447 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "XuO0AC9t5Y42UIjJEc9m",
+        "question_id": 801,
+        "unix_timestamp": 1709674080,
+        "answer_ET": "D",
+        "question_text": "A financial company needs to handle highly sensitive data. The company will store the data in an Amazon S3 bucket. The company needs to ensure that the data is encrypted in transit and at rest. The company must manage the encryption keys outside the AWS Cloud.\n\nWhich solution will meet these requirements?",
+        "timestamp": "2024-03-05 22:28:00",
+        "answer": "D",
+        "isMC": true,
+        "exam_id": 32,
+        "choices": {
+          "C": "Encrypt the data in the S3 bucket with the default server-side encryption (SSE).",
+          "D": "Encrypt the data at the company's data center before storing the data in the S3 bucket.",
+          "A": "Encrypt the data in the S3 bucket with server-side encryption (SSE) that uses an AWS Key Management Service (AWS KMS) customer managed key.",
+          "B": "Encrypt the data in the S3 bucket with server-side encryption (SSE) that uses an AWS Key Management Service (AWS KMS) AWS managed key."
+        },
+        "url": "https://www.examtopics.com/discussions/amazon/view/135259-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer_images": [],
+        "discussion": [
+          {
+            "upvote_count": "1",
+            "poster": "srcntpc",
+            "comment_id": "1569696",
+            "timestamp": "1747506900.0",
+            "content": "Selected Answer: D\nD for sure"
+          },
+          {
+            "comment_id": "1266622",
+            "poster": "Johnoppong101",
+            "content": "You get to do it, keep moving...",
+            "timestamp": "1723747260.0",
+            "upvote_count": "4"
+          },
+          {
+            "content": "Selected Answer: D\nAnswerD\n\n\nHence we need to encrypt data not only during the rest but during the transfer as well, we need execute client-side encyprion. SSE will only secure data during rest hence we can eliminate A,B and C.\nhttps://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingClientSideEncryption.html",
+            "timestamp": "1718191260.0",
+            "comment_id": "1228962",
+            "poster": "Scheldon",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "1184892",
+            "poster": "chasingsummer",
+            "content": "Selected Answer: D\nGiven the requirement to manage encryption keys outside the AWS Cloud, option D is the most suitable solution, despite not directly utilizing AWS's native encryption services like SSE with AWS KMS. Instead, it leverages external encryption mechanisms controlled by the company.",
+            "timestamp": "1711644420.0",
+            "upvote_count": "4"
+          },
+          {
+            "content": "A Key is safe but came from the customer",
+            "timestamp": "1711449960.0",
+            "comment_id": "1183228",
+            "poster": "rondelldell",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "3",
+            "content": "Selected Answer: D\nA, B and C need to have the key stored in AWS cloud.\nD is correct.",
+            "timestamp": "1710679140.0",
+            "comment_id": "1175823",
+            "poster": "Mikado211"
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "1170567",
+            "poster": "osmk",
+            "content": "Selected Answer: D\nClient-side encryption – You encrypt your data client-side and upload the encrypted data to Amazon S3. In this case, you manage the encryption process, encryption keys, and related tools.https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingClientSideEncryption.html",
+            "timestamp": "1710098220.0"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1710087120.0",
+            "content": "Selected Answer: D\nFor me it's D, it's the only one that provides encryption also in transit",
+            "poster": "giovanna_mag",
+            "comment_id": "1170441"
+          },
+          {
+            "comment_id": "1166769",
+            "poster": "asdfcdsxdfc",
+            "content": "A looks correct",
+            "timestamp": "1709674080.0",
+            "upvote_count": "3"
+          }
+        ],
+        "answer_description": "",
+        "topic": "1",
+        "question_images": [],
+        "answers_community": [
+          "D (100%)"
+        ]
+      },
+      {
+        "id": "E8lr5TsbbMJQAUJAJ9G3",
+        "question_images": [],
+        "answers_community": [
+          "D (100%)"
+        ],
+        "topic": "1",
+        "answer_description": "",
+        "discussion": [
+          {
+            "content": "Selected Answer: D\nWe want to have least overhead and no infrastructure (aka no server).\nSo no infrastructure == not C\nleast overhead == ECS better than EKS == not B and not A\n\nFargate is serverless so D is still valid.\n\nSo the answer is D.",
+            "timestamp": "1710678960.0",
+            "comment_id": "1175818",
+            "poster": "Mikado211",
+            "upvote_count": "5"
+          },
+          {
+            "timestamp": "1732969020.0",
+            "content": "Selected Answer: D\nD= less operation. But should have SQS to buffer a job.",
+            "poster": "Cpso",
+            "comment_id": "1320187",
+            "upvote_count": "2"
+          },
+          {
+            "poster": "Scheldon",
+            "comment_id": "1228968",
+            "timestamp": "1718192640.0",
+            "content": "Selected Answer: D\nAnswerD\n\nI would go with Lambda function to do basic validation it should not take more then 15min hence Lambda is perfect for that job. Then we have information that backend processing application is long running and we need to make compute and memory adjustment, and everythink need to be automatic as company do not want to manage infrastucture. In that situation Fargate with ECS will be ideal as it can run background application for every paymant separetly we need only adjust amunt of resources in use. More payments more application running, mmore resources in use and oposite,",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "3",
+            "poster": "sandordini",
+            "comment_id": "1203074",
+            "timestamp": "1714216380.0",
+            "content": "Selected Answer: D\nLot of grip in this question, but to keep it short:\nNo infra: B, C Out.\nEKS Anywhere: Onprem + AWS: Not needed.\nECS Fargate: Serverless, Least Ops Overhead, SQS fine for the queue, Lambda good for basic validation."
+          },
+          {
+            "upvote_count": "4",
+            "content": "Selected Answer: D\nD is correct",
+            "timestamp": "1709888640.0",
+            "comment_id": "1168672",
+            "poster": "seetpt"
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "1166772",
+            "poster": "asdfcdsxdfc",
+            "content": "shouldn't it be D?",
+            "timestamp": "1709674320.0"
+          }
+        ],
+        "answer_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/135260-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "choices": {
+          "A": "Create an Amazon Simple Queue Service (Amazon SQS) queue. Integrate the queue with an Amazon EventBridge rule to receive payment notifications from mobile devices. Configure the rule to validate payment notifications and send the notifications to the backend application. Deploy the backend application on Amazon Elastic Kubernetes Service (Amazon EKS) Anywhere. Create a standalone cluster.",
+          "B": "Create an Amazon API Gateway API. Integrate the API with an AWS Step Functions state machine to receive payment notifications from mobile devices. Invoke the state machine to validate payment notifications and send the notifications to the backend application. Deploy the backend application on Amazon Elastic Kubernetes Service (Amazon EKS). Configure an EKS cluster with self-managed nodes.",
+          "C": "Create an Amazon Simple Queue Service (Amazon SQS) queue. Integrate the queue with an Amazon EventBridge rule to receive payment notifications from mobile devices. Configure the rule to validate payment notifications and send the notifications to the backend application. Deploy the backend application on Amazon EC2 Spot Instances. Configure a Spot Fleet with a default allocation strategy.",
+          "D": "Create an Amazon API Gateway API. Integrate the API with AWS Lambda to receive payment notifications from mobile devices. Invoke a Lambda function to validate payment notifications and send the notifications to the backend application. Deploy the backend application on Amazon Elastic Container Service (Amazon ECS). Configure Amazon ECS with an AWS Fargate launch type."
+        },
+        "exam_id": 32,
+        "isMC": true,
+        "answer": "D",
+        "timestamp": "2024-03-05 22:32:00",
+        "question_text": "A company wants to run its payment application on AWS. The application receives payment notifications from mobile devices. Payment notifications require a basic validation before they are sent for further processing.\n\nThe backend processing application is long running and requires compute and memory to be adjusted. The company does not want to manage the infrastructure.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
+        "answer_ET": "D",
+        "question_id": 802,
+        "unix_timestamp": 1709674320
+      },
+      {
+        "id": "4NE1jFpktUH9K1oDYKLZ",
+        "question_text": "A solutions architect is designing a user authentication solution for a company. The solution must invoke two-factor authentication for users that log in from inconsistent geographical locations, IP addresses, or devices. The solution must also be able to scale up to accommodate millions of users.\n\nWhich solution will meet these requirements?",
+        "question_id": 803,
+        "unix_timestamp": 1709864100,
+        "answer_ET": "A",
+        "url": "https://www.examtopics.com/discussions/amazon/view/135472-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "timestamp": "2024-03-08 03:15:00",
+        "isMC": true,
+        "answer": "A",
+        "exam_id": 32,
+        "choices": {
+          "A": "Configure Amazon Cognito user pools for user authentication. Enable the risk-based adaptive authentication feature with multifactor authentication (MFA).",
+          "B": "Configure Amazon Cognito identity pools for user authentication. Enable multi-factor authentication (MFA).",
+          "C": "Configure AWS Identity and Access Management (IAM) users for user authentication. Attach an IAM policy that allows the AllowManageOwnUserMFA action.",
+          "D": "Configure AWS IAM Identity Center (AWS Single Sign-On) authentication for user authentication. Configure the permission sets to require multi-factor authentication (MFA)."
+        },
+        "answer_images": [],
+        "discussion": [
+          {
+            "upvote_count": "1",
+            "poster": "mk168898",
+            "comment_id": "1300025",
+            "timestamp": "1729345320.0",
+            "content": "Selected Answer: A\nPicked A because cognito user pool => authentication"
+          },
+          {
+            "timestamp": "1718193060.0",
+            "content": "Selected Answer: A\nAnswerA\n\nAdaptive authentication\nAmazon Cognito can review location and device information from your users' sign-in requests and apply an automatic response to secure the user accounts in your user pool against suspicious activity.\n\nWhen you activate advanced security, Amazon Cognito assigns a risk score to user activity. You can assign an automatic response to suspicious activity: you can Require MFA, Block sign-in, or just log the activity details and risk score. You can also automatically send email messages that notify your user of the suspicious activity so that they can reset their password or take other self-guided actions.\nhttps://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-settings-adaptive-authentication.html",
+            "poster": "Scheldon",
+            "comment_id": "1228972",
+            "upvote_count": "3"
+          },
+          {
+            "timestamp": "1710099480.0",
+            "content": "Selected Answer: A\nWith adaptive authentication, you can configure your user pool to require second factor authentication in response to an increased risk level. To add adaptive authentication to your user pool, see Adding advanced security to a user pool.https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-settings-advanced-security.html",
+            "poster": "osmk",
+            "comment_id": "1170583",
+            "upvote_count": "3"
+          },
+          {
+            "comment_id": "1170532",
+            "poster": "lenotc",
+            "content": "Selected Answer: A\nA is correct\nB is wrong beacause is desing for temporary credentials",
+            "timestamp": "1710094980.0",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "giovanna_mag",
+            "comment_id": "1170442",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "timestamp": "1715714580.0",
+                "content": "A\nhttps://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-settings-adaptive-authentication.html",
+                "poster": "Tatai2015",
+                "comment_id": "1211627"
+              }
+            ],
+            "content": "Selected Answer: A\nI belive it's A",
+            "timestamp": "1710087300.0"
+          },
+          {
+            "upvote_count": "3",
+            "poster": "xBUGx",
+            "comment_id": "1168501",
+            "timestamp": "1709864100.0",
+            "content": "accommodate millions of users and GEO, IP, etc. I think A"
+          }
+        ],
+        "question_images": [],
+        "answers_community": [
+          "A (100%)"
+        ],
+        "topic": "1",
+        "answer_description": ""
+      },
+      {
+        "id": "vT1sAU4ikwv06QQ7XdYe",
+        "unix_timestamp": 1709674800,
+        "question_id": 804,
+        "answer_ET": "C",
+        "question_text": "A company has an Amazon S3 data lake. The company needs a solution that transforms the data from the data lake and loads the data into a data warehouse every day. The data warehouse must have massively parallel processing (MPP) capabilities.\n\nData analysts then need to create and train machine learning (ML) models by using SQL commands on the data. The solution must use serverless AWS services wherever possible.\n\nWhich solution will meet these requirements?",
+        "timestamp": "2024-03-05 22:40:00",
+        "answer": "C",
+        "isMC": true,
+        "exam_id": 32,
+        "choices": {
+          "A": "Run a daily Amazon EMR job to transform the data and load the data into Amazon Redshift. Use Amazon Redshift ML to create and train the ML models.",
+          "B": "Run a daily Amazon EMR job to transform the data and load the data into Amazon Aurora Serverless. Use Amazon Aurora ML to create and train the ML models.",
+          "D": "Run a daily AWS Glue job to transform the data and load the data into Amazon Athena tables. Use Amazon Athena ML to create and train the ML models.",
+          "C": "Run a daily AWS Glue job to transform the data and load the data into Amazon Redshift Serverless. Use Amazon Redshift ML to create and train the ML models."
+        },
+        "url": "https://www.examtopics.com/discussions/amazon/view/135261-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer_images": [],
+        "discussion": [
+          {
+            "timestamp": "1710678180.0",
+            "content": "Selected Answer: C\nData warehouse ==> Redshift\nWithout additional informations both EMR and Glue Jobs can work.\nSince the question asks to use serverless as much as possible, Redshift Serverless is a better solution.\nC",
+            "poster": "Mikado211",
+            "comment_id": "1175808",
+            "upvote_count": "6"
+          },
+          {
+            "upvote_count": "5",
+            "timestamp": "1712135220.0",
+            "content": "Selected Answer: C\nNeither A, nor B explicitly say \"EMR serverless\" which is a new AWS offering, so I exclude these two.\nMPP goes hand in hand with Redshift, so D is also incorrect.\n\nThis leaves C the only possible serverless option here.",
+            "poster": "BatVanyo",
+            "comment_id": "1188543"
+          },
+          {
+            "comment_id": "1593755",
+            "poster": "ln2718",
+            "content": "Selected Answer: A\nGemini AI answer is - A - For massively parallel processing (MPP) capabilities, Amazon EMR generally offers more robust and flexible options than AWS Glue. Then use Redshift serverless for the rest.",
+            "timestamp": "1754157780.0",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "1363095",
+            "poster": "sk1974",
+            "content": "Selected Answer: B\nAny reason it cannot be B ?",
+            "timestamp": "1740754020.0",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "mk168898",
+            "comment_id": "1300026",
+            "timestamp": "1729345380.0",
+            "content": "Selected Answer: C\nData Warehouse => redshift \nUse AWS Services whereever possible => Redshift serverless"
+          },
+          {
+            "content": "A \nAmazon EMR Serverless is a deployment option for Amazon EMR that provides a serverless runtime environment. This simplifies the operation of analytics applications that use the latest open-source frameworks, such as Apache Spark and Apache Hive. With EMR Serverless, you don’t have to configure, optimize, secure, or operate clusters to run applications with these frameworks.\n\nEMR Serverless helps you avoid over- or under-provisioning resources for your data processing jobs. EMR Serverless automatically determines the resources that the application needs, gets these resources to process your jobs, and releases the resources when the jobs finish. For use cases where applications need a response within seconds, such as interactive data analysis, you can pre-initialize the resources that the application needs when you create the application.",
+            "timestamp": "1711450740.0",
+            "comment_id": "1183233",
+            "poster": "rondelldell",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1709947860.0",
+            "content": "Selected Answer: C\nOption C",
+            "poster": "1dd",
+            "comment_id": "1169194"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1709946960.0",
+            "content": "EMR works with big data transfer",
+            "comment_id": "1169189",
+            "poster": "1dd",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "poster": "1dd",
+                "comment_id": "1169192",
+                "comments": [
+                  {
+                    "content": "A have no serverless \nC is the answer",
+                    "timestamp": "1709947800.0",
+                    "comment_id": "1169193",
+                    "poster": "1dd",
+                    "upvote_count": "1"
+                  }
+                ],
+                "timestamp": "1709947680.0",
+                "content": "MPP --> use Redshift so eliminate B,D\nAs it required Serverless services --> Glue"
+              }
+            ]
+          },
+          {
+            "upvote_count": "3",
+            "poster": "seetpt",
+            "comment_id": "1168673",
+            "timestamp": "1709888700.0",
+            "content": "Selected Answer: C\nC is correct"
+          },
+          {
+            "timestamp": "1709674800.0",
+            "content": "should be C",
+            "poster": "asdfcdsxdfc",
+            "comment_id": "1166775",
+            "upvote_count": "2"
+          }
+        ],
+        "answer_description": "",
+        "topic": "1",
+        "question_images": [],
+        "answers_community": [
+          "C (86%)",
+          "10%"
+        ]
+      },
+      {
+        "id": "UEcCasaP1dmoSHoI4TFq",
+        "answer_ET": "C",
+        "question_id": 805,
+        "unix_timestamp": 1709674920,
+        "question_text": "A company runs containers in a Kubernetes environment in the company's local data center. The company wants to use Amazon Elastic Kubernetes Service (Amazon EKS) and other AWS managed services. Data must remain locally in the company's data center and cannot be stored in any remote site or cloud to maintain compliance.\n\nWhich solution will meet these requirements?",
+        "choices": {
+          "D": "Install an AWS Snowball Edge Storage Optimized node in the data center.",
+          "C": "Install an AWS Outposts rack in the company's data center.",
+          "B": "Use an AWS Snowmobile in the company's data center.",
+          "A": "Deploy AWS Local Zones in the company's data center."
+        },
+        "timestamp": "2024-03-05 22:42:00",
+        "exam_id": 32,
+        "isMC": true,
+        "answer": "C",
+        "url": "https://www.examtopics.com/discussions/amazon/view/135262-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "discussion": [
+          {
+            "content": "Selected Answer: C\nOutpost is a service where AWS has physical servers in your datacenter.\nC",
+            "timestamp": "1710677880.0",
+            "comment_id": "1175803",
+            "poster": "Mikado211",
+            "upvote_count": "8"
+          },
+          {
+            "timestamp": "1709674920.0",
+            "content": "Selected Answer: C\nC looks correct",
+            "poster": "asdfcdsxdfc",
+            "comment_id": "1166776",
+            "upvote_count": "5"
+          },
+          {
+            "upvote_count": "3",
+            "content": "Selected Answer: C\nA - AWS Local Zones provide low-latency access to AWS services by placing AWS infrastructure closer to customers, but the data is still stored in an AWS-managed facility.\nB - AWS Snowmobile is used for large-scale data migrations to the cloud, not for running workloads or storing data locally.\nC - AWS Outposts allows you to run AWS services, including Amazon EKS, in your own data center while keeping data locally.\nD - AWS Snowball Edge is a portable edge computing and data storage device, but it’s not suitable for running Kubernetes or AWS-managed services like Amazon EKS.",
+            "timestamp": "1735258440.0",
+            "comment_id": "1332153",
+            "poster": "LeonSauveterre"
+          },
+          {
+            "poster": "mk168898",
+            "comment_id": "1300027",
+            "timestamp": "1729345560.0",
+            "content": "Data must remain locally in the company's data center => AWS outpost",
+            "upvote_count": "2"
+          },
+          {
+            "poster": "JonJon03",
+            "comment_id": "1232362",
+            "timestamp": "1718705700.0",
+            "content": "EKS on SnowBALL could be an option. EKS on SnowMOBILE isn't as it's used for data transfer mostly.",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "4",
+            "content": "Selected Answer: C\nAnswerC\n\nAWS Outpost = Bring AWS cloud to your DataCentre, which we need in described scenario",
+            "timestamp": "1718213880.0",
+            "comment_id": "1229387",
+            "poster": "Scheldon"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "seetpt",
+            "comment_id": "1168674",
+            "timestamp": "1709888760.0",
+            "content": "Selected Answer: C\nC is correct"
+          }
+        ],
+        "answer_images": [],
+        "topic": "1",
+        "answer_description": "",
+        "answers_community": [
+          "C (100%)"
+        ],
+        "question_images": []
+      }
+    ],
+    "exam": {
+      "isBeta": false,
+      "isMCOnly": true,
+      "name": "AWS Certified Solutions Architect - Associate SAA-C03",
+      "numberOfQuestions": 1019,
+      "lastUpdated": "06 Aug 2025",
+      "isImplemented": true,
+      "id": 32,
+      "provider": "Amazon"
+    },
+    "currentPage": 161
+  },
+  "__N_SSP": true
+}

@@ -1,0 +1,2210 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "B4k0q8etkVGNWzeH929n",
+        "answer": "A",
+        "discussion": [
+          {
+            "timestamp": "1681828740.0",
+            "poster": "123jhl0",
+            "content": "Selected Answer: A\nThis is the purpose of bookmarks: \"AWS Glue tracks data that has already been processed during a previous run of an ETL job by persisting state information from the job run. This persisted state information is called a job bookmark. Job bookmarks help AWS Glue maintain state information and prevent the reprocessing of old data.\"\nhttps://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html",
+            "comment_id": "698300",
+            "upvote_count": "51"
+          },
+          {
+            "comment_id": "930335",
+            "upvote_count": "12",
+            "content": "Selected Answer: A\nA. Job bookmarks in Glue allow you to track the last-processed data in a job. By enabling job bookmarks, Glue keeps track of the processed data and automatically resumes processing from where it left off in subsequent job runs.\n\nB. Results in the permanent removal of the data from the S3, making it unavailable for future job runs. This is not desirable if the data needs to be retained or used for subsequent analysis.\n\nC.It would only affect the parallelism of the job but would not address the issue of reprocessing old data. It does not provide a mechanism to track the processed data or skip already processed data.\n\nD. It is not directly related to preventing Glue from reprocessing old data. The FindMatches transform is used for identifying and matching duplicate or matching records in a dataset. While it can be used in data processing pipelines, it does not address the specific requirement of avoiding reprocessing old data in this scenario.",
+            "timestamp": "1703244180.0",
+            "poster": "cookieMr"
+          },
+          {
+            "timestamp": "1721068980.0",
+            "poster": "awsgeek75",
+            "content": "Selected Answer: A\nB: Glue can delete DataSet but this option is too vague to consider or too open to mean anything\nC: Won't help with repeated ETL. This property affects parallelism \nD: Too vague",
+            "upvote_count": "1",
+            "comment_id": "1123665"
+          },
+          {
+            "timestamp": "1714375860.0",
+            "poster": "Ruffyit",
+            "content": "https://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html",
+            "upvote_count": "2",
+            "comment_id": "1056710"
+          },
+          {
+            "content": "Selected Answer: A\nThe best solution is to edit the AWS Glue job to use job bookmarks.\n\nJob bookmarks allow AWS Glue ETL jobs to track which data has already been processed during previous runs. This prevents reprocessing of old data.\n\nDeleting the data after processing would cause the data to be lost and unavailable for future processing. Reducing the number of workers may improve performance but does not prevent reprocessing of old data. Using a FindMatches ML transform is used for record matching, not preventing reprocessing.\n\nSo the solutions architect should enable job bookmarks in the AWS Glue job configuration. This will allow the ETL job to keep track of processed data and only transform the new data added since the last run.",
+            "poster": "Guru4Cloud",
+            "timestamp": "1708006320.0",
+            "upvote_count": "1",
+            "comment_id": "981621"
+          },
+          {
+            "comment_id": "884506",
+            "upvote_count": "1",
+            "poster": "bedwal2020",
+            "timestamp": "1698604140.0",
+            "content": "Selected Answer: A\nJob bookmark to make sure that the glue job will not process already processed files."
+          },
+          {
+            "timestamp": "1697523180.0",
+            "poster": "Heric",
+            "content": "Selected Answer: A\nJob bookmarks are used in AWS Glue ETL jobs to keep track of the data that has already been processed in a previous job run. With bookmarks enabled, AWS Glue will read the bookmark information from the previous job run and will only process the new data that has been added to the data source since the last job run. This saves time and reduces costs by eliminating the need to reprocess old data.\n\nTherefore, a solutions architect should edit the AWS Glue ETL job to use job bookmarks so that it will only process new data added to the S3 bucket since the last job run.",
+            "upvote_count": "2",
+            "comment_id": "872385"
+          },
+          {
+            "comment_id": "858313",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nJob bookmarks enable AWS Glue to track the data that has been processed in a previous run of the job. With job bookmarks enabled, AWS Glue will only process new data that has been added to the S3 bucket since the previous run of the job, rather than reprocessing all data every time the job runs.",
+            "poster": "linux_admin",
+            "timestamp": "1696197180.0"
+          },
+          {
+            "comment_id": "763671",
+            "upvote_count": "1",
+            "content": "Delete files in S3 freely is not good. so B is not correct,",
+            "poster": "gustavtd",
+            "timestamp": "1688290080.0"
+          },
+          {
+            "comment_id": "759221",
+            "upvote_count": "1",
+            "timestamp": "1687906500.0",
+            "poster": "techhb",
+            "content": "Selected Answer: A\nA is correct"
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "759147",
+            "content": "Selected Answer: A\nOption A. Edit the job to use job bookmarks.\n\nJob bookmarks in AWS Glue allow the ETL job to track the data that has been processed and to skip data that has already been processed. This can prevent AWS Glue from reprocessing old data and can improve the performance of the ETL job by only processing new data. To use job bookmarks, the solutions architect can edit the job and set the \"Use job bookmark\" option to \"True\". The ETL job will then use the job bookmark to track the data that has been processed and skip data that has already been processed in subsequent runs.",
+            "poster": "Buruguduystunstugudunstuy",
+            "timestamp": "1687900380.0"
+          },
+          {
+            "poster": "career360guru",
+            "timestamp": "1687118340.0",
+            "content": "Selected Answer: A\nOption A",
+            "comment_id": "749224",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "743151",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nIt's obviously A. Bookmarks serve this purpose",
+            "timestamp": "1686586200.0",
+            "poster": "SilentMilli"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "723813",
+            "timestamp": "1684685160.0",
+            "poster": "Wpcorgan",
+            "content": "A is correct"
+          },
+          {
+            "content": "Selected Answer: A\nA\nhttps://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html",
+            "timestamp": "1681806000.0",
+            "poster": "LeGloupier",
+            "comment_id": "698034",
+            "upvote_count": "3"
+          }
+        ],
+        "timestamp": "2022-10-18 10:20:00",
+        "exam_id": 32,
+        "question_id": 26,
+        "answers_community": [
+          "A (100%)"
+        ],
+        "question_text": "A company has an AWS Glue extract, transform, and load (ETL) job that runs every day at the same time. The job processes XML data that is in an Amazon S3 bucket. New data is added to the S3 bucket every day. A solutions architect notices that AWS Glue is processing all the data during each run.\nWhat should the solutions architect do to prevent AWS Glue from reprocessing old data?",
+        "topic": "1",
+        "answer_ET": "A",
+        "choices": {
+          "B": "Edit the job to delete data after the data is processed.",
+          "A": "Edit the job to use job bookmarks.",
+          "C": "Edit the job by setting the NumberOfWorkers field to 1.",
+          "D": "Use a FindMatches machine learning (ML) transform."
+        },
+        "isMC": true,
+        "answer_description": "",
+        "unix_timestamp": 1666081200,
+        "answer_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/85781-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_images": []
+      },
+      {
+        "id": "3bv5yG1MT1vBymhOnLhK",
+        "topic": "1",
+        "answers_community": [
+          "AC (89%)",
+          "6%"
+        ],
+        "question_text": "A solutions architect must design a highly available infrastructure for a website. The website is powered by Windows web servers that run on Amazon EC2 instances. The solutions architect must implement a solution that can mitigate a large-scale DDoS attack that originates from thousands of IP addresses. Downtime is not acceptable for the website.\nWhich actions should the solutions architect take to protect the website from such an attack? (Choose two.)",
+        "exam_id": 32,
+        "question_id": 27,
+        "discussion": [
+          {
+            "content": "Selected Answer: AC\nI think it is AC, reason is they require a solution that is highly available. AWS Shield can handle the DDoS attacks. To make the solution HA you can use cloud front. AC seems to be the best answer imo. \nAB seem like redundant answers. How do those answers make the solution HA?",
+            "timestamp": "1665945120.0",
+            "poster": "alvarez100",
+            "comment_id": "696435",
+            "comments": [
+              {
+                "poster": "attila9778",
+                "timestamp": "1669105140.0",
+                "content": "A - AWS Shield Advanced\nC - (protecting this option) IMO: AWS Shield Advanced has to be attached. But it can not be attached directly to EC2 instances. \nAccording to the docs: https://aws.amazon.com/shield/ \nIt requires to be attached to services such as CloudFront, Route 53, Global Accelerator, ELB or (in the most direct way using) Elastic IP (attached to the EC2 instance)",
+                "comment_id": "724169",
+                "upvote_count": "33"
+              }
+            ],
+            "upvote_count": "26"
+          },
+          {
+            "content": "Selected Answer: AC\nOption A. Use AWS Shield Advanced to stop the DDoS attack.\n\nIt provides always-on protection for Amazon EC2 instances, Elastic Load Balancers, and Amazon Route 53 resources. By using AWS Shield Advanced, the solutions architect can help protect the website from large-scale DDoS attacks.\n\nOption C. Configure the website to use Amazon CloudFront for both static and dynamic content.\n\nCloudFront is a content delivery network (CDN) that integrates with other Amazon Web Services products, such as Amazon S3 and Amazon EC2, to deliver content to users with low latency and high data transfer speeds. By using CloudFront, the solutions architect can distribute the website's content across multiple edge locations, which can help absorb the impact of a DDoS attack and reduce the risk of downtime for the website.",
+            "poster": "Buruguduystunstugudunstuy",
+            "timestamp": "1672183200.0",
+            "upvote_count": "23",
+            "comment_id": "759150"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1337506",
+            "content": "Selected Answer: AC\nAWS Shield Advanced protects form DDos attacks while CloudFront deals with the downtime.",
+            "poster": "satyaammm",
+            "timestamp": "1736242620.0"
+          },
+          {
+            "comment_id": "1281781",
+            "upvote_count": "1",
+            "poster": "XXXXXlNN",
+            "timestamp": "1726001700.0",
+            "content": "Note great options for us to select but AC seem make more sense comparing to others"
+          },
+          {
+            "content": "Selected Answer: AC\nCoPilot - \"No, you do not need Amazon CloudFront to implement AWS Shield Advanced. AWS Shield Advanced provides protection for several AWS services, including Amazon EC2, Elastic Load Balancing (ELB), AWS Global Accelerator, and Amazon Route 53 resources, in addition to CloudFront distributions1. It’s designed to offer more sophisticated protection against Distributed Denial of Service (DDoS) attacks, regardless of the AWS service being used1. However, it’s important to note that while CloudFront is not a requirement, using AWS Shield Advanced with CloudFront can enhance your application’s security by providing additional DDoS protection.\"",
+            "poster": "KTEgghead",
+            "timestamp": "1722222120.0",
+            "comment_id": "1257219",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "1252969",
+            "upvote_count": "2",
+            "content": "Selected Answer: AC\nA and C is the most logical combination, we implement cloudfront so we can use shield advanced. Both of these options mitigate the impact of a DDOS attack.",
+            "timestamp": "1721639820.0",
+            "poster": "jaradat02"
+          },
+          {
+            "content": "Selected Answer: AC\nAC is more close to meet the requirenment",
+            "timestamp": "1720058400.0",
+            "poster": "jatric",
+            "comment_id": "1241753",
+            "upvote_count": "2"
+          },
+          {
+            "content": "Selected Answer: AC\nA: For DDoS attakcs\nC: For scalable available site\n\nB: Irrelevant\nD: How would Lambda identify the attacker IP even if this was possible (ACL has a limit of 40 rules each way)\nE: Scaling is not an issue here",
+            "poster": "awsgeek75",
+            "timestamp": "1705351560.0",
+            "comment_id": "1123669",
+            "upvote_count": "5"
+          },
+          {
+            "content": "Selected Answer: AC\nA - use aws shield advanced for DDoS protection, but it cannot be used with EC2 instace if it's not using EIP, which is not mentioned\nC - but it can be used with cloudfront distribution\nthus AC is the answer",
+            "timestamp": "1699089000.0",
+            "poster": "xdkonorek2",
+            "upvote_count": "3",
+            "comment_id": "1061973"
+          },
+          {
+            "comment_id": "1056712",
+            "upvote_count": "2",
+            "timestamp": "1698572100.0",
+            "poster": "Ruffyit",
+            "content": "DDoS attack will choose the AWS Shield Advanced\nCloudfront have attached the WAF"
+          },
+          {
+            "content": "Selected Answer: AE\nA - no brainer\nE = \"must design a highly available infrastructure\". I am not sure if CloudFront addresses this requirement.",
+            "timestamp": "1695860880.0",
+            "poster": "Devsin2000",
+            "comment_id": "1019299",
+            "upvote_count": "1",
+            "comments": [
+              {
+                "comment_id": "1105703",
+                "upvote_count": "4",
+                "comments": [
+                  {
+                    "upvote_count": "2",
+                    "comment_id": "1162297",
+                    "content": "You are right if it was On demand instances we could think of E",
+                    "poster": "sidharthwader",
+                    "timestamp": "1709191740.0"
+                  },
+                  {
+                    "timestamp": "1704790500.0",
+                    "poster": "LoXoL",
+                    "content": "pentium75 is right.",
+                    "upvote_count": "1",
+                    "comment_id": "1117324"
+                  }
+                ],
+                "content": "Is CloudFront not HA? Answer E uses Spot instances which might be unavailable, thus are NEVER an option for HA.",
+                "poster": "pentium75",
+                "timestamp": "1703566740.0"
+              }
+            ]
+          },
+          {
+            "comment_id": "989652",
+            "upvote_count": "3",
+            "timestamp": "1692936180.0",
+            "poster": "TariqKipkemei",
+            "content": "Selected Answer: AC\nMitigate a large-scale DDoS attack = AWS Shield Advanced\nDowntime is not acceptable for the website = high availability = Amazon CloudFront"
+          },
+          {
+            "comments": [
+              {
+                "comment_id": "1105704",
+                "upvote_count": "1",
+                "poster": "pentium75",
+                "timestamp": "1703566800.0",
+                "content": "Why D then?"
+              }
+            ],
+            "upvote_count": "1",
+            "comment_id": "986539",
+            "timestamp": "1692624120.0",
+            "poster": "mtmayer",
+            "content": "Selected Answer: D\nyeah , AWS Shield Advanced can be used directly on EC2..... \nhttps://docs.aws.amazon.com/waf/latest/developerguide/ddos-protections-by-resource-type.html"
+          },
+          {
+            "poster": "Guru4Cloud",
+            "timestamp": "1692101700.0",
+            "content": "Selected Answer: AC\nCloud front supports SHIELD ADVANCED integration",
+            "comment_id": "981622",
+            "upvote_count": "3"
+          },
+          {
+            "timestamp": "1689332700.0",
+            "poster": "diabloexodia",
+            "content": "Cloud front supports SHIELD ADVANCED integration",
+            "comment_id": "951457",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "3",
+            "comments": [],
+            "comment_id": "946749",
+            "content": "Selected Answer: D\nD should be the one here",
+            "timestamp": "1688851260.0",
+            "poster": "Aash24"
+          },
+          {
+            "upvote_count": "4",
+            "comment_id": "930343",
+            "timestamp": "1687426740.0",
+            "poster": "cookieMr",
+            "content": "Selected Answer: AC\nA. AWS Shield Advanced provides advanced DDoS protection for AWS resources, including EC2. It includes features such as real-time threat intelligence, automatic protection, and DDoS cost protection.\n\nC. CloudFront is a CDN service that can help mitigate DDoS attacks. By routing traffic through CloudFront, requests to the website are distributed across multiple edge locations, which can absorb and mitigate DDoS attacks more effectively. CloudFront also provides additional DDoS protection features, such as rate limiting, SSL/TLS termination, and custom security policies.\n\nB. While GuardDuty can detect and provide insights into potential malicious activity, it is not specifically designed for DDoS mitigation.\n\nD. Network ACLs are not designed to handle high-volume traffic or DDoS attacks efficiently.\n\nE. Spot Instances are a cost optimization strategy and may not provide the necessary availability and protection against DDoS attacks compared to using dedicated instances with DDoS protection mechanisms like Shield Advanced and CloudFront."
+          },
+          {
+            "content": "Selected Answer: AC\nKey word: \nDDoS attack will choose the AWS Shield Advanced\nCloudfront have attached the WAF",
+            "timestamp": "1681712220.0",
+            "poster": "Heric",
+            "comment_id": "872390",
+            "upvote_count": "3"
+          },
+          {
+            "comment_id": "862218",
+            "upvote_count": "2",
+            "comments": [
+              {
+                "content": "Because AWS Shield Advanced can't be directly attached to an EC2 instance. Yes, it says everything that 'AWS Shield Advanced can protect EC2 instances', but it still needs CloudFront inbetween.",
+                "poster": "pentium75",
+                "timestamp": "1703566920.0",
+                "upvote_count": "4",
+                "comment_id": "1105706"
+              }
+            ],
+            "content": "Selected Answer: AC\nA & C\nbut no fully understand why cloudfront is opted. \nThe customer does not need it, and it's not exactly cheap.\nYes it could serve the cached content to the attacker, alighting the job in backend, but as I said it's not cheap, and the OOTB AWS Shield is free and can cope with the attack (as far as it won't be waf-style-attack).",
+            "timestamp": "1680707040.0",
+            "poster": "jdr75"
+          },
+          {
+            "content": "Selected Answer: AC\nDDos is better with shield and Cloudfront also provide protection for ddos",
+            "timestamp": "1676815860.0",
+            "poster": "Khushna",
+            "upvote_count": "2",
+            "comment_id": "814152"
+          },
+          {
+            "content": "AC\n\"AWS Shield Advanced is available globally on all Amazon CloudFront, AWS Global Accelerator, and Amazon Route 53 edge locations worldwide. You can protect your web applications hosted anywhere in the world by deploying Amazon CloudFront in front of your application. Your origin servers can be Amazon Simple Storage Service (S3), Amazon EC2, Elastic Load Balancing, or a custom server outside of AWS.\"\nhttps://aws.amazon.com/shield/faqs/",
+            "timestamp": "1672015620.0",
+            "poster": "CloudForFun",
+            "comment_id": "756111",
+            "upvote_count": "2"
+          },
+          {
+            "content": "A and C as your will need to configure Cloudfront to activate AWS Advance Shield",
+            "timestamp": "1671401580.0",
+            "poster": "career360guru",
+            "comment_id": "749233",
+            "upvote_count": "2"
+          },
+          {
+            "content": "AC, AWS Shield Advanced is available globally on all Amazon CloudFront, AWS Global Accelerator, and Amazon Route 53 edge locations worldwide",
+            "timestamp": "1671102780.0",
+            "poster": "ishitamodi4",
+            "upvote_count": "2",
+            "comment_id": "745983"
+          },
+          {
+            "poster": "333666999",
+            "timestamp": "1670891460.0",
+            "content": "Selected Answer: AC\nc not b. b is wrong because it's not malicious activity, just annoying activity",
+            "comment_id": "743446",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "727236",
+            "upvote_count": "2",
+            "content": "Selected Answer: AC\nI thought it was AB. But after I read the docs, I vote for AC.\n\nAmazon GuardDuty is a threat detection service, it can NOT take action directly, it needs to work with Lambda.",
+            "timestamp": "1669433280.0",
+            "poster": "Newptone"
+          },
+          {
+            "content": "A and C",
+            "poster": "Wpcorgan",
+            "timestamp": "1669053780.0",
+            "comment_id": "723811",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "718844",
+            "upvote_count": "4",
+            "content": "Selected Answer: AC\nAWS Shield can handle the DDoS attacks\nAmazon CloudFront supports DDoS protection, integration with Shield, AWS Web Application Firewall",
+            "timestamp": "1668522240.0",
+            "poster": "rjam"
+          },
+          {
+            "timestamp": "1667967600.0",
+            "poster": "tubtab",
+            "content": "Selected Answer: AC\ncorrect",
+            "comment_id": "714283",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "712326",
+            "comments": [
+              {
+                "upvote_count": "2",
+                "comment_id": "720175",
+                "timestamp": "1668656220.0",
+                "poster": "Cizzla7049",
+                "content": "spot instances aren't always going to be highly available enough for certain situations. its AC"
+              },
+              {
+                "content": "You need extra overhead to set up for E option. Target Tracking doesn't happen automatically when Auto Scaling is set up",
+                "poster": "a070112",
+                "timestamp": "1671689820.0",
+                "upvote_count": "1",
+                "comment_id": "753007"
+              },
+              {
+                "poster": "ocbn3wby",
+                "timestamp": "1669458000.0",
+                "content": "So, spot instances mean HA for you?",
+                "comment_id": "727436",
+                "upvote_count": "3"
+              }
+            ],
+            "upvote_count": "2",
+            "timestamp": "1667741400.0",
+            "poster": "Az900500",
+            "content": "I believe it's A & E ; the questions speaks to two things.\n1. That can mitigate large DDOS attack - (Ans A )\n2. A solutions architect must design a highly available infrastructure for a website; Downtime is not acceptable ( Ans E)\nSo Ans is AE\n\nI guess we focus only on the DDOS attack aspect of the question"
+          },
+          {
+            "comment_id": "709601",
+            "upvote_count": "2",
+            "comments": [
+              {
+                "upvote_count": "4",
+                "comment_id": "754890",
+                "content": "No, GuardDuty's role is detect. not block.",
+                "timestamp": "1671888120.0",
+                "poster": "berks"
+              }
+            ],
+            "content": "Selected Answer: AB\nAmazon GuardDuty has Threat response and remediation automation.",
+            "poster": "mm_",
+            "timestamp": "1667359860.0"
+          },
+          {
+            "comments": [
+              {
+                "comment_id": "725812",
+                "comments": [
+                  {
+                    "timestamp": "1669291620.0",
+                    "poster": "Vic_d_gr8",
+                    "content": "*workloads",
+                    "upvote_count": "1",
+                    "comment_id": "725813"
+                  }
+                ],
+                "upvote_count": "2",
+                "content": "spot instance are not reliable, they are for worlds which can tolerate downtime. So the Answer should be A & C",
+                "timestamp": "1669291560.0",
+                "poster": "Vic_d_gr8"
+              }
+            ],
+            "upvote_count": "2",
+            "comment_id": "707431",
+            "content": "A : handle DDoS\nE: Use EC2 Spot Instances in an Auto Scaling group with a target tracking scaling policy that is set to 80% CPU utilization.",
+            "timestamp": "1667072100.0",
+            "poster": "dokaedu"
+          },
+          {
+            "content": "Selected Answer: AB\nCF doesn't help with preventing downtime with dynamic content, it improves latency yes but doesn't really help with this case imo\n\nquestion is asking for ways to PROTECT the server and prevent downtime,\nand if you read this, guardduty makes sense.\n\nhttps://aws.amazon.com/guardduty/\n> Gain insight of compromised credentials, unusual data access in Amazon S3, API calls from known malicious IP addresses, and more.",
+            "poster": "Six_Fingered_Jose",
+            "timestamp": "1666797420.0",
+            "upvote_count": "2",
+            "comment_id": "704801"
+          },
+          {
+            "comment_id": "703390",
+            "upvote_count": "1",
+            "content": "The question is about \"Protect\", not remediation. So, A and C are the possible answers.",
+            "poster": "dave9994",
+            "timestamp": "1666649340.0"
+          },
+          {
+            "comment_id": "699182",
+            "upvote_count": "1",
+            "timestamp": "1666195980.0",
+            "poster": "whosawsome",
+            "content": "Selected Answer: AB\nGuardDuty allows you to take automated action to remedy an attack"
+          },
+          {
+            "upvote_count": "1",
+            "comments": [
+              {
+                "upvote_count": "9",
+                "comment_id": "698312",
+                "content": "Yes, BUT GuardDuty will help only with detection, not blocking or remediating. https://aws.amazon.com/guardduty/\nOn the other hand you miss the opportunity to introduce a massive HA which helps you to keep the website live (avoiding downtime) with CloudFront, valid for static and dynamic content (https://aws.amazon.com/cloudfront/)\nI go for A and C",
+                "timestamp": "1666105560.0",
+                "poster": "123jhl0"
+              }
+            ],
+            "comment_id": "693593",
+            "poster": "stjokerli",
+            "timestamp": "1665634860.0",
+            "content": "Selected Answer: AB\nOnly a,b are related to security"
+          }
+        ],
+        "answer": "AC",
+        "timestamp": "2022-10-13 06:21:00",
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/85342-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer_images": [],
+        "answer_description": "",
+        "isMC": true,
+        "unix_timestamp": 1665634860,
+        "answer_ET": "AC",
+        "choices": {
+          "E": "Use EC2 Spot Instances in an Auto Scaling group with a target tracking scaling policy that is set to 80% CPU utilization.",
+          "B": "Configure Amazon GuardDuty to automatically block the attackers.",
+          "A": "Use AWS Shield Advanced to stop the DDoS attack.",
+          "C": "Configure the website to use Amazon CloudFront for both static and dynamic content.",
+          "D": "Use an AWS Lambda function to automatically add attacker IP addresses to VPC network ACLs."
+        }
+      },
+      {
+        "id": "96gG7eSb1GyUliAzm0Hs",
+        "exam_id": 32,
+        "question_id": 28,
+        "answer": "D",
+        "discussion": [
+          {
+            "content": "Selected Answer: D\nBest way to check it... The question is taken from the example shown here in the documentation:\nhttps://docs.aws.amazon.com/eventbridge/latest/userguide/eb-use-resource-based.html#eb-lambda-permissions",
+            "timestamp": "1666106280.0",
+            "poster": "123jhl0",
+            "upvote_count": "38",
+            "comment_id": "698315"
+          },
+          {
+            "upvote_count": "29",
+            "comments": [
+              {
+                "timestamp": "1671657480.0",
+                "poster": "Buruguduystunstugudunstuy",
+                "content": "Why other options are wrong\n\nOption A is incorrect because it grants the lambda:InvokeFunction action to any principal (*), which would allow any entity to invoke the function and goes beyond the minimum permissions needed.\n\nOption B is incorrect because it grants the lambda:InvokeFunction action to the Service: lambda.amazonaws.com principal, which would allow any Lambda function to invoke the function and goes beyond the minimum permissions needed.\n\nOption C is incorrect because it grants the lambda:* action to the Service: events.amazonaws.com principal, which would allow Amazon EventBridge to perform any action on the function and goes beyond the minimum permissions needed.",
+                "upvote_count": "23",
+                "comment_id": "752763"
+              }
+            ],
+            "comment_id": "752760",
+            "timestamp": "1671657300.0",
+            "poster": "Buruguduystunstugudunstuy",
+            "content": "Selected Answer: D\nThe correct solution is D. Add a resource-based policy to the function with lambda:InvokeFunction as the action and Service: events.amazonaws.com as the principal.\n\nThe principle of least privilege requires that permissions are granted only to the minimum necessary to perform a task. In this case, the Lambda function needs to be able to be invoked by Amazon EventBridge (Amazon CloudWatch Events). To meet these requirements, you can add a resource-based policy to the function that allows the InvokeFunction action to be performed by the Service: events.amazonaws.com principal. This will allow Amazon EventBridge to invoke the function, but will not grant any additional permissions to the function."
+          },
+          {
+            "timestamp": "1725535680.0",
+            "poster": "huaze_lei",
+            "content": "Selected Answer: D\nFollowing the principle of least privilege, you should not grant Events the * privilege. Just enough to perform its job will do.\n\nAlso, you need a resource-based policy to attach to the function, for Events to be able to execute the function",
+            "upvote_count": "2",
+            "comment_id": "1278862"
+          },
+          {
+            "timestamp": "1721645580.0",
+            "poster": "jaradat02",
+            "content": "Selected Answer: D\nD is the correct answer",
+            "comment_id": "1253024",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Selected Answer: D\nThis is a good example article with nice learning material.\nhttps://docs.aws.amazon.com/eventbridge/latest/userguide/eb-run-lambda-schedule.html",
+            "timestamp": "1705351980.0",
+            "poster": "awsgeek75",
+            "comment_id": "1123676",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "1094561",
+            "upvote_count": "3",
+            "content": "Selected Answer: D\nGood explanation from ChatGPT:\n\nIn order to adhere to the principle of least privilege when configuring permissions for an AWS Lambda function invoked by an Amazon EventBridge (CloudWatch Events) rule, the most appropriate solution would be:\n\nD. Add a resource-based policy to the function with lambda:InvokeFunction as the action and Service: events.amazonaws.com as the principal.\n\nThis solution involves attaching a resource-based policy to the Lambda function. It specifies that the only entity allowed to invoke the Lambda function is the Amazon EventBridge service (represented by the principal events.amazonaws.com) and restricts the action to only invoking the function (lambda:InvokeFunction). This aligns with the principle of least privilege by granting the necessary permissions explicitly to the service that needs them, without providing overly permissive access.",
+            "timestamp": "1702387740.0",
+            "poster": "chasingsummer"
+          },
+          {
+            "comment_id": "1076945",
+            "upvote_count": "3",
+            "comments": [
+              {
+                "content": "Because the question is about the permission 'to run the function' (permission for the administrator to invoke it), while B is about execution permissions (permission for the function to access resources).",
+                "poster": "pentium75",
+                "timestamp": "1703567100.0",
+                "comment_id": "1105708",
+                "upvote_count": "1"
+              }
+            ],
+            "content": "Selected Answer: B\nIs anyone can explain why B is can't be a good choice? The option adds the execution role to the function, with lambda:InvokeFunction as the action and Service: lambda.amazonaws.com as the body. This restricts the Lambda function to only the Lambda service, providing an effective layer of security. and fully complies with the principle of least privilege",
+            "timestamp": "1700632560.0",
+            "poster": "MiniYang"
+          },
+          {
+            "comment_id": "1008946",
+            "upvote_count": "1",
+            "comments": [
+              {
+                "timestamp": "1695358500.0",
+                "poster": "Georgeyp",
+                "content": "B would be the wrong choice as the both roles are granted to lambda, however the question requires Eventbridge to call the Lambda function.",
+                "upvote_count": "1",
+                "comment_id": "1013597"
+              }
+            ],
+            "timestamp": "1694844960.0",
+            "poster": "Evonne_HY",
+            "content": "why not choose B, an execution role is attached to lambda and a policy is attached to an execution role"
+          },
+          {
+            "content": "Selected Answer: D\nlambda:InvokeFunction is the action needed to invoke the Lambda function.\nService: events.amazonaws.com is the principal (the AWS service) that is allowed to invoke the Lambda function. In this case, you're explicitly allowing CloudWatch Events to invoke the function.",
+            "timestamp": "1692101940.0",
+            "poster": "Guru4Cloud",
+            "upvote_count": "2",
+            "comment_id": "981630"
+          },
+          {
+            "comment_id": "952210",
+            "upvote_count": "2",
+            "content": "D\n* is BIG NO. And we are talking about policy --> hence D",
+            "timestamp": "1689412020.0",
+            "poster": "MNotABot"
+          },
+          {
+            "comment_id": "930372",
+            "upvote_count": "4",
+            "content": "Selected Answer: D\nIn this solution, a resource-based policy is added to the Lambda function, which allows the specified principal (events.amazonaws.com) to invoke the function. The lambda:InvokeFunction action provides the necessary permission for the Amazon EventBridge rule to trigger the Lambda function.\n\nOption A is incorrect because it assigns the lambda:InvokeFunction action to all principals (*), which grants permission to invoke the function to any entity, which is broader than necessary.\n\nOption B is incorrect because it assigns the lambda:InvokeFunction action to the specific principal \"lambda.amazonaws.com,\" which is the service principal for AWS Lambda. However, the requirement is for the EventBridge service principal to invoke the function.\n\nOption C is incorrect because it assigns the lambda:* action to the specific principal \"events.amazonaws.com,\" which is the service principal for Amazon EventBridge. However, it grants broader permissions than necessary, allowing any Lambda function action, not just lambda:InvokeFunction.",
+            "timestamp": "1687428900.0",
+            "poster": "cookieMr"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "904615",
+            "timestamp": "1684822440.0",
+            "poster": "Abrar2022",
+            "content": "Option C is incorrect, the reason is that, firstly, lambda:* allows Amazon EventBridge to perform any action on the function and this is beyond the minimum permissions needed."
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "889037",
+            "poster": "Rahulbit34",
+            "timestamp": "1683156960.0",
+            "content": "Since its for Lamda which is a resource, resource policy is the trick"
+          },
+          {
+            "content": "Selected Answer: D\nhttps://docs.aws.amazon.com/eventbridge/latest/userguide/resource-based-policies-eventbridge.html#lambda-permissions",
+            "timestamp": "1675799520.0",
+            "poster": "bdp123",
+            "upvote_count": "1",
+            "comment_id": "801360"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "763674",
+            "content": "Selected Answer: D\nThe definition scope of D is the smallest, so is it",
+            "poster": "gustavtd",
+            "timestamp": "1672659180.0"
+          },
+          {
+            "content": "Selected Answer: D\nevents.amazonaws.com is principal for eventbridge",
+            "timestamp": "1672189860.0",
+            "poster": "techhb",
+            "upvote_count": "1",
+            "comment_id": "759229"
+          },
+          {
+            "poster": "career360guru",
+            "timestamp": "1671401760.0",
+            "content": "Selected Answer: D\nOption D",
+            "upvote_count": "1",
+            "comment_id": "749235"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "744091",
+            "content": "least privilege meant the role cannot be \"*\". answer B only mention lambda. so the answer was D",
+            "poster": "wly_al",
+            "timestamp": "1670939400.0"
+          },
+          {
+            "comment_id": "727440",
+            "upvote_count": "2",
+            "content": "Selected Answer: D\nMy answer was D, as this is the most specific answer. \nAnd then there's this guy's answer (123jhl0) which provides more details.",
+            "timestamp": "1669458360.0",
+            "poster": "ocbn3wby"
+          }
+        ],
+        "timestamp": "2022-10-18 17:18:00",
+        "topic": "1",
+        "answers_community": [
+          "D (97%)",
+          "3%"
+        ],
+        "question_text": "A company is preparing to deploy a new serverless workload. A solutions architect must use the principle of least privilege to configure permissions that will be used to run an AWS Lambda function. An Amazon EventBridge (Amazon CloudWatch Events) rule will invoke the function.\nWhich solution meets these requirements?",
+        "isMC": true,
+        "answer_description": "",
+        "unix_timestamp": 1666106280,
+        "answer_ET": "D",
+        "choices": {
+          "D": "Add a resource-based policy to the function with lambda:InvokeFunction as the action and Service: events.amazonaws.com as the principal.",
+          "C": "Add a resource-based policy to the function with lambda:* as the action and Service: events.amazonaws.com as the principal.",
+          "B": "Add an execution role to the function with lambda:InvokeFunction as the action and Service: lambda.amazonaws.com as the principal.",
+          "A": "Add an execution role to the function with lambda:InvokeFunction as the action and * as the principal."
+        },
+        "url": "https://www.examtopics.com/discussions/amazon/view/85816-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_images": [],
+        "answer_images": []
+      },
+      {
+        "id": "HVPFSYfZBewKtMnGUKNI",
+        "question_id": 29,
+        "exam_id": 32,
+        "timestamp": "2022-10-18 17:31:00",
+        "answer": "D",
+        "discussion": [
+          {
+            "content": "Selected Answer: D\nThe MOST operationally efficient one is D.\nAutomating the key rotation is the most efficient.\nJust to confirm, the A and B options don't allow automate the rotation as explained here: https://aws.amazon.com/kms/faqs/#:~:text=You%20can%20choose%20to%20have%20AWS%20KMS%20automatically%20rotate%20KMS,KMS%20custom%20key%20store%20feature",
+            "poster": "123jhl0",
+            "timestamp": "1666107060.0",
+            "comments": [
+              {
+                "comment_id": "749808",
+                "upvote_count": "2",
+                "timestamp": "1671452700.0",
+                "poster": "vadiminski_a",
+                "content": "In addition you cannot log key usage in B, for A I am not certain"
+              },
+              {
+                "content": "Thank you for the explanation.",
+                "poster": "ocbn3wby",
+                "timestamp": "1669458420.0",
+                "upvote_count": "1",
+                "comment_id": "727441"
+              }
+            ],
+            "upvote_count": "22",
+            "comment_id": "698323"
+          },
+          {
+            "comment_id": "930375",
+            "upvote_count": "10",
+            "content": "Selected Answer: D\nSSE-KMS provides a secure and efficient way to encrypt data at rest in S3. SSE-KMS uses KMS to manage the encryption keys securely. With SSE-KMS, encryption keys can be automatically rotated using KMS key rotation feature, which simplifies the key management process and ensures compliance with the requirement to rotate keys every year.\n\nAdditionally, SSE-KMS provides built-in audit logging for encryption key usage through CloudTrail, which captures API calls related to the management and usage of KMS keys. This meets the requirement for logging key usage for auditing purposes.\n\nOption A (SSE-C) requires customers to provide their own encryption keys, but it does not provide key rotation or built-in logging of key usage.\nOption B (SSE-S3) uses Amazon S3 managed keys for encryption, which simplifies key management but does not provide key rotation or detailed key usage logging.\nOption C (SSE-KMS with manual rotation) uses AWS KMS keys but requires manual rotation, which is less operationally efficient than the automatic key rotation available with option D.",
+            "timestamp": "1687429080.0",
+            "poster": "cookieMr"
+          },
+          {
+            "timestamp": "1736242980.0",
+            "poster": "satyaammm",
+            "content": "Selected Answer: D\nAutomating the key rotation is the most important here and hence D is the most suitable option here.",
+            "upvote_count": "1",
+            "comment_id": "1337510"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1284645",
+            "content": "Selected Answer: D\nAns D - just the Amazon provided service with key automatic key rotation",
+            "poster": "PaulGa",
+            "timestamp": "1726487280.0"
+          },
+          {
+            "timestamp": "1712695560.0",
+            "poster": "MehulKapadia",
+            "content": "Selected Answer: D\nCorrect Answer: D\nAutomatic Key Rotation = KMS, hence Option A & B are not correct answer.\nHence Possible answer is Option C or D. Now mentioned in the requirement that key rotation solution must be automated. So Option C is not the correct answer.\nCorrect Answer: D - SSE with KMS which support automatic key rotation.",
+            "upvote_count": "2",
+            "comment_id": "1192489"
+          },
+          {
+            "content": "I got this question in exam today (FEB 21, 2024)",
+            "poster": "Karun3294",
+            "timestamp": "1708562460.0",
+            "upvote_count": "5",
+            "comment_id": "1155961"
+          },
+          {
+            "timestamp": "1705352400.0",
+            "poster": "awsgeek75",
+            "content": "Selected Answer: D\nI'll go for D as SSS-S3 has unpublished scheduled of rotation which may or may not be \"each year\".\nhttps://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html",
+            "upvote_count": "2",
+            "comment_id": "1123683"
+          },
+          {
+            "comment_id": "1081931",
+            "upvote_count": "2",
+            "comments": [
+              {
+                "poster": "pentium75",
+                "timestamp": "1703567280.0",
+                "content": "But \"keys must be rotated every year\". I understand that SSE-S3 rotates the keys \"regularly\" but you have no influence on the schedule.",
+                "upvote_count": "2",
+                "comment_id": "1105711"
+              }
+            ],
+            "poster": "rcptryk",
+            "timestamp": "1701115860.0",
+            "content": "Selected Answer: B\nSSE-S3 can be used for logging in cloudtrail since January 5, 2023\nhttps://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingServerSideEncryption.html"
+          },
+          {
+            "upvote_count": "4",
+            "comment_id": "981644",
+            "poster": "Guru4Cloud",
+            "timestamp": "1692102300.0",
+            "content": "Selected Answer: D\nThe correct answer is D. Server-side encryption with AWS KMS keys (SSE-KMS) with automatic rotation.\n\nSSE-KMS is the most secure way to encrypt data in Amazon S3. It uses AWS KMS, which is a highly secure key management service that is managed by AWS. AWS KMS logs all key usage, so the company can meet its compliance requirements. AWS KMS also rotates keys automatically, so the company does not have to worry about manually rotating keys."
+          },
+          {
+            "timestamp": "1673226480.0",
+            "poster": "SilentMilli",
+            "content": "Selected Answer: D\nServer-side encryption with AWS KMS keys (SSE-KMS) with automatic rotation meets the requirements and is the most operationally efficient solution. This option allows you to use AWS KMS to automatically rotate the keys every year, which simplifies key management. In addition, key usage is logged for auditing purposes, and the data is encrypted at rest to meet compliance requirements.",
+            "comment_id": "769938",
+            "upvote_count": "3"
+          },
+          {
+            "content": "Selected Answer: B\nmazon API Gateway is a fully managed service that makes it easy to create, publish, maintain, monitor, and secure APIs at any scale. You can use API Gateway to create a REST API that exposes the location data as an API endpoint, allowing you to access the data from your analytics platform.\n\nAWS Lambda is a serverless compute service that lets you run code in response to events or HTTP requests. You can use Lambda to write the code that retrieves the location data from your data store and returns it to API Gateway as a response to API requests. This allows you to scale the API to handle a large number of requests without the need to provision or manage any infrastructure.",
+            "poster": "Zerotn3",
+            "timestamp": "1672474320.0",
+            "comment_id": "762546",
+            "comments": [
+              {
+                "comment_id": "1105709",
+                "upvote_count": "1",
+                "poster": "pentium75",
+                "timestamp": "1703567220.0",
+                "content": "This question is about server-side encryption, not API Gateway"
+              }
+            ],
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1671657960.0",
+            "poster": "Buruguduystunstugudunstuy",
+            "content": "Selected Answer: D\nThe most operationally efficient solution that meets the requirements listed would be option D: Server-side encryption with AWS KMS keys (SSE-KMS) with automatic rotation.\n\nSSE-KMS allows you to use keys that are managed by the AWS Key Management Service (KMS) to encrypt your data at rest. KMS is a fully managed service that makes it easy to create and control the encryption keys used to encrypt your data. With automatic key rotation enabled, KMS will automatically create a new key for you on a regular basis, typically every year, and use it to encrypt your data. This simplifies the key rotation process and reduces the operational burden on your team.\n\nIn addition, SSE-KMS provides logging of key usage through AWS CloudTrail, which can be used for auditing purposes.",
+            "comments": [
+              {
+                "upvote_count": "4",
+                "comment_id": "752771",
+                "poster": "Buruguduystunstugudunstuy",
+                "timestamp": "1671658020.0",
+                "content": "Why other options are wrong\n\nOption A: Server-side encryption with customer-provided keys (SSE-C) would require you to manage the encryption keys yourself, which can be more operationally burdensome. \n\nOption B: Server-side encryption with Amazon S3 managed keys (SSE-S3) does not allow for key rotation or logging of the key usage. \n\nOption C: Server-side encryption with AWS KMS keys (SSE-KMS) with manual rotation would require you to manually initiate the key rotation process, which can be more operationally burdensome compared to automatic rotation."
+              }
+            ],
+            "upvote_count": "3",
+            "comment_id": "752770"
+          },
+          {
+            "comment_id": "749236",
+            "upvote_count": "1",
+            "poster": "career360guru",
+            "timestamp": "1671401880.0",
+            "content": "Selected Answer: D\nOption D"
+          },
+          {
+            "poster": "Berny",
+            "timestamp": "1670999400.0",
+            "content": "You can choose to have AWS KMS automatically rotate KMS keys every year, provided that those keys were generated within AWS KMS HSMs. Automatic key rotation is not supported for imported keys, asymmetric keys, or keys generated in a CloudHSM cluster using the AWS KMS custom key store feature. If you choose to import keys to AWS KMS or asymmetric keys or use a custom key store, you can manually rotate them by creating a new KMS key and mapping an existing key alias from the old KMS key to the new KMS key.",
+            "comment_id": "744783",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "740685",
+            "comments": [
+              {
+                "content": "You're wrong :) \"All AWS managed keys are automatically rotated every year. You cannot change this rotation schedule.\" https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk",
+                "timestamp": "1671535380.0",
+                "poster": "JayBee65",
+                "upvote_count": "2",
+                "comment_id": "750780"
+              }
+            ],
+            "upvote_count": "2",
+            "content": "Can anybody correct me if I'm wrong, KMS does not offer automatic rotations but SSE-KMS only allows automatic rotation once in 3 years thus if we want rotation every year we need to rotate it manually?",
+            "poster": "PavelTech",
+            "timestamp": "1670648280.0"
+          },
+          {
+            "timestamp": "1667990100.0",
+            "poster": "PS_R",
+            "content": "Selected Answer: D\nAgree Also, SSE-S3 cannot be audited.",
+            "upvote_count": "2",
+            "comment_id": "714477"
+          }
+        ],
+        "topic": "1",
+        "question_text": "A company is preparing to store confidential data in Amazon S3. For compliance reasons, the data must be encrypted at rest. Encryption key usage must be logged for auditing purposes. Keys must be rotated every year.\nWhich solution meets these requirements and is the MOST operationally efficient?",
+        "answers_community": [
+          "D (93%)",
+          "7%"
+        ],
+        "unix_timestamp": 1666107060,
+        "answer_description": "",
+        "isMC": true,
+        "answer_ET": "D",
+        "choices": {
+          "B": "Server-side encryption with Amazon S3 managed keys (SSE-S3)",
+          "A": "Server-side encryption with customer-provided keys (SSE-C)",
+          "D": "Server-side encryption with AWS KMS keys (SSE-KMS) with automatic rotation",
+          "C": "Server-side encryption with AWS KMS keys (SSE-KMS) with manual rotation"
+        },
+        "url": "https://www.examtopics.com/discussions/amazon/view/85817-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_images": [],
+        "answer_images": []
+      },
+      {
+        "id": "VXvY1wwUGbQhGq1WePcH",
+        "answer_ET": "D",
+        "choices": {
+          "C": "Use Amazon QuickSight with Amazon Redshift.",
+          "D": "Use Amazon API Gateway with Amazon Kinesis Data Analytics.",
+          "B": "Use Amazon API Gateway with AWS Lambda.",
+          "A": "Use Amazon Athena with Amazon S3."
+        },
+        "isMC": true,
+        "answer_description": "",
+        "unix_timestamp": 1665532080,
+        "answer_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/85212-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_images": [],
+        "answer": "D",
+        "discussion": [
+          {
+            "content": "Selected Answer: B\nAPI Gateway is needed to get the data so option A and C are out.\n“The company wants to use these data points in its existing analytics platform” so there is no need to add Kynesis. Option D is also out.\nThis leaves us with option B as the correct one.",
+            "timestamp": "1666182840.0",
+            "poster": "ArielSchivo",
+            "comments": [
+              {
+                "comment_id": "1299001",
+                "upvote_count": "10",
+                "timestamp": "1729125660.0",
+                "poster": "Tsige",
+                "content": "While API Gateway and Lambda can work together for processing requests, this setup doesn't efficiently handle continuous real-time data streaming and analysis, which is required for tracking the bicycle locations. Lambda is stateless and is better suited for on-demand execution, not for real-time analytics of streaming data. So, the correct option is D"
+              },
+              {
+                "timestamp": "1688974680.0",
+                "poster": "alfonso_ciampa",
+                "content": "You are right, but it clearly say \"store data\".\nAWS Lambda don't store data, Kinesis could.",
+                "comment_id": "947865",
+                "upvote_count": "11",
+                "comments": [
+                  {
+                    "timestamp": "1737412800.0",
+                    "poster": "FlyingHawk",
+                    "content": "AWS Lambda provides a serverless way to process incoming requests and interact with a storage backend.\nThis solution can store location data in a service like Amazon DynamoDB or Amazon S3 and use Lambda functions to retrieve and serve this data through the API Gateway. This is cost-effective, scalable, and straightforward for real-time queries.",
+                    "comment_id": "1343911",
+                    "upvote_count": "2"
+                  }
+                ]
+              },
+              {
+                "upvote_count": "12",
+                "comments": [
+                  {
+                    "upvote_count": "5",
+                    "comment_id": "950055",
+                    "timestamp": "1689183660.0",
+                    "poster": "MutiverseAgent",
+                    "content": "Also by using kinesis the analytics platform will have a storing buffer to take & process data through the kinesys API. The lambda aproach in the B scenario is to wide and leaves many loose ends."
+                  }
+                ],
+                "comment_id": "950049",
+                "content": "B might work but D works better. B requieres API gateway + lambda for data input & output, whereas D is a broader solution, as Kinesis Data Analytics APIs can be used to extract and process data better that API Gateway + Lambdas. Also, Kinesis is highly recommended for telemetry data which is the question scenario. @See Kinesys flexible API (https://aws.amazon.com/documentation-overview/kinesis-data-analytics/)",
+                "poster": "MutiverseAgent",
+                "timestamp": "1689183300.0"
+              },
+              {
+                "comment_id": "784634",
+                "upvote_count": "13",
+                "timestamp": "1674416340.0",
+                "poster": "bullrem",
+                "content": "AWS Lambda is a serverless compute service that can be used to run code in response to specific events, such as changes to data in an Amazon S3 bucket or updates to a DynamoDB table. It could be used to process the location data, but it doesn't provide storage solution. Therefore, it would not be the best option for storing and retrieving location data in this scenario."
+              },
+              {
+                "content": "i dont understand the use of a lambda function here, maybe if there would be need to transform the data, can you explain?",
+                "timestamp": "1674665400.0",
+                "poster": "ces26015",
+                "comment_id": "787911",
+                "upvote_count": "6"
+              }
+            ],
+            "upvote_count": "105",
+            "comment_id": "699031"
+          },
+          {
+            "timestamp": "1666797840.0",
+            "poster": "Six_Fingered_Jose",
+            "content": "Selected Answer: D\nI dont understand why you will vote B?\nhow are you going to store data with just lambda?\n> Which action meets these requirements for storing and retrieving location data\n\nIn this use case there will obviously be a ton of data and you want to get real-time location data of the bicycles, and to analyze all these info kinesis is the one that makes most sense here.",
+            "comment_id": "704806",
+            "comments": [
+              {
+                "content": "Lambda isn't storing the data themselves. It's triggering the data store to the company's \"existing data analytics platform\"",
+                "timestamp": "1671690120.0",
+                "poster": "a070112",
+                "comment_id": "753012",
+                "upvote_count": "10"
+              },
+              {
+                "timestamp": "1671080820.0",
+                "poster": "kmliuy73",
+                "content": "Real-time analytics on Kinesis Data Streams & Firehose using SQL, not store db ...",
+                "comment_id": "745707",
+                "upvote_count": "5"
+              },
+              {
+                "comment_id": "704810",
+                "upvote_count": "5",
+                "poster": "Six_Fingered_Jose",
+                "timestamp": "1666797900.0",
+                "content": "https://aws.amazon.com/blogs/aws/real-time-hotspot-detection-in-amazon-kinesis-analytics/"
+              },
+              {
+                "poster": "UWSFish",
+                "timestamp": "1666868700.0",
+                "content": "I don't think you need to worry about storing data. The question states their is an existing platform.",
+                "upvote_count": "4",
+                "comment_id": "705465"
+              },
+              {
+                "content": "I vote D because company HAS its analitcs Platform, Why pay?. Kinesis is for analys not for storing. Can you explain? Thanks",
+                "poster": "rob74",
+                "timestamp": "1667410560.0",
+                "comments": [
+                  {
+                    "content": "B Lambda and API",
+                    "poster": "rob74",
+                    "timestamp": "1667410560.0",
+                    "upvote_count": "2",
+                    "comment_id": "709963"
+                  },
+                  {
+                    "upvote_count": "1",
+                    "comment_id": "710388",
+                    "content": "it can store according to the doc\nThere is no way to lambda to store data which is part of the requirements",
+                    "timestamp": "1667468340.0",
+                    "poster": "Onimole"
+                  },
+                  {
+                    "content": "Weird Q as they already have their own data analysis platform\nHopefully i dont see this question in the exam lol",
+                    "timestamp": "1667468640.0",
+                    "poster": "Onimole",
+                    "comment_id": "710390",
+                    "upvote_count": "12",
+                    "comments": [
+                      {
+                        "content": "I saw this question on the exam and choose D. Lol.",
+                        "timestamp": "1682734500.0",
+                        "poster": "PoisonBlack",
+                        "upvote_count": "2",
+                        "comment_id": "883985"
+                      }
+                    ]
+                  }
+                ],
+                "upvote_count": "7",
+                "comment_id": "709962"
+              },
+              {
+                "poster": "JiyuKim",
+                "timestamp": "1675915380.0",
+                "content": "But KDA also cannot store data.",
+                "comment_id": "802812",
+                "upvote_count": "2",
+                "comments": [
+                  {
+                    "comment_id": "926832",
+                    "upvote_count": "2",
+                    "content": "kda can store data with retention period",
+                    "timestamp": "1687111200.0",
+                    "poster": "vipyodha"
+                  }
+                ]
+              },
+              {
+                "upvote_count": "1",
+                "comment_id": "939453",
+                "timestamp": "1688166900.0",
+                "poster": "aadityaravi8",
+                "content": "100% agree"
+              },
+              {
+                "comment_id": "1006110",
+                "upvote_count": "1",
+                "comments": [
+                  {
+                    "timestamp": "1703567400.0",
+                    "poster": "pentium75",
+                    "content": "What, Kinesis cannot retrieve data?",
+                    "comment_id": "1105712",
+                    "upvote_count": "1"
+                  }
+                ],
+                "content": "B is more appropriate the question contains to retrieve, Kinesis doesn't have such function, Lambda can set custom function as you like",
+                "poster": "JackLo",
+                "timestamp": "1694566740.0"
+              },
+              {
+                "comment_id": "950051",
+                "upvote_count": "5",
+                "comments": [],
+                "content": "B might work but D works better. B requieres API gateway + lambda for data input & output, whereas D is a broader solution, as Kinesis Data Analytics APIs can be used to extract and process data better that API Gateway + Lambdas. API Supports integration with several languages. Also, Kinesis is highly recommended for telemetry data which is the question scenario. @See Kinesys flexible API (https://aws.amazon.com/documentation-overview/kinesis-data-analytics/)",
+                "timestamp": "1689183480.0",
+                "poster": "MutiverseAgent"
+              }
+            ],
+            "upvote_count": "81"
+          },
+          {
+            "timestamp": "1744739640.0",
+            "poster": "TEC65",
+            "content": "Selected Answer: D\nbetter for streaming data",
+            "comment_id": "1560951",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1743432300.0",
+            "poster": "Vivobook11",
+            "content": "Selected Answer: D\nD. Use Amazon API Gateway with Amazon Kinesis Data Analytics.\nWhy?\nReal-time Data Processing: Amazon Kinesis Data Analytics can process streaming data (e.g., bicycle locations) in real-time.\n\nREST API Access: Amazon API Gateway can provide a secure REST API for accessing the processed data.\n\nScalability & Performance: Kinesis efficiently ingests large volumes of data during peak hours.\n\nIntegration with Analytics: The processed data can be stored in Amazon S3, DynamoDB, or Redshift for further analytics.",
+            "upvote_count": "2",
+            "comment_id": "1415152"
+          },
+          {
+            "comment_id": "1413197",
+            "upvote_count": "1",
+            "timestamp": "1743348540.0",
+            "poster": "Faraz999",
+            "content": "Selected Answer: B\nAPI Gateway is needed to get the data so option A and C are out.\n“The company wants to use these data points in its existing analytics platform” so there is no need to add Kynesis. Option D is also out.\nThis leaves us with option B as the correct one."
+          },
+          {
+            "comment_id": "1412760",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nwhen choosing between B and D: \n\"The company wants to use these data points in its existing analytics platform.\" so need for Lambda to integrate data points in its existing analytics platform",
+            "timestamp": "1743343320.0",
+            "poster": "CloudExpert01"
+          },
+          {
+            "content": "Selected Answer: B\nAPI Gateway is needed to get the data so option A and C are out.\n“The company wants to use these data points in its existing analytics platform” so there is no need to add Kynesis. Option D is also out.\nThis leaves us with option B as the correct one.",
+            "timestamp": "1743005340.0",
+            "poster": "Faraz999",
+            "upvote_count": "1",
+            "comment_id": "1410474"
+          },
+          {
+            "content": "Selected Answer: B\nAPI Gateway is needed to get the data so option A and C are out.\n“The company wants to use these data points in its existing analytics platform” so there is no need to add Kynesis. Option D is also out.\nThis leaves us with option B as the correct one.",
+            "timestamp": "1742965800.0",
+            "poster": "Faraz999",
+            "upvote_count": "1",
+            "comment_id": "1410249"
+          },
+          {
+            "comment_id": "1358628",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nlambda can store data in db which is not mentioned but can be implemented, wherein kinesis data analytics would be more complex to implement just for simple location tracking. Also, a data analytics tool is already there. Hence, B is more suitable.",
+            "timestamp": "1739952840.0",
+            "poster": "Saloniip"
+          },
+          {
+            "poster": "tch",
+            "timestamp": "1738758480.0",
+            "content": "Selected Answer: D\nAmazon Kinesis Data Analytics allows you to build more complex analytics applications that support flexible processing choices and robust fault-tolerance with exactly-once processing without duplicates, and analytics that can be performed over an entire data stream across multiple logical partitions. With KDA, you can analyze data over multiple types of aggregation windows (tumbling window, stagger window, sliding window, session window) using either the event time or the processing tim",
+            "comment_id": "1351855",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "1348641",
+            "upvote_count": "1",
+            "timestamp": "1738166820.0",
+            "poster": "zdi561",
+            "content": "Selected Answer: D\nLambda is not most viable, or real time"
+          },
+          {
+            "content": "Selected Answer: B\nGiven that the company already has an existing analytics platform and needs a solution for storing and retrieving location data that can be accessed through a REST API, the best choice is:\n\nB. Use Amazon API Gateway with AWS Lambda",
+            "poster": "FlyingHawk",
+            "timestamp": "1737412560.0",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "comment_id": "1343905",
+                "content": "D. Amazon API Gateway with Amazon Kinesis Data Analytics: Kinesis Data Analytics is for continuous real-time stream processing. If the requirement focuses only on storing and retrieving (not streaming) data, this adds unnecessary complexity.",
+                "poster": "FlyingHawk",
+                "timestamp": "1737412620.0"
+              }
+            ],
+            "upvote_count": "3",
+            "comment_id": "1343904"
+          },
+          {
+            "comment_id": "1343317",
+            "comments": [
+              {
+                "content": "I changed my mind to B now as there is existing analytic platform already, the data will be stored in the existing analytic platform, so you can use Lambda to process and store data in the existing analytic platform.",
+                "poster": "FlyingHawk",
+                "timestamp": "1737412980.0",
+                "upvote_count": "1",
+                "comment_id": "1343913"
+              }
+            ],
+            "upvote_count": "3",
+            "poster": "FlyingHawk",
+            "timestamp": "1737345780.0",
+            "content": "Selected Answer: D\nKinesis is specifically designed for telemetry data, making it a better fit for tracking bicycle locations."
+          },
+          {
+            "content": "Selected Answer: D\nB. Amazon API Gateway com AWS Lambda:\n\nEssa combinação é útil para fornecer APIs REST, mas o Lambda não é otimizado para ingestão contínua de dados de localização em tempo real. Ele seria mais adequado para processos eventuais ou tarefas específicas.",
+            "poster": "Rcosmos",
+            "timestamp": "1736728980.0",
+            "upvote_count": "2",
+            "comment_id": "1339749"
+          },
+          {
+            "content": "Selected Answer: B\nthe best answer is B: Use Amazon API Gateway with AWS Lambda\n\nReasoning:\n\nAPI Gateway provides the required REST API endpoint\nLambda can handle real-time processing of location data\nThis combination is cost-effective and scalable\nCan easily integrate with other AWS services for analytics\nProvides the necessary multi-tier architecture (API Layer, Processing Layer, Storage Layer)",
+            "poster": "hashepsut",
+            "timestamp": "1735578780.0",
+            "comment_id": "1334273",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Selected Answer: D\nA common use is the real-time aggregation of data followed by loading the aggregate data into a data warehouse or map-reduce cluster.\nhttps://docs.aws.amazon.com/streams/latest/dev/introduction.html#using-the-service",
+            "poster": "EllenLiu",
+            "timestamp": "1734227760.0",
+            "upvote_count": "1",
+            "comment_id": "1326657"
+          },
+          {
+            "comment_id": "1325449",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nD is the most viable multi-tier option, as it supports real-time data ingestion, analytics, and accessibility through a REST API.",
+            "timestamp": "1733986560.0",
+            "poster": "kimm_10"
+          },
+          {
+            "content": "Selected Answer: B\nkinesis more complex than lambda",
+            "timestamp": "1732796700.0",
+            "poster": "PSH123",
+            "comment_id": "1319222",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Selected Answer: D\nThe company needs to track bicycle locations during peak operating hours and make this data accessible via a REST API. The data will be part of an analytics platform, so the solution should support real-time data processing, storage, and easy retrieval.\n\nAmazon API Gateway: This can be used to create a REST API to receive and expose the location data of the bicycles.\nAmazon Kinesis Data Analytics: This service is specifically designed to process real-time streaming data, such as location data points sent from the bicycles. It enables real-time analytics and can seamlessly integrate with other services like Amazon S3, DynamoDB, or Amazon Redshift, which may be used for further storage or analysis.",
+            "timestamp": "1732212900.0",
+            "poster": "0de7d1b",
+            "upvote_count": "1",
+            "comment_id": "1315946"
+          },
+          {
+            "content": "Selected Answer: B\nAccording to copilot: Initial setup & scaling ability of lambda is way better than kinesis. Also for storing data points we need DB or any other solution in both cases, which should not be point for considering answer here",
+            "poster": "jayessh",
+            "timestamp": "1731322800.0",
+            "comment_id": "1309966",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "1304688",
+            "content": "Selected Answer: D\nAPI Gateway is definitely needed, so A and C are out, I would agree with B is there was SQS in the picture, as Lambda may not be able to work with a large volume of continuous location data.",
+            "poster": "Sergantus",
+            "timestamp": "1730233020.0"
+          },
+          {
+            "poster": "Mish",
+            "timestamp": "1729589820.0",
+            "content": "D. Use Amazon API Gateway with Amazon Kinesis Data Analytics.",
+            "comment_id": "1301504",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "Omariox",
+            "timestamp": "1727680080.0",
+            "content": "Selected Answer: D\nit should be D because ChatGPT said that :D",
+            "upvote_count": "2",
+            "comment_id": "1291445"
+          },
+          {
+            "content": "Selected Answer: D\nThe most viable option for storing and retrieving location data in a multi-tier architecture with the requirements mentioned is D. Use Amazon API Gateway with Amazon Kinesis Data Analytics.\n\nHere's why:\n\nAmazon API Gateway: It provides a managed solution for exposing a REST API, which is needed for making the location data accessible to external clients and applications.\n\nAmazon Kinesis Data Analytics: This service is designed to handle real-time data streams and analytics, which is ideal for tracking the location of bicycles during peak operating hours when real-time data processing is essential. Kinesis Data Analytics can efficiently process, analyze, and store the location data from bicycles, making it a good fit for real-time tracking scenarios.\n\nThis solution supports the real-time ingestion of location data and enables integration with the company's existing analytics platform for further processing, while also providing access to the data via REST APIs.",
+            "poster": "PaPi_z",
+            "timestamp": "1727594340.0",
+            "comment_id": "1290976",
+            "upvote_count": "3",
+            "comments": [
+              {
+                "upvote_count": "2",
+                "comment_id": "1290978",
+                "timestamp": "1727594460.0",
+                "poster": "PaPi_z",
+                "content": "continues here...\nWhy the other options are less viable:\nA. Use Amazon Athena with Amazon S3: While Athena is great for querying large datasets stored in S3, it is not suitable for real-time data processing and tracking since it is more focused on batch querying rather than continuously ingesting and processing live data streams.\n\nB. Use Amazon API Gateway with AWS Lambda: While this combination is useful for building scalable APIs, AWS Lambda is not designed for high-throughput real-time data processing or storage of continuous data streams. It would be complex and inefficient for storing and analyzing real-time location data from the bikes.\n\nC. Use Amazon QuickSight with Amazon Redshift: QuickSight is primarily a data visualization tool, and Redshift is used for data warehousing and batch processing. This combination is not suitable for handling real-time streaming data and making it accessible via a REST API."
+              }
+            ]
+          },
+          {
+            "poster": "PaulGa",
+            "timestamp": "1726488060.0",
+            "content": "Selected Answer: D\nAns D - hint: \"The data points must be accessible from the REST API\" so we need an API interface - that's leaves only B or D, of which B uses a Lambda function (undefined) and D provides Kinesis data analytics",
+            "comments": [
+              {
+                "timestamp": "1727298720.0",
+                "poster": "tomasiraz",
+                "content": "Kinesis data analytics cant consume from API Gateway, only from Kinesis Data Stream or Amazon Data Firehose \nhttps://docs.aws.amazon.com/es_es/kinesisanalytics/latest/dev/what-is.html",
+                "upvote_count": "4",
+                "comment_id": "1289165"
+              }
+            ],
+            "upvote_count": "3",
+            "comment_id": "1284654"
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "1275388",
+            "content": "Selected Answer: B\nB seems right, because it has already existing analytics plateform so don't need D.",
+            "timestamp": "1725083100.0",
+            "poster": "SaurabhTiwari1"
+          },
+          {
+            "timestamp": "1724746680.0",
+            "poster": "rpmaws",
+            "content": "Selected Answer: D\nIn option B who will ingest realtime data in S3 ? so Answer is D.",
+            "upvote_count": "1",
+            "comment_id": "1273286"
+          },
+          {
+            "content": "Selected Answer: D\nRDS Event Notification: Amazon RDS supports event notifications, which can trigger actions when specific events occur, such as a record update or delete operation. In this case, an event would be triggered when a listing is removed.\n\nAmazon SNS: SNS allows the event to be published to a topic that can then be fanned out to multiple SQS queues. This is useful when you have multiple target systems that need to receive the data. SNS can push the message to all subscribed SQS queues simultaneously.\n\nAmazon SQS: SQS provides reliable message queuing. Each target system can consume messages from its respective SQS queue at its own pace, ensuring that no messages are lost.\n\nAWS Lambda: Lambda functions can be triggered by the SQS queues to process the messages and update the target systems accordingly. This approach allows for asynchronous processing and decouples the RDS update from the target system updates, improving scalability and reliability.",
+            "timestamp": "1724405100.0",
+            "poster": "bignatov",
+            "upvote_count": "3",
+            "comment_id": "1271206"
+          },
+          {
+            "comment_id": "1261102",
+            "upvote_count": "2",
+            "content": "Selected Answer: D\nD is the correct answer!",
+            "timestamp": "1722872220.0",
+            "poster": "knben"
+          },
+          {
+            "timestamp": "1722222720.0",
+            "poster": "KTEgghead",
+            "content": "Selected Answer: B\nTo meet the requirements for storing and retrieving location data in a multi-tier architecture with accessibility from a REST API, the most viable option would be to use Amazon API Gateway with AWS Lambda. This combination allows for the creation of a serverless architecture that can handle the data points effectively:\n\nAmazon API Gateway: Acts as the front door for the REST API, managing and securing the traffic to the back-end services.\nAWS Lambda: Processes the incoming requests from the API Gateway, performs operations such as storing and retrieving location data, and integrates with other AWS services as needed.\nThis setup enables the bicycle sharing company to have a scalable, cost-effective, and efficient system for tracking the location of its bicycles and integrating the data with its existing analytics platform.",
+            "upvote_count": "1",
+            "comment_id": "1257227"
+          },
+          {
+            "comment_id": "1253098",
+            "upvote_count": "1",
+            "poster": "jaradat02",
+            "timestamp": "1721654280.0",
+            "content": "Selected Answer: B\nAll of these options are a little bit vague, we can rule out A and C because they don't provide a solution for the API requirement, since the company has it's own analytics platform, we can rule out D, although option B doesn't provide a storage solution, it's the one that makes the most sense."
+          },
+          {
+            "timestamp": "1720059840.0",
+            "poster": "jatric",
+            "content": "Selected Answer: A\nOption A makes more sense as this provide both storing option as S3 and rest endpoint in Athena to retrieve data points integrating with S3",
+            "upvote_count": "1",
+            "comment_id": "1241767"
+          },
+          {
+            "timestamp": "1718825520.0",
+            "poster": "ChymKuBoy",
+            "content": "Selected Answer: B\nB for sure",
+            "upvote_count": "1",
+            "comment_id": "1233099"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "1232615",
+            "poster": "JunsK1e",
+            "timestamp": "1718748060.0",
+            "content": "Selected Answer: D\nyou can't store data in lambda"
+          },
+          {
+            "upvote_count": "4",
+            "comment_id": "1230880",
+            "timestamp": "1718444160.0",
+            "poster": "HeliosABC",
+            "content": "Selected Answer: D\nTrack location, it should be streaming"
+          },
+          {
+            "comment_id": "1228845",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nD is more reasonable than B",
+            "poster": "MomenAWS",
+            "timestamp": "1718169660.0"
+          },
+          {
+            "content": "Selected Answer: D\nhttps://docs.aws.amazon.com/lambda/latest/dg/services-apigateway.html",
+            "timestamp": "1714708800.0",
+            "poster": "Solomon2001",
+            "comment_id": "1205922",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1714242360.0",
+            "poster": "professorx123",
+            "content": "Selected Answer: D\nAmazon API Gateway with Amazon Kinesis Data Analytics is used for processing and analyzing streaming data in real-time using SQL or Apache Flink. While it's suitable for real-time analytics, it's not typically used for storing and retrieving data in a RESTful API format.",
+            "upvote_count": "2",
+            "comment_id": "1203231"
+          },
+          {
+            "timestamp": "1713282360.0",
+            "poster": "Tralfalgarlaw",
+            "content": "Selected Answer: B\nThe company wants to use these data points in its existing analytics platform\nWe don't need analytics platform,\nB. The correct answer",
+            "upvote_count": "2",
+            "comment_id": "1196665"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "1196601",
+            "content": "B. The q states that they already have an analytics platform, I thought D but that would be changing the platforms.",
+            "poster": "f761d0e",
+            "timestamp": "1713273300.0"
+          },
+          {
+            "upvote_count": "5",
+            "comment_id": "1192493",
+            "timestamp": "1712696220.0",
+            "poster": "MehulKapadia",
+            "content": "Selected Answer: D\nKeyword: \"Accessible from the REST API\". So option A and C are not correct Option.\nRemaining Options B and D. Option B is not a correct answer because After API Gateway to Lambda Function, what next ?. where will data go ?. but with Option D API Gateway with Kenesis Data Stream you have an option of sending data(through Firehose) to third party partner destination like DataDog, NewRelic, MongoDB, Splunk etc.\n\nCorrect Answer D"
+          },
+          {
+            "content": "selected answer: D kinesis can store the data for analysis.",
+            "poster": "zinabu",
+            "timestamp": "1712116860.0",
+            "upvote_count": "1",
+            "comment_id": "1188461"
+          },
+          {
+            "content": "We need API Gateway for rest apis, so A and C are out.\nAmong B and D, there is an existing analytics platform so no need for Kinesis. Also, Kinesis Data Analytics relies on data source: either Kinesis Data Firehose or Kinesis Data Streams. It cannot work directly with API Gateway, so option D) is out.\nThat leaves B).",
+            "timestamp": "1707977280.0",
+            "poster": "HarryLopez",
+            "comment_id": "1150772",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "1150632",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nD because B mentions no way to store data.",
+            "timestamp": "1707955440.0",
+            "poster": "danwantstolearn"
+          },
+          {
+            "upvote_count": "4",
+            "comment_id": "1133813",
+            "content": "Selected Answer: B\nComparison to other options:\n\nA. Athena and S3: While storing data in S3 and querying it with Athena is cost-effective, it wouldn't provide real-time data access needed for the API.\nC. QuickSight and Redshift: QuickSight and Redshift are excellent for analytics, but wouldn't directly expose data through the API. You'd still need a Lambda function to act as an intermediary.\nD. API Gateway and Kinesis Data Analytics: Kinesis Data Analytics is suitable for real-time streaming analysis, but it wouldn't directly provide a REST API endpoint. You'd need additional setup like API Gateway or Lambda for API access.",
+            "timestamp": "1706415000.0",
+            "poster": "farnamjam"
+          },
+          {
+            "upvote_count": "7",
+            "comment_id": "1127423",
+            "poster": "rvca231",
+            "timestamp": "1705772040.0",
+            "content": "Selected Answer: B\nKinesis Data Analytics requires a Kinesis Data Streams or Kinesis Data Firehose as input streams, so you cannot directly connect it to API Gateway, therefore B is the answer"
+          },
+          {
+            "comment_id": "1123701",
+            "upvote_count": "3",
+            "content": "Selected Answer: D\nA: Athena on S3 is query\nB: API + Lambda is just API \nC: Analytics and reporting\nD: API and analytics with storage\n\nD is the correct answer",
+            "poster": "awsgeek75",
+            "timestamp": "1705354740.0"
+          },
+          {
+            "comment_id": "1119629",
+            "upvote_count": "2",
+            "content": "Selected Answer: D\nI would go for option D, use of gateway API is needed and also is necessary to store the data so the unique option available is D, lambda can´t store data",
+            "timestamp": "1704970620.0",
+            "poster": "pdragon1981"
+          },
+          {
+            "comment_id": "1117190",
+            "upvote_count": "2",
+            "poster": "data_cloud_aws",
+            "timestamp": "1704771660.0",
+            "content": "Selected Answer: D\nKeywords : API , Storing\nD"
+          },
+          {
+            "poster": "SaurabhTiwari1",
+            "timestamp": "1702970760.0",
+            "content": "Selected Answer: B\nB is correct\nB. Use Amazon API Gateway with AWS Lambda.\n\nThis option allows the company to create, deploy, and manage a RESTful API to expose the required endpoints. AWS Lambda can be used to process the incoming requests and perform CRUD operations. The processed data can then be stored in a database like Amazon DynamoDB. This architecture would be serverless, scalable, and cost-effective. It would also allow real-time tracking of bicycles during peak operating hours. The other options do not provide the same level of real-time processing and flexibility for this specific use case.",
+            "upvote_count": "2",
+            "comments": [
+              {
+                "poster": "pentium75",
+                "timestamp": "1703567460.0",
+                "content": "\"The processed data can then be stored in a database like Amazon DynamoDB\" -> but B does not mention a database, though 'storing data' is part of the requirement.",
+                "upvote_count": "1",
+                "comment_id": "1105714"
+              }
+            ],
+            "comment_id": "1100407"
+          },
+          {
+            "comment_id": "1062054",
+            "upvote_count": "3",
+            "comments": [
+              {
+                "comment_id": "1105716",
+                "upvote_count": "2",
+                "timestamp": "1703567520.0",
+                "poster": "pentium75",
+                "content": "\"Athena helps you analyze\" .. But we don't want to analyze. We want to retrieve and store the data and make it available to an existing analytics platform via REST API."
+              }
+            ],
+            "timestamp": "1699097760.0",
+            "poster": "xdkonorek2",
+            "content": "Selected Answer: A\nI'm going with A\nhttps://docs.aws.amazon.com/athena/latest/ug/what-is.html\n\"Athena helps you analyze unstructured, semi-structured, and structured data stored in Amazon S3.\"\nIt provides REST API for interacting with it https://docs.aws.amazon.com/athena/latest/APIReference/API_Operations.html\nyou can access data points via sql queries\n\nB: doesn't mention how data will be stored\nC: QuickSight don't provide api for accessing data points from data sources\nD: you can integrate API Gateway with Amazon Kinesis but it's very limited API, I don't see a posiblity to read a data point from it\nhttps://docs.aws.amazon.com/kinesisanalytics/latest/dev/API_Operations.html"
+          },
+          {
+            "comment_id": "1061092",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nthe do have an analytic platform, adding kenises = more money + more operational overhead",
+            "timestamp": "1698988800.0",
+            "poster": "slimen"
+          },
+          {
+            "timestamp": "1697444400.0",
+            "poster": "ZZNZ",
+            "content": "Selected Answer: B\n\"The company wants to use these data points in its existing analytics platform\"",
+            "upvote_count": "1",
+            "comment_id": "1044774"
+          },
+          {
+            "timestamp": "1697021460.0",
+            "poster": "tom_cruise",
+            "content": "Selected Answer: D\nIf you choose the lambda function, where does it pull data from?",
+            "comments": [
+              {
+                "timestamp": "1698988740.0",
+                "poster": "slimen",
+                "content": "the data is being sent to API gateway using REST\nAPI GW will send data to Lambda\nLambda wills end data to the existing analytic platform\n\nthey have an analytic platform already, Kenises is not needed",
+                "comment_id": "1061091",
+                "upvote_count": "1",
+                "comments": [
+                  {
+                    "upvote_count": "1",
+                    "comment_id": "1105717",
+                    "content": "Nothing is SENT via API GW, the stem tells us that they want to RETRIEVE the stored data via REST API (= API GW). The \"existing analytic platform\" will use this REST API; Lambda will not \"send\" anything there.",
+                    "poster": "pentium75",
+                    "timestamp": "1703567640.0"
+                  }
+                ]
+              }
+            ],
+            "upvote_count": "1",
+            "comment_id": "1040534"
+          },
+          {
+            "timestamp": "1696326240.0",
+            "poster": "M0SHE",
+            "content": "Selected Answer: D\nUsing Amazon API Gateway with AWS Lambda: This combination allows for creating a serverless REST API. AWS Lambda can process the data, but it doesn't inherently store it. It would need an additional data storage service.\n\nUsing Amazon API Gateway with Amazon Kinesis Data Analytics: This combination allows for real-time analysis of streaming data, and the data can be exposed via a REST API using Amazon API Gateway. Amazon Kinesis Data Analytics can process and analyze the streaming data in real-time, making it a suitable choice for the scenario described. Moreover, Amazon Kinesis Data Analytics can ingest data and not only store the data points but can expose them as REST API, which aligns with the requirements of the scenario1.",
+            "upvote_count": "3",
+            "comment_id": "1023799"
+          },
+          {
+            "comment_id": "1023197",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\ni think the answer is D because of the storing data requirement",
+            "timestamp": "1696259040.0",
+            "poster": "Ramdi1"
+          },
+          {
+            "comment_id": "1018347",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nlambda does not store the information and since real time tracking is needed for peak hrs., kinesis would work better",
+            "timestamp": "1695779520.0",
+            "poster": "vijaykamal"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "1016503",
+            "timestamp": "1695621600.0",
+            "poster": "rushiwaman95",
+            "content": "tracking = real time"
+          },
+          {
+            "comment_id": "1010674",
+            "upvote_count": "1",
+            "content": "It should be D.",
+            "poster": "chandu7024",
+            "timestamp": "1695047520.0"
+          },
+          {
+            "poster": "kambarami",
+            "timestamp": "1694088180.0",
+            "content": "Answer is D. \nAmazon Kinesis Data Streams is a serverless streaming data service that simplifies the capture, processing, and storage of data streams at any scale. Kinesis Data Firehose.",
+            "comment_id": "1001505",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "991222",
+            "timestamp": "1693113720.0",
+            "poster": "sonyaws",
+            "content": "Selected Answer: B\nCorrection required in question: Which action meets these requirements for sorting(*not storing) and retrieving location data?\n- Lambda function does the sorting and retrieving\n- API Gateway exposes a RestAPI to call the Lambda function"
+          },
+          {
+            "comment_id": "985368",
+            "upvote_count": "3",
+            "content": "Selected Answer: D\nD because a storage solution is required. \nB. Lamda is not a storage solution.",
+            "timestamp": "1692469920.0",
+            "poster": "Stevey"
+          },
+          {
+            "timestamp": "1692214620.0",
+            "poster": "karloscetina007",
+            "content": "Selected Answer: D\nD is the correct answer. Lambda can not store the infotmation for analysis, instead API gateway and Kinesis could do that years ago.",
+            "upvote_count": "2",
+            "comment_id": "982949"
+          },
+          {
+            "comment_id": "981658",
+            "upvote_count": "3",
+            "content": "Selected Answer: D\nThe best option is to use Amazon API Gateway with Amazon Kinesis Data Analytics.\n\nAmazon API Gateway provides a REST API that can be used to ingest and retrieve the location data points. Kinesis Data Analytics can then process and analyze those data streams in real-time. The results can be queried through the API Gateway, meeting the requirements.",
+            "poster": "Guru4Cloud",
+            "timestamp": "1692102780.0"
+          },
+          {
+            "comment_id": "977126",
+            "upvote_count": "2",
+            "poster": "ack1",
+            "timestamp": "1691627580.0",
+            "content": "Selected Answer: D\nD is right answer"
+          },
+          {
+            "poster": "oeufmeister",
+            "timestamp": "1690438320.0",
+            "content": "Selected Answer: D\nKinesis will probably do the job better",
+            "upvote_count": "1",
+            "comment_id": "964421"
+          },
+          {
+            "content": "Selected Answer: D\nThe last line of the question states: \"for storing and retrieving location data?\" Thus as B has no storage capability unless you add DynamoDB which is out of scope. D is the only answer that fulfils the brief. Reading the other answers, I think B is more elegant and has less redundancy given the existing dev but you would have to address the storage.",
+            "poster": "RupeC",
+            "timestamp": "1689927180.0",
+            "upvote_count": "2",
+            "comment_id": "958220"
+          },
+          {
+            "poster": "Aash24",
+            "timestamp": "1688851320.0",
+            "content": "Selected Answer: D\nD should be",
+            "upvote_count": "2",
+            "comment_id": "946751"
+          },
+          {
+            "poster": "small_zipgeniuis",
+            "timestamp": "1688322240.0",
+            "content": "Selected Answer: B\nB is correct. With D option API Gateway cannot connect directly to Kinesis Data Analitics. If this would be Kinesis Data Streams this would be feasible",
+            "upvote_count": "7",
+            "comment_id": "941152"
+          },
+          {
+            "content": "D should be right answer.\nUsing Amazon API Gateway with Amazon Kinesis Data Analytics allows you to capture and process streaming data in real-time.\nThis architecture provides the ability to capture and analyze location data in real-time, allowing the bicycle sharing company to track the location of its bicycles during peak operating hours. The REST API exposed through Amazon API Gateway enables easy access to the location data.\nOption B, using Amazon API Gateway with AWS Lambda, can be a valid choice for handling REST API requests, but it may not be the optimal solution for real-time data processing and analytics.",
+            "timestamp": "1688167260.0",
+            "poster": "aadityaravi8",
+            "comment_id": "939455",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1687429260.0",
+            "poster": "cookieMr",
+            "content": "Selected Answer: B\nCombination of API Gateway and Lambda provides a scalable and cost-effective solution for handling the REST API and processing the location data. API Gateway can handle the API request and response management, while Lambda can process and store/retrieve the location data from a suitable data store like Amazon S3.\n\nOptions A, C, and D are not the most suitable options for storing and retrieving location data in this scenario:\n\nOption A suggests using Amazon Athena with Amazon S3, which is a query service for data in S3 but does not provide a direct REST API integration for real-time location data retrieval.\n\nOption C suggests using Amazon QuickSight with Amazon Redshift, which is more suitable for data analytics and visualization rather than real-time data retrieval through a REST API.\n\nOption D suggests using Amazon API Gateway with Amazon Kinesis Data Analytics, which is more suitable for real-time streaming analytics rather than data storage and retrieval for REST APIs.",
+            "comment_id": "930380",
+            "upvote_count": "4"
+          },
+          {
+            "content": "Selected Answer: D\n\" track the location of its bicycles during peak operating hours\" \nAmazon Kinesis Data Analytics is the easiest way to transform and analyze streaming data in real time.",
+            "timestamp": "1687072260.0",
+            "poster": "Abobaloyi",
+            "comment_id": "926496",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "917011",
+            "content": "Selected Answer: D\nThe option D is correct answer.",
+            "timestamp": "1686126360.0",
+            "poster": "Bmarodi"
+          },
+          {
+            "comment_id": "904618",
+            "upvote_count": "1",
+            "content": "Kinesis Data Analytics as the name suggests is for analytics not storing. Lambda isn't storing the data themselves. It's triggering the data store to the company's \"existing data analytics platform\"",
+            "timestamp": "1684822740.0",
+            "poster": "Abrar2022"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "903734",
+            "content": "Selected Answer: D\nThe key words here are: existing analytics platform Kinesis, and The data points must be accessible from the REST API, hence the right answer is option D.",
+            "timestamp": "1684733820.0",
+            "poster": "Bmarodi"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "899334",
+            "content": "Selected Answer: A\nI would go for A. as no other answers have showed satisfactory solutions for storing data. Even the question hasn’t been explicit with the size of the number. Considering it’s a bicycle sharing company, the location data generated everyday can be a huge number.",
+            "timestamp": "1684253460.0",
+            "poster": "Futurebones"
+          },
+          {
+            "poster": "bgsanata",
+            "timestamp": "1684040580.0",
+            "content": "Selected Answer: D\nBetween C and D, the correct one is D.\nKinesis analytics output to S3, RedShift, Elasticsearch and Kinesis Data Streams. Lambda require additional logic to get the data stored somewhere.",
+            "comment_id": "897256",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "891610",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nIt's stuck between B and D but the giveaway is needing to store. KDA can store, Lambda cannot.",
+            "timestamp": "1683482280.0",
+            "poster": "pbpally"
+          },
+          {
+            "comment_id": "887792",
+            "upvote_count": "3",
+            "poster": "Konb",
+            "timestamp": "1683052380.0",
+            "content": "Selected Answer: B\nGiven API is needed it's B or D\n\nGiven an existing analytics platform - what the solution needs to do is basically provide some querying to this existing platform. Therefore B"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "887069",
+            "content": "Selected Answer: B\nJust remember this keyworkd : API GW",
+            "poster": "shinejh0528",
+            "timestamp": "1683008340.0"
+          },
+          {
+            "content": "Selected Answer: B\nData points in its existing analytics platform + Data points must be accessible from the REST API + Track the location of its bicycles during peak operating hours\n\nThey already have an analytics platform, A (Athena) and D (Kinesis Data Analytics) are out of the race even though S3 & APT Gateway Support REST API. Now B and C are in Race. C will not support REST API. So the answer should be B",
+            "timestamp": "1682361420.0",
+            "poster": "kruasan",
+            "comment_id": "879639",
+            "upvote_count": "3"
+          },
+          {
+            "comment_id": "872395",
+            "upvote_count": "1",
+            "poster": "Heric",
+            "timestamp": "1681712520.0",
+            "content": "Selected Answer: B\nAmazon API Gateway is a fully managed service that makes it easy for developers to create, publish, maintain, monitor, and secure APIs at any scale. AWS Lambda is a serverless compute service that lets you run code without provisioning or managing servers.\n\nUsing Amazon API Gateway with AWS Lambda enables the bicycle sharing company to easily create a REST API that can receive location data and store it in a suitable data store such as Amazon S3 or Amazon DynamoDB. It also allows them to retrieve the data and feed it into their existing analytics platform."
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "870737",
+            "timestamp": "1681544760.0",
+            "poster": "Musti35",
+            "content": "Selected Answer: B\nÖzgür Öztürk on UDEMY has Ayti.tech said that in blog correct answer B"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "865423",
+            "content": "Selected Answer: D\nvote for D",
+            "poster": "channn",
+            "timestamp": "1681036320.0"
+          },
+          {
+            "content": "Selected Answer: D\nPerfectly explained by CaoMengde09 :\nLet's read again this key sentence : \"The company wants to use these data points in its existing analytics platform\"\n\nSo we have already an existing Analytics Platforms which means here that we should only support the architecture not propose a new analytics paltform from scratch. So AWS API Gateway and Lambda are more than enough to bring the data to the client's EXISTING ANALYTICS PLATFORM.\n\nAlso AWS Kinesis Data Analytics cannot work without already a provisioned AWS Kinesis Data Stream Cluster. So D. Is far from enough to support the architecture",
+            "poster": "jdr75",
+            "timestamp": "1680708120.0",
+            "upvote_count": "1",
+            "comment_id": "862232"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "861744",
+            "content": "D - the KDA service pushes the aggregated data to their analytics tool in real time. the lambda function does nothing and stores nothing in this scenario and makes less sense than option D",
+            "timestamp": "1680667560.0",
+            "poster": "Dr_Chomp"
+          },
+          {
+            "content": "B.\nAmazon API Gateway is a fully managed service that makes it easy to create, publish, maintain, monitor, and secure REST APIs. AWS Lambda is a serverless compute service that allows you to execute code in response to events and automatically scale to handle the load. Together, these services enable the creation of a multi-tier architecture that can receive, process and respond to REST API requests in a scalable and secure manner.\n\nUsing this option, the enterprise can store location data in a persistent database or storage, such as Amazon S3, Amazon DynamoDB or Amazon RDS, and then configure a Lambda function that runs in response to REST API requests to retrieve the location data. In this way, the data points will be accessible from the REST API and can be integrated into the company's existing analytics platform.",
+            "poster": "TheAbsoluteTruth",
+            "timestamp": "1680447300.0",
+            "upvote_count": "2",
+            "comment_id": "858944"
+          },
+          {
+            "comment_id": "855551",
+            "upvote_count": "2",
+            "content": "AWS Lambda Now Supports Up to 10 GB Ephemeral Storage",
+            "poster": "nauman001",
+            "timestamp": "1680168600.0"
+          },
+          {
+            "comment_id": "855521",
+            "upvote_count": "1",
+            "content": "AWS Lambda, a service for running arbitrary code functions, can be used together to simplify the creation of robust multi-tier applications.",
+            "timestamp": "1680167040.0",
+            "poster": "nauman001"
+          },
+          {
+            "timestamp": "1679488560.0",
+            "poster": "MssP",
+            "content": "Selected Answer: B\nIt could be B or D but I prefer B because you take into account \"The company wants to use these data points in its existing analytics platform\". No need Kinesis for analytics and more expensive than Lambda.",
+            "comment_id": "847058",
+            "comments": [
+              {
+                "comment_id": "847062",
+                "upvote_count": "2",
+                "timestamp": "1679488680.0",
+                "poster": "MssP",
+                "content": "Besides this, look at the question: Which action meets these requirements for storing and retrieving location data? Ask for storing and retrieving, not analisys."
+              }
+            ],
+            "upvote_count": "5"
+          },
+          {
+            "comment_id": "840697",
+            "upvote_count": "1",
+            "timestamp": "1678956060.0",
+            "poster": "Hemanthgowda1932",
+            "content": "D is correct Answer"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "839231",
+            "poster": "rhm",
+            "timestamp": "1678824540.0",
+            "content": "Selected Answer: D\nD is correct"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "836140",
+            "timestamp": "1678545000.0",
+            "poster": "mell1222",
+            "content": "Use AWS IoT to collect and publish location data from the bicycles to an MQTT topic. The bicycles could be equipped with GPS sensors that send data to AWS IoT, which would then publish the data to an MQTT topic.\nSet up an Amazon Kinesis Data Firehose delivery stream to ingest the data from the MQTT topic and store it in an Amazon S3 bucket. This would allow for easy storage and retrieval of the location data.\nUse Amazon API Gateway to create a REST API that would allow the analytics platform to access the location data stored in the S3 bucket.\nSet up AWS Lambda functions to process and transform the location data as required. This could involve filtering or aggregating the data to reduce the amount of data that needs to be stored, or transforming the data into a format that is easier for the analytics platform to consume.\nUse Amazon CloudWatch to monitor and troubleshoot the various components of the multi-tier architecture. This would allow for easy identification and resolution of any issues that may arise.\nKDA for storage and retrival"
+          },
+          {
+            "content": "Selected Answer: D\nhttps://aws.amazon.com/solutions/implementations/aws-streaming-data-solution-for-amazon-kinesis/",
+            "poster": "bdp123",
+            "timestamp": "1677015540.0",
+            "upvote_count": "1",
+            "comment_id": "817200"
+          },
+          {
+            "comment_id": "811892",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\n\" existing analytics platform\" and hence no need of any other analytics kinesis",
+            "poster": "Alhaz",
+            "timestamp": "1676639580.0"
+          },
+          {
+            "content": "Selected Answer: D\nThis AWS CloudFormation template deploys a reference architecture that includes the following:\nAn Amazon API Gateway REST API acts as a proxy to Amazon Kinesis Data Streams, adding either an individual data record or a list of data records.\nAn Amazon Cognito user pool is used to control who can invoke REST API methods.\nKinesis Data Streams to store the incoming streaming data.\nAn AWS Lambda function processes the records from the data stream.\nhttps://aws.amazon.com/solutions/implementations/streaming-data-solution-for-amazon-kinesis/",
+            "timestamp": "1675800120.0",
+            "poster": "bdp123",
+            "comment_id": "801371",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "798793",
+            "upvote_count": "2",
+            "content": "Let's read again this key sentence : \"The company wants to use these data points in its existing analytics platform\"\n\nSo we have already an existing Analytics Platforms which means here that we should only support the architecture not propose a new analytics paltform from scratch. So AWS API Gateway and Lambda are more than enough to bring the data to the client's EXISTING ANALYTICS PLATFORM.\n\nAlso AWS Kinesis Data Analytics cannot work without already a provisioned AWS Kinesis Data Stream Cluster. So D. Is far from enough to support the architecture",
+            "timestamp": "1675598460.0",
+            "poster": "CaoMengde09"
+          },
+          {
+            "comment_id": "796248",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nI believe option D is more closer ,Kenisis Data Analytics can provide bicycle location as more data points to company’s existing analytics platform through API Gateway , but not getting the question last statement for Storing and retrieving Local Data.\nMore closer Option Is D from all.Kindly comments in reply for this post .",
+            "poster": "Maxx",
+            "timestamp": "1675356720.0"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "796247",
+            "poster": "Maxx",
+            "timestamp": "1675356600.0",
+            "content": "I believe option D is more closer ,Kenisis Data Analytics can provide bicycle location as more data points to company’s existing analytics platform through API Gateway , but not getting the question last statement for Storing and retrieving Local Data ?!\nBut better option from all is Option D"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "791301",
+            "content": "I select B, Question asking about solutioning a \"multi-tier\" application to call their existing Analytic Platform via Rest API. So i will use API-Gateway as the front for user to call, and lambda to call the exiting analytic platform n return back to the user.",
+            "poster": "kerl",
+            "timestamp": "1674956400.0"
+          },
+          {
+            "comment_id": "790578",
+            "upvote_count": "3",
+            "content": "Selected Answer: D\nAmazon API Gateway can be used to create a REST API to access the data. Kinesis Data Analytics can be used to process and analyze the location data in real-time and stream it to an existing analytics platform. This solution would provide a way to handle high-volume location data streams and perform real-time analytics on them.\n\nAmazon Athena with Amazon S3 could be used for ad-hoc querying and analyzing data stored in S3. But it would not be a real-time solution.\n\nAmazon QuickSight with Amazon Redshift could also be used for analyzing data stored in Redshift but again it wouldn't be a real-time solution.\n\nAmazon API Gateway with AWS Lambda could be used to create a REST API but it would not provide a way to process and analyze the location data in real-time and stream it to an existing analytics platform.",
+            "timestamp": "1674908400.0",
+            "poster": "LionelSid"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "784633",
+            "content": "Selected Answer: D\nD. Use Amazon API Gateway with Amazon Kinesis Data Analytics meets these requirements as it allows the company to store and retrieve location data in real-time and process it using Kinesis Data Analytics. The data can then be accessed from the REST API using Amazon API Gateway. This option allows the company to have real-time access to the location data and use it for analytics.",
+            "timestamp": "1674416280.0",
+            "poster": "bullrem"
+          },
+          {
+            "comment_id": "781785",
+            "upvote_count": "2",
+            "content": "https://aws.amazon.com/blogs/publicsector/creating-a-serverless-gps-monitoring-and-alerting-solution/\nCan the above solution provide clear answer of choosing Lambda(B) or Kinesis Data Analytics? I go for B based on the blog form aws.",
+            "poster": "kerl",
+            "timestamp": "1674180540.0"
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "778415",
+            "poster": "remand",
+            "timestamp": "1673916240.0",
+            "content": "Selected Answer: B\nOnly storage and retrieval is needed. Analytics platform is already available."
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "777264",
+            "content": "So It's B or D?",
+            "poster": "vesen22",
+            "timestamp": "1673836320.0"
+          },
+          {
+            "comment_id": "764722",
+            "upvote_count": "2",
+            "timestamp": "1672755120.0",
+            "poster": "Zerotn3",
+            "content": "Selected Answer: B\nUse Amazon API Gateway with AWS Lambda."
+          },
+          {
+            "comment_id": "762702",
+            "upvote_count": "2",
+            "timestamp": "1672503780.0",
+            "poster": "Mindvision",
+            "content": "B is the correct answer.\n\"Kinesis Data Analytics\" is just to query and analyze data stream, not storing \nhttps://aws.amazon.com/kinesis/data-analytics/"
+          },
+          {
+            "timestamp": "1672385940.0",
+            "poster": "Berny",
+            "content": "Selected Answer: D\nyou can use Amazon API Gateway to create a REST API that handles incoming requests having location data from the bicycles and sends it to the Kinesis Data Analytics application on the back end.\nYou cannot use Lambda to store and retrieve the location data for analysis\nAmazon Athena is an interactive query service that makes it easy to analyze data in Amazon S3 using standard SQL. Athena cannot be used to build a REST API to consume data from the source.\nQuickSight is a cloud-native, serverless business intelligence service. Quicksight cannot be used to build a REST API to consume data from the source. Redshift is a fully managed AWS cloud data warehouse.",
+            "upvote_count": "1",
+            "comment_id": "761750"
+          },
+          {
+            "timestamp": "1672190340.0",
+            "poster": "techhb",
+            "content": "Selected Answer: D\ni choose D,Why because Amazon Kinesis Data Analytics,prepares data for already existing data analytics platform,people choosing lambda are getting confused thinking Kinesis Data Analytics is performing data analytics,Kinesis Data Stream is used for analytics and not https://aws.amazon.com/kinesis/data-analytics/",
+            "comment_id": "759237",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "754902",
+            "upvote_count": "1",
+            "poster": "berks",
+            "timestamp": "1671889080.0",
+            "content": "I choose D"
+          },
+          {
+            "poster": "Silvestr",
+            "timestamp": "1671874140.0",
+            "content": "Selected Answer: B\nKeyword: Data points in its existing analytics platform + Data points must be accessible from the REST API + Track the location of its bicycles during peak operating hours\n\nThey already have an analytics platform, A (Athena) and D (Kinesis Data Analytics) are out of the race even though S3 & APT Gateway Support REST API. Now B and C are in Race. C will not support REST API. So answer should be B as per below details.\n\nNow if we talk about data type, we are talking about GEO location data for their bicycles. API Gateway will be support REST API. So, exact solution should be API Gateway with AWS Lambda along with Amazon Kinesis Data Analytics (Assume its used already).\n\nCORRECT: “Use Amazon API Gateway with AWS Lambda” is the correct answer",
+            "comment_id": "754791",
+            "upvote_count": "3"
+          },
+          {
+            "content": "Selected Answer: D\nhttps://aws.amazon.com/solutions/implementations/streaming-data-solution-for-amazon-kinesis/",
+            "timestamp": "1671689520.0",
+            "poster": "arseyam",
+            "comment_id": "753002",
+            "upvote_count": "3"
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "752954",
+            "content": "Ans a is correct S3 is REST API.",
+            "poster": "duriselvan",
+            "timestamp": "1671682260.0"
+          },
+          {
+            "upvote_count": "7",
+            "comments": [
+              {
+                "comment_id": "752786",
+                "upvote_count": "3",
+                "timestamp": "1671658860.0",
+                "poster": "Buruguduystunstugudunstuy",
+                "content": "Why other options are wrong\n\nOption A (Amazon Athena with Amazon S3) is not a viable option because Amazon Athena is a querying service that allows you to analyze data stored in Amazon S3 using SQL, but it does not provide a way to store or retrieve data through a REST API.\n\nOption B (Amazon API Gateway with AWS Lambda) is not a viable option because AWS Lambda is a serverless compute service that allows you to run code in response to events, but it does not provide a way to store or retrieve data.\n\nOption C (Amazon QuickSight with Amazon Redshift) is not a viable option because Amazon QuickSight is a business intelligence service that allows you to create visualizations and dashboards from data stored in various data stores, including Amazon Redshift, but it does not provide a way to store or retrieve data through a REST API."
+              }
+            ],
+            "comment_id": "752785",
+            "poster": "Buruguduystunstugudunstuy",
+            "timestamp": "1671658800.0",
+            "content": "Selected Answer: D\nTo store and retrieve location data in a multi-tier architecture that is accessible through a REST API, the most viable option would be to use Amazon API Gateway with Amazon Kinesis Data Analytics which is Option D.\n\nAmazon API Gateway is a fully managed service that makes it easy to create, publish, maintain, monitor, and secure APIs. It allows you to create REST APIs that can receive HTTP requests and return responses.\n\nAmazon Kinesis Data Analytics is a fully managed service that makes it easy to process and analyze streaming data in real-time. It allows you to run real-time analytics on data streams and batch data using SQL or Java.\n\nBy using these two services together, you can create a REST API that allows you to store and retrieve location data points in real-time, and run analytics on the data as it is being collected."
+          },
+          {
+            "upvote_count": "3",
+            "comment_id": "750440",
+            "timestamp": "1671506280.0",
+            "poster": "Richaqua",
+            "content": "Selected Answer: A\nA: Athena has REST API to access and S3 is for storage. Fulfills both the requirements\nB: API Gateway and Lambda are for retrieval I believe and no storage mechanism\nC: Quicksight has in-memory storage called SPICE but need to purchase additional capacity for long term storage. \nD: Kinesis Data Analytics implicitly stores data but is not meant for \"storage\""
+          },
+          {
+            "content": "Selected Answer: B\nOption B",
+            "poster": "career360guru",
+            "timestamp": "1671402180.0",
+            "comment_id": "749241",
+            "upvote_count": "3"
+          },
+          {
+            "comment_id": "746779",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\n\"its existing analytics platform\" -> Kinesis\nRESTfull API -> API gateway",
+            "timestamp": "1671163260.0",
+            "poster": "anhike"
+          },
+          {
+            "timestamp": "1671018360.0",
+            "poster": "aki29",
+            "content": "Selected Answer: D\nfor storing and retrieving location data --> using SQL cmd of KDA",
+            "upvote_count": "1",
+            "comment_id": "745015"
+          },
+          {
+            "content": "Selected Answer: A\nSee PDR’s explanation",
+            "timestamp": "1670648640.0",
+            "poster": "lapaki",
+            "upvote_count": "4",
+            "comment_id": "740686"
+          },
+          {
+            "poster": "aaok",
+            "timestamp": "1670551320.0",
+            "content": "It seems to be a problem from SAA-C02, but it's difficult to get an answer that satisfies everyone so far.\nIf you are not aiming for a perfect score, you will intuitively want to choose B or D, which has the most votes.",
+            "upvote_count": "1",
+            "comment_id": "739670"
+          },
+          {
+            "upvote_count": "1",
+            "comments": [
+              {
+                "poster": "kmliuy73",
+                "timestamp": "1671080940.0",
+                "content": "Amazon Kinesis Data Analytics is Real-time analytics on Kinesis Data Streams & Firehose using SQL, not store data ...",
+                "comment_id": "745708",
+                "upvote_count": "1"
+              }
+            ],
+            "comment_id": "737076",
+            "content": "Selected Answer: D\ni think is D. Kinesis is oriented for analytic and almost real time. I do not see how lambda would solve the storage need",
+            "timestamp": "1670349120.0",
+            "poster": "javitech83"
+          },
+          {
+            "comment_id": "736591",
+            "comments": [
+              {
+                "poster": "Futurebones",
+                "timestamp": "1684253220.0",
+                "content": "I agree with you. You put my thought well.",
+                "comment_id": "899331",
+                "upvote_count": "1"
+              },
+              {
+                "upvote_count": "1",
+                "comment_id": "750787",
+                "content": "A does seem to make sense at meeting the requirements of the question",
+                "poster": "JayBee65",
+                "timestamp": "1671535920.0"
+              }
+            ],
+            "upvote_count": "12",
+            "poster": "PDR",
+            "timestamp": "1670310600.0",
+            "content": "Selected Answer: A\nlooking through the answers and comments and Im not convinced that B or D , the most voted options are correct and in fact it looks to me like A might be the answer here.\n\nB - not correct as does not fulfil the data storage requirement as others have mentioned\n\nD - better as provides REST API access and temp storage in kinesis analytics, but the question is asking for storage so we have to assume that it needs longer term storage\n\nA - Athena supports REST API access https://docs.aws.amazon.com/athena/latest/APIReference/Welcome.html\nand of course S3 fulfils the storage requirement\n\nPut simply , you would store the data in S3 and configure Athena to point to the S3 location and the customers Analytics program would query the data via Athena REST API - meets all requirements. Surprised no one else has suggested this .... unless I am missing something completely so am prepared to be proved wrong!"
+          },
+          {
+            "content": "Selected Answer: D\nBecause D has data analytics where B doesnot",
+            "timestamp": "1670172240.0",
+            "poster": "[Removed]",
+            "upvote_count": "1",
+            "comment_id": "735250"
+          },
+          {
+            "comment_id": "726053",
+            "upvote_count": "3",
+            "poster": "5up3rm4n",
+            "timestamp": "1669308000.0",
+            "content": "Answer is B. Kinesis Data Streams does not persist data. It also only ingests data from Kinesis Data Stream and Firehose, and outputs to Kinesis Data Stream, Firehose and Lambda."
+          },
+          {
+            "upvote_count": "1",
+            "comment_id": "724264",
+            "content": "Selected Answer: D\nThis question is about location of company´s bicycles during peak operating hours\", so, the data is coming from their application and must be checked in real-time during peak operating hours, so, it requires Kinesis Data Analytcs and API Gateway supports the Kinesyis.\nhttps://docs.aws.amazon.com/apigateway/latest/developerguide/integrating-api-with-aws-services-kinesis.html",
+            "poster": "mabotega",
+            "timestamp": "1669114800.0"
+          },
+          {
+            "comments": [
+              {
+                "upvote_count": "1",
+                "comment_id": "750790",
+                "poster": "JayBee65",
+                "timestamp": "1671536040.0",
+                "content": "Yes D can store and retrieve, but it's doing so much more, aimed at providing analytics, which is not being asked for here, whereas A offers just what is asked for."
+              }
+            ],
+            "upvote_count": "3",
+            "comment_id": "719826",
+            "content": "Selected Answer: D\nB is wrong as the question specifies about storing and retrieving location data. APIGateway and lambda cannot store data.\n\nAmazon API Gateway with Kinesis Data Analytics:\nAmazon API Gateway is a fully managed service that allows you to publish, maintain, monitor, and secure APIs at any scale. Amazon API Gateway offers two options to create RESTful APIs, HTTP APIs and REST APIs, as well as an option to create WebSocket APIs.\n\nYou can use Kinesis Data Analytics to transform and analyze streaming data in real-time with Apache Flink. Kinesis Data Analytics enables you to quickly build end-to-end stream processing applications for log analytics, clickstream analytics, Internet of Things (IoT), ad tech, gaming, etc. The four most common use cases are streaming extract-transform-load (ETL), continuous metric generation, responsive real-time analytics, and interactive querying of data streams. Kinesis Data Analytics for Apache Flink applications provides your application 50 GB of running application storage per Kinesis Processing Unit (KPU).",
+            "timestamp": "1668615540.0",
+            "poster": "rjam"
+          },
+          {
+            "content": "B\nIf REST API means, there API gateway should be there.",
+            "timestamp": "1667985360.0",
+            "poster": "BD12",
+            "upvote_count": "1",
+            "comment_id": "714420"
+          },
+          {
+            "upvote_count": "5",
+            "comment_id": "713738",
+            "poster": "Gil80",
+            "timestamp": "1667906580.0",
+            "content": "Selected Answer: B\nWhy B?\n1. QuickSight doesn't support REST API.\n2. They already have an analytics platform, A (Athena) and D (Kinesis Data Analytics) are out of the race even though S3 & APT Gateway Support REST API. B & C are an option. C will not support REST API. So answer should be B"
+          },
+          {
+            "upvote_count": "1",
+            "comments": [
+              {
+                "timestamp": "1671081060.0",
+                "poster": "kmliuy73",
+                "content": "Amazon Kinesis Data Analytics is Real-time analytics on Kinesis Data Streams & Firehose using SQL, not store data ...",
+                "upvote_count": "1",
+                "comment_id": "745710"
+              }
+            ],
+            "comment_id": "713050",
+            "poster": "Nigma",
+            "timestamp": "1667826120.0",
+            "content": "D is the correct. The question is asking for storing and retrieving"
+          },
+          {
+            "content": "Selected Answer: D\nKDA also stores data for 365 days, so i feel D",
+            "poster": "PS_R",
+            "timestamp": "1667801880.0",
+            "comment_id": "712838",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "710387",
+            "upvote_count": "3",
+            "content": "D might be the right choice\nWhen Should I Use Amazon Kinesis Data Analytics?\nAmazon Kinesis Data Analytics enables you to quickly author SQL code that continuously reads, processes, and stores data in near real time. Using standard SQL queries on the streaming data, you can construct applications that transform and provide insights into your data. Following are some of example scenarios for using Kinesis Data Analytics:",
+            "timestamp": "1667468220.0",
+            "poster": "Onimole"
+          },
+          {
+            "comment_id": "709549",
+            "upvote_count": "3",
+            "content": "Selected Answer: B\nThey already have an existing analytics platform",
+            "timestamp": "1667354100.0",
+            "poster": "Hunkie"
+          },
+          {
+            "content": "to track the location of its bicycles during peak operating hours. This lines tells it is streaming data and hence Amazon Kinesis Data Analytics",
+            "timestamp": "1667136720.0",
+            "poster": "Dsouzaf",
+            "comments": [
+              {
+                "timestamp": "1671081120.0",
+                "poster": "kmliuy73",
+                "content": "Amazon Kinesis Data Analytics is Real-time analytics on Kinesis Data Streams & Firehose using SQL, not store data ...",
+                "comment_id": "745711",
+                "upvote_count": "1"
+              }
+            ],
+            "upvote_count": "1",
+            "comment_id": "707832"
+          },
+          {
+            "content": "The question is about storing and retrieving, API GW satisfies retrieving part, and Kinesys handles storing part. I would go with D.",
+            "poster": "dave9994",
+            "timestamp": "1666649760.0",
+            "upvote_count": "1",
+            "comment_id": "703393"
+          },
+          {
+            "poster": "Lilibell",
+            "timestamp": "1665768300.0",
+            "content": "The answer is B",
+            "upvote_count": "1",
+            "comment_id": "694934"
+          },
+          {
+            "content": "why d?",
+            "poster": "Stiffler1",
+            "timestamp": "1665532080.0",
+            "upvote_count": "1",
+            "comment_id": "692502"
+          }
+        ],
+        "timestamp": "2022-10-12 01:48:00",
+        "exam_id": 32,
+        "question_id": 30,
+        "answers_community": [
+          "D (48%)",
+          "B (46%)",
+          "6%"
+        ],
+        "question_text": "A bicycle sharing company is developing a multi-tier architecture to track the location of its bicycles during peak operating hours. The company wants to use these data points in its existing analytics platform. A solutions architect must determine the most viable multi-tier option to support this architecture. The data points must be accessible from the REST API.\nWhich action meets these requirements for storing and retrieving location data?",
+        "topic": "1"
+      }
+    ],
+    "exam": {
+      "numberOfQuestions": 1019,
+      "isMCOnly": true,
+      "isImplemented": true,
+      "isBeta": false,
+      "id": 32,
+      "lastUpdated": "06 Aug 2025",
+      "provider": "Amazon",
+      "name": "AWS Certified Solutions Architect - Associate SAA-C03"
+    },
+    "currentPage": 6
+  },
+  "__N_SSP": true
+}

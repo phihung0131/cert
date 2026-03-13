@@ -1,0 +1,1327 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "OHyvjeuaiMtd6S5A3544",
+        "answer": "B",
+        "question_images": [],
+        "answer_ET": "B",
+        "choices": {
+          "D": "Use Cloud Data Fusion for the video files, Dataflow for the data warehouse data, and Storage Transfer Service for the PNG files.",
+          "B": "Use Transfer Appliance for the videos, BigQuery Data Transfer Service for the data warehouse data, and Storage Transfer Service for the PNG files.",
+          "A": "Use gcloud storage for the video files, Dataflow for the data warehouse data, and Storage Transfer Service for the PNG files.",
+          "C": "Use Storage Transfer Service for the video files, BigQuery Data Transfer Service for the data warehouse data, and Storage Transfer Service for the PNG files."
+        },
+        "discussion": [
+          {
+            "timestamp": "1704316860.0",
+            "poster": "Cynthia2023",
+            "upvote_count": "10",
+            "content": "Selected Answer: B\n• Transfer Appliance for Video Files: Given the large size of the video files (200 TB) in SAN storage, using Google's Transfer Appliance is a practical solution. Transfer Appliance is a hardware solution provided by Google for transferring large amounts of data. It is well-suited for scenarios where uploading data over the internet is too slow or not feasible.\n\n• BigQuery Data Transfer Service for Data Warehouse Data: To migrate data from Amazon Redshift to BigQuery, the BigQuery Data Transfer Service is the appropriate tool. It automates the migration of data from several sources, including Amazon Redshift, into BigQuery.\n\n• Storage Transfer Service for PNG Files: The Storage Transfer Service is ideal for moving data from Amazon S3 to Google Cloud Storage. It simplifies the process of importing your PNG files from S3 to a Cloud Storage bucket.",
+            "comment_id": "1113139"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1728641100.0",
+            "poster": "denno22",
+            "comment_id": "1295943",
+            "content": "Selected Answer: B\nWe need the Transfer Appliance for the video."
+          },
+          {
+            "upvote_count": "2",
+            "poster": "ac3baff",
+            "timestamp": "1717896660.0",
+            "comment_id": "1227005",
+            "content": "I think the answer is B. The controversy is whether the answer is B or C, i.e. whether one should use the transfer appliance or storage transfer service. From my knowledge, storage transfer service is not applicable for SAN, so the answer should be B."
+          },
+          {
+            "comment_id": "1135838",
+            "content": "Selected Answer: B\nIf it is on-prem to cloud, transfer appliance. \n\nStorage transfer service is for transferring data between buckets.",
+            "upvote_count": "3",
+            "comments": [
+              {
+                "upvote_count": "3",
+                "timestamp": "1706794020.0",
+                "poster": "sanjay1606",
+                "comment_id": "1137644",
+                "content": "Hi bro, I need to talk with you about GCP Associate Cloud Cngineer"
+              }
+            ],
+            "poster": "Stargazer11",
+            "timestamp": "1706622060.0"
+          },
+          {
+            "content": "Selected Answer: C\nC. Explanation:\n- Storage Transfer Service: It provides a straightforward way to transfer large amounts of data from an on-premises data source or cloud storage provider to Cloud Storage without writing code. This service can efficiently handle the migration of video files and PNG files.\n- BigQuery Data Transfer Service: This service allows the transfer of data from various sources, including Amazon Redshift, directly into BigQuery. It simplifies and automates the migration of data warehouse data without coding requirements.",
+            "comment_id": "1112862",
+            "poster": "apb98",
+            "timestamp": "1704293160.0",
+            "upvote_count": "1",
+            "comments": [
+              {
+                "timestamp": "1704293160.0",
+                "poster": "apb98",
+                "comments": [
+                  {
+                    "comment_id": "1155150",
+                    "content": "But it is said that the data of the videos is on a SAN storage, is it san storage supported by google cloud storage transfer service? I cant see it here on this documentation: https://cloud.google.com/storage-transfer/docs/sources-and-sinks\n\nIt is not public accessible and I dont think it is a file system either. So option B should be the most suitable here. Dont you think ?",
+                    "upvote_count": "1",
+                    "timestamp": "1708480560.0",
+                    "poster": "blackBeard33"
+                  }
+                ],
+                "upvote_count": "1",
+                "content": "While options A and D involve using Dataflow and Cloud Data Fusion, respectively, these services may require additional configuration, development, or transformation logic, which is contrary to the requirement of avoiding code for migration.\n\nOption B suggests using Transfer Appliance for the videos, which might be applicable for large-scale physical data transfers, but it's not the most suitable option for this scenario involving Cloud migration without coding.",
+                "comment_id": "1112863"
+              }
+            ]
+          },
+          {
+            "comment_id": "1112586",
+            "content": "Selected Answer: B\nC makes sense. Use transfer appliance for vid",
+            "upvote_count": "1",
+            "poster": "Bagibo",
+            "timestamp": "1704267600.0"
+          },
+          {
+            "content": "C makes more sense",
+            "comment_id": "1112233",
+            "poster": "SrinivasJasti",
+            "timestamp": "1704227820.0",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "kaby1987",
+            "timestamp": "1704153780.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nB. Use Transfer Appliance for the videos, BigQuery Data Transfer Service for the data warehouse data, and Storage Transfer Service for the PNG files: Transfer Appliance is designed for moving large amounts of data (like 200 TB of videos) into Google Cloud Storage. The BigQuery Data Transfer Service automates data movement from several sources, including Amazon Redshift, into BigQuery. Storage Transfer Service is appropriate for moving data from Amazon S3 to Google Cloud Storage.",
+            "comment_id": "1111511"
+          },
+          {
+            "poster": "KelvinToo",
+            "timestamp": "1704041520.0",
+            "upvote_count": "2",
+            "content": "Selected Answer: C\nChatGPT says the answer is C.",
+            "comment_id": "1110709"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1703915940.0",
+            "poster": "shiowbah",
+            "comment_id": "1109462",
+            "content": "B. Use Transfer Appliance for the videos, BigQuery Data Transfer Service for the data warehouse data, and Storage Transfer Service for the PNG files."
+          }
+        ],
+        "isMC": true,
+        "url": "https://www.examtopics.com/discussions/google/view/129850-exam-associate-cloud-engineer-topic-1-question-266/",
+        "answer_description": "",
+        "exam_id": 1,
+        "unix_timestamp": 1703915940,
+        "answer_images": [],
+        "question_id": 186,
+        "answers_community": [
+          "B (84%)",
+          "C (16%)"
+        ],
+        "timestamp": "2023-12-30 06:59:00",
+        "topic": "1",
+        "question_text": "You are planning to migrate your on-premises data to Google Cloud. The data includes:\n\n• 200 TB of video files in SAN storage\n• Data warehouse data stored on Amazon Redshift\n• 20 GB of PNG files stored on an S3 bucket\n\nYou need to load the video files into a Cloud Storage bucket, transfer the data warehouse data into BigQuery, and load the PNG files into a second Cloud Storage bucket. You want to follow Google-recommended practices and avoid writing any code for the migration. What should you do?"
+      },
+      {
+        "id": "Ra98DImejgPIWCuxWO9f",
+        "unix_timestamp": 1721255280,
+        "topic": "1",
+        "question_text": "You want to deploy a new containerized application into Google Cloud by using a Kubernetes manifest. You want to have full control over the Kubernetes deployment, and at the same time, you want to minimize configuring infrastructure. What should you do?",
+        "timestamp": "2024-07-18 00:28:00",
+        "answers_community": [
+          "A (78%)",
+          "C (22%)"
+        ],
+        "question_id": 187,
+        "answer_images": [],
+        "choices": {
+          "D": "Deploy the application on Cloud Functions.",
+          "B": "Deploy the application on Cloud Run.",
+          "A": "Deploy the application on GKE Autopilot.",
+          "C": "Deploy the application on GKE Standard."
+        },
+        "answer_ET": "A",
+        "question_images": [],
+        "answer": "A",
+        "exam_id": 1,
+        "answer_description": "",
+        "url": "https://www.examtopics.com/discussions/google/view/144064-exam-associate-cloud-engineer-topic-1-question-267/",
+        "discussion": [
+          {
+            "content": "Selected Answer: A\nDespite the managed nature of the infrastructure of a GKE Autopilot Cluster, you still have full control over your Kubernetes workloads, configurations, and deployments. This allows you to use Kubernetes manifests and customize your deployment as needed.",
+            "comment_id": "1273594",
+            "poster": "Timfdklfajlksdjlakf",
+            "timestamp": "1724778480.0",
+            "upvote_count": "5"
+          },
+          {
+            "poster": "aditi86",
+            "timestamp": "1747545540.0",
+            "upvote_count": "2",
+            "content": "Selected Answer: C\nA is incorect,Autopilot mode doesn't give you full control, as some configurations (like node management) are abstracted away.",
+            "comment_id": "1569759"
+          },
+          {
+            "content": "Selected Answer: A\nAutopilot mode is designed for those who prefer a hands-off approach. It’s best suited for businesses that want to leverage the power of Kubernetes without diving deep into its intricacies. It offers a simplified, managed experience with Google taking care of the operational overhead.\n\nOn the other hand, Standard mode is for those who want granular control over their Kubernetes environment. It’s ideal for businesses with specific requirements and those who have the expertise to manage and optimize their Kubernetes clusters.",
+            "comment_id": "1283287",
+            "poster": "iooj",
+            "timestamp": "1726249260.0",
+            "upvote_count": "4"
+          },
+          {
+            "comment_id": "1271916",
+            "content": "Selected Answer: C\nC is the answer",
+            "comments": [],
+            "upvote_count": "1",
+            "timestamp": "1724540880.0",
+            "poster": "caminosdk"
+          },
+          {
+            "poster": "jhumpamp",
+            "timestamp": "1722563640.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nKey requirements \"full control\" and \"minimize configuring infrastructure\" - GKE Standard Supports both",
+            "comment_id": "1259626"
+          },
+          {
+            "timestamp": "1722050760.0",
+            "poster": "ashrafh",
+            "upvote_count": "1",
+            "content": "C is the answe",
+            "comment_id": "1255982"
+          },
+          {
+            "poster": "flummoxed_individual",
+            "timestamp": "1721810520.0",
+            "upvote_count": "3",
+            "content": "Selected Answer: A\nMinimise effort. And GKE is a managed k8s service for deploying container-ised apps using k8s",
+            "comment_id": "1254245"
+          },
+          {
+            "content": "Selected Answer: A\nA- minimize effort",
+            "comment_id": "1250015",
+            "timestamp": "1721255280.0",
+            "poster": "BuenaCloudDE",
+            "upvote_count": "2"
+          }
+        ],
+        "isMC": true
+      },
+      {
+        "id": "EwRltwmeJWsecrZgWULA",
+        "unix_timestamp": 1721374860,
+        "question_id": 188,
+        "answers_community": [
+          "D (100%)"
+        ],
+        "answer_images": [],
+        "topic": "1",
+        "question_text": "Your team is building a website that handles votes from a large user population. The incoming votes will arrive at various rates. You want to optimize the storage and processing of the votes. What should you do?",
+        "timestamp": "2024-07-19 09:41:00",
+        "question_images": [],
+        "answer": "D",
+        "choices": {
+          "B": "Use a dedicated instance to process the incoming votes. Send the votes directly to this instance.",
+          "D": "Save the incoming votes to Pub/Sub. Use the Pub/Sub topic to trigger a Cloud Functions instance to process the votes.",
+          "C": "Save the incoming votes to a JSON file on Cloud Storage. Process the votes in a batch at the end of the day.",
+          "A": "Save the incoming votes to Firestore. Use Cloud Scheduler to trigger a Cloud Functions instance to periodically process the votes."
+        },
+        "answer_ET": "D",
+        "isMC": true,
+        "discussion": [
+          {
+            "content": "Selected Answer: D\nPub/Sub: Google Cloud Pub/Sub is a messaging service which directly uses for this purpose.\n\nCloud Functions: By triggering a Cloud Function with a Pub/Sub topic, you can process the votes as they arrive, ensuring low-latency handling and efficient scaling based on demand. This approach provides real-time processing and can handle bursts of traffic effectively.",
+            "comment_id": "1250985",
+            "poster": "BuenaCloudDE",
+            "timestamp": "1721374860.0",
+            "upvote_count": "5"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "denno22",
+            "timestamp": "1728042060.0",
+            "comment_id": "1293104",
+            "content": "Selected Answer: D\nUse Pub/Sub."
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1725040620.0",
+            "poster": "Timfdklfajlksdjlakf",
+            "comment_id": "1275210",
+            "content": "Selected Answer: D\nD. is the correct answer"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1721811000.0",
+            "poster": "flummoxed_individual",
+            "comment_id": "1254253",
+            "content": "Selected Answer: D\nPub/Sub (a messaging service) triggering a Cloud Function (the glue between services that are otherwise independent) to trigger something else to process the votes"
+          }
+        ],
+        "url": "https://www.examtopics.com/discussions/google/view/144167-exam-associate-cloud-engineer-topic-1-question-268/",
+        "exam_id": 1,
+        "answer_description": ""
+      },
+      {
+        "id": "zv8AjrEMRECiCZFlntG8",
+        "answer_description": "",
+        "exam_id": 1,
+        "discussion": [
+          {
+            "comments": [
+              {
+                "upvote_count": "1",
+                "poster": "BuenaCloudDE",
+                "timestamp": "1721375400.0",
+                "comment_id": "1250997",
+                "content": "A,B: You must managing SSL certification and database credentials.\n\nD: Relies on database-specific credentials rather than IAM, which doesn't fully leverage the benefits of IAM integration."
+              }
+            ],
+            "upvote_count": "7",
+            "timestamp": "1721375220.0",
+            "poster": "BuenaCloudDE",
+            "comment_id": "1250992",
+            "content": "Selected Answer: C\nCloud SQL Auth Proxy: This proxy ensures secure connections to your Cloud SQL database by automatically handling encryption (SSL/TLS) and IAM-based authentication. It simplifies the management of secure connections without needing to manage SSL/TLS certificates manually.\n\nIAM Database Authentication: This allows you to use IAM credentials to authenticate to the database, providing a unified and secure authentication mechanism that integrates seamlessly with Google Cloud IAM."
+          },
+          {
+            "upvote_count": "1",
+            "comments": [
+              {
+                "poster": "NiveusSol",
+                "timestamp": "1727453400.0",
+                "upvote_count": "2",
+                "content": "Google Gemini is not relaible",
+                "comment_id": "1290138"
+              }
+            ],
+            "poster": "ashrafh",
+            "timestamp": "1722051180.0",
+            "comment_id": "1255987",
+            "content": "As per Google Gemini answwer is B."
+          },
+          {
+            "timestamp": "1721811180.0",
+            "poster": "flummoxed_individual",
+            "upvote_count": "2",
+            "content": "Selected Answer: C\nInitially chose B but then read BuenaCloudDE's comment and agreed that managing SSL certs is more complicated than using Cloud SQL Auth Proxy",
+            "comment_id": "1254257"
+          }
+        ],
+        "isMC": true,
+        "url": "https://www.examtopics.com/discussions/google/view/144168-exam-associate-cloud-engineer-topic-1-question-269/",
+        "answer_ET": "C",
+        "choices": {
+          "D": "Deploy a Cloud SQL database and configure a database user and password. Access the database through the Cloud SQL Auth Proxy.",
+          "B": "Deploy a Cloud SQL database with the SSL mode set to encrypted only, configure SSL/TLS client certificates, and configure IAM database authentication.",
+          "A": "Deploy a Cloud SQL database with the SSL mode set to encrypted only, configure SSL/TLS client certificates, and configure a database user and password.",
+          "C": "Deploy a Cloud SQL database and configure IAM database authentication. Access the database through the Cloud SQL Auth Proxy."
+        },
+        "answer": "C",
+        "question_images": [],
+        "timestamp": "2024-07-19 09:47:00",
+        "topic": "1",
+        "question_text": "You are deploying an application on Google Cloud that requires a relational database for storage. To satisfy your company’s security policies, your application must connect to your database through an encrypted and authenticated connection that requires minimal management and integrates with Identity and Access Management (IAM). What should you do?",
+        "answer_images": [],
+        "question_id": 189,
+        "answers_community": [
+          "C (100%)"
+        ],
+        "unix_timestamp": 1721375220
+      },
+      {
+        "id": "rmbGKVNmcpS0X6WadcoI",
+        "answers_community": [
+          "B (54%)",
+          "A (46%)"
+        ],
+        "question_id": 190,
+        "answer_images": [],
+        "question_text": "You have sensitive data stored in three Cloud Storage buckets and have enabled data access logging. You want to verify activities for a particular user for these buckets, using the fewest possible steps. You need to verify the addition of metadata labels and which files have been viewed from those buckets. What should you do?",
+        "topic": "1",
+        "timestamp": "2020-03-15 22:26:00",
+        "unix_timestamp": 1584307560,
+        "url": "https://www.examtopics.com/discussions/google/view/16701-exam-associate-cloud-engineer-topic-1-question-27-discussion/",
+        "isMC": true,
+        "discussion": [
+          {
+            "poster": "iamgcp",
+            "timestamp": "1590298200.0",
+            "upvote_count": "53",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "poster": "RegisFTM",
+                "timestamp": "1639920180.0",
+                "comment_id": "504857",
+                "content": "I did all the configuration enabling data access logging but I still not able to see the logs when uploading or downloading a file. Does someone here has done it with a different result?"
+              },
+              {
+                "upvote_count": "1",
+                "poster": "ryumada",
+                "timestamp": "1659428100.0",
+                "comment_id": "641163",
+                "content": "I agree with liyux21 and vito9630. In this reference link below says:\n\nIn the Activity page, where the identity performing logged actions is redacted from the audit log entry, User (anonymized) is displayed.\n\nBeacause of this, I think you can't verify the addition of metadata labels through Activity Logs.\n\nhttps://cloud.google.com/logging/docs/audit#view-activity"
+              },
+              {
+                "upvote_count": "4",
+                "comments": [
+                  {
+                    "comment_id": "737874",
+                    "content": "You need to see here, https://cloud.google.com/compute/docs/logging/audit-logging. Admin activity audit logs.",
+                    "upvote_count": "1",
+                    "timestamp": "1670418360.0",
+                    "poster": "barathgdkrish"
+                  },
+                  {
+                    "comment_id": "824309",
+                    "content": "Yes, it is deprecated. However, it became the audit log which is exactly what this question is referring to. Option A is correct in my opinion.",
+                    "upvote_count": "2",
+                    "timestamp": "1677550260.0",
+                    "poster": "Rog_4444"
+                  }
+                ],
+                "poster": "MEHDIGRB",
+                "timestamp": "1665076260.0",
+                "comment_id": "687995",
+                "content": "activity log is deprecated:\n\nhttps://cloud.google.com/compute/docs/logging/activity-logs"
+              },
+              {
+                "upvote_count": "25",
+                "timestamp": "1590665040.0",
+                "poster": "vito9630",
+                "comment_id": "97466",
+                "content": "data access logging don't provide information about addition of metada, so B is correct"
+              }
+            ],
+            "content": "A is correct. As mentioned in the question, data access logging is enabled. I tried to download a file from a bucket and was able to view this information in Activity tab in console",
+            "comment_id": "94694"
+          },
+          {
+            "upvote_count": "15",
+            "comments": [
+              {
+                "upvote_count": "2",
+                "timestamp": "1646246880.0",
+                "poster": "injarapu",
+                "comment_id": "559622",
+                "content": "'Admin activity logs' capture metadata modification, but its different from 'Data Access logging', right ?"
+              }
+            ],
+            "poster": "eliteone11",
+            "timestamp": "1606881540.0",
+            "comment_id": "232543",
+            "content": "Answer is A. Activity log does indeed show information about metadata.\nI agree with Eshkrkrkr based on https://cloud.google.com/storage/docs/audit-logs Admin Activity logs: Entries for operations that modify the configuration or metadata of a project, bucket, or object."
+          },
+          {
+            "content": "Selected Answer: A\nThe correct answer is A. The Activity Log is the place where Data Access Logs (including file views) and Admin Activity Logs (like metadata label changes) are stored.\n\nExplanation:\nThe Activity Log captures both Admin Activity (e.g., adding metadata labels) and Data Access Logs (e.g., file viewing activity in Cloud Storage).\n\nThe Activity Log is where you find Cloud Storage Data Access Logs, which is exactly what you need to track who viewed files and modified labels in your buckets.\n\nYou can filter by user, resource (bucket), and activity type to find both the metadata changes and file viewing activities.\n\nConclusion: Correct Answer — The Activity Log is the correct place for both administrative actions and data access, so you can query the detailed information directly.",
+            "comment_id": "1564887",
+            "timestamp": "1745962620.0",
+            "poster": "vdh_06",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1738857900.0",
+            "poster": "jeyam1990",
+            "comments": [
+              {
+                "content": "mr chatgtp - stackdriver is no longer in GCP",
+                "comment_id": "1356792",
+                "poster": "1826c27",
+                "timestamp": "1739613060.0",
+                "upvote_count": "2"
+              }
+            ],
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nThe correct answer is:\n\nB. Using the GCP Console, filter the Stackdriver log to view the information.\n\nExplanation:\nThe Activity log in the GCP Console is limited to Admin Activity Logs, which show administrative actions like adding metadata labels. It does not include Data Access Logs, which are required to verify file viewing activity.\n\nThe Stackdriver log (now referred to as Cloud Logging) provides access to both Admin Activity Logs and Data Access Logs, allowing you to view both types of actions (adding metadata labels and viewing files). By filtering the logs in Cloud Logging, you can get the required information for the user efficiently.\n\nAnswers provided by ChatGPT",
+            "comment_id": "1352502"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "speksy",
+            "timestamp": "1736546460.0",
+            "comment_id": "1338988",
+            "content": "Selected Answer: B\nStackdriver Logging (now called Google Cloud Logging) captures detailed logs for activities within Google Cloud, including bucket metadata changes and file access activities for Cloud Storage bucket"
+          },
+          {
+            "content": "Selected Answer: B\nThe reason why A is not an answer. The Activity log in the GCP Console is part of the Cloud Audit Logs but focuses on high-level admin activities, not specific data access or detailed operations like viewing files or adding metadata labels",
+            "comment_id": "1336741",
+            "timestamp": "1736077560.0",
+            "poster": "Hanu17",
+            "upvote_count": "2"
+          },
+          {
+            "content": "Selected Answer: B\nThe correct answer is:\n\nB. Using the GCP Console, filter the Stackdriver log to view the information.\n\nExplanation:\nStackdriver Logging (now called Cloud Logging):\n\nLogs detailed activities, including data access, metadata changes, and file viewing events for GCP resources, including Cloud Storage buckets.\nAllows filtering logs by specific users, resource types, and actions, making it easy to verify activities for a particular user.",
+            "comment_id": "1332208",
+            "timestamp": "1735270560.0",
+            "poster": "panchsonal",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "1330793",
+            "content": "Selected Answer: B\nThe correct answer is B. Using the GCP Console, filter the Stackdriver log to view the information.\n\nExplanation:\nStackdriver logs (now part of Cloud Logging in GCP) capture activity logs related to interactions with resources, including Cloud Storage buckets.\nTo verify activities like metadata label additions and file views in Cloud Storage buckets, you would need to filter and examine the logs for specific actions in the Cloud Storage logs (which are stored in Cloud Logging, formerly Stackdriver).\nCloud Storage access logs record operations like viewing files, adding metadata labels, and other bucket activities, which can be filtered and reviewed using the Cloud Logging interface in the GCP Console",
+            "upvote_count": "1",
+            "timestamp": "1734952560.0",
+            "poster": "modaknarayan"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "modaknarayan",
+            "timestamp": "1734687180.0",
+            "comment_id": "1329381",
+            "content": "Selected Answer: B\nB. Using the GCP Console, filter the Stackdriver log to view the information.\n\nExplanation: To verify activities related to sensitive data stored in Cloud Storage buckets, including metadata labels and which files have been viewed, the Stackdriver logs (now called Cloud Logging) are the best tool. Specifically, you can filter the logs for data access events, which include details like metadata additions and file access information.\nA. The Activity log in the GCP Console typically logs changes to resources such as bucket creation, IAM policy changes, etc. It does not provide detailed data access logs or events such as metadata changes or file views.\nC. Viewing the bucket in the Storage section of the GCP Console will only show the current state of the bucket and its contents, not detailed logs about data access or metadata changes.\nD. Stackdriver Trace is used to track request latencies and performance issues within your applications, not for logging detailed activities like file access or metadata changes"
+          },
+          {
+            "timestamp": "1733277480.0",
+            "poster": "yoshi_hsc",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nB is for performance monitoring",
+            "comment_id": "1321623"
+          },
+          {
+            "content": "Selected Answer: B\nThe correct answer is B. Stackdriver is now called \"Cloud log\"\nB. Using the GCP Console, filter the Stackdriver log to view the information.\nA -(Activity log) does not capture detailed data access logs for Cloud Storage.",
+            "comment_id": "1320259",
+            "timestamp": "1732978920.0",
+            "poster": "halifax",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Selected Answer: B\n\"and which files have been viewed from those buckets\" - that would be logged in data_access log, not (admin) activity log. So use Cloud Logging / Log Explorer (Stackdriver is the old name for Cloud Monitoring + Cloud Logging) to filter for the relevant information.",
+            "comment_id": "1318667",
+            "timestamp": "1732713420.0",
+            "poster": "user263263",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "rev89",
+            "timestamp": "1731433020.0",
+            "upvote_count": "1",
+            "content": "Correct answer is \"B\"\nCause they asked for metadata too on the question.",
+            "comment_id": "1310780"
+          },
+          {
+            "poster": "psyll0n",
+            "timestamp": "1731332760.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nA is the correct answer.",
+            "comment_id": "1310107"
+          },
+          {
+            "content": "Selected Answer: B\nStackdriver (Cloud logging) contains both admin activity logs and data access logs.",
+            "comment_id": "1307202",
+            "poster": "RLIII",
+            "timestamp": "1730781960.0",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "An1990",
+            "timestamp": "1729618080.0",
+            "comment_id": "1301667",
+            "content": "Option B is the correct Answer"
+          },
+          {
+            "timestamp": "1729187040.0",
+            "poster": "KC_go_reply",
+            "upvote_count": "3",
+            "content": "Selected Answer: A\nThe correct answer is A. Using the GCP Console, filter the Activity log to view the information.\n\nData access logs for Cloud Storage buckets are not stored in Stackdriver Logging (formerly Stackdriver). They are stored in the Activity Log, a centralized log for all GCP activity. The Activity Log allows filtering by resource (the specific buckets), user, and activity type (adding metadata labels, viewing files). Options B, C, and D won't show this detailed access information. Therefore, directly querying the Activity Log provides the most efficient and accurate way to find the required information.",
+            "comment_id": "1299330"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1729064220.0",
+            "poster": "Jakang",
+            "comment_id": "1298600",
+            "content": "Selected Answer: A\nCloud Audit Logs (Activity Logs):These logs track who did what, where, and when within Google Cloud resources, which is crucial for security and compliance."
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1728224220.0",
+            "poster": "sivakarthick16",
+            "comment_id": "1293873",
+            "content": "Selected Answer: A\nB is incorrect because data access logs can be viewed from Activity logs and not Stackdriver logs. Filtering the logs in Stackdriver logging may provide some information, but it may not be as specific and targeted as viewing the Audit log in the GCP console. Stackdriver logging is a more general log management and analysis tool, whereas the Audit log is specifically designed for tracking and monitoring activities in Google Cloud services."
+          },
+          {
+            "content": "Selected Answer: B\nApparently Stackdriver logging is depreciated and new is Cloud logging as per below answer I got from ChatGPI : Filter the logs in Cloud Logging (formerly Stackdriver Logging) for that specific user and the bucket resources.",
+            "comment_id": "1292229",
+            "poster": "jaydee7",
+            "timestamp": "1727848260.0",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1727091060.0",
+            "poster": "DUDU_BUBU",
+            "comment_id": "1288075",
+            "content": "Using the GCP Console, filter the Activity log\nto view the information. This is because Google Cloud Platform’s Activity log is\nspecifically designed to record and store actions performed by users, such as the\naddition of metadata labels and file access in Cloud Storage buckets. Filtering\nthe Activity log by the specific user will help you quickly verify the actions they\nhave taken, fulfilling the requirement with the fewest possible steps."
+          },
+          {
+            "content": "Selected Answer: B\nLos registros de acceso a los datos para Cloud Storage se almacenan en Cloud Logging (anteriormente Stackdriver Logging). Para verificar actividades específicas, como la adición de etiquetas de metadatos y el acceso a archivos en depósitos, debes filtrar los registros en Cloud Logging. Esto te permitirá ver las acciones realizadas por un usuario en particular de forma detallada.\n\nA es incorrecta, ya que la consola de actividad solo muestra actividades administrativas y no incluye los registros de acceso a los datos.\nC no te permite ver un historial de actividades o registros de acceso.\nD es innecesario, ya que puedes acceder directamente a los registros en Cloud Logging sin necesidad de crear un seguimiento adicional.",
+            "comment_id": "1286143",
+            "timestamp": "1726721460.0",
+            "poster": "nubelukita45852",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "RJ78",
+            "timestamp": "1726002420.0",
+            "comment_id": "1281787",
+            "content": "Selected Answer: B\nB. Using the GCP Console, filter the Stackdriver log to view the information.\n\nHere's why:\n\nData Access Logging: Data access logging captures information about actions performed on Cloud Storage buckets, including metadata changes and file views.\nStackdriver Logging: This service collects and stores logs from various Google Cloud services, including Cloud Storage data access logs.\nFiltering: You can use Stackdriver Logging's filtering capabilities to narrow down the logs to the specific user and activities you're interested in (adding metadata labels and viewing files).\nThis approach provides a direct and efficient way to verify the desired information without requiring additional steps or tools."
+          },
+          {
+            "content": "Selected Answer: B\nStackdriver now known as Cloud Logging captures detailed logs for various GCP services, including Cloud Storage. Since you've enabled data access logging, the logs should contain records of actions such as viewing files, modifying metadata, and other access activities. This method is more comprehensive than the Activity log (which primarily tracks high-level operations) and gives you the ability to drill down into specific events, which is necessary for sensitive data verification.",
+            "comment_id": "1274223",
+            "timestamp": "1724867820.0",
+            "poster": "Timfdklfajlksdjlakf",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "BuenaCloudDE",
+            "timestamp": "1721502960.0",
+            "comment_id": "1251955",
+            "content": "Selected Answer: B\nAddition of metadata labels."
+          },
+          {
+            "upvote_count": "2",
+            "poster": "Temertsa",
+            "timestamp": "1720809960.0",
+            "comment_id": "1246974",
+            "content": "Selected Answer: A\nActivity Log\nUsage: Useful for auditing and tracking changes made by users or service accounts to the GCP resources.\nStackdriver Log\nUsage: Useful for monitoring the behavior of applications, diagnosing issues, and understanding the operational state of your system"
+          },
+          {
+            "poster": "NMG264",
+            "timestamp": "1717024560.0",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nAnswer is B. Explanation: Activity Logs are essential for tracking administrative and system actions for security and compliance, while Cloud Logging (formerly known as Stackdriver Logging) offers a comprehensive solution for collecting, analyzing, and monitoring a wide range of logs from various sources. Also, the addition of metadata labels can be verified in Cloud Logging only.",
+            "comment_id": "1221319"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "Ash_Win47",
+            "timestamp": "1715775420.0",
+            "comment_id": "1211921",
+            "content": "B is the correct answer"
+          },
+          {
+            "poster": "rafcio1990",
+            "timestamp": "1714889700.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nAfter asking Microsoft Copilot, I got B as a correct answer, but here is what Google Gemini replied:\n\n\"\nThe best option to verify activities for a particular user with the fewest steps is to:\n* A. Using the GCP Console, filter the Activity log to view the information.\n\nHere's why the other options are less suitable:\n\n* B. Stackdriver Logs: While Stackdriver Logs can be used for broader GCP activity logging, Cloud Storage access logs are specifically captured in the Activity log. \n* C. Viewing the Bucket: This option only shows the current state of the bucket and doesn't provide historical activity information.\n* D. Stackdriver Trace: Creating a trace is for monitoring service calls and dependencies, not user activity on Cloud Storage buckets.\n\nBy filtering the Activity log for the specific user and the relevant Cloud Storage buckets, you can efficiently see actions like adding metadata labels and viewing files.\n\"",
+            "comment_id": "1206789"
+          },
+          {
+            "comment_id": "1188702",
+            "content": "Selected Answer: B\nThe correct option to verify activities for a particular user, including the addition of metadata labels and viewed files from Cloud Storage buckets, with the fewest possible steps is:\n\nB. Using the GCP Console, filter the Stackdriver log to view the information.\n\nExplanation:\n\nStackdriver logging captures logs for various GCP services, including Cloud Storage. By filtering the Stackdriver logs, you can easily view activities such as metadata changes and file accesses for the specified user across multiple buckets. This method allows you to access the relevant information in a centralized manner, minimizing the number of steps required to gather the required insights.",
+            "upvote_count": "1",
+            "poster": "DWT33004",
+            "timestamp": "1712152560.0"
+          },
+          {
+            "poster": "sinh",
+            "timestamp": "1704615960.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nhttps://cloud.google.com/logging/docs/audit#view-logs",
+            "comment_id": "1115651"
+          },
+          {
+            "comment_id": "1053453",
+            "content": "Selected Answer: A\nA is Correct",
+            "upvote_count": "1",
+            "timestamp": "1698209580.0",
+            "poster": "randomajah"
+          },
+          {
+            "content": "Selected Answer: A\nThe correct answer is A. \n\nSteps:\n1 Go to the GCP Console\n2 Click on the Hamburger menu in the top left corner of the page\n3 Click on Logging\n4 Click on the Activity log tab\n5 Click on the Filter button\n6 In the Resource field, enter the names of the three Cloud Storage buckets\n7 In the User field, enter the name of the user whose activities you want to verify\n8 Click on the Apply button\n\nThe Activity log will display all of the activities that have been performed on the three Cloud Storage buckets by the specified user. You can then review the log to identify the addition of metadata labels and which files have been viewed.\n\nThe other options are not as efficient\n\nB because it requires you to create a trace in Stackdriver. This can be time-consuming and error-prone\nC&D because it does not allow you to filter the results by user or resource",
+            "comment_id": "1020041",
+            "poster": "YourCloudGuru",
+            "timestamp": "1695913620.0",
+            "upvote_count": "4"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "HemrajLodhi",
+            "timestamp": "1695898380.0",
+            "comment_id": "1019743",
+            "content": "A is correct, the activity log has metadata info as well"
+          },
+          {
+            "content": "The best approach among the given options is to use Option B: Using the GCP Console, filter the Stackdriver log to view the information. This approach would allow you to efficiently filter and analyze the logs related to the Cloud Storage buckets to verify the desired user activities.",
+            "comment_id": "993716",
+            "poster": "YomanB",
+            "timestamp": "1693371960.0",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "axantroff",
+            "timestamp": "1692885480.0",
+            "upvote_count": "1",
+            "content": "I think it's all about Data Access audit logs, you check it - https://cloud.google.com/storage/docs/audit-logging",
+            "comment_id": "989239"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "Nxt_007",
+            "timestamp": "1691062260.0",
+            "comment_id": "971059",
+            "content": "Selected Answer: B\nOption B is Correct \nBy filtering the Stackdriver logs in the GCP Console, you can easily track and verify activities related to the addition of metadata labels and viewed files for the specified user across the three Cloud Storage buckets. \nOption A (filtering the Activity log) is not as appropriate because the Stackdriver log provides more detailed and comprehensive logging and monitoring capabilities."
+          },
+          {
+            "content": "Option A suggests filtering the Activity log, but the Activity log only shows user activity within a GCP project, not across projects or resources. In this case, the buckets are likely in different projects or locations, so the Activity log may not show all the relevant activity. So B Is correct",
+            "comment_id": "961124",
+            "poster": "Neha_Pallavi",
+            "timestamp": "1690173480.0",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1689929940.0",
+            "poster": "Neha_Pallavi",
+            "upvote_count": "1",
+            "content": "Using the GCP Console, Filter the activity log to view the information",
+            "comment_id": "958249"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "ExamsFR",
+            "timestamp": "1689851220.0",
+            "comment_id": "957434",
+            "content": "Selected Answer: A\nA is correct"
+          },
+          {
+            "comment_id": "902865",
+            "content": "Selected Answer: A\nA is the answer",
+            "upvote_count": "3",
+            "poster": "SHERLOCK2213",
+            "timestamp": "1684640100.0"
+          },
+          {
+            "content": "B is Correct. Using the GCP Console, filter the Stackdriver log to view the information.\n\nStackdriver Logging provides an audit trail of the user activity for Cloud Storage. It is a centralized service to search, analyze, and alert on logs generated from GCP services. You can filter the logs to get the details for a particular user and search for specific activity such as metadata updates or file views.\nOption A suggests filtering the Activity log, but the Activity log only shows user activity within a GCP project, not across projects or resources. In this case, the buckets are likely in different projects or locations, so the Activity log may not show all the relevant activity.",
+            "comment_id": "885904",
+            "timestamp": "1682920200.0",
+            "poster": "Vamshi_Krishna",
+            "upvote_count": "3"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "VEEDOL",
+            "timestamp": "1682852100.0",
+            "comment_id": "885133",
+            "content": "Both A and B are correct, but using stackdriver it will be faster."
+          },
+          {
+            "content": "Selected Answer: B\nFiltering Audit Logs \n\nStackdriver provides both basic and advanced logs filters. Basic log filters allows you to filter the results displayed in the feed by user, resource type and date/time.\n\nAn advanced logs filter is a Boolean expression that specifies a subset of all the log entries in your project. You can use to it choose the log entries:\n\nfrom specific logs or log services \nwithin a given time range\nthat satisfy conditions on metadata or user-defined fields \nthat represent a sampling percentage of all log entries",
+            "comment_id": "869814",
+            "timestamp": "1681427220.0",
+            "poster": "tracyonair",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "867805",
+            "content": "Selected Answer: B\nYou can see a high-level overview of all your audit logs on the Cloud Console Activity page.By default, this feed does not display data access logs. To enable them, go to the Filter configuration panel and select the “Data Access” field under Categories.",
+            "upvote_count": "1",
+            "poster": "hanweiCN",
+            "timestamp": "1681265100.0"
+          },
+          {
+            "content": "b IS CORRECT",
+            "comment_id": "856285",
+            "poster": "ACEqa",
+            "timestamp": "1680211080.0",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "dasgcp",
+            "timestamp": "1679758800.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nA is not sufficient",
+            "comment_id": "850253"
+          },
+          {
+            "content": "Selected Answer: B\nCorrect answer is B. Activity log (answer A) is deprecated.",
+            "comment_id": "834959",
+            "poster": "matiascoca",
+            "timestamp": "1678451400.0",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "8",
+            "comments": [
+              {
+                "timestamp": "1676780460.0",
+                "poster": "Buruguduystunstugudunstuy",
+                "upvote_count": "3",
+                "content": "Answer A is not entirely correct because while the Activity logs can provide information about user activities, it may not be the most efficient way to filter for activities related to a specific user or view metadata labels. Activity logs contain a large amount of data and can be difficult to filter for specific information. In contrast, Cloud Audit Logs are designed specifically for auditing and compliance use cases and can be filtered more efficiently to show specific activities and events for a particular user.\n\nBased on the information provided, Answer B seems to be the correct answer. Data access logs in Cloud Storage are stored in Stackdriver Logging, and filtering the Stackdriver log is the recommended method for viewing activities for a particular user in Cloud Storage buckets.",
+                "comment_id": "813742"
+              }
+            ],
+            "poster": "Buruguduystunstugudunstuy",
+            "timestamp": "1676780280.0",
+            "comment_id": "813740",
+            "content": "Selected Answer: B\nB. Using the GCP Console, filter the Stackdriver log to view the information is the correct answer.\n\nTo verify activities for a particular user for the Cloud Storage buckets, we need to look at the logs generated for these buckets. Cloud Storage generates access logs for each request made to the buckets, which contain detailed information about the request, such as the requester's IP address, the object accessed, and the time of the request. These logs can be viewed in the Stackdriver Logging console.\n\nBy filtering the Stackdriver log, we can see the addition of metadata labels and which files have been viewed from those buckets, as well as other activities related to these buckets. The logs can be filtered based on the user, bucket, and other criteria, making it easy to find the relevant information."
+          },
+          {
+            "poster": "Bobbybash",
+            "timestamp": "1676232600.0",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nA To verify activities for a particular user for the Cloud Storage buckets and view the addition of metadata labels and which files have been viewed, the best option is to use the GCP Console to filter the Activity log. This log provides an audit trail of user activity, and it can be filtered to display activity for specific users and specific resources.",
+            "comment_id": "806771"
+          },
+          {
+            "content": "Selected Answer: A\nTo me, it should be A. B is not a thing anymore; Stackdriver logs is not an actual option anymore since it's been integrated with the full ecosystem. Based on this documentation, Admin activity logs can be used to track metadata modifications - https://cloud.google.com/blog/products/management-tools/best-practices-for-working-with-google-cloud-audit-logging.",
+            "comment_id": "790724",
+            "poster": "jrisl1991",
+            "timestamp": "1674919740.0",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "783835",
+            "content": "Selected Answer: B\nI think it is B",
+            "upvote_count": "1",
+            "timestamp": "1674348600.0",
+            "poster": "Nazz1977"
+          },
+          {
+            "content": "Selected Answer: A\nA. Using the GCP Console, filter the Activity log to view the information.\nYou can filter the Activity log in the GCP Console to view actions taken by a specific user, such as adding metadata labels or viewing files, in your Cloud Storage buckets. To do this, you can use the filter option to filter the Activity log by user, resource type and time. This way you can verify the activities performed by a particular user in your Cloud Storage buckets in the fewest possible steps.\n\nOption B is incorrect as Stackdriver log is used to monitor, troubleshoot and improve the performance of your GCP resources, it is not the right place to view activities in Cloud Storage.\nOption C is incorrect because it mentions viewing the bucket in the Storage section of the GCP Console, but it doesn't provide information about who added metadata labels or viewed files.\nOption D is incorrect because it mentions creating a trace in Stackdriver, but it is used for performance monitoring and troubleshooting, not for viewing the activities performed by a user in Cloud Storage.",
+            "comment_id": "783666",
+            "poster": "JoniMONI",
+            "timestamp": "1674326280.0",
+            "upvote_count": "3",
+            "comments": [
+              {
+                "poster": "chikorita",
+                "timestamp": "1681620120.0",
+                "upvote_count": "1",
+                "content": "buying this answer",
+                "comment_id": "871464"
+              }
+            ]
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1672336380.0",
+            "poster": "ArjunMehta",
+            "comment_id": "761328",
+            "content": "Selected Answer: A\nA is correct. See below extract from link - https://cloud.google.com/compute/docs/logging/audit-logging\n\nIn the Google Cloud console, go to the Logging> Logs Explorer page.\n\nGo to Logs Explorer\n\nSelect an existing Cloud project, folder, or organization.\n\nIn the Query builder pane, do the following:\n\nIn Resource type, select the Google Cloud resource whose audit logs you want to see.\n\nIn Log name, select the audit log type that you want to see:\n\nFor Admin Activity audit logs, select activity.\nFor Data Access audit logs, select data_access.\nFor System Event audit logs, select system_event.\nFor Policy Denied audit logs, select policy."
+          },
+          {
+            "timestamp": "1671119460.0",
+            "poster": "kshubham",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\ni think option A is correct",
+            "comment_id": "746273"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1670863080.0",
+            "poster": "glanshima",
+            "comment_id": "743038",
+            "content": "Selected Answer: B\nActivity Logs By default, this feed does not display data access logs. To enable them, go to the Filter configuration panel and select the “Data Access” field under Categories. \nFiltering Audit Logs \n\nStackdriver provides both basic and advanced logs filters. Basic log filters allows you to filter the results displayed in the feed by user, resource type and date/time.\nRead:\nhttps://cloud.google.com/blog/products/management-tools/best-practices-for-working-with-google-cloud-audit-logging"
+          },
+          {
+            "timestamp": "1667932860.0",
+            "poster": "Stephanyjempot",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nB IS CORRECT",
+            "comment_id": "714049"
+          },
+          {
+            "timestamp": "1666330740.0",
+            "poster": "Untamables",
+            "upvote_count": "3",
+            "content": "Selected Answer: B\nB is correct.\nIn this scenario, you need to select data access audit logs in Cloud Logging.\nhttps://cloud.google.com/storage/docs/audit-logging\nNote the Stackdriver Logging is now named Cloud Logging.",
+            "comment_id": "700539"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "Tanvinitish",
+            "timestamp": "1666021320.0",
+            "comment_id": "697530",
+            "content": "B is the right ans. Activity log is not for data access audit logs, use log explorer for this purpose"
+          },
+          {
+            "content": "Selected Answer: A\nA. Using the GCP Console, filter the Activity log to view the information.",
+            "comment_id": "691295",
+            "poster": "AwesomeGCP",
+            "timestamp": "1665415260.0",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "669757",
+            "content": "A is correct based on https://cloud.google.com/storage/docs/audit-logs",
+            "upvote_count": "1",
+            "poster": "anolive",
+            "timestamp": "1663234200.0"
+          },
+          {
+            "timestamp": "1662052800.0",
+            "poster": "sandipk91",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nActivity logs option A",
+            "comment_id": "656491"
+          },
+          {
+            "timestamp": "1656741540.0",
+            "poster": "RanjithK",
+            "upvote_count": "1",
+            "content": "Activity log does have data access option but it doesn't show any result when I download a couple of objects from my GCS bucket. Infact, I tried looking into the stackdriver logs as well but haven't found anything. Does it usually take some time to show ?",
+            "comment_id": "625971"
+          },
+          {
+            "content": "A is correct",
+            "comment_id": "620615",
+            "timestamp": "1655929740.0",
+            "poster": "AzureDP900",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "4",
+            "poster": "bamosk",
+            "timestamp": "1655722980.0",
+            "comment_id": "619218",
+            "content": "Selected Answer: B\nLInk: https://cloud.google.com/logging/docs/audit#user-id\nIf you're viewing audit logs using the Google Cloud console Activity page, User (anonymized) is displayed for any log entries where identity is redacted or empty.\nhttps://cloud.google.com/logging/docs/audit#view-activity\nEven though Data access audit log type is enabled, in order to obtain Updating bucket metadata - Admin activity audit log type needs to be filtered which can be done in Stackdriver and not in \"Activity page\". \nBest practice suggests that for CloudStorage \"Audit log\" is better option than user or storage log. \nAudit logs are enabled by default https://cloud.google.com/storage/docs/audit-logging#settings\nDataaccess logs needs to be explicity enabled.\nhttps://cloud.google.com/blog/products/it-ops/best-practices-for-working-with-google-cloud-audit-logging\nYou can view audit logs from two places in the GCP Console: via the activity feed, which provides summary entries, and via the Stackdriver Logs viewer page, which gives full entries.\nSo answer is B. Not A"
+          },
+          {
+            "comment_id": "605885",
+            "content": "Go for A \nhttps://cloud.google.com/storage/docs/audit-logging\n\nNote: Cloud Audit Logs is separate from Cloud Storage usage logs. Both features provide information about who accesses your Cloud Storage resources, but Cloud Audit Logs is the recommended method for doing so.",
+            "upvote_count": "1",
+            "timestamp": "1653289920.0",
+            "poster": "haroldbenites"
+          },
+          {
+            "poster": "zjitz",
+            "timestamp": "1648556580.0",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nAudit logs meet the requirement\nAdmin Activity logs: Entries for operations that modify the configuration or metadata of a project, bucket, or object.\nData Access logs: Entries for operations that modify objects or read a project, bucket, or object.",
+            "comment_id": "577576"
+          },
+          {
+            "comment_id": "561728",
+            "content": "Selected Answer: A\nCompute Engine activity logs are deprecated. Which is now audit logs is more suitable for verifying the addition of metadata labels as described here:\nhttps://cloud.google.com/compute/docs/logging/audit-logging#audited_operations",
+            "upvote_count": "2",
+            "timestamp": "1646530080.0",
+            "poster": "ErenYeager"
+          },
+          {
+            "content": "Selected Answer: A\nhttps://cloud.google.com/migrate/compute-engine/docs/4.8/how-to/monitoring/viewing-stackdriver-logs\nhttps://cloud.google.com/products/operations\nhttps://cloud.google.com/logging/docs/audit/configure-data-access",
+            "comment_id": "558135",
+            "timestamp": "1646061600.0",
+            "poster": "somenick",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Selected Answer: B\nB is incorrect, in the activity log, user information is redacted , so you can not verify activities for a particular user",
+            "comment_id": "545325",
+            "poster": "tigerbaer",
+            "timestamp": "1644585780.0",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "likki8798",
+            "timestamp": "1643730180.0",
+            "comment_id": "537976",
+            "content": "Selected Answer: A\nIts A sure"
+          },
+          {
+            "content": "Many people are saying B. I would not go for that for 2 reasons:\n\n1. Questions says you have data access enabled. Stackdriver (Google Cloud's operations suite) is not enabled by default, so to use B, you need to enable it first. No mention of that\n\n2. Stackdriver is more like a powerful performance monitoring tool for the whole environment. You need to verify user access to data from 3 bukets... Use stackdriver for that is like using a tank to kill a fly.\n\nReferences:\nhttps://cloud.google.com/migrate/compute-engine/docs/4.8/how-to/monitoring/viewing-stackdriver-logs\nhttps://cloud.google.com/products/operations\nhttps://cloud.google.com/logging/docs/audit/configure-data-access\n\nAgain, its all about what is in the question: data access is enabled, not stackdriver",
+            "comment_id": "498589",
+            "poster": "wh1t4k3r",
+            "timestamp": "1639137840.0",
+            "upvote_count": "5",
+            "comments": [
+              {
+                "comment_id": "871465",
+                "content": "buying this answer",
+                "upvote_count": "1",
+                "timestamp": "1681620180.0",
+                "poster": "chikorita"
+              }
+            ]
+          },
+          {
+            "upvote_count": "4",
+            "timestamp": "1638694680.0",
+            "poster": "Pret",
+            "comment_id": "494177",
+            "content": "B is correct.\nViewing audit logs via the Stackdriver Logs viewer \nYou can view detailed log entries from the audit logs in the Stackdriver Logs Viewer. With Logs Viewer, you can filter or perform free text search on the logs, as well as select logs by resource type and log name (“activity” for the admin activity logs and “data_access” for the data access logs).\nhttps://cloud.google.com/blog/products/it-ops/best-practices-for-working-with-google-cloud-audit-logging"
+          },
+          {
+            "content": "A is Correct",
+            "comment_id": "481635",
+            "timestamp": "1637325180.0",
+            "poster": "alaahakim",
+            "upvote_count": "1"
+          },
+          {
+            "comments": [
+              {
+                "poster": "vishnukumartr",
+                "timestamp": "1640056200.0",
+                "upvote_count": "1",
+                "content": "Sorry A is the right answer, By filtering admin activity log to view the information",
+                "comment_id": "505798"
+              }
+            ],
+            "upvote_count": "1",
+            "timestamp": "1637303100.0",
+            "poster": "vishnukumartr",
+            "comment_id": "481395",
+            "content": "B. Using the GCP Console, filter the Stackdriver log to view the information."
+          },
+          {
+            "content": "A is correct",
+            "comment_id": "481154",
+            "poster": "Jaira1256",
+            "timestamp": "1637274120.0",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1634567280.0",
+            "poster": "liyux21",
+            "comment_id": "464169",
+            "content": "B is correct!\nA is incorrect, in the activity log, user information is redacted , so you can not verify activities for a particular user https://cloud.google.com/logging/docs/audit#viewing_audit_logs"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "bubblegumbeach",
+            "timestamp": "1633851540.0",
+            "comment_id": "459946",
+            "content": "A is the answer\nFrom documentation---Admin Activity audit logs contain log entries for API calls or other actions that modify the configuration or metadata of resources. For example, these logs record when users create VM instances or change Identity and Access Management permissions."
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1629798600.0",
+            "poster": "sudav",
+            "comment_id": "430654",
+            "content": "B - Data access logs is already enabled, so we already record all API calls that read the configuration or metadata of resources, as well as user-driven API calls that create, modify, or read user-provided resource data. Data Access audit logs do not record the data-access operations on resources that are publicly shared (available to All Users or All Authenticated Users) or that can be accessed without logging into Google Cloud."
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1629342420.0",
+            "poster": "Chotebhaisahab",
+            "comment_id": "427179",
+            "content": "A is the right option."
+          },
+          {
+            "timestamp": "1624079520.0",
+            "poster": "saikatdatta",
+            "upvote_count": "1",
+            "content": "A is correct",
+            "comment_id": "385256"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "csdev",
+            "timestamp": "1623695280.0",
+            "comment_id": "382069",
+            "content": "A is correct"
+          },
+          {
+            "comment_id": "357582",
+            "content": "A is correct, as logging is enabled and Data Access logs provides the ask as below:\nADMIN_READ: Entries for operations that read the configuration or metadata of a project, bucket, or object.\nDATA_READ: Entries for operations that read an object.\nDATA_WRITE: Entries for operations that create or modify an object.\nRef: https://cloud.google.com/storage/docs/audit-logging",
+            "upvote_count": "1",
+            "comments": [
+              {
+                "comment_id": "449723",
+                "content": "The problem is that it says \"filter the Activity log\" the activity log does not have this info",
+                "upvote_count": "1",
+                "poster": "alejandrombc",
+                "timestamp": "1632340500.0"
+              }
+            ],
+            "poster": "Agraved",
+            "timestamp": "1621053180.0"
+          },
+          {
+            "content": "B is the correct option Logs Explorer lets you search activities for a particular user account",
+            "comment_id": "354357",
+            "poster": "mcaromit",
+            "timestamp": "1620712560.0",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "335313",
+            "content": "Okay so is it A or B now?\nLooks like A will not contain all of the wanted info ?",
+            "upvote_count": "1",
+            "timestamp": "1618389720.0",
+            "poster": "xkeg9a2oi4ay"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1616612400.0",
+            "poster": "pca2b",
+            "comment_id": "319475",
+            "content": "B: https://cloud.google.com/logging/docs/audit#viewing_audit_logs\n\n!A: https://cloud.google.com/logging/docs/audit#view-activity\nThe actual audit log entries might contain more information than appears on the Activity page.\n\nIn the Activity page, where the identity performing logged actions is redacted from the audit log entry, User (anonymized) is displayed."
+          },
+          {
+            "content": "vote for A :\nsample logs show labels - https://cloud.google.com/compute/docs/logging/activity-logs#sample_log_entry",
+            "comment_id": "316326",
+            "timestamp": "1616329500.0",
+            "poster": "user843983409",
+            "comments": [
+              {
+                "content": "You've linked a compute engine document. This is regarding storage bucket and audit logs. This link is incorrect",
+                "comment_id": "378571",
+                "timestamp": "1623277980.0",
+                "poster": "ready2rock",
+                "upvote_count": "1"
+              }
+            ],
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "311569",
+            "content": "I was able to see in the activity log which files had been retrieved by which user... i am not able to see the label that I attached to one of the buckets.... can anyone counter this?",
+            "upvote_count": "1",
+            "comments": [
+              {
+                "comment_id": "324908",
+                "content": "Yes, even I faced the same issue, I couldn't see the label. So, we can choose B.",
+                "upvote_count": "2",
+                "timestamp": "1617181740.0",
+                "poster": "tavva_prudhvi"
+              }
+            ],
+            "poster": "drizzydroo",
+            "timestamp": "1615824060.0"
+          },
+          {
+            "comment_id": "308814",
+            "content": "A is the correct answer\nhttps://cloud.google.com/logging/docs/audit#:~:text=Cloud%20Audit%20Logs%20provides%20the,System%20Event%20audit%20logs",
+            "upvote_count": "1",
+            "timestamp": "1615551000.0",
+            "poster": "neerajgoyal"
+          },
+          {
+            "content": "A seems correct",
+            "comment_id": "297925",
+            "timestamp": "1614138840.0",
+            "poster": "MuraliKrishna",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "295444",
+            "content": "A. Using the GCP Console, filter the Activity log to view the information.",
+            "upvote_count": "1",
+            "timestamp": "1613865240.0",
+            "poster": "GCP_Student1"
+          },
+          {
+            "content": "I think the answer is A because activity logging refers to app user's request. Activity log and Audit log are both stackdriver logs but while Activity log make reference to user's requests, Audit log makes reference to Admin's requests. \nAnd the question says you want to verify the activity of a particular user on the buckets. So A is a good bet.",
+            "comment_id": "279571",
+            "timestamp": "1611951600.0",
+            "poster": "Joh3o8an",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "276472",
+            "content": "it is A, quick access to activities",
+            "upvote_count": "1",
+            "timestamp": "1611623640.0",
+            "poster": "INASR"
+          },
+          {
+            "comment_id": "276216",
+            "content": "Answer is B",
+            "upvote_count": "2",
+            "timestamp": "1611598380.0",
+            "poster": "EABDAJA"
+          },
+          {
+            "comment_id": "273502",
+            "content": "A - Using the GCP Console, filter the Activity log to view the information.",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "timestamp": "1616666100.0",
+                "poster": "victory108",
+                "comment_id": "320023",
+                "content": "B is correct - Using the GCP Console, filter the Stackdriver log to view the information."
+              }
+            ],
+            "upvote_count": "1",
+            "timestamp": "1611296820.0",
+            "poster": "victory108"
+          },
+          {
+            "comment_id": "267510",
+            "content": "A is correct, this is the more fast way.\nhttps://cloud.google.com/storage/docs/access-logs",
+            "upvote_count": "1",
+            "poster": "nherrerab",
+            "timestamp": "1610668140.0"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "YourCloudGuru",
+            "timestamp": "1610215980.0",
+            "comment_id": "263425",
+            "content": "B is the correct answer"
+          },
+          {
+            "upvote_count": "1",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "timestamp": "1608293640.0",
+                "poster": "nightflyer",
+                "comment_id": "247303",
+                "content": "But they claim data access is enabled so A is right"
+              }
+            ],
+            "poster": "jamesET209",
+            "timestamp": "1608178680.0",
+            "comment_id": "246189",
+            "content": "correct ans is B"
+          },
+          {
+            "upvote_count": "6",
+            "timestamp": "1607171160.0",
+            "poster": "Bhagirathi",
+            "comment_id": "235708",
+            "content": "Non of you seems talking conscistently ...pls help not to confuse people. \nIf A - why?\nIf B - why ?"
+          },
+          {
+            "upvote_count": "1",
+            "timestamp": "1605926100.0",
+            "poster": "WillCloud",
+            "comment_id": "224094",
+            "content": "B.\n1st, you can use log viewer to filter what you want. https://cloud.google.com/logging/docs/view/overview\n2nd, for Cloud Storage(https://cloud.google.com/storage/docs/audit-logs): Within Cloud Audit Logs, there are two types of logs:\n\nAdmin Activity logs: Entries for operations that modify the configuration or metadata of a project, bucket, or object.\n\nData Access logs: Entries for operations that modify objects or read a project, bucket, or object. There are several sub-types of data access logs:\nADMIN_READ: Entries for operations that read the configuration or metadata of a project, bucket, or object.\nDATA_READ: Entries for operations that read an object.\nDATA_WRITE: Entries for operations that create or modify an object.\n\nA contents not Data access info"
+          },
+          {
+            "timestamp": "1605415680.0",
+            "poster": "swatititame",
+            "upvote_count": "1",
+            "content": "B. Using the GCP Console, filter the Stackdriver log to view the information.",
+            "comment_id": "219498"
+          },
+          {
+            "upvote_count": "3",
+            "timestamp": "1604835180.0",
+            "poster": "Eshkrkrkr",
+            "comment_id": "215201",
+            "content": "I think A is correct because every file in bucket is and object, and what docs says about Admin Activity Logs of objects (and buckets too btw): https://cloud.google.com/storage/docs/audit-logs Admin Activity logs: Entries for operations that modify the configuration or metadata of a project, bucket, or object."
+          },
+          {
+            "comment_id": "214630",
+            "content": "A it's the correct answer but the write service now is audit logs",
+            "upvote_count": "2",
+            "timestamp": "1604755680.0",
+            "poster": "doumx"
+          },
+          {
+            "timestamp": "1604328360.0",
+            "poster": "nsibuea",
+            "upvote_count": "2",
+            "content": "A is correct",
+            "comment_id": "211309"
+          },
+          {
+            "content": "A\nAdmin Activity audit logs contain log entries for API calls or other administrative actions that modify the configuration or metadata of resources. For example, these logs record when users create VM instances or change Identity and Access Management permissions.\nAdmin Activity audit logs are always written; you can't configure or disable them. \nsource: https://cloud.google.com/logging/docs/audit/",
+            "comment_id": "203221",
+            "poster": "gcper",
+            "timestamp": "1603199460.0",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "2",
+            "timestamp": "1602044520.0",
+            "poster": "glam",
+            "comment_id": "194833",
+            "content": "B. Using the GCP Console, filter the Stackdriver log to view the information."
+          },
+          {
+            "content": "Correct answer is C. Activity log has no infomation of object access. The bucket access log information store in another buckets",
+            "comment_id": "166789",
+            "timestamp": "1598449560.0",
+            "poster": "xclsdn",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "162797",
+            "content": "B is correct. https://cloud.google.com/logging/docs/view/advanced-queries",
+            "upvote_count": "2",
+            "poster": "SSPC",
+            "timestamp": "1597997640.0"
+          },
+          {
+            "poster": "thejhorse",
+            "timestamp": "1593998880.0",
+            "upvote_count": "2",
+            "content": "B because metadata",
+            "comment_id": "127346"
+          },
+          {
+            "content": "I would choose B, because we need additional metadata.",
+            "comment_id": "105943",
+            "timestamp": "1591702920.0",
+            "poster": "mlantonis",
+            "upvote_count": "4"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "kabu_shawarib",
+            "timestamp": "1590252180.0",
+            "comment_id": "94450",
+            "content": "Activity filter is correct. Go to logging > log viewer. Resource type:GCS Bucket - Log type: cloudaudit.googleapis.com/activity"
+          },
+          {
+            "comment_id": "82413",
+            "content": "B is correct",
+            "upvote_count": "3",
+            "timestamp": "1588375440.0",
+            "poster": "ankit89"
+          },
+          {
+            "poster": "ankit89",
+            "timestamp": "1588135920.0",
+            "upvote_count": "2",
+            "content": "B is correct , because data access logs are not an option in activity log.",
+            "comment_id": "81131"
+          },
+          {
+            "content": "B is the correct answer. For C your have to setup logging to bucket. And nothing indicate that this has been done. Option A will not show you data access log",
+            "comment_id": "75024",
+            "timestamp": "1586980680.0",
+            "poster": "Agents89",
+            "upvote_count": "3"
+          },
+          {
+            "poster": "coldpar",
+            "timestamp": "1584307560.0",
+            "upvote_count": "6",
+            "content": "correct answer is C : https://cloud.google.com/storage/docs/access-logs",
+            "comment_id": "64484"
+          }
+        ],
+        "exam_id": 1,
+        "answer_description": "",
+        "question_images": [],
+        "answer": "B",
+        "choices": {
+          "B": "Using the GCP Console, filter the Stackdriver log to view the information.",
+          "D": "Create a trace in Stackdriver to view the information.",
+          "C": "View the bucket in the Storage section of the GCP Console.",
+          "A": "Using the GCP Console, filter the Activity log to view the information."
+        },
+        "answer_ET": "B"
+      }
+    ],
+    "exam": {
+      "isImplemented": true,
+      "isBeta": false,
+      "isMCOnly": true,
+      "numberOfQuestions": 302,
+      "lastUpdated": "05 Aug 2025",
+      "id": 1,
+      "provider": "Google",
+      "name": "Associate Cloud Engineer"
+    },
+    "currentPage": 38
+  },
+  "__N_SSP": true
+}

@@ -1,0 +1,2023 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "k2FCoJQNOGkbEuVqeMwO",
+        "question_text": "You are migrating a production-critical on-premises application that requires 96 vCPUs to perform its task. You want to make sure the application runs in a similar environment on GCP. What should you do?",
+        "question_id": 291,
+        "unix_timestamp": 1591384320,
+        "answer": "A",
+        "answer_ET": "A",
+        "exam_id": 1,
+        "discussion": [
+          {
+            "comments": [
+              {
+                "timestamp": "1692419280.0",
+                "comment_id": "984938",
+                "content": "Indeed, there is a n1-standard-96 machine type in the machine types list here https://cloud.google.com/compute/docs/general-purpose-machines",
+                "poster": "Ahmed_Y",
+                "upvote_count": "2"
+              }
+            ],
+            "poster": "dan80",
+            "content": "A is correct - https://cloud.google.com/compute/docs/machine-types",
+            "upvote_count": "52",
+            "comment_id": "103360",
+            "timestamp": "1591384320.0"
+          },
+          {
+            "timestamp": "1602504360.0",
+            "comment_id": "198389",
+            "poster": "glam",
+            "content": "A. When creating the VM, use machine type n1-standard-96.",
+            "upvote_count": "12"
+          },
+          {
+            "timestamp": "1727112840.0",
+            "comment_id": "1288252",
+            "poster": "Enamfrancis",
+            "content": "Selected Answer: A\nwhy B ?\n Option A is the most straightforward and reliable way to ensure your application runs in a similar environment with the required 96 vCPUs",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1699270140.0",
+            "comment_id": "1063781",
+            "upvote_count": "1",
+            "poster": "BAofBK",
+            "content": "The correct answer is A"
+          },
+          {
+            "upvote_count": "1",
+            "content": "A is the correct answer",
+            "poster": "Rajeshpaspi",
+            "timestamp": "1696035300.0",
+            "comment_id": "1021179"
+          },
+          {
+            "upvote_count": "3",
+            "poster": "Captain1212",
+            "content": "Selected Answer: A\nA is correct, use machine type n1-standard-96 while creating the VM",
+            "timestamp": "1693646760.0",
+            "comment_id": "996766"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "sakdip66",
+            "content": "Selected Answer: A\nthe goal is to have an equivalent of this app in GCP. therefore A is the best shot we have",
+            "timestamp": "1681358580.0",
+            "comment_id": "869053"
+          },
+          {
+            "poster": "Buruguduystunstugudunstuy",
+            "content": "Selected Answer: A\nA. When creating the VM, use machine type n1-standard-96.\n\nAnswer A is the correct answer as it directly addresses the requirement to have 96 vCPUs by selecting the n1-standard-96 machine type. This machine type offers 96 vCPUs, 360 GB of memory, and up to 2,400 GB of local SSD storage.\n\nhttps://cloud.google.com/compute/docs/machine-resource\n\nAnswer B is incorrect because selecting a CPU platform alone will not guarantee the availability of the required number of vCPUs.\n\nAnswer C is incorrect because it is not possible to modify a running Compute Engine instance to add vCPUs. vCPUs can only be added or removed during instance creation or by stopping the instance first.\n\nAnswer D is incorrect because while Rightsizing Recommendations can help optimize compute resources, they will not guarantee that the application has the required 96 vCPUs to function properly.",
+            "upvote_count": "8",
+            "comment_id": "818344",
+            "timestamp": "1677096000.0"
+          },
+          {
+            "content": "Selected Answer: A\nA is correct - https://cloud.google.com/compute/docs/machine-types",
+            "poster": "cslince",
+            "upvote_count": "2",
+            "timestamp": "1670484900.0",
+            "comment_id": "738739"
+          },
+          {
+            "upvote_count": "3",
+            "poster": "fragment137",
+            "content": "the instance name for 96 vcpu N1 is \"n1-highcpu-96\", not n1-standard-96.\n\nPossible that has been updated since this question came out?",
+            "timestamp": "1669744320.0",
+            "comment_id": "730697"
+          },
+          {
+            "poster": "leogor",
+            "content": "Selected Answer: A\nkeyword: n1-standard-96",
+            "upvote_count": "1",
+            "comment_id": "716607",
+            "timestamp": "1668245580.0"
+          },
+          {
+            "content": "A. is correct,\nN1\n* CPU types --> Skylake, Broadwell, Haswell, Sandy Bridge, and Ivy Bridge\n* Architecture --> x86\n* vCPUs 1 to 96",
+            "poster": "Charumathi",
+            "upvote_count": "1",
+            "timestamp": "1665000780.0",
+            "comment_id": "687195"
+          },
+          {
+            "comment_id": "632461",
+            "timestamp": "1658035080.0",
+            "upvote_count": "1",
+            "content": "Go with A, It is the Correct one .",
+            "poster": "Sivaprakash674"
+          },
+          {
+            "timestamp": "1657828800.0",
+            "comment_id": "631524",
+            "upvote_count": "1",
+            "comments": [
+              {
+                "content": "https://cloud.google.com/compute/docs/machine-types\nN1 machine series have up to 96 vCPUs, 6.5 GB of memory per vCPU, and are available on Intel Sandy Bridge, Ivy Bridge, Haswell, Broadwell, and Skylake CPU platforms.",
+                "poster": "vivdso",
+                "upvote_count": "3",
+                "comment_id": "650845",
+                "timestamp": "1661263140.0"
+              }
+            ],
+            "poster": "Adeem1981",
+            "content": "Selected Answer: B\nSKYLAKE IS 96VCPU. B is correct."
+          },
+          {
+            "timestamp": "1656783660.0",
+            "comment_id": "626257",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nGo with A",
+            "poster": "RanjithK"
+          },
+          {
+            "content": "https://cloud.google.com/compute/docs/general-purpose-machines - A is correct",
+            "poster": "AzureDP900",
+            "upvote_count": "1",
+            "timestamp": "1656006720.0",
+            "comment_id": "621180"
+          },
+          {
+            "timestamp": "1654382520.0",
+            "comment_id": "611597",
+            "upvote_count": "2",
+            "poster": "haroldbenites",
+            "content": "Go for A\nhttps://cloud.google.com/compute/all-pricing?hl=es"
+          },
+          {
+            "comment_id": "606176",
+            "timestamp": "1653320940.0",
+            "poster": "LaxmanTiwari",
+            "content": "Selected Answer: A\nWhy not update to A .. doesn't look like a rocket science to me.",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1643253540.0",
+            "comment_id": "533469",
+            "content": "A is correct.",
+            "poster": "Lowballed",
+            "upvote_count": "2"
+          },
+          {
+            "poster": "DhrubaD",
+            "content": "The question says 96vCPU required, it never said 360GB (or nearest) memory is required. n1-standard-96 comes with 96vCPU and 360GB mem, but Skylake comes with n1-standard-96, n1-highmem-96 and n1-highcpu-96, all three are for 96vCPU but different memory. So I believe Correct answer should be: B",
+            "comments": [
+              {
+                "comment_id": "556324",
+                "timestamp": "1645834260.0",
+                "poster": "pgb54",
+                "content": "I think the reason A is better is that the question specifically calls out 96 cores as a requirement, so picking Skylake by itself (option B) doesn't necessarily meet that requirement.",
+                "upvote_count": "2"
+              }
+            ],
+            "upvote_count": "1",
+            "timestamp": "1641891900.0",
+            "comment_id": "521411"
+          },
+          {
+            "comment_id": "503087",
+            "timestamp": "1639675380.0",
+            "upvote_count": "3",
+            "poster": "andresbp",
+            "content": "Selected Answer: A\nN1 offer up 96 CPU's, then A is correct"
+          },
+          {
+            "timestamp": "1638965940.0",
+            "comment_id": "496806",
+            "upvote_count": "2",
+            "poster": "pnVino27",
+            "content": "Selected Answer: A\nANSWER A"
+          },
+          {
+            "content": "Selected Answer: A\nA perfect",
+            "poster": "Vidyaji",
+            "upvote_count": "1",
+            "timestamp": "1638798360.0",
+            "comment_id": "495165"
+          },
+          {
+            "timestamp": "1637411520.0",
+            "comment_id": "482529",
+            "upvote_count": "1",
+            "content": "A. When creating the VM, use machine type n1-standard-96.",
+            "poster": "vishnukumartr"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "alaahakim",
+            "content": "Selected Answer: A\nA is Correct",
+            "timestamp": "1637351460.0",
+            "comment_id": "482052"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "Litan",
+            "content": "A is correct",
+            "timestamp": "1633191540.0",
+            "comment_id": "456153"
+          },
+          {
+            "timestamp": "1632883200.0",
+            "comment_id": "453760",
+            "comments": [
+              {
+                "comment_id": "465802",
+                "timestamp": "1634838240.0",
+                "poster": "BobbyFlash",
+                "content": "In fact, selecting n1-standard-96, you already get both options: n1(Skylake)-standard-96(96 vCPU). Option B is incomplete.",
+                "upvote_count": "4"
+              }
+            ],
+            "content": "It's combination of both A and B. You have to select intel skylake then only you will get option to select N1-standard-96.",
+            "poster": "dhr21",
+            "upvote_count": "2"
+          },
+          {
+            "content": "A is correct",
+            "poster": "RajKollu",
+            "upvote_count": "1",
+            "comment_id": "441965",
+            "timestamp": "1631189580.0"
+          },
+          {
+            "timestamp": "1630149360.0",
+            "comment_id": "433795",
+            "content": "Agree A is correct",
+            "poster": "Chotebhaisahab",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1620900000.0",
+            "comment_id": "356235",
+            "upvote_count": "1",
+            "poster": "mcaromit",
+            "content": "A is correct"
+          },
+          {
+            "timestamp": "1616419200.0",
+            "comment_id": "317185",
+            "poster": "emerp",
+            "content": "A is correct",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "content": "A is correct",
+            "poster": "Hi2ALL",
+            "comment_id": "303557",
+            "timestamp": "1614887100.0"
+          },
+          {
+            "comments": [
+              {
+                "upvote_count": "1",
+                "comments": [
+                  {
+                    "content": "In fact, you can select straightforward n1-standard-96 without select the microarchitecture (automatic by default)",
+                    "poster": "jeffangel28",
+                    "upvote_count": "1",
+                    "comment_id": "637637",
+                    "timestamp": "1658871120.0"
+                  }
+                ],
+                "poster": "dhr21",
+                "content": "before that you need to select intel skylake",
+                "comment_id": "453763",
+                "timestamp": "1632883380.0"
+              }
+            ],
+            "poster": "GCP_Student1",
+            "content": "A. When creating the VM, use machine type n1-standard-96.",
+            "upvote_count": "3",
+            "timestamp": "1614093420.0",
+            "comment_id": "297476"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "antomastro",
+            "content": "I think A is correct",
+            "comment_id": "295592",
+            "timestamp": "1613891640.0"
+          },
+          {
+            "timestamp": "1613298120.0",
+            "comment_id": "290177",
+            "upvote_count": "1",
+            "content": "I think D would be correct if this wasn't a mission critical server, and thus would not allow you to spend time adjusting the VM.\n\nTherefore A is correct.",
+            "poster": "Tez1"
+          },
+          {
+            "comment_id": "281060",
+            "timestamp": "1612158000.0",
+            "upvote_count": "2",
+            "content": "A. When creating the VM, use machine type n1-standard-96.",
+            "poster": "DucSiu"
+          },
+          {
+            "comment_id": "255391",
+            "timestamp": "1609307520.0",
+            "upvote_count": "1",
+            "poster": "desekis",
+            "content": "go for A"
+          },
+          {
+            "upvote_count": "1",
+            "content": "A is correct",
+            "poster": "Harish57",
+            "timestamp": "1607590740.0",
+            "comment_id": "239916"
+          },
+          {
+            "upvote_count": "1",
+            "comments": [
+              {
+                "timestamp": "1607409960.0",
+                "comment_id": "237962",
+                "poster": "alpharomeo9",
+                "content": "definitely A",
+                "upvote_count": "2"
+              }
+            ],
+            "content": "A or C - what is finally to go for ?",
+            "poster": "Bhagirathi",
+            "comment_id": "237272",
+            "timestamp": "1607341080.0"
+          },
+          {
+            "content": "• A. When creating the VM, use machine type n1-standard-96.",
+            "poster": "swatititame",
+            "upvote_count": "3",
+            "timestamp": "1605672600.0",
+            "comment_id": "221559"
+          },
+          {
+            "comment_id": "194707",
+            "timestamp": "1602029340.0",
+            "upvote_count": "1",
+            "content": "A is correct , just verified in pricing calculator, we can create up to 96vcpu and 624 gb ram",
+            "poster": "prasanu"
+          },
+          {
+            "comment_id": "183074",
+            "timestamp": "1600614840.0",
+            "upvote_count": "1",
+            "poster": "GopinathM",
+            "content": "C is correct"
+          },
+          {
+            "comments": [
+              {
+                "poster": "someoneinthecloud",
+                "content": "A is correct. The question never asked about RAM. Plus, you need to stop the instance to change its family and C says \"change the running instance\" which invalidates this alternative.",
+                "upvote_count": "8",
+                "timestamp": "1596305700.0",
+                "comment_id": "148689"
+              }
+            ],
+            "content": "For me C and A are correct. However, with C you are more flexible on the RAM. Hence, I vote for C.",
+            "poster": "szakaria",
+            "upvote_count": "1",
+            "comment_id": "136759",
+            "timestamp": "1594936020.0"
+          },
+          {
+            "timestamp": "1592718720.0",
+            "comment_id": "115261",
+            "upvote_count": "1",
+            "content": "A is correct since \"You want to make sure the application runs in a similar environment on GCP\"; however also D shloud work since you can adjust the VM sizing - https://cloud.google.com/recommender/docs/vm-instance-rightsizing-recommender",
+            "poster": "Ciumela",
+            "comments": [
+              {
+                "upvote_count": "2",
+                "poster": "xtian2900",
+                "content": "recommender may not work: These recommendations are generated automatically based on system metrics or metrics gathered by the Cloud Monitoring service over the previous 8 days, the question says requires 96 vCPUs to perform its task, like they already know",
+                "comment_id": "179503",
+                "timestamp": "1600109940.0"
+              },
+              {
+                "content": "From the problem statement, we don't care about any recommendations. We have a 96 VCPU machine on-perm and we want to have the same when we migrate to GCP. so A is the right answer.",
+                "poster": "mohdafiuddin",
+                "upvote_count": "2",
+                "comment_id": "254184",
+                "timestamp": "1609172640.0"
+              }
+            ]
+          },
+          {
+            "timestamp": "1592427960.0",
+            "comment_id": "112734",
+            "content": "all of you say A is correct, but what about the RAM, 360 Gb is not too much? maybe it's not needed",
+            "poster": "cesar7816",
+            "comments": [
+              {
+                "upvote_count": "5",
+                "content": "they didnt mention about cost effective also they want 96 VCPUs so A is correct",
+                "poster": "raj231",
+                "timestamp": "1600647180.0",
+                "comment_id": "183340"
+              }
+            ],
+            "upvote_count": "1"
+          },
+          {
+            "poster": "poogcp",
+            "content": "A is correct",
+            "upvote_count": "2",
+            "comment_id": "106723",
+            "timestamp": "1591786500.0"
+          },
+          {
+            "timestamp": "1591720140.0",
+            "comment_id": "106117",
+            "poster": "mlantonis",
+            "content": "I think it is A",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "3",
+            "poster": "krakoziabl",
+            "content": "C is not correct, 'cause u can't correct running instance, u need stop it, correct and run again",
+            "timestamp": "1591610340.0",
+            "comment_id": "105145"
+          }
+        ],
+        "timestamp": "2020-06-05 21:12:00",
+        "answer_description": "",
+        "answers_community": [
+          "A (96%)",
+          "4%"
+        ],
+        "url": "https://www.examtopics.com/discussions/google/view/22237-exam-associate-cloud-engineer-topic-1-question-89-discussion/",
+        "answer_images": [],
+        "topic": "1",
+        "question_images": [],
+        "isMC": true,
+        "choices": {
+          "D": "Start the VM using Compute Engine default settings, and adjust as you go based on Rightsizing Recommendations.",
+          "B": "When creating the VM, use Intel Skylake as the CPU platform.",
+          "A": "When creating the VM, use machine type n1-standard-96.",
+          "C": "Create the VM using Compute Engine default settings. Use gcloud to modify the running instance to have 96 vCPUs."
+        }
+      },
+      {
+        "id": "qMQhzfTAxTH4RFbTZN6Z",
+        "question_text": "You are deploying an application to App Engine. You want the number of instances to scale based on request rate. You need at least 3 unoccupied instances at all times. Which scaling type should you use?",
+        "question_id": 292,
+        "answer": "D",
+        "unix_timestamp": 1589208480,
+        "answer_ET": "D",
+        "exam_id": 1,
+        "timestamp": "2020-05-11 16:48:00",
+        "discussion": [
+          {
+            "comment_id": "87178",
+            "timestamp": "1589208480.0",
+            "content": "D is correct.\nApp Engine supports the following scaling types, which controls how and when instances are created:\n\nAutomatic\nBasic\nManual\nYou specify the scaling type in your app's app.yaml.\n\nAutomatic scaling\nAutomatic scaling creates instances based on request rate, response latencies, and other application metrics. You can specify thresholds for each of these metrics, as well as a minimum number instances to keep running at all times.",
+            "poster": "zukko78",
+            "comments": [
+              {
+                "upvote_count": "3",
+                "poster": "vincent2023",
+                "content": "https://cloud.google.com/appengine/docs/legacy/standard/python/how-instances-are-managed",
+                "comment_id": "1010320",
+                "timestamp": "1695017400.0"
+              }
+            ],
+            "upvote_count": "54"
+          },
+          {
+            "upvote_count": "17",
+            "content": "D is correct : https://cloud.google.com/appengine/docs/standard/go/config/appref\n \"App Engine calculates the number of instances necessary to serve your current application traffic based on scaling settings such as target_cpu_utilization and target_throughput_utilization. Setting min_idle_instances specifies the number of instances to run in addition to this calculated number. For example, if App Engine calculates that 5 instances are necessary to serve traffic, and min_idle_instances is set to 2, App Engine will run 7 instances (5, calculated based on traffic, plus 2 additional per min_idle_instances).\"",
+            "poster": "Finger41",
+            "timestamp": "1620877620.0",
+            "comment_id": "355965"
+          },
+          {
+            "timestamp": "1748796300.0",
+            "comment_id": "1574001",
+            "upvote_count": "2",
+            "poster": "kewgard",
+            "content": "Selected Answer: D\nD. As setting min idle will provide you the min 3 unoccupied instances at all times. A : is manual so not recommeneded, setting min and max instances will not provide 'at least 3 unnoccupied inatances - as per the question requirement."
+          },
+          {
+            "upvote_count": "1",
+            "poster": "djmanvaro",
+            "content": "Selected Answer: D\nit is correct",
+            "timestamp": "1736961840.0",
+            "comment_id": "1341147"
+          },
+          {
+            "poster": "Makar",
+            "content": "Answer D is correct \nmin_idle_instances set to 3: Setting the min_idle_instances to 3 ensures that there are always at least 3 instances ready and waiting to handle incoming requests. This setting helps in managing sudden spikes in traffic by reducing latency, as these instances do not require any spin-up time",
+            "upvote_count": "1",
+            "timestamp": "1731070920.0",
+            "comment_id": "1308789"
+          },
+          {
+            "poster": "Buruguduystunstugudunstuy",
+            "content": "Selected Answer: D\nThe correct answer is Option D.\n\nTo scale the number of instances based on request rate and ensure that there are always at least 3 unoccupied instances, you should use Automatic Scaling with min_idle_instances set to 3.\n\nAutomatic Scaling automatically scales the number of instances based on request rate and other metrics, such as CPU and memory utilization. By setting min_idle_instances to 3, you can ensure that the instance group maintains at least 3 idle instances at all times, ready to handle incoming requests.",
+            "upvote_count": "2",
+            "timestamp": "1727163120.0",
+            "comment_id": "761469"
+          },
+          {
+            "comment_id": "1014224",
+            "timestamp": "1727163120.0",
+            "poster": "YourCloudGuru",
+            "content": "Selected Answer: D\nThe correct answer is D. Automatic Scaling with min_idle_instances set to 3. By setting min_idle_instances to 3, you can ensure that there are always at least 3 instances available to handle new requests. The other options are not as good:\n\nA. Manual Scaling requires you to manually adjust the number of instances running your application. \nB. Basic Scaling is a simpler version of Automatic Scaling. It automatically scales the number of instances based on request rate, but it does not allow you to specify the minimum number of idle instances. This means that there is no guarantee that there will always be at least 3 instances available to handle new requests.\nC. The max_instances setting specifies the maximum number of instances to keep running. By setting max_instances to 3, you are limiting the number of instances that your application can scale to. This is not ideal, especially if your application experiences sudden spikes in traffic.",
+            "upvote_count": "6"
+          },
+          {
+            "poster": "JoniMONI",
+            "content": "Selected Answer: D\nD. Automatic Scaling with min_idle_instances set to 3.\n\nAutomatic scaling adjusts the number of instances based on the request rate, while maintaining a minimum number of instances available. By setting min_idle_instances to 3, you ensure that at least 3 instances are running and available to handle requests, even when the request rate is low.\nManual scaling allows you to set a fixed number of instances, but does not automatically adjust based on the request rate. Basic scaling adjusts the number of instances based on the request rate, but does not allow you to set a minimum number of idle instances.\nIn order to keep at least 3 instances running and ready to handle requests, Automatic scaling with min_idle_instances set to 3 is the correct option.",
+            "upvote_count": "4",
+            "comment_id": "783643",
+            "timestamp": "1727163120.0"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "subha.elumalai",
+            "content": "Correct Answer: D\nReference:\nhttps://cloud.google.com/appengine/docs/standard/python/how-instances-are-managed",
+            "comment_id": "1216716",
+            "timestamp": "1716480180.0"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "thewalker",
+            "content": "D.\nAs per, https://cloud.google.com/appengine/docs/legacy/standard/python/how-instances-are-managed#scaling_types",
+            "timestamp": "1700641620.0",
+            "comment_id": "1077125"
+          },
+          {
+            "upvote_count": "1",
+            "content": "The correct answer is D",
+            "poster": "BAofBK",
+            "comment_id": "1063305",
+            "timestamp": "1699219680.0"
+          },
+          {
+            "timestamp": "1697014620.0",
+            "comment_id": "1040400",
+            "upvote_count": "1",
+            "poster": "Evan7557",
+            "content": "D is Answer"
+          },
+          {
+            "comment_id": "996171",
+            "timestamp": "1693581900.0",
+            "upvote_count": "1",
+            "content": "D, as per request it should be automatic right , so d is the right answer",
+            "poster": "Captain1212"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nautomatic scaling scales based on request rates, and you giveset min instances that you can run at all times",
+            "poster": "glanshima",
+            "comment_id": "742741",
+            "timestamp": "1670846460.0"
+          },
+          {
+            "timestamp": "1670748480.0",
+            "comment_id": "741549",
+            "poster": "cslince",
+            "comments": [
+              {
+                "comments": [
+                  {
+                    "poster": "Sammydp202020",
+                    "content": "True. Reference: https://cloud.google.com/appengine/docs/legacy/standard/java/config/appref#scaling_elements",
+                    "upvote_count": "2",
+                    "timestamp": "1674891420.0",
+                    "comment_id": "790378"
+                  }
+                ],
+                "poster": "jrisl1991",
+                "content": "Basic Scaling can’t take min_instances as parameter.",
+                "upvote_count": "2",
+                "comment_id": "788373",
+                "timestamp": "1674705480.0"
+              }
+            ],
+            "content": "Selected Answer: B\nB is correct",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "leogor",
+            "content": "D, basic and manual scaling are not wise actions",
+            "timestamp": "1666510980.0",
+            "comment_id": "701985"
+          },
+          {
+            "comment_id": "620632",
+            "timestamp": "1655931360.0",
+            "upvote_count": "1",
+            "poster": "AzureDP900",
+            "content": "D is correct."
+          },
+          {
+            "comment_id": "605307",
+            "timestamp": "1653211020.0",
+            "poster": "haroldbenites",
+            "content": "Go for D",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1637305860.0",
+            "comment_id": "481443",
+            "poster": "shawnkkk",
+            "content": "D. Automatic Scaling with min_idle_instances set to 3.",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "content": "D. Automatic Scaling with min_idle_instances set to 3.",
+            "poster": "vishnukumartr",
+            "comment_id": "481359",
+            "timestamp": "1637299860.0"
+          },
+          {
+            "timestamp": "1637271240.0",
+            "comment_id": "481061",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nAns - D",
+            "poster": "Jaira1256"
+          },
+          {
+            "timestamp": "1628760120.0",
+            "comment_id": "423502",
+            "content": "D is correct",
+            "poster": "beginnercloud",
+            "upvote_count": "2"
+          },
+          {
+            "content": "D is correct.",
+            "poster": "pacman_user",
+            "upvote_count": "2",
+            "comment_id": "404362",
+            "timestamp": "1626062220.0"
+          },
+          {
+            "comment_id": "392864",
+            "timestamp": "1624880100.0",
+            "upvote_count": "3",
+            "poster": "sidharthwader",
+            "content": "Obviously Auto-scaling with min no of instances as 3"
+          },
+          {
+            "content": "D is correct",
+            "poster": "vmart",
+            "upvote_count": "1",
+            "comment_id": "383421",
+            "timestamp": "1623849300.0"
+          },
+          {
+            "upvote_count": "1",
+            "content": "D is correct",
+            "poster": "mcaromit",
+            "timestamp": "1620697500.0",
+            "comment_id": "354234"
+          },
+          {
+            "timestamp": "1616329320.0",
+            "comment_id": "316323",
+            "upvote_count": "2",
+            "poster": "pondai",
+            "content": "D is right\nB is wronthttps://cloud.google.com/compute/docs/disks/create-snapshots?hl=zh-tw"
+          },
+          {
+            "poster": "EABDAJA",
+            "content": "D is the Answer",
+            "upvote_count": "1",
+            "comment_id": "304233",
+            "timestamp": "1614956820.0"
+          },
+          {
+            "upvote_count": "3",
+            "poster": "JackGlemins",
+            "content": "D is right: https://cloud.google.com/appengine/docs/standard/go/config/appref.\nApp Engine calculates the number of instances necessary to serve your current application traffic based on scaling settings such as target_cpu_utilization and target_throughput_utilization. Setting min_idle_instances specifies the number of instances to run in addition to this calculated number. For example, if App Engine calculates that 5 instances are necessary to serve traffic, and min_idle_instances is set to 2, App Engine will run 7 instances (5, calculated based on traffic, plus 2 additional per min_idle_instances).",
+            "timestamp": "1614222180.0",
+            "comment_id": "298705"
+          },
+          {
+            "comment_id": "298573",
+            "timestamp": "1614201780.0",
+            "upvote_count": "1",
+            "poster": "Vinod87",
+            "content": "D is correct"
+          },
+          {
+            "comment_id": "294445",
+            "timestamp": "1613754300.0",
+            "upvote_count": "3",
+            "content": "D. Automatic Scaling with min_idle_instances set to 3.",
+            "poster": "GCP_Student1"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "swatititame",
+            "content": "• D. Automatic Scaling with min_idle_instances set to 3.",
+            "timestamp": "1603261260.0",
+            "comment_id": "203564"
+          },
+          {
+            "comment_id": "195032",
+            "timestamp": "1602061140.0",
+            "content": "D. Automatic Scaling with min_idle_instances set to 3.",
+            "poster": "glam",
+            "upvote_count": "4"
+          },
+          {
+            "comment_id": "160704",
+            "timestamp": "1597737180.0",
+            "upvote_count": "1",
+            "content": "definitely D",
+            "poster": "Xolex"
+          },
+          {
+            "upvote_count": "4",
+            "poster": "professor",
+            "content": "Ans is D\n\nYou need to scale based on the request rate. only possible with automatic scaling",
+            "timestamp": "1593112020.0",
+            "comment_id": "119733"
+          }
+        ],
+        "answer_description": "",
+        "answers_community": [
+          "D (89%)",
+          "11%"
+        ],
+        "answer_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/20302-exam-associate-cloud-engineer-topic-1-question-9-discussion/",
+        "question_images": [],
+        "topic": "1",
+        "choices": {
+          "A": "Manual Scaling with 3 instances.",
+          "C": "Basic Scaling with max_instances set to 3.",
+          "B": "Basic Scaling with min_instances set to 3.",
+          "D": "Automatic Scaling with min_idle_instances set to 3."
+        },
+        "isMC": true
+      },
+      {
+        "id": "H3V9rRF8GtLX6SVhdt3p",
+        "exam_id": 1,
+        "discussion": [
+          {
+            "timestamp": "1607779500.0",
+            "comment_id": "108619",
+            "upvote_count": "33",
+            "content": "B is correct",
+            "poster": "neelesh88"
+          },
+          {
+            "timestamp": "1614138360.0",
+            "comment_id": "164795",
+            "poster": "ESP_SAP",
+            "content": "Correct Answer (B):\n\nNumberOfNewerVersions\nThe NumberOfNewerVersions condition is typically only used in conjunction with Object Versioning. If the value of this condition is set to N, an object version satisfies the condition when there are at least N versions (including the live version) newer than it. For a live object version, the number of newer versions is considered to be 0. For the most recent noncurrent version, the number of newer versions is 1 (or 0 if there is no live object version), and so on.\n\nImportant: When specifying this condition in a .json configuration file, you must use numNewerVersions instead of NumberOfNewerVersions.\n\nhttps://cloud.google.com/storage/docs/lifecycle#numberofnewerversions",
+            "upvote_count": "24"
+          },
+          {
+            "comment_id": "1063787",
+            "timestamp": "1714987980.0",
+            "upvote_count": "2",
+            "content": "The correct answer is B",
+            "poster": "BAofBK"
+          },
+          {
+            "comment_id": "996770",
+            "timestamp": "1709379060.0",
+            "upvote_count": "4",
+            "content": "Selected Answer: B\nB is the right answer, because of data is accessing infrequently and nearline storage is good for it",
+            "poster": "Captain1212"
+          },
+          {
+            "comment_id": "992653",
+            "timestamp": "1709167800.0",
+            "poster": "SanjeevKumar1983",
+            "content": "Selected Answer: B\nB is correct",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Correct ans is A.\n\nExplanation: In this scenario, you need to archive data after 30 days, which implies that the data with multiple versions is considered for archiving. Since you need to access previous versions once a month for reporting, using Coldline Storage is the most cost-effective option.",
+            "comments": [
+              {
+                "comment_id": "1149434",
+                "timestamp": "1723564260.0",
+                "content": "Retrieval fees is more expensive in Coldline.\n\nStandard storage Nearline storage Coldline storage Archive storage\n$0 per GB $0.01 per GB $0.02 per GB $0.05 per GB",
+                "poster": "omunoz",
+                "upvote_count": "1"
+              }
+            ],
+            "poster": "jayjani66",
+            "comment_id": "958035",
+            "timestamp": "1705817100.0"
+          },
+          {
+            "timestamp": "1695466380.0",
+            "comment_id": "848215",
+            "comments": [
+              {
+                "timestamp": "1716846660.0",
+                "comment_id": "1082012",
+                "upvote_count": "1",
+                "content": "the logic is simple :) i agree with you",
+                "poster": "kelliot"
+              }
+            ],
+            "content": "Selected Answer: B\nsince accessed frequently it will be nearline",
+            "poster": "Partha117",
+            "upvote_count": "3"
+          },
+          {
+            "upvote_count": "10",
+            "poster": "Buruguduystunstugudunstuy",
+            "content": "Selected Answer: B\nAnswer B, adding a bucket lifecycle rule that archives data with newer versions after 30 days to Nearline Storage, is the correct answer for this scenario.\n\nNearline Storage is designed for data that is accessed less frequently, such as for backup and archival purposes. It has a minimum storage duration of 30 days, which makes it suitable for archiving data that needs to be kept for a long time but is accessed infrequently. Additionally, Nearline Storage has lower storage costs than Coldline Storage, making it more cost-effective for this use case.\n\nBy adding a bucket lifecycle rule that archives data with newer versions after 30 days to Nearline Storage, you can ensure that the data is automatically moved to a more cost-effective storage class while still being easily accessible for reporting purposes.",
+            "comments": [
+              {
+                "timestamp": "1695482760.0",
+                "comment_id": "848494",
+                "poster": "dnur",
+                "content": "You're incorrect. Coldline storage has a lower costs that Nearline Storage. https://cloud.google.com/storage/docs/storage-classes.",
+                "comments": [
+                  {
+                    "poster": "chikorita",
+                    "content": "just FYI that my lord, @Buruguduystunstugudunstuy, is always right!!!!1",
+                    "upvote_count": "5",
+                    "comment_id": "872722",
+                    "timestamp": "1697548620.0"
+                  },
+                  {
+                    "upvote_count": "1",
+                    "content": "The question tells us that the previous versions are accessed once a month for reporting. So, nearline makes more sense in this case. 'Buruguduystunstugudunstuy' has mentioned that nearline has lower storage costs for only this 'use case'",
+                    "poster": "eaakgul",
+                    "comment_id": "850560",
+                    "timestamp": "1695678480.0"
+                  }
+                ],
+                "upvote_count": "4"
+              }
+            ],
+            "timestamp": "1692729840.0",
+            "comment_id": "818389"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: B\narchives data with newer versions after 30 days to Nearline Storage.",
+            "poster": "leogor",
+            "timestamp": "1683876840.0",
+            "comment_id": "716608"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "kadc",
+            "content": "Selected Answer: B\nB should be correct:\n\nNearline has min storage of 30 days, while Coldline has 90 days.\n\nSince \"archive data is also occasionally updated at month-end\", updating object before min storage period is allowed but causes early deletion fees as if the object was stored for the min duration, so using Coldline will always charge for 90 days and not likely to save cost.\n\nhttps://cloud.google.com/storage/pricing#early-delete",
+            "comment_id": "673042",
+            "timestamp": "1679219100.0"
+          },
+          {
+            "upvote_count": "1",
+            "content": "B is right and straight forward.",
+            "comments": [
+              {
+                "content": "regional storage after 30 days to Nearline Storage option is trick you :)",
+                "poster": "AzureDP900",
+                "upvote_count": "1",
+                "timestamp": "1671825240.0",
+                "comment_id": "621184"
+              }
+            ],
+            "poster": "AzureDP900",
+            "timestamp": "1671825240.0",
+            "comment_id": "621183"
+          },
+          {
+            "comment_id": "611599",
+            "timestamp": "1670201100.0",
+            "upvote_count": "1",
+            "content": "Go for B",
+            "poster": "haroldbenites"
+          },
+          {
+            "content": "Selected Answer: B\nB is correct",
+            "poster": "Rukman",
+            "upvote_count": "1",
+            "comment_id": "569579",
+            "timestamp": "1663397700.0"
+          },
+          {
+            "comment_id": "495166",
+            "timestamp": "1654516080.0",
+            "upvote_count": "2",
+            "poster": "Vidyaji",
+            "content": "B is perfect"
+          },
+          {
+            "comment_id": "482531",
+            "timestamp": "1653042900.0",
+            "upvote_count": "1",
+            "content": "B. Add a bucket lifecycle rule that archives data with newer versions after 30 days to Nearline Storage.",
+            "poster": "vishnukumartr"
+          },
+          {
+            "timestamp": "1652966400.0",
+            "comment_id": "481867",
+            "poster": "shawnkkk",
+            "content": "B. Add a bucket lifecycle rule that archives data with newer versions after 30 days to Nearline Storage.",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "Chotebhaisahab",
+            "content": "Agree B is the correct",
+            "timestamp": "1646054280.0",
+            "comment_id": "433797"
+          },
+          {
+            "comment_id": "430911",
+            "timestamp": "1645728120.0",
+            "poster": "Rahul183",
+            "content": "B- https://cloud.google.com/storage/docs/storage-classes",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "366031",
+            "timestamp": "1637814000.0",
+            "upvote_count": "6",
+            "poster": "jcols",
+            "content": "B is correct. C and D don't mention newer object versions. Then, it's Coldline vs. Nearline, the best option is Nearline because:\n* \"Previous versions are accessed once a month for reporting\"\n* \"Nearline Storage is ideal for data you plan to read or modify on average once per month or less. For example, if you want to continuously add files to Cloud Storage and plan to access those files once a month for analysis, Nearline Storage is a great choice.\" -- https://cloud.google.com/storage/docs/storage-classes#nearline",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "content": "jcols ++",
+                "poster": "zerozero7",
+                "timestamp": "1684193040.0",
+                "comment_id": "719257"
+              }
+            ]
+          },
+          {
+            "comment_id": "356238",
+            "timestamp": "1636804920.0",
+            "upvote_count": "1",
+            "poster": "mcaromit",
+            "content": "B is correct"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "EABDAJA",
+            "content": "B is correct",
+            "timestamp": "1631259000.0",
+            "comment_id": "307054"
+          },
+          {
+            "comment_id": "297500",
+            "timestamp": "1629726120.0",
+            "poster": "GCP_Student1",
+            "content": "B. Add a bucket lifecycle rule that archives data with newer versions after 30 days to Nearline Storage.",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "3",
+            "content": "\"Previous versions are accessed once a month for reporting\"\n\nonly option C and D says, that you are storing the data in \"regional\" storage and then trying to move from either \"coldline\" or \"nearline\"\n\nso, i will go with option D. to hold the data which is accessed once a month in \"regional\" storage and then after 30 days i archive it and move to \"nearline\"\n\nalso note, question says you occasionally update the archive data. so near-line would be right choice.",
+            "poster": "arsav",
+            "timestamp": "1629246420.0",
+            "comment_id": "293018"
+          },
+          {
+            "content": "I disagree with all of you, correct answer is D. The key line in question is \" The solution must be cost-effective.\" When you are doing multi-region bucket then you pay for data at rest per location. It will be nearline storage but single region.",
+            "poster": "nitinz",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "poster": "Buruguduystunstugudunstuy",
+                "comments": [
+                  {
+                    "comment_id": "818410",
+                    "timestamp": "1692731160.0",
+                    "upvote_count": "1",
+                    "poster": "Buruguduystunstugudunstuy",
+                    "content": "Answer D, which suggests archiving data from regional storage after 30 days to Nearline Storage, is also a viable solution. However, it adds an extra step of first transitioning data to regional storage before archiving to Nearline Storage. This may not be necessary if the data is already stored in regional storage."
+                  }
+                ],
+                "content": "Both Answer B and Answer D are cost-effective solutions for archiving data in a Cloud Storage bucket. Both options have their advantages and disadvantages, and the best option would depend on the specific needs and requirements of the organization.\n\nI would choose Answer B: Add a bucket lifecycle rule that archives data with newer versions after 30 days to Nearline Storage.\n\nThis option satisfies the requirements of the scenario by archiving data with newer versions after 30 days to a cost-effective storage option, Nearline Storage. Nearline Storage has a minimum storage duration of 30 days and is designed for data that is accessed less frequently, making it a good fit for this scenario where data is accessed once a month for reporting. Additionally, since the data is occasionally updated at month-end, Nearline Storage provides the flexibility to quickly restore the archived data for updates before the next reporting cycle.",
+                "comment_id": "818409",
+                "timestamp": "1692731100.0"
+              },
+              {
+                "content": "D doesnt refer to the \"data with versions\" hence it applies to all data which is not what is asked in the question. My vote for B",
+                "poster": "user843983409",
+                "upvote_count": "3",
+                "comment_id": "315849",
+                "timestamp": "1632161340.0"
+              }
+            ],
+            "upvote_count": "2",
+            "comment_id": "292125",
+            "timestamp": "1629140580.0"
+          },
+          {
+            "timestamp": "1627789260.0",
+            "comment_id": "281061",
+            "upvote_count": "2",
+            "content": "B. Add a bucket lifecycle rule that archives data with newer versions after 30 days to Nearline Storage.",
+            "poster": "DucSiu"
+          },
+          {
+            "comments": [
+              {
+                "poster": "nitinz",
+                "content": "D, question says cost effective solution.... you are paying for data at rest per location.",
+                "upvote_count": "2",
+                "comment_id": "292126",
+                "timestamp": "1629140640.0"
+              }
+            ],
+            "content": "Key Requirements - \n1. Data with ***multiple versions*** should be archived after 30 days.\n2. Previous versions are accessed once a month for reporting. This archive data is also occasionally updated at month-end.\n\n\nA. ...Coldline Storage... Not suitable because data is accessed once a month\n\nB. Add a bucket lifecycle rule that archives data with newer versions after 30 days to Nearline Storage.\nThis is the right option\nRef - https://cloud.google.com/storage/docs/storage-classes#nearline and \nhttps://cloud.google.com/storage/docs/lifecycle\n\nC. ...Coldline Storage....Not suitable because data is accessed once a month\n\nD. ...regional storage after 30 days to Nearline Storage... Nothing is mentioned about regional storage in the question. where did we get this from in the options? Not suitable",
+            "poster": "mohdafiuddin",
+            "upvote_count": "5",
+            "comment_id": "254188",
+            "timestamp": "1624890780.0"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "swatititame",
+            "content": "• B. Add a bucket lifecycle rule that archives data with newer versions after 30 days to Nearline Storage.",
+            "timestamp": "1621309260.0",
+            "comment_id": "221600"
+          },
+          {
+            "upvote_count": "5",
+            "poster": "glam",
+            "content": "B. Add a bucket lifecycle rule that archives data with newer versions after 30 days to Nearline Storage.",
+            "comment_id": "198396",
+            "timestamp": "1618229760.0"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "Ciumela",
+            "content": "B is correct answer",
+            "comment_id": "115287",
+            "timestamp": "1608538680.0"
+          },
+          {
+            "upvote_count": "2",
+            "content": "B is correct, mentioned that data with multiple versions need to be archived.",
+            "poster": "nithinpb180",
+            "comment_id": "111302",
+            "timestamp": "1608099660.0"
+          },
+          {
+            "poster": "raffiq",
+            "content": "I think C is correct answer because archival data",
+            "comments": [
+              {
+                "upvote_count": "5",
+                "content": "sorry, its Answer B Nearline storage is correct answer.",
+                "poster": "raffiq",
+                "timestamp": "1608559800.0",
+                "comment_id": "115554"
+              }
+            ],
+            "upvote_count": "1",
+            "comment_id": "109845",
+            "timestamp": "1607918160.0"
+          }
+        ],
+        "timestamp": "2020-06-12 13:25:00",
+        "answer_ET": "B",
+        "unix_timestamp": 1591961100,
+        "answer": "B",
+        "question_text": "You want to configure a solution for archiving data in a Cloud Storage bucket. The solution must be cost-effective. Data with multiple versions should be archived after 30 days. Previous versions are accessed once a month for reporting. This archive data is also occasionally updated at month-end. What should you do?",
+        "question_id": 293,
+        "isMC": true,
+        "choices": {
+          "D": "Add a bucket lifecycle rule that archives data from regional storage after 30 days to Nearline Storage.",
+          "C": "Add a bucket lifecycle rule that archives data from regional storage after 30 days to Coldline Storage.",
+          "B": "Add a bucket lifecycle rule that archives data with newer versions after 30 days to Nearline Storage.",
+          "A": "Add a bucket lifecycle rule that archives data with newer versions after 30 days to Coldline Storage."
+        },
+        "url": "https://www.examtopics.com/discussions/google/view/22961-exam-associate-cloud-engineer-topic-1-question-90-discussion/",
+        "answer_images": [],
+        "question_images": [],
+        "topic": "1",
+        "answers_community": [
+          "B (100%)"
+        ],
+        "answer_description": ""
+      },
+      {
+        "id": "we4fcPOfkQ0WpaE1oi7s",
+        "question_id": 294,
+        "question_text": "Your company's infrastructure is on-premises, but all machines are running at maximum capacity. You want to burst to Google Cloud. The workloads on Google\nCloud must be able to directly communicate to the workloads on-premises using a private IP range. What should you do?",
+        "answer": "D",
+        "unix_timestamp": 1591306800,
+        "answer_ET": "D",
+        "timestamp": "2020-06-04 23:40:00",
+        "discussion": [
+          {
+            "comment_id": "102660",
+            "timestamp": "1622842800.0",
+            "content": "I believe D is the right answer",
+            "comments": [
+              {
+                "upvote_count": "2",
+                "poster": "dan80",
+                "comments": [
+                  {
+                    "comment_id": "640365",
+                    "timestamp": "1690869360.0",
+                    "poster": "xharf",
+                    "content": "\"Google Cloud VPC Network Peering allows internal IP address connectivity across two Virtual Private Cloud (VPC) networks regardless of whether they belong to the same project or the same organization.\" \nhttps://cloud.google.com/vpc/docs/vpc-peering\n\nwhile \n\"Cloud Interconnect provides low latency, high availability connections that enable you to reliably transfer data between your on-premises and Google Cloud Virtual Private Cloud (VPC) networks.\"\nhttps://cloud.google.com/network-connectivity/docs/interconnect/concepts/overview\n\nand\n\"HA VPN is a high-availability (HA) Cloud VPN solution that lets you securely connect your on-premises network to your VPC network through an IPsec VPN connection in a single region.\"\nhttps://cloud.google.com/network-connectivity/docs/vpn/concepts/overview\n\nso, cloud vpn is the best answer for the question requirement",
+                    "upvote_count": "7"
+                  },
+                  {
+                    "comment_id": "104878",
+                    "timestamp": "1623103740.0",
+                    "poster": "JustLearning",
+                    "content": "vpc network peering does not connect to on-prem. Cloud VPN is the correct solution. https://cloud.google.com/vpn/docs/concepts/overview",
+                    "comments": [
+                      {
+                        "timestamp": "1623256560.0",
+                        "comment_id": "106121",
+                        "content": "You need VPN, so D is the correct. VPC network peering is between VPCs.",
+                        "poster": "mlantonis",
+                        "upvote_count": "15"
+                      }
+                    ],
+                    "upvote_count": "27"
+                  }
+                ],
+                "content": "B is correct - https://cloud.google.com/solutions/best-practices-vpc-design . this answer also on all machines are running at maximum capacity.",
+                "timestamp": "1623005520.0",
+                "comment_id": "104048"
+              }
+            ],
+            "poster": "SIX",
+            "upvote_count": "57"
+          },
+          {
+            "comment_id": "160439",
+            "timestamp": "1629248700.0",
+            "upvote_count": "35",
+            "content": "Correct Answer is (D):\n\nAccess internal IPs directly\nYour VPC network's internal (RFC 1918) IP addresses are directly accessible from your on-premises network with peering, no NAT device or VPN tunnel required.\n\nHybrid made easy\nToday’s business climate demands flexibility. Connecting your on-premises resources to your cloud resources seamlessly, with minimum latency or interruption, is a business-critical requirement. The speed and reliability of Cloud Interconnect lets you extend your organization’s data center network into Google Cloud, simply and easily, while options such as Cloud VPN provide flexibility for all your workloads. This unlocks the potential of hybrid app development and all the benefits the cloud has to offer.\n\nIn the graphic below: What GCP Connection is right for you? shows clearly what is the method for extend your on premise network (IP Private communication).\nWhat GCP Connection is right for you?\nhttps://cloud.google.com/hybrid-connectivity",
+            "poster": "ESP_SAP"
+          },
+          {
+            "comment_id": "1063791",
+            "timestamp": "1730893080.0",
+            "poster": "BAofBK",
+            "content": "The correct answer is D",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "Captain1212",
+            "content": "Selected Answer: D\nD is the right answer as they need the private range and the machine are also on high working load",
+            "upvote_count": "4",
+            "comment_id": "997329",
+            "timestamp": "1725340980.0"
+          },
+          {
+            "timestamp": "1716882180.0",
+            "comment_id": "908411",
+            "poster": "rosapersiani",
+            "content": "Selected Answer: D\nd is right",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "872573",
+            "timestamp": "1713348000.0",
+            "upvote_count": "2",
+            "poster": "sabrinakloud",
+            "content": "Selected Answer: D\nVPN to connect your on-premise network to the cloud"
+          },
+          {
+            "upvote_count": "2",
+            "content": "Selected Answer: D\nVPN for on premise connection to GCP",
+            "poster": "Partha117",
+            "timestamp": "1711198320.0",
+            "comment_id": "848214"
+          },
+          {
+            "upvote_count": "8",
+            "poster": "Buruguduystunstugudunstuy",
+            "content": "Selected Answer: D\nAnswer D. Set up Cloud VPN between the infrastructure on-premises and Google Cloud.\n\nTo burst into Google Cloud from the on-premises infrastructure, a VPN connection can be established between the on-premises network and Google Cloud. VPN provides a secure, private tunnel to transfer data between on-premises infrastructure and Google Cloud. Cloud VPN would allow workloads on Google Cloud to communicate with workloads on-premises over private IP addresses, making it a suitable option for this scenario. \n\nAnswer A (Shared VPC) and Answer B (VPC Network Peering) do not address the requirement of communicating over a private IP range between on-premises and Google Cloud. \n\nAnswer C (bastion hosts) involves the use of public IP addresses, which may not be suitable for a private, secure connection.",
+            "timestamp": "1708636320.0",
+            "comment_id": "818420"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "cslince",
+            "content": "Selected Answer: D\nD is the right answer",
+            "comment_id": "738746",
+            "timestamp": "1702021980.0"
+          },
+          {
+            "timestamp": "1699781880.0",
+            "comment_id": "716611",
+            "content": "Selected Answer: D\nCloud VPN",
+            "poster": "leogor",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "680267",
+            "timestamp": "1695773640.0",
+            "poster": "VaneA",
+            "content": "Selected Answer: D\nIt is the answer",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "626258",
+            "timestamp": "1688319780.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nGo with D",
+            "poster": "RanjithK"
+          },
+          {
+            "timestamp": "1687543440.0",
+            "comment_id": "621192",
+            "content": "D is right answer",
+            "poster": "AzureDP900",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "621186",
+            "timestamp": "1687542960.0",
+            "content": "Cloud VPN is way to establish connection between on prem to cloud . D is correct.",
+            "poster": "AzureDP900",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1673600400.0",
+            "comment_id": "522731",
+            "upvote_count": "2",
+            "content": "Selected Answer: D\nD is the right answer.",
+            "poster": "Uqqasha"
+          },
+          {
+            "poster": "ARVII",
+            "content": "On-premise -> GCP \nThere are 2 ways\n1. Cloud VPN\n2. Interconnect\nSince we have VPN as an option, others is not recommended",
+            "upvote_count": "3",
+            "comment_id": "504255",
+            "timestamp": "1671372840.0"
+          },
+          {
+            "content": "D is perfect",
+            "poster": "Vidyaji",
+            "upvote_count": "1",
+            "timestamp": "1670334480.0",
+            "comment_id": "495167"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "vishnukumartr",
+            "content": "D. Set up Cloud VPN between the infrastructure on-premises and Google Cloud.",
+            "comment_id": "482532",
+            "timestamp": "1668947760.0"
+          },
+          {
+            "timestamp": "1668887640.0",
+            "comment_id": "482054",
+            "upvote_count": "1",
+            "content": "Ans : D",
+            "poster": "alaahakim"
+          },
+          {
+            "timestamp": "1661685660.0",
+            "comment_id": "433802",
+            "poster": "Chotebhaisahab",
+            "content": "yes VPN is needed. D is correct",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1661277300.0",
+            "comment_id": "430231",
+            "poster": "nenoAZ",
+            "content": "D is correct. 100%.",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "mcaromit",
+            "content": "D is correct",
+            "timestamp": "1652446980.0",
+            "comment_id": "356409"
+          },
+          {
+            "comment_id": "304208",
+            "timestamp": "1646490420.0",
+            "poster": "Hi2ALL",
+            "content": "D is correct since VPC peering only works on GCP cloud network",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "GCP_Student1",
+            "content": "D. Set up Cloud VPN between the infrastructure on-premises and Google Cloud.",
+            "comment_id": "297694",
+            "timestamp": "1645645500.0"
+          },
+          {
+            "content": "D. Set up Cloud VPN between the infrastructure on-premises and Google Cloud.",
+            "poster": "DucSiu",
+            "upvote_count": "2",
+            "comment_id": "281062",
+            "timestamp": "1643694060.0"
+          },
+          {
+            "content": "D is the right answer",
+            "poster": "rvgcp",
+            "upvote_count": "1",
+            "comment_id": "280033",
+            "timestamp": "1643559780.0"
+          },
+          {
+            "comment_id": "278926",
+            "timestamp": "1643419800.0",
+            "upvote_count": "1",
+            "content": "D correct Answer",
+            "poster": "LearningGCP"
+          },
+          {
+            "timestamp": "1643171760.0",
+            "comment_id": "276591",
+            "upvote_count": "2",
+            "poster": "INASR",
+            "content": "D is correct"
+          },
+          {
+            "upvote_count": "3",
+            "content": "D - Set up Cloud VPN between the infrastructure on-premises and Google Cloud.",
+            "poster": "victory108",
+            "comment_id": "275099",
+            "timestamp": "1643012160.0"
+          },
+          {
+            "comment_id": "221604",
+            "timestamp": "1637214420.0",
+            "content": "• D. Set up Cloud VPN between the infrastructure on-premises and Google Cloud.",
+            "poster": "swatititame",
+            "upvote_count": "3"
+          },
+          {
+            "timestamp": "1636774980.0",
+            "comment_id": "218259",
+            "content": "I will go for D. VPN is required to connect to on-premises network.",
+            "poster": "gcpace",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1636684500.0",
+            "comment_id": "217645",
+            "content": "D is the right answer",
+            "poster": "awscloudgeek",
+            "upvote_count": "2"
+          },
+          {
+            "content": "Network peering is for connection between VPC\nVote for D",
+            "poster": "nwk",
+            "upvote_count": "3",
+            "timestamp": "1635418740.0",
+            "comment_id": "207779"
+          },
+          {
+            "comment_id": "198407",
+            "timestamp": "1634041560.0",
+            "upvote_count": "7",
+            "poster": "glam",
+            "content": "D. Set up Cloud VPN between the infrastructure on-premises and Google Cloud."
+          },
+          {
+            "poster": "GopinathM",
+            "content": "B is Correct as per understanding",
+            "comments": [
+              {
+                "comment_id": "818424",
+                "timestamp": "1708636440.0",
+                "content": "Answer B (VPC Network Peering) does not address the requirement of communicating over a private IP range between on-premises and Google Cloud.",
+                "poster": "Buruguduystunstugudunstuy",
+                "upvote_count": "1"
+              },
+              {
+                "comment_id": "346863",
+                "timestamp": "1651403040.0",
+                "content": "Your understanding is wrong....it is clearly D",
+                "poster": "Rightsaidfred",
+                "upvote_count": "1"
+              },
+              {
+                "poster": "Eshkrkrkr",
+                "content": "You understand wrong, Peering in for cloud networds connect (VPCs). You need VPN or interconnet to on-prem.",
+                "upvote_count": "6",
+                "comment_id": "216082",
+                "timestamp": "1636476360.0"
+              }
+            ],
+            "upvote_count": "1",
+            "timestamp": "1632150960.0",
+            "comment_id": "183076"
+          },
+          {
+            "timestamp": "1626473460.0",
+            "comment_id": "136768",
+            "upvote_count": "4",
+            "content": "In this case only VPN tunnel or interconnect are possible solutions. Hence, D is the correct answer.",
+            "poster": "szakaria"
+          },
+          {
+            "content": "https://cloud.google.com/hybrid-connectivity",
+            "poster": "ahmed812",
+            "upvote_count": "3",
+            "timestamp": "1624647540.0",
+            "comment_id": "119726"
+          },
+          {
+            "timestamp": "1624256400.0",
+            "comment_id": "115291",
+            "upvote_count": "5",
+            "poster": "Ciumela",
+            "content": "D is correct"
+          }
+        ],
+        "exam_id": 1,
+        "answer_description": "",
+        "answers_community": [
+          "D (100%)"
+        ],
+        "question_images": [],
+        "topic": "1",
+        "answer_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/22127-exam-associate-cloud-engineer-topic-1-question-91-discussion/",
+        "choices": {
+          "D": "Set up Cloud VPN between the infrastructure on-premises and Google Cloud.",
+          "C": "Create bastion hosts both in your on-premises environment and on Google Cloud. Configure both as proxy servers using their public IP addresses.",
+          "B": "In Google Cloud, configure the VPC for VPC Network Peering.",
+          "A": "In Google Cloud, configure the VPC as a host for Shared VPC."
+        },
+        "isMC": true
+      },
+      {
+        "id": "VgfIedqXPExnRcJmGzQW",
+        "topic": "1",
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/22128-exam-associate-cloud-engineer-topic-1-question-92-discussion/",
+        "answer_images": [],
+        "isMC": true,
+        "choices": {
+          "D": "Select Regional Storage. Add a bucket lifecycle rule that archives data after 30 days to Coldline Storage.",
+          "B": "Select Multi-Regional Storage. Add a bucket lifecycle rule that archives data after 30 days to Nearline Storage.",
+          "A": "Select Multi-Regional Storage. Add a bucket lifecycle rule that archives data after 30 days to Coldline Storage.",
+          "C": "Select Regional Storage. Add a bucket lifecycle rule that archives data after 30 days to Nearline Storage."
+        },
+        "answer_description": "",
+        "answers_community": [
+          "D (100%)"
+        ],
+        "answer_ET": "D",
+        "discussion": [
+          {
+            "content": "D\nGoogle Cloud Coldline is a new cold-tier storage for archival data with access frequency of less than once per year. Unlike other cold storage options, Nearline has no delays prior to data access, so now it is the leading solution among competitors.",
+            "poster": "SIX",
+            "comments": [
+              {
+                "poster": "dan80",
+                "content": "C is correct - This data is archived after 30 days - Nearline Storage 30 days , Coldline Storage 90 days https://cloud.google.com/storage/docs/storage-classes",
+                "comments": [
+                  {
+                    "upvote_count": "18",
+                    "poster": "lxgywil",
+                    "content": "The answer is D.\n\nThe main thing here is how often the data is retrieved. The question is saying that data needs to be accessed annually - i.e. once a year. Therefore, you should choose Coldline Storage, as it implies less frequent access than Nearline. (Archival Storage would fit even better but there's no such option)\n\nFrom the link you provided:\n\n\"Nearline Storage is ideal for data you plan to read or modify on average once per month or less.\"\n\n and\n\n\"Coldline Storage is ideal for data you plan to read or modify at most once a quarter. \"",
+                    "comment_id": "352971",
+                    "timestamp": "1652094960.0"
+                  },
+                  {
+                    "poster": "nithinpb180",
+                    "content": "That is the minimum storage duration. I would go with D. Coldline storage is more suitable for infrequent data access.",
+                    "upvote_count": "8",
+                    "comment_id": "111311",
+                    "timestamp": "1623818640.0"
+                  },
+                  {
+                    "content": "I get what you are trying to say but treat coldline storage as archival storage in this case. Option D is correct.",
+                    "poster": "UtsavDM",
+                    "upvote_count": "2",
+                    "comment_id": "438954",
+                    "timestamp": "1662274440.0"
+                  },
+                  {
+                    "upvote_count": "4",
+                    "poster": "gh999l",
+                    "content": "you have misunderstood minimum storage period here, nearline storage class minimum you have to plan for 30 days",
+                    "timestamp": "1636389900.0",
+                    "comment_id": "215372"
+                  },
+                  {
+                    "comments": [
+                      {
+                        "upvote_count": "1",
+                        "poster": "Phat",
+                        "content": "not really, the key word is: annual access",
+                        "timestamp": "1743049260.0",
+                        "comment_id": "1410735"
+                      }
+                    ],
+                    "poster": "y2kniel",
+                    "content": "D, It is saying AFTER 30 days. We should use coldline storage",
+                    "upvote_count": "5",
+                    "comment_id": "200714",
+                    "timestamp": "1634324520.0"
+                  },
+                  {
+                    "poster": "mlantonis",
+                    "content": "dan80 is right",
+                    "upvote_count": "1",
+                    "timestamp": "1623256380.0",
+                    "comment_id": "106119"
+                  }
+                ],
+                "upvote_count": "12",
+                "timestamp": "1623005760.0",
+                "comment_id": "104051"
+              },
+              {
+                "upvote_count": "9",
+                "poster": "JustLearning",
+                "content": "D is correct. Coldline is a better choice.",
+                "timestamp": "1623104640.0",
+                "comment_id": "104883"
+              }
+            ],
+            "upvote_count": "46",
+            "timestamp": "1622843100.0",
+            "comment_id": "102665"
+          },
+          {
+            "upvote_count": "16",
+            "poster": "ESP_SAP",
+            "content": "Correct Answer is (D):\n\nhttps://cloud.google.com/storage/docs/storage-classes\n\nNearline Storage\nNearline Storage is a low-cost, highly durable storage service for storing infrequently accessed data. Nearline Storage is a better choice than Standard Storage in scenarios where slightly lower availability, a 30-day minimum storage duration, and costs for data access are acceptable trade-offs for lowered at-rest storage costs.\n\nNearline Storage is ideal for data you plan to read or modify on average once per month or less. For example, if you want to continuously add files to Cloud Storage and plan to access those files once a month for analysis, Nearline Storage is a great choice.\n\nNearline Storage is also appropriate for data backup, long-tail multimedia content, and data archiving. Note, however, that for data accessed less frequently than once a quarter, Coldline Storage or Archive Storage are more cost-effective, as they offer lower storage costs.\nhttps://cloud.google.com/storage/docs/storage-classes#nearline",
+            "comments": [
+              {
+                "timestamp": "1629770520.0",
+                "comment_id": "164805",
+                "upvote_count": "13",
+                "content": "CORRECTION.\nCorrect Answer is (D):\n\nThe Real description is about Coldline storage Class:\n\nColdline Storage\nColdline Storage is a very-low-cost, highly durable storage service for storing infrequently accessed data. Coldline Storage is a better choice than Standard Storage or Nearline Storage in scenarios where slightly lower availability, a 90-day minimum storage duration, and higher costs for data access are acceptable trade-offs for lowered at-rest storage costs.\n\nColdline Storage is ideal for data you plan to read or modify at most once a quarter. Note, however, that for data being kept entirely for backup or archiving purposes, Archive Storage is more cost-effective, as it offers the lowest storage costs.\n\nhttps://cloud.google.com/storage/docs/storage-classes#coldline",
+                "poster": "ESP_SAP"
+              }
+            ],
+            "timestamp": "1629250380.0",
+            "comment_id": "160451"
+          },
+          {
+            "upvote_count": "2",
+            "content": "D is correct.\n\"from one geographic location\" clues the answer",
+            "poster": "kelliot",
+            "timestamp": "1732751640.0",
+            "comment_id": "1082013"
+          },
+          {
+            "comment_id": "1063796",
+            "timestamp": "1730893380.0",
+            "upvote_count": "1",
+            "poster": "BAofBK",
+            "content": "The correct answer is D"
+          },
+          {
+            "comment_id": "997330",
+            "timestamp": "1725341100.0",
+            "upvote_count": "2",
+            "poster": "Captain1212",
+            "content": "Selected Answer: D\nD is the correrct answer, as the data in access only once a year"
+          },
+          {
+            "content": "Selected Answer: D\n\"This data is archived after 30 days and needs to be accessed annually\"\nideally archive; coldine is the closest.",
+            "poster": "sabrinakloud",
+            "upvote_count": "1",
+            "comment_id": "872575",
+            "timestamp": "1713348120.0"
+          },
+          {
+            "timestamp": "1712373960.0",
+            "comment_id": "862669",
+            "poster": "Elya",
+            "content": "The best option would be to select Regional Storage and add a bucket lifecycle rule that archives data after 30 days to Nearline Storage. Nearline Storage is designed for data that is accessed less frequently, but still needs to be readily available when accessed. It has a lower storage cost than Regional Storage, and retrieval costs are lower than those of Coldline Storage.",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Selected Answer: D\nD is correct",
+            "poster": "inbalinbal",
+            "upvote_count": "2",
+            "comment_id": "860131",
+            "timestamp": "1712161560.0"
+          },
+          {
+            "comment_id": "818444",
+            "timestamp": "1708637160.0",
+            "poster": "Buruguduystunstugudunstuy",
+            "content": "Selected Answer: D\nAnswer D is the CORRECT answer. The scenario mentioned in the question requires archiving data after 30 days and accessing it annually. As per the Cloud Storage documentation, Coldline storage is ideal for data that is accessed at most once a quarter. Hence, selecting regional storage and adding a bucket lifecycle rule that archives data after 30 days to Coldline Storage is the best solution to meet the compliance objectives and cost-effectiveness requirements.",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "poster": "Buruguduystunstugudunstuy",
+                "content": "INCORRECT:\n\nAnswer A, selecting Multi-Regional Storage and adding a bucket lifecycle rule that archives data after 30 days to Coldline Storage, is not a good fit for this scenario because Multi-Regional Storage is more expensive than Regional Storage and it does not provide a clear advantage for this use case.\n\nAnswer B, selecting Multi-Regional Storage and adding a bucket lifecycle rule that archives data after 30 days to Nearline Storage, is also not the best option because Nearline Storage is more appropriate for data that is accessed less than once a month, while in this scenario, the data needs to be accessed at least once a year.\n\nAnswer C, selecting Regional Storage and adding a bucket lifecycle rule that archives data after 30 days to Nearline Storage, is not ideal because Nearline Storage is more suitable for data that is accessed less than once a month. If the data is accessed only once a year, it might be more cost-effective to choose Coldline Storage instead.",
+                "timestamp": "1708637160.0",
+                "comment_id": "818446"
+              }
+            ],
+            "upvote_count": "4"
+          },
+          {
+            "timestamp": "1702022160.0",
+            "comment_id": "738747",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nThe answer is D.",
+            "poster": "cslince"
+          },
+          {
+            "timestamp": "1699782000.0",
+            "comment_id": "716614",
+            "upvote_count": "1",
+            "poster": "leogor",
+            "content": "Selected Answer: D\nRegional Storage, Coldline Storage."
+          },
+          {
+            "upvote_count": "1",
+            "content": "As in question it is asking for \"one geographic location\" .So multi region options A & B is eliminated. And Between C & D \"D is correct\" as data will be accessed once a year.",
+            "poster": "biren111",
+            "timestamp": "1697544780.0",
+            "comment_id": "697382"
+          },
+          {
+            "timestamp": "1695780180.0",
+            "comment_id": "680317",
+            "upvote_count": "1",
+            "poster": "gcpBeginner",
+            "content": "its C because archive data is 30 days and Nearline storage support that. https://cloud.google.com/storage/docs/storage-classes"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "Cornholio_LMC",
+            "content": "had this question today",
+            "comment_id": "678006",
+            "timestamp": "1695573240.0"
+          },
+          {
+            "timestamp": "1687543680.0",
+            "comment_id": "621197",
+            "content": "D is for sure.",
+            "poster": "AzureDP900",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Go for D\n“… and needs to be accessed annually”\nCold line is the better choice.",
+            "poster": "haroldbenites",
+            "upvote_count": "1",
+            "comment_id": "611640",
+            "timestamp": "1685925300.0"
+          },
+          {
+            "comment_id": "569590",
+            "timestamp": "1679043780.0",
+            "upvote_count": "1",
+            "poster": "Rukman",
+            "content": "Selected Answer: D\nD is the right answer."
+          },
+          {
+            "comment_id": "522735",
+            "timestamp": "1673600520.0",
+            "content": "Selected Answer: D\nD is the right answer.",
+            "poster": "Uqqasha",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "Vidyaji",
+            "content": "D is perfect",
+            "comment_id": "495168",
+            "timestamp": "1670334540.0"
+          },
+          {
+            "comment_id": "482533",
+            "timestamp": "1668947880.0",
+            "content": "D. Select Regional Storage. Add a bucket lifecycle rule that archives data after 30 days to Coldline Storage.",
+            "poster": "vishnukumartr",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1668887700.0",
+            "comment_id": "482055",
+            "content": "Ans: D",
+            "poster": "alaahakim",
+            "upvote_count": "1"
+          },
+          {
+            "content": "D. Select Regional Storage. Add a bucket lifecycle rule that archives data after 30 days to Coldline Storage.",
+            "poster": "shawnkkk",
+            "upvote_count": "1",
+            "comment_id": "481873",
+            "timestamp": "1668871560.0"
+          },
+          {
+            "content": "\"One geographic location\" and \"needs to be accessed annually\" \n-> \"Archive Storage\" class is most appropriate, but in this question, \"D\" is the best choice.",
+            "poster": "ankatsu2010",
+            "upvote_count": "2",
+            "comment_id": "458580",
+            "timestamp": "1665127680.0"
+          },
+          {
+            "comment_id": "434587",
+            "timestamp": "1661776800.0",
+            "upvote_count": "1",
+            "content": "Ans D , even though coldline storage is for data being accessed in a quarter. As archive storage is not mentioned the next feasible option is coldline hence , option D\nhttps://cloud.google.com/storage/docs/storage-classes",
+            "poster": "vikram___"
+          },
+          {
+            "timestamp": "1661685900.0",
+            "comment_id": "433805",
+            "content": "Needed regional storage for one geographic location cold line for annual access of data. D is correct.",
+            "poster": "Chotebhaisahab",
+            "upvote_count": "1"
+          },
+          {
+            "content": "D is the right answer",
+            "poster": "Israel",
+            "upvote_count": "1",
+            "comment_id": "421934",
+            "timestamp": "1660021620.0"
+          },
+          {
+            "content": "D is correct",
+            "poster": "bunnyabi",
+            "upvote_count": "1",
+            "timestamp": "1656296100.0",
+            "comment_id": "391683"
+          },
+          {
+            "poster": "mcaromit",
+            "content": "D is correct",
+            "upvote_count": "1",
+            "timestamp": "1652447160.0",
+            "comment_id": "356413"
+          },
+          {
+            "timestamp": "1647312300.0",
+            "comment_id": "311106",
+            "content": "D for sure.",
+            "poster": "Devgela",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1646837580.0",
+            "comment_id": "306479",
+            "upvote_count": "1",
+            "content": "Can someone verify that Coldline storage is now archive? I beleive the storage classes have chnages to \n1.standard \n2.nearline 30 days\n3.coldline 90 days\n4.archive 365 days. \n\nAns for this is D but think this might be an outdated one. Please correct me if im wrong.",
+            "poster": "drizzydroo"
+          },
+          {
+            "poster": "Hi2ALL",
+            "content": "Question is asking Geo Location when data needed so I think A is correct in this scenario",
+            "upvote_count": "1",
+            "comment_id": "304209",
+            "timestamp": "1646490600.0"
+          },
+          {
+            "content": "D is the correct answer",
+            "poster": "neerajgoyal",
+            "upvote_count": "1",
+            "comment_id": "302093",
+            "timestamp": "1646236440.0"
+          },
+          {
+            "timestamp": "1645660140.0",
+            "comment_id": "297808",
+            "upvote_count": "2",
+            "content": "D. Select Regional Storage. Add a bucket lifecycle rule that archives data after 30 days to Coldline Storage.",
+            "poster": "GCP_Student1"
+          },
+          {
+            "comment_id": "294872",
+            "timestamp": "1645347960.0",
+            "poster": "_batman_",
+            "comments": [
+              {
+                "content": "A minimum storage duration applies to data stored using one of these storage classes. You can delete the object before it has been stored for this duration, but at the time of deletion you are charged as if the object was stored for the minimum duration",
+                "poster": "rmout",
+                "upvote_count": "2",
+                "timestamp": "1645628580.0",
+                "comment_id": "297463"
+              }
+            ],
+            "content": "People who are choosing option D is forgetting about minimum storage duration for coldline is 90 days. In the question the requirement is to archive the data after 30 days which is eligible for nearline. :)",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1643694120.0",
+            "comment_id": "281064",
+            "comments": [
+              {
+                "comment_id": "293124",
+                "timestamp": "1645162260.0",
+                "poster": "RKS_2021",
+                "content": "Ans should be D from given choices other wise the right answer is Archive storage.",
+                "upvote_count": "1"
+              }
+            ],
+            "poster": "DucSiu",
+            "content": "C. Select Regional Storage. Add a bucket lifecycle rule that archives data after 30 days to Nearline Storage.",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "rvgcp",
+            "content": "D - One geography and annually ..so regional and cold line",
+            "timestamp": "1643559960.0",
+            "comment_id": "280036"
+          },
+          {
+            "timestamp": "1643171820.0",
+            "comment_id": "276593",
+            "content": "D , annually for coldline",
+            "poster": "INASR",
+            "upvote_count": "1"
+          },
+          {
+            "content": "go for D",
+            "poster": "desekis",
+            "upvote_count": "1",
+            "comment_id": "255394",
+            "timestamp": "1640844240.0"
+          },
+          {
+            "timestamp": "1640744880.0",
+            "comment_id": "254494",
+            "upvote_count": "2",
+            "poster": "DucSiu",
+            "content": "D is best choice"
+          },
+          {
+            "content": "Breaking the question into key points - \n\n1. Storing and archiving data on Google Cloud Platform.\n2. One geographic location.\n3. Data is archived after 30 days\n4. Needs to be accessed annually.\n\nA. Select Multi-Regional Storage. -Not needed because we only need one geographic location.\n\nB. Select Multi-Regional Storage. -Not needed because we only need one geographic location.\n\nC. Regional...Nearline Storage - Not needed because we don't plan on accessing the data frequently (like once a month)\n\nD. Regional....Coldline Storage - Right answer because we are only accessing data once a year.",
+            "comments": [
+              {
+                "timestamp": "1640709900.0",
+                "comment_id": "254193",
+                "upvote_count": "4",
+                "content": "Resources - \nhttps://cloud.google.com/storage/docs/storage-classes#available_storage_classes\n\nNote - Don't confuse the minimum storage duration requirement with what's mentioned in the question. The question only speaks about the age at which the data needs to be moved out of our regular storage into one of the other storage options. we are going to keep this data in the other storage option for really long and that's why the question mentions that the data will be accessed once a year AFTER we move it to a different storage.",
+                "poster": "mohdafiuddin"
+              }
+            ],
+            "poster": "mohdafiuddin",
+            "upvote_count": "5",
+            "comment_id": "254192",
+            "timestamp": "1640709840.0"
+          },
+          {
+            "timestamp": "1639978680.0",
+            "comment_id": "248404",
+            "content": "200% D. pls do not confuse anymore.",
+            "poster": "Bhagirathi",
+            "upvote_count": "4"
+          },
+          {
+            "poster": "srija02",
+            "content": "Ans is D",
+            "upvote_count": "1",
+            "timestamp": "1639233060.0",
+            "comment_id": "240996"
+          },
+          {
+            "content": "It is D - Regional as the data needs to be from one Geographic location, and Coldline as it would be accessed only once a year",
+            "poster": "devscorpio2001",
+            "upvote_count": "1",
+            "timestamp": "1637696100.0",
+            "comment_id": "226063"
+          },
+          {
+            "poster": "swatititame",
+            "comments": [
+              {
+                "content": "I see your answer on almost every question! And following it for confirmation.",
+                "poster": "gcp_aspirant1",
+                "upvote_count": "1",
+                "timestamp": "1655573640.0",
+                "comment_id": "384967"
+              }
+            ],
+            "content": "• D. Select Regional Storage. Add a bucket lifecycle rule that archives data after 30 days to Coldline Storage.",
+            "upvote_count": "3",
+            "timestamp": "1637214900.0",
+            "comment_id": "221606"
+          },
+          {
+            "comment_id": "215955",
+            "timestamp": "1636464780.0",
+            "upvote_count": "1",
+            "content": "As per the new Storage classes added by Google, it is now Archive which says for access in a year.",
+            "poster": "Anand2608"
+          },
+          {
+            "poster": "nwk",
+            "content": "D for coldline, access once annually",
+            "upvote_count": "3",
+            "comment_id": "207781",
+            "timestamp": "1635418860.0"
+          },
+          {
+            "upvote_count": "3",
+            "poster": "glam",
+            "content": "D. Select Regional Storage. Add a bucket lifecycle rule that archives data after 30 days to Coldline Storage.",
+            "timestamp": "1634105340.0",
+            "comment_id": "198993"
+          },
+          {
+            "comment_id": "183078",
+            "timestamp": "1632151020.0",
+            "upvote_count": "1",
+            "poster": "GopinathM",
+            "content": "C is Correct for 30 days its nearline",
+            "comments": [
+              {
+                "timestamp": "1632183480.0",
+                "comment_id": "183341",
+                "content": "They want to access annually so Coldline is best option. One geographic location so regional is best",
+                "poster": "raj231",
+                "upvote_count": "2"
+              }
+            ]
+          },
+          {
+            "comment_id": "173199",
+            "timestamp": "1630739220.0",
+            "upvote_count": "1",
+            "poster": "Alvaro89",
+            "comments": [
+              {
+                "comment_id": "176129",
+                "timestamp": "1631138340.0",
+                "upvote_count": "8",
+                "poster": "amalave",
+                "content": "Hi Alvaro89, because it says \"You need to support compliance objectives for data from one geographic location\". For example, in the Europe region the government requires certain conditions for sensitive data, and in the Asia region the laws may be different. Replicating the data in different regions may incur compliance violations."
+              }
+            ],
+            "content": "Why is not A??. Option \"multi regional\"?"
+          },
+          {
+            "comment_id": "154370",
+            "timestamp": "1628586960.0",
+            "content": "D should be right",
+            "poster": "qafro",
+            "upvote_count": "2"
+          },
+          {
+            "content": "Answer is D, question is one geographic location and after 30 days archive to storage that is accessible annually once.",
+            "poster": "mbiy",
+            "upvote_count": "3",
+            "comment_id": "151300",
+            "timestamp": "1628178240.0"
+          },
+          {
+            "upvote_count": "4",
+            "poster": "professor",
+            "content": "Ans is D\n\nSingle region, be accessed anually",
+            "comment_id": "120580",
+            "timestamp": "1624714980.0"
+          },
+          {
+            "timestamp": "1624256520.0",
+            "comment_id": "115293",
+            "content": "D is correct",
+            "poster": "Ciumela",
+            "upvote_count": "4"
+          },
+          {
+            "comment_id": "106726",
+            "timestamp": "1623322680.0",
+            "upvote_count": "5",
+            "content": "its D. accesses only year so coldline best suitable storage class",
+            "poster": "poogcp"
+          }
+        ],
+        "timestamp": "2020-06-04 23:45:00",
+        "exam_id": 1,
+        "question_id": 295,
+        "question_text": "You want to select and configure a solution for storing and archiving data on Google Cloud Platform. You need to support compliance objectives for data from one geographic location. This data is archived after 30 days and needs to be accessed annually. What should you do?",
+        "unix_timestamp": 1591307100,
+        "answer": "D"
+      }
+    ],
+    "exam": {
+      "isBeta": false,
+      "lastUpdated": "05 Aug 2025",
+      "isImplemented": true,
+      "name": "Associate Cloud Engineer",
+      "numberOfQuestions": 302,
+      "isMCOnly": true,
+      "id": 1,
+      "provider": "Google"
+    },
+    "currentPage": 59
+  },
+  "__N_SSP": true
+}

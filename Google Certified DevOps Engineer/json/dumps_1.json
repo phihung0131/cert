@@ -1,0 +1,277 @@
+[
+    {
+        "qid": "9s",
+        "questionId": "",
+        "query": "Which Google Cloud service should you use to ensure encryption of sensitive data at rest and in transit while enforcing key rotation every 60 days?",
+        "answer": "<p>The correct option is <b>Cloud KMS with scheduled rotation<\/b>.<\/p><p><b>Cloud KMS<\/b> lets you create customer managed encryption keys and configure automatic rotation on a schedule that you define which can be every 60 days. By using customer managed keys with supported services you ensure encryption at rest with keys you control and you can meet strict rotation policies. Encryption in transit is provided by Google using TLS by default and pairing that with <b>Cloud KMS<\/b> satisfies the requirement for strong encryption in both states while enforcing the specific rotation interval.<\/p><p><i>Secret Manager at startup<\/i> focuses on storing and retrieving application secrets and it does not provide data encryption at rest or in transit for your workloads and it does not allow you to enforce a 60 day rotation policy for the underlying encryption keys.<\/p><p><i>Google-managed encryption and default TLS<\/i> gives you encryption at rest and in transit by default yet you cannot set your own key rotation schedule and therefore you cannot guarantee a 60 day rotation requirement.<\/p><p><i>Provisioning-time secret injection<\/i> is not a Google Cloud encryption service and it is a deployment pattern for distributing secrets to workloads and it does not address encryption at rest or key rotation needs.<\/p><p><b>Exam Tip<\/b><\/p><p>When you see a hard rotation interval, link it to <i>customer managed<\/i> keys and prefer <i>Cloud KMS<\/i> over default encryption features that you cannot configure.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/kms\/docs\/key-rotation\">https:\/\/cloud.google.com\/kms\/docs\/key-rotation<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/security\/encryption\/customer-managed-encryption-keys\">https:\/\/cloud.google.com\/security\/encryption\/customer-managed-encryption-keys<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/security\/encryption\/default-encryption\">https:\/\/cloud.google.com\/security\/encryption\/default-encryption<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/secret-manager\/docs\">https:\/\/cloud.google.com\/secret-manager\/docs<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/security\/encryption-in-transit\">https:\/\/cloud.google.com\/security\/encryption-in-transit<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Secret Manager at startup",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Google-managed encryption and default TLS",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Cloud KMS with scheduled rotation",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Provisioning-time secret injection",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "8",
+        "questionId": "",
+        "query": "You are the on call engineer for a core platform at Northbridge Retail that many internal applications rely on. An alert shows a widespread outage that is preventing requests from being served across these systems and more than one million customers are impacted. Following Site Reliability Engineering practice you have already declared yourself as Incident Commander and you have assigned an Operations Lead and a Communications Lead. What is the immediate next action you should take to manage the response effectively?",
+        "answer": "<p>The correct option is <b>Stand up a single incident coordination channel and live bridge for responders<\/b>. This creates a single source of truth for communication and decision making so responders can quickly triage the situation, share context, assign owners for actions and proceed in a synchronized way.<\/p><p>Establishing the <b>incident coordination channel and bridge<\/b> immediately reduces confusion and duplication of effort. It allows the Operations Lead to coordinate technical diagnosis and mitigation while the Communications Lead manages stakeholder updates from a reliable stream of information. It also enables the Incident Commander to maintain a timeline and capture decisions which supports both effective response and later analysis.<\/p><p><i>Start implementing user impact mitigations in production<\/i> is premature without shared context and coordinated direction. Making production changes before triage and alignment on the bridge can create new failure modes and waste effort if multiple teams act independently.<\/p><p><i>Kick off the postmortem process and circulate a draft for internal feedback<\/i> is the wrong sequence. Postmortems begin after the incident is mitigated and the system is stable so that accurate facts and timelines can be captured without distracting responders.<\/p><p><i>Mute Cloud Monitoring alerting policies that are generating excessive pages<\/i> is risky at the outset because it can hide important signals. Noise reduction should be done deliberately and only after coordination on the bridge so responders can distinguish actionable alerts from background noise.<\/p><p><b>Exam Tip<\/b><\/p><p>When the scenario describes the first moments of a widespread outage, look for the action that creates a <i>single source of truth<\/i> for responders. Centralize communication first, then triage, then make changes and only write the postmortem after stability is restored.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/sre.google\/sre-book\/incident-response\/\">https:\/\/sre.google\/sre-book\/incident-response\/<\/a><\/li><li><a href=\"https:\/\/sre.google\/workbook\/incident-management\/\">https:\/\/sre.google\/workbook\/incident-management\/<\/a><\/li><li><a href=\"https:\/\/sre.google\/sre-book\/postmortem-culture\/\">https:\/\/sre.google\/sre-book\/postmortem-culture\/<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Start implementing user impact mitigations in production",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Stand up a single incident coordination channel and live bridge for responders",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Kick off the postmortem process and circulate a draft for internal feedback",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Mute Cloud Monitoring alerting policies that are generating excessive pages",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "2",
+        "questionId": "",
+        "query": "SolsticePay is designing a CI\/CD workflow for a payments service that must deploy to a private Kubernetes cluster and to workloads running in two public clouds. What practice best enables consistent builds and deployments across this hybrid and multicloud setup?",
+        "answer": "<p>The correct choice is <b>Standardize on portable cloud native tooling such as containers and Kubernetes and manage delivery with declarative configuration so one pipeline can deploy to every platform<\/b>.<\/p><p>This practice builds once and promotes the same immutable artifact to every target which preserves consistency and traceability. Containers are portable across private clusters and multiple public clouds. Kubernetes provides a common orchestration layer and declarative manifests allow GitOps style workflows where the desired state is described and the platform reconciles toward it. One pipeline can then apply the same manifests with environment specific configuration overlays which keeps the delivery process uniform across all platforms.<\/p><p><i>Create a separate pipeline for each target environment to reduce risk<\/i> is not ideal because it duplicates logic and encourages drift. It makes troubleshooting and compliance harder and increases maintenance effort which undermines consistency across clouds and clusters.<\/p><p><i>Build and publish a different container image for every cloud to match provider specifics<\/i> erodes portability and violates the build once promote everywhere principle. Provider differences should be handled through configuration and orchestration policies rather than by changing the artifact per platform.<\/p><p><i>Google Cloud Deployment Manager<\/i> is specific to Google Cloud infrastructure provisioning and does not provide a consistent multicloud deployment mechanism for Kubernetes workloads. It is not designed to manage delivery across other clouds or private clusters and Google now emphasizes Terraform based workflows for infrastructure automation which makes this option a poor fit for the scenario.<\/p><p><b>Exam Tip<\/b><\/p><p>When a scenario spans multiple clouds or hybrid environments look for answers that emphasize <i>portability<\/i> with containers and Kubernetes and <i>declarative<\/i> delivery such as GitOps. Prefer one pipeline that promotes the same artifact rather than duplicating pipelines or artifacts per environment.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/kubernetes.io\/docs\/tasks\/manage-kubernetes-objects\/declarative-config\/\">https:\/\/kubernetes.io\/docs\/tasks\/manage-kubernetes-objects\/declarative-config\/<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/anthos-config-management\/docs\/concepts\/gitops\">https:\/\/cloud.google.com\/anthos-config-management\/docs\/concepts\/gitops<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/learn\/what-are-containers\">https:\/\/cloud.google.com\/learn\/what-are-containers<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/anthos\/clusters\/docs\/multi-cloud\">https:\/\/cloud.google.com\/anthos\/clusters\/docs\/multi-cloud<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/deployment-manager\/docs\/overview\">https:\/\/cloud.google.com\/deployment-manager\/docs\/overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/infrastructure-manager\/docs\/overview\">https:\/\/cloud.google.com\/infrastructure-manager\/docs\/overview<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Create a separate pipeline for each target environment to reduce risk",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Standardize on portable cloud native tooling such as containers and Kubernetes and manage delivery with declarative configuration so one pipeline can deploy to every platform",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Build and publish a different container image for every cloud to match provider specifics",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Google Cloud Deployment Manager",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "5s",
+        "questionId": "",
+        "query": "During a Google Cloud production outage, how should you structure roles and communication to manage the incident effectively?",
+        "answer": "<p>The correct option is <b>Designate an Incident Commander and a Communications Lead, provide regular stakeholder updates, and schedule a blameless postmortem<\/b>. This creates clear ownership and maintains trust through transparent updates and it also ensures learning and prevention through a structured review after resolution.<\/p><p>An Incident Commander centralizes decision making and coordinates triage, mitigation, and delegation so the team avoids conflicting actions. A Communications Lead manages status reports to executives, customers, and internal teams and keeps updates on a predictable cadence that includes impact, actions taken, and next steps. Regular stakeholder updates reduce uncertainty and allow for informed business decisions. A blameless postmortem documents the timeline, contributing factors, and concrete follow ups so the organization improves without punishing individuals.<\/p><p>Effective practice is to validate the alert, page the primary on call responders, assign roles quickly, open an incident channel and timeline, and communicate at agreed intervals until resolution and closure. After stabilization, hold the postmortem and track action items to completion.<\/p><p><i>Open a P0 case with Google Cloud Support and let them lead while your team pauses work<\/i> is incorrect because your organization must lead the incident and continue mitigation while using Google Cloud Support as a partner for platform expertise. Handing over leadership and pausing work delays recovery and reduces accountability.<\/p><p><i>Page every engineer immediately without validating the alert and work with no defined roles<\/i> is incorrect because alert validation and targeted paging of the on call reduce noise and confusion. Lack of defined roles leads to duplicated effort and slower resolution.<\/p><p><i>Rely on GKE auto-repair and postpone stakeholder updates<\/i> is incorrect because automation can help remediate certain failures but it does not coordinate cross service response or communicate impact. Delaying updates erodes stakeholder trust and can worsen business impact.<\/p><p><b>Exam Tip<\/b><\/p><p>Prefer options that establish clear <i>roles<\/i>, regular stakeholder <i>updates<\/i>, and a <i>blameless postmortem<\/i>. Be cautious of answers that outsource leadership, page everyone, or rely only on automation.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/sre.google\/workbook\/incident-management\/\">https:\/\/sre.google\/workbook\/incident-management\/<\/a><\/li><li><a href=\"https:\/\/sre.google\/workbook\/incident-communication\/\">https:\/\/sre.google\/workbook\/incident-communication\/<\/a><\/li><li><a href=\"https:\/\/sre.google\/sre-book\/incident-response\/\">https:\/\/sre.google\/sre-book\/incident-response\/<\/a><\/li><li><a href=\"https:\/\/sre.google\/sre-book\/postmortem-culture\/\">https:\/\/sre.google\/sre-book\/postmortem-culture\/<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/support\/docs\/overview#case-severity\">https:\/\/cloud.google.com\/support\/docs\/overview#case-severity<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/kubernetes-engine\/docs\/how-to\/node-auto-repair\">https:\/\/cloud.google.com\/kubernetes-engine\/docs\/how-to\/node-auto-repair<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Open a P0 case with Google Cloud Support and let them lead while your team pauses work",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Page every engineer immediately without validating the alert and work with no defined roles",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Designate an Incident Commander and a Communications Lead, provide regular stakeholder updates, and schedule a blameless postmortem",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Rely on GKE auto-repair and postpone stakeholder updates",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "6",
+        "questionId": "",
+        "query": "At Aurora Lending you deploy GKE workloads with Helm and your releases reference both internal charts and third party charts from public repositories. The compliance team has banned direct use of public Helm sources due to supply chain risk. You need a single service on Google Cloud to host both private charts and mirrored public charts with native IAM and enforcement through VPC Service Controls so that teams can consume them uniformly. What should you implement?",
+        "answer": "<p>The correct choice is <b>Publish all internal and mirrored external Helm charts as OCI artifacts in Artifact Registry<\/b>.<\/p><p><b>Artifact Registry<\/b> natively supports storing Helm charts as OCI artifacts which lets teams use standard Helm commands for login, push, and pull. You get unified access control with Cloud IAM and you can enforce perimeter protections with VPC Service Controls, so it meets the requirement for a single Google Cloud service that secures both private content and mirrored third party content. Teams consume charts uniformly using the OCI registry workflow which avoids the insecure pattern of pulling from public sources at deploy time.<\/p><p>You can mirror public charts by pulling them and then republishing them into <b>Artifact Registry<\/b> as OCI artifacts. This creates an internal source of truth for third party content with auditability and policy controls while keeping the same Helm experience for developers.<\/p><p><i>Host the charts in GitHub Enterprise while using Google Workspace as the identity provider<\/i> is not a Google Cloud service and cannot be protected by VPC Service Controls. Access would be governed by GitHub rather than Cloud IAM, so it does not meet the requirement.<\/p><p><i>Run a Helm repository server on GKE such as ChartMuseum with a Cloud Storage bucket as the backend<\/i> is not a single service and introduces operational overhead. It relies on an index based chart repo with custom authentication rather than native Cloud IAM, and the service endpoint itself is outside VPC Service Controls even if the bucket is protected.<\/p><p><i>Keep charts in a Cloud Storage bucket synchronized by Cloud Build from a Git repository and configure Helm to use the bucket URL<\/i> also spans multiple services and does not provide seamless Helm authentication with Cloud IAM. It does not offer a first class Helm OCI workflow, and mirroring third party charts would be manual and error prone.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question asks for a <i>single<\/i> Google Cloud service with native <i>IAM<\/i> and enforcement via <i>VPC Service Controls<\/i> for package distribution, map the need to <i>Artifact Registry<\/i>. For Helm, look for <i>OCI<\/i> support so teams can push and pull charts without relying on public repositories.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/artifact-registry\/docs\/helm\/store-helm-charts\">https:\/\/cloud.google.com\/artifact-registry\/docs\/helm\/store-helm-charts<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/artifact-registry\/docs\/helm\/quickstart\">https:\/\/cloud.google.com\/artifact-registry\/docs\/helm\/quickstart<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/artifact-registry\/docs\/vpc-service-controls\">https:\/\/cloud.google.com\/artifact-registry\/docs\/vpc-service-controls<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/artifact-registry\/docs\/access-control\">https:\/\/cloud.google.com\/artifact-registry\/docs\/access-control<\/a><\/li><li><a href=\"https:\/\/helm.sh\/docs\/topics\/registries\/\">https:\/\/helm.sh\/docs\/topics\/registries\/<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Host the charts in GitHub Enterprise while using Google Workspace as the identity provider",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Publish all internal and mirrored external Helm charts as OCI artifacts in Artifact Registry",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Run a Helm repository server on GKE such as ChartMuseum with a Cloud Storage bucket as the backend",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Keep charts in a Cloud Storage bucket synchronized by Cloud Build from a Git repository and configure Helm to use the bucket URL",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "1s",
+        "questionId": "",
+        "query": "An API has a 99.8 percent availability SLO and recently achieved 99.96 percent. What Google recommended approach lets you sustain the SLO during faster feature delivery while reducing technical debt and operational cost?",
+        "answer": "<p>The correct option is <b>Start an SRE program to measure toil and automate repetitive ops tasks<\/b>.<\/p><p>This approach follows Google SRE best practices that use service level objectives and error budgets to balance reliability with delivery speed. Because the service is exceeding its 99.8 percent availability SLO with 99.96 percent realized availability, there is budget headroom to increase velocity safely. Measuring toil and driving automation reduces repetitive manual effort, which lowers operational cost and helps pay down technical debt while sustaining the SLO.<\/p><p>By establishing clear SLOs, tracking error budget burn, and prioritizing automation over manual operations, teams create a sustainable path to faster feature delivery. Automation also reduces human error and improves consistency, which supports reliability without overprovisioning.<\/p><p><i>Add N+1 capacity with more compute instances<\/i> is not the best choice because it increases cost without addressing the root causes of operational toil or technical debt. Capacity headroom does not replace the need for systematic reliability practices and it can reduce cost efficiency.<\/p><p><i>Use Cloud Deploy canary releases for all changes<\/i> can reduce release risk, but it does not directly tackle toil reduction or broader operational automation. It is a deployment strategy rather than a comprehensive reliability practice that manages error budgets and operational workloads.<\/p><p><i>Tighten the error budget and drive burn rate to zero<\/i> contradicts the intent of error budgets, which exist to enable controlled risk for delivery speed. Driving burn to zero would slow or halt changes and can increase technical debt over time, which does not meet the goal of faster delivery with lower operational cost.<\/p><p><b>Exam Tip<\/b><\/p><p>When the measured availability is well above the SLO, think about using the <i>error budget<\/i> to increase safe velocity and invest in reducing <i>toil<\/i>. Prefer answers that institutionalize SRE practices and automation rather than only adding capacity or restricting change.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/sre.google\/sre-book\/service-level-objectives\/\">https:\/\/sre.google\/sre-book\/service-level-objectives\/<\/a><\/li><li><a href=\"https:\/\/sre.google\/sre-book\/embracing-risk\/\">https:\/\/sre.google\/sre-book\/embracing-risk\/<\/a><\/li><li><a href=\"https:\/\/sre.google\/sre-book\/eliminating-toil\/\">https:\/\/sre.google\/sre-book\/eliminating-toil\/<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/deploy\/docs\/canary-releases\">https:\/\/cloud.google.com\/deploy\/docs\/canary-releases<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/architecture\/framework\/reliability\">https:\/\/cloud.google.com\/architecture\/framework\/reliability<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Add N+1 capacity with more compute instances",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Start an SRE program to measure toil and automate repetitive ops tasks",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Use Cloud Deploy canary releases for all changes",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Tighten the error budget and drive burn rate to zero",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "7",
+        "questionId": "",
+        "query": "You are the DevOps engineer for BlueFin Retail and you need to streamline Google Cloud logging for the production environment. Compliance requires that very chatty debug logs from several microservices do not get ingested into Cloud Logging, and the data team wants the remaining application logs archived to a Cloud Storage bucket in a separate analytics project for seven years. What sequence of actions should you take to meet both requirements?",
+        "answer": "<p>The correct option is <b>Create logging exclusions for the verbose debug logs that should not be ingested, then define a log sink that routes the remaining logs to the Cloud Storage bucket in the analytics project<\/b>.<\/p><p>Begin by creating exclusion filters that match the chatty debug logs from the specified microservices. Exclusions prevent those entries from being ingested so they are not stored or billed and they cannot appear in any export. After the unwanted logs are excluded, create a sink in the production project that routes the remaining logs to the Cloud Storage bucket in the analytics project. Grant the sink writer identity the Storage Object Creator role on the destination bucket. Set a bucket retention policy of seven years to satisfy the archival requirement and lock it if compliance requires immutability. If needed, refine the sink inclusion filter so that only the intended application logs are routed.<\/p><p><i>Create a Log Analytics bucket with extended retention and use BigQuery views for long term analysis instead of configuring exclusions and sinks<\/i> is incorrect because it does not stop the noisy debug logs from being ingested and billed. It also does not meet the requirement to archive to Cloud Storage since it focuses on Log Analytics and BigQuery rather than export to a bucket in another project.<\/p><p><i>Create a log sink that exports all logs to the analytics Cloud Storage bucket, then add a logging exclusion filter to stop specific entries from being ingested<\/i> is incorrect because creating the sink first risks exporting the very logs that must not be ingested during the window before exclusions take effect. The proper sequence is to exclude first so that suppressed logs are never stored or exported.<\/p><p><i>Configure a logging exclusion filter that targets the logs you intend to export, then create a sink that drops the logs you want to suppress<\/i> is incorrect because exclusions remove the logs they match rather than the ones you intend to keep. In addition, sinks route logs to destinations and do not drop them. Dropping is achieved only through exclusions.<\/p><p><b>Exam Tip<\/b><\/p><p>When a requirement says <i>do not ingest<\/i> certain logs, think <i>exclusions first<\/i>. After suppressing those entries, create a sink with the right inclusion filter and ensure the sink writer identity has permissions on the cross project destination. Do not forget retention on the storage target.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/logging\/docs\/exclusions\">https:\/\/cloud.google.com\/logging\/docs\/exclusions<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/logging\/docs\/export\">https:\/\/cloud.google.com\/logging\/docs\/export<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/logging\/docs\/export\/storage\">https:\/\/cloud.google.com\/logging\/docs\/export\/storage<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/logging\/docs\/routing\/overview\">https:\/\/cloud.google.com\/logging\/docs\/routing\/overview<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/retention-policy\">https:\/\/cloud.google.com\/storage\/docs\/retention-policy<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Create a Log Analytics bucket with extended retention and use BigQuery views for long term analysis instead of configuring exclusions and sinks",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Create a log sink that exports all logs to the analytics Cloud Storage bucket, then add a logging exclusion filter to stop specific entries from being ingested",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Create logging exclusions for the verbose debug logs that should not be ingested, then define a log sink that routes the remaining logs to the Cloud Storage bucket in the analytics project",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Configure a logging exclusion filter that targets the logs you intend to export, then create a sink that drops the logs you want to suppress",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "10",
+        "questionId": "",
+        "query": "At mcnz.com you configured a Cloud Build trigger to run Terraform on each commit to the develop branch and the Terraform backend points to a Cloud Storage bucket for remote state. During a trial run terraform init fails and the logs show &quot;Initializing the backend...&quot; and then &quot;Failed to retrieve existing workspaces&quot; with &quot;googleapi Error 403&quot; when querying Cloud Storage. Following Google recommended practices and least privilege, what should you do to allow the deployment to continue?",
+        "answer": "<p>The correct answer is <b>Grant the Storage Object Admin role on the state bucket to the Cloud Build service account<\/b>.<\/p><p>The 403 error during terraform init indicates the service account that Cloud Build uses does not have permission to read or list objects in the specified Cloud Storage bucket. Terraform needs to list and read the state object and create or update it as part of backend initialization. Granting Storage Object Admin on the specific bucket gives the object level permissions that Terraform requires which includes listing, reading, creating, updating, and deleting objects. Applying this role at the bucket level follows least privilege while allowing the pipeline to complete.<\/p><p><i>Create the Cloud Storage bucket that matches the backend configuration name<\/i> is not the right fix because the error is a 403 which means permission denied rather than a not found error. The issue is access on the bucket and not the existence of the bucket.<\/p><p><i>Use Artifact Registry to store the Terraform state instead of Cloud Storage<\/i> is incorrect because Terraform does not support Artifact Registry as a state backend. Google Cloud Storage is the recommended and supported remote backend on Google Cloud.<\/p><p><i>Grant the Owner role at the project level to the Cloud Build service account<\/i> is incorrect because it is overly permissive and violates least privilege. You should scope access to only the required object level permissions on the specific state bucket.<\/p><p><b>Exam Tip<\/b><\/p><p>When you see a <i>403<\/i> from a Terraform <i>gcs<\/i> backend during init, check which <i>service account<\/i> is running the job and grant only the object level role on the specific <i>bucket<\/i>. Favor <i>least privilege<\/i> at the resource level over broad project roles.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/docs\/terraform\/resource-management\/store-state\">https:\/\/cloud.google.com\/docs\/terraform\/resource-management\/store-state<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/access-control\/iam-roles\">https:\/\/cloud.google.com\/storage\/docs\/access-control\/iam-roles<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/build\/docs\/cloud-build-service-account\">https:\/\/cloud.google.com\/build\/docs\/cloud-build-service-account<\/a><\/li><li><a href=\"https:\/\/developer.hashicorp.com\/terraform\/language\/settings\/backends\/gcs\">https:\/\/developer.hashicorp.com\/terraform\/language\/settings\/backends\/gcs<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/docs\/terraform\/patterns\/automate-terraform\">https:\/\/cloud.google.com\/docs\/terraform\/patterns\/automate-terraform<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Create the Cloud Storage bucket that matches the backend configuration name",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Use Artifact Registry to store the Terraform state instead of Cloud Storage",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Grant the Storage Object Admin role on the state bucket to the Cloud Build service account",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Grant the Owner role at the project level to the Cloud Build service account",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "4",
+        "questionId": "",
+        "query": "Maple Freight runs twelve containerized services on Google Kubernetes Engine in a single Google Cloud project, and several of these services read and write objects in Cloud Storage buckets. You are asked to improve resource efficiency and also gain clear visibility into ongoing cloud costs for this environment. What should you do to meet both objectives?",
+        "answer": "<p>The correct option is <b>Enable cluster autoscaler and horizontal pod autoscaler in GKE, estimate expected spend with the Google Cloud Pricing Calculator, and configure Cloud Billing budgets with alerting<\/b>.<\/p><p>Autoscaling at both the node and pod levels improves resource efficiency because the cluster grows and shrinks based on actual demand while pods scale out and in as metrics change. This reduces idle capacity during quiet periods and ensures capacity is available during peaks. For cost visibility, Cloud Billing budgets with alerts provide continuous monitoring and notifications on actual and forecasted spend, and the Pricing Calculator helps set expectations and thresholds that align with anticipated usage.<\/p><p><i>Export Cloud Billing data to BigQuery and build a Looker Studio report while keeping the GKE cluster size static<\/i> is not sufficient because reporting improves visibility but keeping the cluster static does not improve resource efficiency and can lead to overprovisioning or shortages.<\/p><p><i>Create custom scripts that scrape metrics from the Kubernetes API and compute per service costs by hand<\/i> is inefficient and error prone, and it duplicates capabilities already provided by managed autoscaling and Cloud Billing tools without delivering automated resource efficiency or robust cost governance.<\/p><p><i>Manually resize the GKE node pools during busy periods and use the Pricing Calculator to plan monthly charges<\/i> relies on manual operations that are slow and inconsistent, and the calculator is for estimation rather than ongoing visibility and alerting, so it does not meet both objectives.<\/p><p><b>Exam Tip<\/b><\/p><p>Look for answers that address <i>both objectives<\/i> using <i>managed services<\/i>. Autoscaling features improve efficiency while budgets with alerts and forecasts provide ongoing cost visibility. The Pricing Calculator is for estimates, not monitoring.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/cluster-autoscaler\">https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/cluster-autoscaler<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/horizontalpodautoscaler\">https:\/\/cloud.google.com\/kubernetes-engine\/docs\/concepts\/horizontalpodautoscaler<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/billing\/docs\/how-to\/budgets\">https:\/\/cloud.google.com\/billing\/docs\/how-to\/budgets<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/products\/calculator\">https:\/\/cloud.google.com\/products\/calculator<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/billing\/docs\/how-to\/export-data-bigquery\">https:\/\/cloud.google.com\/billing\/docs\/how-to\/export-data-bigquery<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Export Cloud Billing data to BigQuery and build a Looker Studio report while keeping the GKE cluster size static",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Enable cluster autoscaler and horizontal pod autoscaler in GKE, estimate expected spend with the Google Cloud Pricing Calculator, and configure Cloud Billing budgets with alerting",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Create custom scripts that scrape metrics from the Kubernetes API and compute per service costs by hand",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Manually resize the GKE node pools during busy periods and use the Pricing Calculator to plan monthly charges",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    },
+    {
+        "qid": "3s",
+        "questionId": "",
+        "query": "Which Google Cloud solution ensures application logs are retained for 18 months with minimal code changes and allows periodic access for an external platform?",
+        "answer": "<p>The correct option is <b>Cloud Logging bucket with 540 day retention<\/b>. It meets the 18 month retention requirement while keeping logs in their native service and it supports periodic access for an external platform with no or minimal changes to application code.<\/p><p>Setting a log bucket retention to 540 days preserves log entries for 18 months in Cloud Logging. Applications do not need to change because Logging already ingests their logs through agents and integrations. For periodic external access you can grant the external system IAM access to a log view or expose logs through the Logging API, and you can also add an export sink from the bucket if the platform prefers to pull data on a schedule. This approach keeps logs searchable and managed in Logging while satisfying the retention goal.<\/p><p><i>Cloud Pub\/Sub export<\/i> is not suitable for long term retention because Pub\/Sub message retention is measured in days rather than months and its maximum retention is far below 18 months. It is designed for streaming delivery to subscribers rather than archival storage for a year and a half.<\/p><p><i>Cloud Storage export<\/i> can hold data for a long period, yet it moves logs out of Cloud Logging and adds an export pipeline to manage. The question emphasizes ensuring retention with minimal changes, and the simplest solution is to set retention on a Logging bucket so logs remain managed and searchable in Logging while still allowing optional exports if needed.<\/p><p><b>Exam Tip<\/b><\/p><p>When a question specifies a retention period like <i>18 months<\/i> and asks for <i>minimal code changes<\/i>, start with the native retention features of the logging service. Confirm service limits and choose the option that satisfies retention and access needs without adding new pipelines.<\/p><p><b>References<\/b><\/p><p>Check out these links for more details:<\/p><ul><li><a href=\"https:\/\/cloud.google.com\/logging\/docs\/buckets#retention\">https:\/\/cloud.google.com\/logging\/docs\/buckets#retention<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/logging\/docs\/export\">https:\/\/cloud.google.com\/logging\/docs\/export<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/logging\/docs\/access-control#logging-buckets\">https:\/\/cloud.google.com\/logging\/docs\/access-control#logging-buckets<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/pubsub\/docs\/replay-overview#retention\">https:\/\/cloud.google.com\/pubsub\/docs\/replay-overview#retention<\/a><\/li><li><a href=\"https:\/\/cloud.google.com\/storage\/docs\/retention-policy\">https:\/\/cloud.google.com\/storage\/docs\/retention-policy<\/a><\/li><\/ul>",
+        "options": [
+            {
+                "text": "Cloud Pub\/Sub export",
+                "correct": false,
+                "selected": false
+            },
+            {
+                "text": "Cloud Logging bucket with 540 day retention",
+                "correct": true,
+                "selected": false
+            },
+            {
+                "text": "Cloud Storage export",
+                "correct": false,
+                "selected": false
+            }
+        ]
+    }
+]

@@ -1,0 +1,284 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "SqrOSowPTP8EjQo9vgKf",
+        "unix_timestamp": 1741265880,
+        "question_id": 81,
+        "timestamp": "2025-03-06 13:58:00",
+        "answers_community": [
+          "B (100%)"
+        ],
+        "discussion": [
+          {
+            "content": "Selected Answer: B\nvote for b",
+            "comment_id": "1592815",
+            "upvote_count": "1",
+            "timestamp": "1753959780.0",
+            "poster": "kleranti"
+          },
+          {
+            "upvote_count": "3",
+            "content": "Selected Answer: B\nB. This is right approach. Check the doc - https://cloud.google.com/logging/docs/field-level-acl",
+            "comment_id": "1365873",
+            "timestamp": "1741265880.0",
+            "poster": "GCP001"
+          }
+        ],
+        "answer": "B",
+        "answer_ET": "B",
+        "exam_id": 7,
+        "answer_images": [],
+        "choices": {
+          "D": "Modify the application to toggle inclusion of user_email when the LOG_USER_EMAIL environment variable is set to true. Restrict the engineering team members who can change the production environment variable by using the CODEOWNERS file.",
+          "C": "Apply a jsonPayload.user_email exclusion filter to the _Default bucket.",
+          "A": "Apply the conditional role binding resource.name.extract(\"locations/global/buckets/{bucket}/\") == \"_Default\" to the _Default bucket.",
+          "B": "Apply a jsonPayload.user_email restricted field to the _Default bucket. Grant the Log Field Accessor role to the security team members."
+        },
+        "topic": "1",
+        "isMC": true,
+        "url": "https://www.examtopics.com/discussions/google/view/157663-exam-professional-cloud-devops-engineer-topic-1-question-171/",
+        "question_images": [
+          "https://img.examtopics.com/professional-cloud-devops-engineer/image9.png"
+        ],
+        "question_text": "Your company runs an ecommerce business. The application responsible for payment processing has structured JSON logging with the following schema:\n\n//IMG//\n\n\nCapture and access of logs from the payment processing application is mandatory for operations, but the jsonPayload.user_email field contains personally identifiable information (PII). Your security team does not want the entire engineering team to have access to PII. You need to stop exposing PII to the engineering team and restrict access to security team members only. What should you do?",
+        "answer_description": ""
+      },
+      {
+        "id": "JXgGzmFgl9Dwn3wuaLqJ",
+        "choices": {
+          "A": "Use Prometheus operator to install Prometheus in every cluster and scrape the metrics. Configure remote-write to one central Prometheus. Query the central Prometheus instance.",
+          "B": "Enable managed collection on every GKE cluster. Query the metrics in BigQuery.",
+          "D": "Enable managed collection on every GKE cluster. Query the metrics in Cloud Monitoring.",
+          "C": "Use Prometheus operator to install Prometheus in every cluster and scrape the metrics. Ensure that a Thanos sidecar is enabled on every Prometheus instance. Configure Thanos in the central cluster. Query the central Thanos instance."
+        },
+        "answer_images": [],
+        "topic": "1",
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/169789-exam-professional-cloud-devops-engineer-topic-1-question-172/",
+        "isMC": true,
+        "question_text": "Your organization is running multiple Google Kubernetes Engine (GKE) clusters in a project. You need to design a highly-available solution to collect and query both domain-specific workload metrics and GKE default metrics across all clusters, while minimizing operational overhead. What should you do?",
+        "answer_description": "",
+        "unix_timestamp": 1742861820,
+        "question_id": 82,
+        "timestamp": "2025-03-25 01:17:00",
+        "answers_community": [
+          "D (100%)"
+        ],
+        "answer_ET": "D",
+        "exam_id": 7,
+        "discussion": [
+          {
+            "timestamp": "1742861820.0",
+            "poster": "kitaharazyl",
+            "content": "Selected Answer: D\nD. Enable managed collection on every GKE cluster. Query the metrics in Cloud Monitoring.",
+            "comment_id": "1409845",
+            "upvote_count": "1"
+          }
+        ],
+        "answer": "D"
+      },
+      {
+        "id": "bFhbX2GQ7Spk5VmM5X8S",
+        "topic": "1",
+        "choices": {
+          "B": "Enable Data Access audit logging for Cloud Storage at the organization level, with no additional configuration.",
+          "A": "Enable Data Access audit logging for Cloud Storage at the organization level, and configure exempted principals to include users of the CustomerService folder.",
+          "C": "Enable Data Access audit logging for Cloud Storage for all projects and folders other than the CustomerService folder.",
+          "D": "Enable Data Access audit logging for Cloud Storage for all projects and folders, and configure exempted principals to include users of the CustomerService folder."
+        },
+        "answer_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/156594-exam-professional-cloud-devops-engineer-topic-1-question-173/",
+        "question_images": [],
+        "isMC": true,
+        "answer_description": "",
+        "question_text": "Your company stores a large volume of infrequently used data in Cloud Storage. The projects in your company's CustomerService folder access Cloud Storage frequently, but store very little data. You want to enable Data Access audit logging across the company to identify data usage patterns. You need to exclude the CustomerService folder projects from Data Access audit logging. What should you do?",
+        "unix_timestamp": 1739692260,
+        "timestamp": "2025-02-16 08:51:00",
+        "question_id": 83,
+        "exam_id": 7,
+        "answer_ET": "C",
+        "discussion": [
+          {
+            "timestamp": "1753959840.0",
+            "poster": "kleranti",
+            "content": "Selected Answer: C\nvote for C",
+            "comment_id": "1592816",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1753483500.0",
+            "poster": "RushinthJohn",
+            "content": "Selected Answer: C\nA and D don't work because this approach is designed to exempt specific users or service accounts from audit logging. It does not allow you to exempt entire projects or folders. Even if you exempted all users associated with CustomerService projects, new users or service accounts added later might not be exempted, and it would be administratively complex to manage. The requirement is to exclude projects/folder, not just principals.",
+            "comment_id": "1590405",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1752585540.0",
+            "poster": "8136dd0",
+            "content": "Selected Answer: A\nIt is A",
+            "comment_id": "1586981",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1744457340.0",
+            "poster": "enry99ita",
+            "comments": [
+              {
+                "comment_id": "1581600",
+                "content": "question specifically mentions that you need to enale this ACROSS THE COMPANY. So it means correct answer is A.",
+                "upvote_count": "1",
+                "timestamp": "1751196900.0",
+                "poster": "odinson"
+              }
+            ],
+            "content": "Selected Answer: C\nyou should enable Data Access audit logging individually for each project and folder that requires it, excluding the CustomerService folder. This approach ensures that only the desired parts of your organization have audit logging enabled, while the CustomerService folder remains excluded.",
+            "comment_id": "1560087",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1742862180.0",
+            "poster": "kitaharazyl",
+            "upvote_count": "2",
+            "content": "Selected Answer: C\nC. Enable Data Access audit logging for Cloud Storage for all projects and folders other than the CustomerService folder.",
+            "comment_id": "1409846"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "1359981",
+            "content": "Selected Answer: D\nA and B is wrong as you can enable data access logs on organisation level than you can not disable folder or project level, https://cloud.google.com/logging/docs/audit/configure-data-access. D) Looks more feasible and uniform way.",
+            "timestamp": "1740190680.0",
+            "poster": "GCP001"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nQuestion says across company, so Organisation and we need to excule the CustomerService folder",
+            "comment_id": "1357176",
+            "comments": [
+              {
+                "timestamp": "1741738980.0",
+                "poster": "soady",
+                "content": "A excludes the users, not the folder. Users could be accessing stuff in other folders/projects that should be logged. C is the only one that excludes at the folder level.",
+                "comment_id": "1387684",
+                "upvote_count": "1"
+              }
+            ],
+            "timestamp": "1739692260.0",
+            "poster": "exam987_654"
+          }
+        ],
+        "answer": "C",
+        "answers_community": [
+          "C (56%)",
+          "A (22%)",
+          "D (22%)"
+        ]
+      },
+      {
+        "id": "LrjfmAXhSGm4p5gr7l1q",
+        "timestamp": "2025-02-16 08:54:00",
+        "question_id": 84,
+        "unix_timestamp": 1739692440,
+        "exam_id": 7,
+        "answer_ET": "D",
+        "answer": "D",
+        "discussion": [
+          {
+            "content": "Selected Answer: D\nSplit traffic between revisions has the least amount of effort",
+            "comment_id": "1359127",
+            "upvote_count": "2",
+            "timestamp": "1740035460.0",
+            "poster": "LONGBOW_RA"
+          }
+        ],
+        "answers_community": [
+          "D (100%)"
+        ],
+        "question_images": [],
+        "url": "https://www.examtopics.com/discussions/google/view/156595-exam-professional-cloud-devops-engineer-topic-1-question-174/",
+        "isMC": true,
+        "topic": "1",
+        "choices": {
+          "C": "Create a new service, and deploy the new revision on that new service. Create a load balancer to split the traffic between the old service and the new service.",
+          "D": "Deploy the new revision to the existing service without traffic allocated. Split the traffic between the old revision and the new revision.",
+          "B": "Create a new service, and deploy the new revisions on the new service. Deploy a new revision of the old application where the application routes a percentage of the traffic to the new service.",
+          "A": "Deploy the new revision to the existing service without traffic allocated. Tag the revision and share the URL with 10% of your clients."
+        },
+        "answer_images": [],
+        "answer_description": "",
+        "question_text": "You have an application running in production on Cloud Run. Your team recently finished developing a new version (revision B) of the application. You want to test the new revision on 10% of your clients by using the least amount of effort. What should you do?"
+      },
+      {
+        "id": "bAnYY5tY0w4dYNj1e7dp",
+        "answers_community": [
+          "C (100%)"
+        ],
+        "exam_id": 7,
+        "answer_ET": "C",
+        "discussion": [
+          {
+            "timestamp": "1741908960.0",
+            "poster": "cachopo",
+            "comments": [
+              {
+                "comments": [
+                  {
+                    "timestamp": "1741909020.0",
+                    "poster": "cachopo",
+                    "content": "B\nThis option is similar to A but without using taints and tolerations. While it provides the ability to use a Google service account for workloads, it still applies the same permissions to all workloads in the node pool and does not offer the fine-grained, workload-specific IAM permissions that Workload Identity provides.",
+                    "comment_id": "1395470",
+                    "upvote_count": "1"
+                  }
+                ],
+                "poster": "cachopo",
+                "timestamp": "1741909020.0",
+                "upvote_count": "1",
+                "comment_id": "1395469",
+                "content": "A\nWhile creating a Google service account and setting it as the default identity for a node pool is a valid approach for node identity management, it does not address workload-specific IAM impersonation. This setup would apply the service account to all workloads running on the node pool, potentially granting excessive permissions to workloads that don't need them. It lacks the fine-grained control provided by Workload Identity."
+              }
+            ],
+            "content": "Selected Answer: C\nThe recommended solution is to create a Google service account, create a Kubernetes service account in a Workload Identity-enabled cluster, and link the Google service account with the Kubernetes service account using the roles/iam.workloadIdentityUser role and the iam.gke.io/gcp-service-account annotation. By following these steps, workloads can impersonate the Google service account with the minimum IAM permissions required, ensuring the principle of least privilege (PoLP) is followed. This approach is the most secure and efficient method for enabling workload IAM impersonation in GKE while reducing the risks associated with long-lived credentials.",
+            "comment_id": "1395468",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Selected Answer: C\nThis is the correct order of steps to be taken to perform service account impersonation using Workload Identity. \nDoc: https://cloud.google.com/kubernetes-engine/docs/how-to/workload-identity",
+            "comment_id": "1365117",
+            "upvote_count": "1",
+            "timestamp": "1741121400.0",
+            "poster": "Mileke"
+          }
+        ],
+        "answer": "C",
+        "question_id": 85,
+        "timestamp": "2025-02-22 03:37:00",
+        "unix_timestamp": 1740191820,
+        "answer_description": "",
+        "question_text": "You are designing a new multi-tenant Google Kubernetes Engine (GKE) cluster for a customer. Your customer is concerned with the risks associated with long-lived credentials use. The customer requires that each GKE workload has the minimum Identity and Access Management (IAM) permissions set following the principle of least privilege (PoLP). You need to design an IAM impersonation solution while following Google-recommended practices. What should you do?",
+        "url": "https://www.examtopics.com/discussions/google/view/156962-exam-professional-cloud-devops-engineer-topic-1-question-175/",
+        "question_images": [],
+        "isMC": true,
+        "choices": {
+          "B": "1. Create a Google service account.\n2. Create a node pool without taints, and set the Google service account as the default identity.\n3. Grant IAM permissions to the Google service account.",
+          "A": "1. Create a Google service account.\n2. Create a node pool, and set the Google service account as the default identity.\n3. Ensure that workloads can only run on the designated node pool by using node selectors, taints, and tolerations.\n4. Repeat for each workload.",
+          "C": "1. Create a Google service account.\n2. Create a Kubernetes service account in a Workload Identity-enabled cluster.\n3. Link the Google service account with the Kubernetes service account by using the roles/iam.workloadIdentityUser role and iam.gke.io/gcp-service-account annotation.\n4. Map the Kubernetes service account to the workload.\n5. Repeat for each workload.",
+          "D": "1. Create a Google service account.\n2. Create a service account key for the Google service account.\n3. Create a Kubernetes secret with a service account key.\n4. Ensure that workload mounts the secret and set the GOOGLE_APPLICATION_CREDENTIALS environment variable to point at the mount path.\n5. Repeat for each workload."
+        },
+        "answer_images": [],
+        "topic": "1"
+      }
+    ],
+    "exam": {
+      "isBeta": false,
+      "name": "Professional Cloud DevOps Engineer",
+      "provider": "Google",
+      "lastUpdated": "05 Aug 2025",
+      "id": 7,
+      "isImplemented": true,
+      "numberOfQuestions": 202,
+      "isMCOnly": true
+    },
+    "currentPage": 17
+  },
+  "__N_SSP": true
+}

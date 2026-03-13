@@ -1,0 +1,1197 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "vojFkQcY1qhuppOaDaeJ",
+        "url": "https://www.examtopics.com/discussions/amazon/view/111435-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_images": [],
+        "answer_ET": "D",
+        "timestamp": "2023-06-07 20:24:00",
+        "choices": {
+          "D": "Change the setup from a Single-AZ to a Multi-AZ cluster deployment with two readable standby instances. Provide read endpoints to the data scientists.",
+          "B": "Change the setup from a Single-AZ to a Multi-AZ instance deployment with a larger secondary standby instance. Provide the data scientists access to the secondary instance.",
+          "C": "Change the setup from a Single-AZ to a Multi-AZ instance deployment. Provide two additional read replicas for the data scientists.",
+          "A": "Scale the existing production database in a maintenance window to provide enough power for the data scientists."
+        },
+        "answer_description": "",
+        "answer_images": [],
+        "topic": "1",
+        "answer": "D",
+        "discussion": [
+          {
+            "timestamp": "1688861760.0",
+            "comments": [
+              {
+                "comment_id": "1172699",
+                "upvote_count": "2",
+                "content": "a Multi-AZ instance deployment is also highly available for a lower cost, no?",
+                "timestamp": "1710345300.0",
+                "poster": "chickenmf"
+              },
+              {
+                "poster": "Smart",
+                "timestamp": "1692912960.0",
+                "content": "This^ is the reason.",
+                "comment_id": "989506",
+                "upvote_count": "3"
+              }
+            ],
+            "poster": "NASHDBA",
+            "content": "Selected Answer: D\nHighly Available = Multi-AZ Cluster\nRead-only + Near Real time = readable standby.\nRead replicas are async whereas readable standby is synchronous.\nhttps://stackoverflow.com/questions/70663036/differences-b-w-aws-read-replica-and-the-standby-instances",
+            "comment_id": "946799",
+            "upvote_count": "23"
+          },
+          {
+            "comment_id": "921385",
+            "upvote_count": "13",
+            "content": "It's either C or D. To be honest, I find the newest questions to be ridiculously hard (roughly 500+). I agree with @alexandercamachop that Multi Az in Instance mode is cheaper than Cluster. However, with Cluster we have reader endpoint available to use out-of-box, so there is no need to provide read-replicas, which also has its own costs. The ridiculous part is that I'm pretty sure even the AWS support would have troubles to answer which configuration is MOST cost-effective.",
+            "timestamp": "1686568500.0",
+            "comments": [
+              {
+                "content": "Near real-time is clue for C, since read replicas are async, but still its not obvious question.",
+                "comment_id": "921387",
+                "upvote_count": "3",
+                "timestamp": "1686568560.0",
+                "poster": "maver144"
+              },
+              {
+                "comments": [
+                  {
+                    "comment_id": "1090360",
+                    "upvote_count": "3",
+                    "content": "they are not all hard, most are normal. its just this one and that one about EKS encryption control plane (earlier than this page).",
+                    "timestamp": "1701958560.0",
+                    "poster": "cyber_bedouin"
+                  }
+                ],
+                "poster": "manuh",
+                "timestamp": "1687912560.0",
+                "comment_id": "935931",
+                "upvote_count": "1",
+                "content": "Absolutely true that 500+ questions are damn difficult to answer. I still dont know why is B incorrect. Shouldn’t 1 extra be better than 2 ?"
+              }
+            ],
+            "poster": "maver144"
+          },
+          {
+            "content": "Selected Answer: C\ntwo readdable standby instances...if they arre standby they are not supposed to read...am i getting something wrong ? i would go for C",
+            "comment_id": "1357700",
+            "upvote_count": "3",
+            "poster": "AdamVigas",
+            "timestamp": "1739783700.0"
+          },
+          {
+            "poster": "emakid",
+            "timestamp": "1719667260.0",
+            "content": "Selected Answer: C\nOption D: Multi-AZ cluster deployment with two readable standby instances would be more costly and is not necessary if read replicas are sufficient for the data scientists' needs.\n\nThus, Option C is the most cost-effective and operationally efficient solution to meet the company's requirements.",
+            "comment_id": "1239284",
+            "upvote_count": "3"
+          },
+          {
+            "upvote_count": "2",
+            "content": "Selected Answer: D\nhttps://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html",
+            "comment_id": "1153378",
+            "poster": "osmk",
+            "timestamp": "1708269840.0"
+          },
+          {
+            "comment_id": "1111242",
+            "content": "Selected Answer: D\nNot A - Not \"highly available\"\nNot B - \"Access to the secondary instance\" is not possible in Multi-AZ\nNot C - Multi-AZ + two (!) read replicas is more expensive than cluster\nD - Provides \"readable standby instances\"",
+            "upvote_count": "3",
+            "timestamp": "1704118200.0",
+            "poster": "pentium75"
+          },
+          {
+            "timestamp": "1701798720.0",
+            "poster": "SHAAHIBHUSHANAWS",
+            "content": "D\n\nhttps://aws.amazon.com/about-aws/whats-new/2023/01/amazon-rds-multi-az-readable-standbys-rds-postgresql-inbound-replication/",
+            "upvote_count": "3",
+            "comment_id": "1088692"
+          },
+          {
+            "timestamp": "1700129340.0",
+            "poster": "bogobob",
+            "content": "Selected Answer: D\nhttps://aws.amazon.com/blogs/database/choose-the-right-amazon-rds-deployment-option-single-az-instance-multi-az-instance-or-multi-az-database-cluster/\nC would mean you are paying for 4 instances (primary, backup, and 2 read instances). D would be 3 (primary, and 2 backup). Difficult to be sure, pricing calculator doesn't even include clusters yet.",
+            "comment_id": "1072324",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1692714840.0",
+            "poster": "Guru4Cloud",
+            "content": "Selected Answer: D\nOption D is the most cost-effective solution that meets the requirements for this scenario.\n\nThe key considerations are:\n\nData scientists need read-only access to near real-time production data without affecting performance.\nHigh availability is required.\nCost should be minimized.",
+            "upvote_count": "2",
+            "comment_id": "987510"
+          },
+          {
+            "poster": "ukivanlamlpi",
+            "timestamp": "1690628340.0",
+            "content": "Selected Answer: D\nhttps://aws.amazon.com/blogs/database/choose-the-right-amazon-rds-deployment-option-single-az-instance-multi-az-instance-or-multi-az-database-cluster/\n\nonly multi AZ cluster have reader endpoint. multi AZ instance secondary replicate is not allow to access",
+            "comment_id": "966348",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1690443600.0",
+            "poster": "msdnpro",
+            "upvote_count": "2",
+            "comment_id": "964479",
+            "content": "Selected Answer: D\nSupport for D: \n\nAmazon RDS now offers Multi-AZ deployments with readable standby instances (also called Multi-AZ DB cluster deployments) in preview. You should consider using Multi-AZ DB cluster deployments with two readable DB instances if you need additional read capacity in your Amazon RDS Multi-AZ deployment and if your application workload has strict transaction latency requirements such as single-digit milliseconds transactions.\n\nhttps://aws.amazon.com/blogs/database/readable-standby-instances-in-amazon-rds-multi-az-deployments-a-new-high-availability-option/"
+          },
+          {
+            "poster": "TariqKipkemei",
+            "timestamp": "1690259100.0",
+            "upvote_count": "4",
+            "comment_id": "962331",
+            "content": "Selected Answer: D\nUnlike Multi-AZ instance deployment, where the secondary instance can't be accessed for read or writes, Multi-AZ DB cluster deployment consists of primary instance running in one AZ serving read-write traffic and two other standby running in two different AZs serving read traffic."
+          },
+          {
+            "poster": "Iragmt",
+            "timestamp": "1688988900.0",
+            "content": "Selected Answer: D\nD. using Multi-AZ DB cluster deployments with two readable DB instances if you need additional read capacity in your Amazon RDS Multi-AZ deployment and if your application workload has strict transaction latency requirements such as single-digit milliseconds transactions. https://aws.amazon.com/blogs/database/readable-standby-instances-in-amazon-rds-multi-az-deployments-a-new-high-availability-option/\n\nwhile on read replicas, Amazon RDS then uses the asynchronous replication method for the DB engine to update the read replica whenever there is a change to the primary DB instance. https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html",
+            "comment_id": "948050",
+            "upvote_count": "2"
+          },
+          {
+            "poster": "manuh",
+            "comments": [
+              {
+                "comment_id": "950692",
+                "content": "Complex queries on single db will affect performance of db",
+                "upvote_count": "2",
+                "timestamp": "1689254220.0",
+                "poster": "baba365"
+              },
+              {
+                "content": "You can't 'access the secondary instance' as suggested by B",
+                "comment_id": "1111236",
+                "upvote_count": "2",
+                "poster": "pentium75",
+                "timestamp": "1704118020.0"
+              },
+              {
+                "timestamp": "1704118080.0",
+                "poster": "pentium75",
+                "content": "\"The Multi-AZ instance is suitable for business/mission critical applications that require high availability with low RTO/RPO and resilience to availability zone outage. However, this high availability option isn’t a scaling solution for read-only scenarios. You can’t use a standby replica to serve read traffic. To serve read-only traffic, use a Multi-AZ DB cluster or a read replica instead.\"",
+                "upvote_count": "2",
+                "comment_id": "1111237"
+              },
+              {
+                "poster": "baba365",
+                "comments": [
+                  {
+                    "upvote_count": "2",
+                    "content": "I think the best explanation I've read so far.",
+                    "comment_id": "1056863",
+                    "poster": "wsdasdasdqwdaw",
+                    "timestamp": "1698588360.0"
+                  }
+                ],
+                "timestamp": "1689253920.0",
+                "content": "Multi-AZ is about twice the price of Single-AZ. For example:\ndb.t2.micro single - $0.017/hour\ndb.t2.micro multi - $0.034/hour\n\noption C: 1 primary + 1 standby + 2 replica = 4Db\noption D: 1 primary + 2 standby = 3Db\n\nD. appears to be most cost effective",
+                "comment_id": "950688",
+                "upvote_count": "3"
+              }
+            ],
+            "timestamp": "1687912140.0",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nWhy not b. Shouldnt it have less number of instances than both c and d?",
+            "comment_id": "935928"
+          },
+          {
+            "comment_id": "933610",
+            "upvote_count": "2",
+            "content": "D:\nhttps://aws.amazon.com/tw/blogs/database/readable-standby-instances-in-amazon-rds-multi-az-deployments-a-new-high-availability-option/",
+            "timestamp": "1687698300.0",
+            "poster": "0628atv"
+          },
+          {
+            "content": "Selected Answer: D\nForgot to vote",
+            "comment_id": "928661",
+            "upvote_count": "3",
+            "timestamp": "1687283520.0",
+            "poster": "vrevkov"
+          },
+          {
+            "poster": "vrevkov",
+            "timestamp": "1687281960.0",
+            "upvote_count": "4",
+            "content": "I think it's D.\nC: Multi-AZ instance = active + standby + two read replicas = 4 RDS instances\nD: Multi-AZ cluster = Active + two standby = 3 RDS instances\n\nSingle-AZ and Multi-AZ deployments: Pricing is billed per DB instance-hour consumed from the time a DB instance is launched until it is stopped or deleted.\nhttps://aws.amazon.com/rds/postgresql/pricing/?pg=pr&loc=3\nIn the case of a cluster, you will pay less.",
+            "comment_id": "928640"
+          },
+          {
+            "comment_id": "924860",
+            "upvote_count": "4",
+            "content": "Selected Answer: D\nMulti-AZ instance: the standby instance doesn’t serve any read or write traffic.\nMulti-AZ DB cluster: consists of primary instance running in one AZ serving read-write traffic and two other standby running in two different AZs serving read traffic.\nhttps://aws.amazon.com/blogs/database/choose-the-right-amazon-rds-deployment-option-single-az-instance-multi-az-instance-or-multi-az-database-cluster/",
+            "poster": "Axeashes",
+            "timestamp": "1686891840.0"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nIt looks like another question about Multi-AZ cluster/instance deployment, but in this case we no need 40 sec failover so no reasons to look at cluster and buy more resources than we need.\nWe provide datascience team 2 read replica for their queries.",
+            "comment_id": "923365",
+            "poster": "oras2023",
+            "timestamp": "1686758340.0"
+          },
+          {
+            "timestamp": "1686162240.0",
+            "poster": "alexandercamachop",
+            "content": "Selected Answer: C\nC.\nThe question says highly available therefor Multi Az deployment.\nAlso mentions cost consideration. database instance is cheaper then cluster (D).\nAlso read replicas is a must since the queries are complex and can slow down the database (question has not complex queries but is a mistake must have been complex queries)",
+            "upvote_count": "4",
+            "comment_id": "917519"
+          }
+        ],
+        "unix_timestamp": 1686162240,
+        "answers_community": [
+          "D (79%)",
+          "C (18%)",
+          "3%"
+        ],
+        "question_text": "A company wants to provide data scientists with near real-time read-only access to the company's production Amazon RDS for PostgreSQL database. The database is currently configured as a Single-AZ database. The data scientists use complex queries that will not affect the production database. The company needs a solution that is highly available.\n\nWhich solution will meet these requirements MOST cost-effectively?",
+        "exam_id": 32,
+        "question_id": 506,
+        "isMC": true
+      },
+      {
+        "id": "I8VOql5MT7CiHLro12vk",
+        "discussion": [
+          {
+            "timestamp": "1701981240.0",
+            "comments": [
+              {
+                "comments": [
+                  {
+                    "timestamp": "1704134280.0",
+                    "poster": "nonameforyou",
+                    "comments": [
+                      {
+                        "comment_id": "1052986",
+                        "content": "it is multi-az cluster deployment, same as B, so yes, it is providing the needed scalability. Great explanation.",
+                        "upvote_count": "2",
+                        "timestamp": "1713971400.0",
+                        "poster": "wsdasdasdqwdaw"
+                      }
+                    ],
+                    "content": "but does rds multi-az provide the needed scalability?",
+                    "comment_id": "940180",
+                    "upvote_count": "3"
+                  }
+                ],
+                "poster": "nonameforyou",
+                "timestamp": "1704134220.0",
+                "upvote_count": "3",
+                "content": "and for high availability, it's better than memcached",
+                "comment_id": "940176"
+              }
+            ],
+            "poster": "alexandercamachop",
+            "comment_id": "917522",
+            "upvote_count": "17",
+            "content": "Selected Answer: A\nMemcached is best suited for caching data, while Redis is better for storing data that needs to be persisted. If you need to store data that needs to be accessed frequently, such as user profiles, session data, and application settings, then Redis is the better choice"
+          },
+          {
+            "timestamp": "1701941400.0",
+            "poster": "AncaZalog",
+            "content": "is A not B",
+            "comment_id": "916977",
+            "upvote_count": "5"
+          },
+          {
+            "timestamp": "1738888080.0",
+            "poster": "zdi561",
+            "comment_id": "1352723",
+            "upvote_count": "1",
+            "content": "Selected Answer: A\nAI answer, For managing user sessions on AWS ElastiCache, Redis is generally the better choice compared to Memcached because Redis offers more advanced data structures, built-in persistence features, and better support for complex session data, while Memcached is simpler but only suitable for basic key-value caching with limited data types"
+          },
+          {
+            "content": "Selected Answer: A\nReplication: Redis supports creating multiple replicas for read scalability and high availability.https://aws.amazon.com/elasticache/redis-vs-memcached/",
+            "comment_id": "1153381",
+            "upvote_count": "2",
+            "timestamp": "1723987800.0",
+            "poster": "osmk"
+          },
+          {
+            "poster": "awsgeek75",
+            "timestamp": "1721415960.0",
+            "comment_id": "1126973",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nA because of \"Amazon EC2 web server that hosts user session states\"\n\nC: RDS to DynamoDB doesn't make total sense\nD: Single zone is not HA\n\nBetween A and B, A is suitable because of session state and Elasticache with Redis is more HA than option B"
+          },
+          {
+            "poster": "mr123dd",
+            "timestamp": "1720121100.0",
+            "upvote_count": "2",
+            "comment_id": "1114080",
+            "content": "Selected Answer: A\nB: from what I know, Memcached provide better performance and simplicity but lower availability than redis.\nC: mysql is relational database, dynamodb is nosql\nD: single AZ"
+          },
+          {
+            "content": "Selected Answer: A\nElastiCache for Redis supports HA, ElastiCache for Memcached does not:\nhttps://docs.aws.amazon.com/AmazonElastiCache/latest/mem-ug/SelectEngine.html\n\nC could in theory work, but session data is typically stored in ElastiCache, not in DynamoDB. \n\nD is not HA.",
+            "upvote_count": "3",
+            "comment_id": "1111255",
+            "timestamp": "1719836760.0",
+            "poster": "pentium75"
+          },
+          {
+            "poster": "Cyberkayu",
+            "comments": [
+              {
+                "timestamp": "1719835980.0",
+                "poster": "pentium75",
+                "comment_id": "1111248",
+                "upvote_count": "2",
+                "content": "Right, but Redis is A"
+              }
+            ],
+            "timestamp": "1718836740.0",
+            "content": "Selected Answer: B\n'hosts user session states' in question, thus redis",
+            "comment_id": "1101092",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "1063919",
+            "content": "Selected Answer: A\nRedis is a widely adopted in-memory data store for use as a database, cache, message broker, queue, session store, and leaderboard. \nhttps://aws.amazon.com/elasticache/redis/",
+            "upvote_count": "5",
+            "timestamp": "1714998360.0",
+            "poster": "potomac"
+          },
+          {
+            "timestamp": "1714024080.0",
+            "poster": "thanhnv142",
+            "upvote_count": "1",
+            "comment_id": "1053488",
+            "content": "B is correct.\nWe are left with 2 options: A and B. But it requires that the system be able to scale to meet future application capacity demands. Redis is very good. But its drawback is not scalable. Thats why they implement memcached."
+          },
+          {
+            "comments": [
+              {
+                "comment_id": "1105209",
+                "upvote_count": "2",
+                "content": "Redis provides replication while memcached doesnt.",
+                "timestamp": "1719306660.0",
+                "poster": "Gajendr"
+              }
+            ],
+            "poster": "ErnShm",
+            "timestamp": "1710343140.0",
+            "upvote_count": "2",
+            "content": "A\nRedis as an in-memory data store with high availability and persistence is a popular choice among application developers to store and manage session data for internet-scale applications. Redis provides the sub-millisecond latency, scale, and resiliency required to manage session data such as user profiles, credentials, session state, and user-specific personalization.",
+            "comment_id": "1006659"
+          },
+          {
+            "poster": "Guru4Cloud",
+            "timestamp": "1708616880.0",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nThe key reasons why option A is preferable:\n\nRDS Multi-AZ provides high availability for MySQL by synchronously replicating data across AZs. Automatic failover handles AZ outages.\nElastiCache for Redis is better suited for session data caching than Memcached. Redis offers more advanced data structures and flexibility.\nAuto scaling across 3 AZs provides high availability for the web tier",
+            "comment_id": "987482"
+          },
+          {
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nthe different between Redis and Memcache is that Memcache suuport multithread process to handle the increase of application traffic. https://aws.amazon.com/elasticache/redis-vs-memcached/",
+            "comment_id": "966335",
+            "timestamp": "1706532180.0",
+            "poster": "ukivanlamlpi",
+            "comments": [
+              {
+                "poster": "pentium75",
+                "timestamp": "1719836700.0",
+                "comment_id": "1111254",
+                "content": "ElastiCache for Memcached says \"No\" for \"High Availability\"\n\nhttps://docs.aws.amazon.com/AmazonElastiCache/latest/mem-ug/SelectEngine.html",
+                "upvote_count": "2"
+              }
+            ]
+          },
+          {
+            "comment_id": "962338",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nThis requirement wins for me: \"be able to scale to meet future application capacity demands\".\nMemcached implements a multi-threaded architecture, it can make use of multiple processing cores. This means that you can handle more operations by scaling up compute capacity.\n\nhttps://aws.amazon.com/elasticache/redis-vs-memcached/#:~:text=by%20their%20rank.-,Multithreaded%20architecture,-Since%20Memcached%20is",
+            "timestamp": "1706164980.0",
+            "poster": "TariqKipkemei"
+          },
+          {
+            "upvote_count": "1",
+            "content": "cache reads is memcached right?",
+            "comment_id": "949238",
+            "timestamp": "1705005960.0",
+            "poster": "plndmns"
+          },
+          {
+            "upvote_count": "3",
+            "content": "Selected Answer: B\nB is correct!",
+            "comment_id": "928568",
+            "timestamp": "1703095080.0",
+            "poster": "MrAWSAssociate"
+          }
+        ],
+        "unix_timestamp": 1686123000,
+        "answers_community": [
+          "A (81%)",
+          "B (19%)"
+        ],
+        "question_text": "A company runs a three-tier web application in the AWS Cloud that operates across three Availability Zones. The application architecture has an Application Load Balancer, an Amazon EC2 web server that hosts user session states, and a MySQL database that runs on an EC2 instance. The company expects sudden increases in application traffic. The company wants to be able to scale to meet future application capacity demands and to ensure high availability across all three Availability Zones.\n\nWhich solution will meet these requirements?",
+        "exam_id": 32,
+        "question_id": 507,
+        "isMC": true,
+        "url": "https://www.examtopics.com/discussions/amazon/view/111386-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_images": [],
+        "timestamp": "2023-06-07 09:30:00",
+        "answer_ET": "A",
+        "choices": {
+          "B": "Migrate the MySQL database to Amazon RDS for MySQL with a Multi-AZ DB cluster deployment. Use Amazon ElastiCache for Memcached with high availability to store session data and to cache reads. Migrate the web server to an Auto Scaling group that is in three Availability Zones.",
+          "C": "Migrate the MySQL database to Amazon DynamoDB Use DynamoDB Accelerator (DAX) to cache reads. Store the session data in DynamoDB. Migrate the web server to an Auto Scaling group that is in three Availability Zones.",
+          "D": "Migrate the MySQL database to Amazon RDS for MySQL in a single Availability Zone. Use Amazon ElastiCache for Redis with high availability to store session data and to cache reads. Migrate the web server to an Auto Scaling group that is in three Availability Zones.",
+          "A": "Migrate the MySQL database to Amazon RDS for MySQL with a Multi-AZ DB cluster deployment. Use Amazon ElastiCache for Redis with high availability to store session data and to cache reads. Migrate the web server to an Auto Scaling group that is in three Availability Zones."
+        },
+        "answer_description": "",
+        "answer_images": [],
+        "topic": "1",
+        "answer": "A"
+      },
+      {
+        "id": "hSA107ttcJoXbKVkQaFe",
+        "question_images": [],
+        "answer_ET": "A",
+        "timestamp": "2023-06-07 09:34:00",
+        "url": "https://www.examtopics.com/discussions/amazon/view/111387-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer_images": [],
+        "topic": "1",
+        "answer": "A",
+        "answer_description": "",
+        "choices": {
+          "A": "Add geographic restrictions to the content in CloudFront by using an allow list. Set up a custom error message.",
+          "C": "Encrypt the data for the content that the company distributes. Set up a custom error message.",
+          "D": "Create a new URL for restricted content. Set up a time-restricted access policy for signed URLs.",
+          "B": "Set up a new URL tor restricted content. Authorize access by using a signed URL and cookies. Set up a custom error message."
+        },
+        "answers_community": [
+          "A (100%)"
+        ],
+        "unix_timestamp": 1686123240,
+        "discussion": [
+          {
+            "timestamp": "1714998480.0",
+            "poster": "potomac",
+            "upvote_count": "5",
+            "comment_id": "1063922",
+            "content": "Selected Answer: A\nThe CloudFront geographic restrictions feature lets you control distribution of your content at the country level for all files that you're distributing with a given web distribution.\nhttps://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/georestrictions.html"
+          },
+          {
+            "poster": "awsgeek75",
+            "timestamp": "1720642680.0",
+            "comment_id": "1119096",
+            "upvote_count": "5",
+            "content": "Selected Answer: A\nThis question asks us to guess Netflix subscription model in 2 mins! lol!\n\nBCD are impractical for geo restrictions as you cannot restrict URL by region and you cannot encrypt by geo region (country etc)"
+          },
+          {
+            "comment_id": "987427",
+            "content": "Selected Answer: A\nAdd geographic restrictions to the content in CloudFront by using an allow list. Set up a custom error message",
+            "upvote_count": "3",
+            "poster": "Guru4Cloud",
+            "timestamp": "1708611180.0"
+          },
+          {
+            "comment_id": "962339",
+            "upvote_count": "2",
+            "content": "Selected Answer: A\nAdd geographic restrictions to the content in CloudFront by using an allow list. Set up a custom error message.",
+            "timestamp": "1706165100.0",
+            "poster": "TariqKipkemei"
+          },
+          {
+            "content": "Selected Answer: A\nA makes sense - cloudfront has the capabilities of georestriction",
+            "comment_id": "949121",
+            "upvote_count": "2",
+            "poster": "jaydesai8",
+            "timestamp": "1704996000.0"
+          },
+          {
+            "content": "Selected Answer: A\nPretty sure it's A.",
+            "comment_id": "930560",
+            "upvote_count": "2",
+            "poster": "antropaws",
+            "timestamp": "1703258280.0"
+          },
+          {
+            "upvote_count": "5",
+            "content": "Selected Answer: A\nhttps://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/georestrictions.html",
+            "comment_id": "917523",
+            "poster": "alexandercamachop",
+            "timestamp": "1701981360.0"
+          },
+          {
+            "comments": [
+              {
+                "timestamp": "1703731320.0",
+                "poster": "manuh",
+                "content": "Signed url or cookies can be used for the banner country as well?",
+                "comment_id": "935932",
+                "upvote_count": "1"
+              },
+              {
+                "poster": "awsgeek75",
+                "timestamp": "1721416140.0",
+                "upvote_count": "2",
+                "comment_id": "1126974",
+                "content": "How is signed URL going to be geo restricted? Anyone with signed url can access the content on that url regardless of their location so B is wrong."
+              }
+            ],
+            "poster": "AncaZalog",
+            "timestamp": "1701941640.0",
+            "upvote_count": "1",
+            "content": "is B not A",
+            "comment_id": "916980"
+          }
+        ],
+        "isMC": true,
+        "question_id": 508,
+        "question_text": "A global video streaming company uses Amazon CloudFront as a content distribution network (CDN). The company wants to roll out content in a phased manner across multiple countries. The company needs to ensure that viewers who are outside the countries to which the company rolls out content are not able to view the content.\n\nWhich solution will meet these requirements?",
+        "exam_id": 32
+      },
+      {
+        "id": "7OJUiBWG1nNK8TxLojAn",
+        "answer_description": "",
+        "choices": {
+          "A": "Configure a multi-site active/active setup between the on-premises server and AWS by using Microsoft SQL Server Enterprise with Always On availability groups.",
+          "B": "Configure a warm standby Amazon RDS for SQL Server database on AWS. Configure AWS Database Migration Service (AWS DMS) to use change data capture (CDC).",
+          "D": "Use third-party backup software to capture backups every night. Store a secondary set of backups in Amazon S3.",
+          "C": "Use AWS Elastic Disaster Recovery configured to replicate disk changes to AWS as a pilot light."
+        },
+        "answer_images": [],
+        "topic": "1",
+        "answer": "B",
+        "url": "https://www.examtopics.com/discussions/amazon/view/111301-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_images": [],
+        "answer_ET": "B",
+        "timestamp": "2023-06-06 18:25:00",
+        "question_text": "A company wants to use the AWS Cloud to improve its on-premises disaster recovery (DR) configuration. The company's core production business application uses Microsoft SQL Server Standard, which runs on a virtual machine (VM). The application has a recovery point objective (RPO) of 30 seconds or fewer and a recovery time objective (RTO) of 60 minutes. The DR solution needs to minimize costs wherever possible.\n\nWhich solution will meet these requirements?",
+        "exam_id": 32,
+        "question_id": 509,
+        "isMC": true,
+        "discussion": [
+          {
+            "timestamp": "1706855160.0",
+            "poster": "1Alpha1",
+            "comments": [
+              {
+                "timestamp": "1706855220.0",
+                "poster": "1Alpha1",
+                "comment_id": "1138185",
+                "content": "https://disaster-recovery.workshop.aws/en/intro/disaster-recovery.html#:~:text=Pilot%20Light%20(RPO%20in%20minutes,that%20includes%20that%20critical%20core.",
+                "upvote_count": "4"
+              }
+            ],
+            "content": "Selected Answer: B\nBackup & Restore (RPO in hours, RTO in 24 hours or less)\nPilot Light (RPO in minutes, RTO in hours)\nWarm Standby (RPO in seconds, RTO in minutes) *** Right Answer ***\nActive-Active (RPO is none or possibly seconds, RTO in seconds)",
+            "comment_id": "1138181",
+            "upvote_count": "10"
+          },
+          {
+            "content": "Selected Answer: C\nNot A - too expensive and not using AWS services\nNot B - \"RDS for SQL Server\" does not support everything that \"SQL Server Standard which runs on a VM\" does; CDC supports even less (https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Source.SQLServer.html). Also it would be more expensive than C.\nNot D - \"Every night\" would not meet the RPO requirement",
+            "comment_id": "1111267",
+            "upvote_count": "7",
+            "timestamp": "1704120000.0",
+            "comments": [
+              {
+                "content": "Thanks I was confused between B and C. This makes perfect sense!",
+                "comment_id": "1119098",
+                "upvote_count": "1",
+                "timestamp": "1704947880.0",
+                "poster": "awsgeek75"
+              }
+            ],
+            "poster": "pentium75"
+          },
+          {
+            "content": "Selected Answer: C\nAI follow-up - Yes, a Pilot Light strategy on AWS can achieve an RPO (Recovery Point Objective) of 30 seconds or even lower in specific scenarios, but it typically requires using specific AWS services that specialize in continuous, low-latency data replication.",
+            "upvote_count": "1",
+            "comment_id": "1588800",
+            "timestamp": "1753044840.0",
+            "poster": "ln2718"
+          },
+          {
+            "timestamp": "1753044480.0",
+            "poster": "ln2718",
+            "comment_id": "1588799",
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nThe request for lower costs leans towards C rather than B, assuming the pilot light meets the SLAs as defined."
+          },
+          {
+            "poster": "zdi561",
+            "timestamp": "1738895760.0",
+            "comment_id": "1352753",
+            "content": "Selected Answer: C\nAWS Elastic Disaster Recovery (AWS DRS):\nA service that can replicate entire virtual machines, including your SQL Server instance, to a secondary region for disaster recovery",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Selected Answer: B\nAWS DMS with CDC can replicate changes from the on-premises SQL Server to the RDS instance in near real-time, meeting the 30-second RPO requirement.\n\nA warm standby RDS instance ensures a faster recovery, meeting the 60-minute RTO requirement.\n\nThis solution is more cost-effective than upgrading to SQL Server Enterprise and provides a managed, scalable database service.",
+            "comment_id": "1345013",
+            "upvote_count": "1",
+            "timestamp": "1737591660.0",
+            "poster": "FlyingHawk",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "content": "C - Not optimized for real-time replication, making it challenging to meet the 30-second RPO requirement.",
+                "comment_id": "1345014",
+                "timestamp": "1737591780.0",
+                "poster": "FlyingHawk"
+              }
+            ]
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "1331648",
+            "content": "Selected Answer: B\nIMO answer is B.\nAWS Elastic Disaster Recovery is cheaper and may meet the RTO/RPO requirements of the question, but option C states that it is configured as a pilot light (RTO/RPO 10s minute)",
+            "timestamp": "1735146960.0",
+            "poster": "Salilgen"
+          },
+          {
+            "poster": "LeonSauveterre",
+            "comments": [],
+            "timestamp": "1733630040.0",
+            "comment_id": "1323348",
+            "upvote_count": "2",
+            "content": "Selected Answer: C\nRPO: the maximum acceptable amount of *data loss* during an outage or disaster.\nRTO: the maximum acceptable amount of *downtime* after a failure.\n\nWhy B (RDS with DMS) might be better:\n1. RTO Guarantee: A warm standby database provides faster recovery since the database is preconfigured and ready to accept traffic.\n2. Simplicity: For workloads compatible with RDS and DMS, this approach simplifies management.\n\nWhy C (Elastic DR) might be better:\n1. Workload Compatibility: If the on-premises SQL Server workload uses features that RDS or DMS cannot support, Elastic DR ensures full replication by mirroring the entire VM or disk.\n2. Cost: Elastic DR replicates data but does not run a live database, making it much cheaper than a warm standby RDS.\n\n\"The DR solution needs to minimize costs wherever possible\" - That makes me think C is the answer."
+          },
+          {
+            "content": "Selected Answer: B\nPilot light (RPO in minutes, RTO in tens of minutes)\nWarm standby (RPO in seconds, RTO in minutes)\n\nhttps://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_disaster_recovery.html",
+            "comment_id": "1256243",
+            "upvote_count": "2",
+            "poster": "example_",
+            "comments": [
+              {
+                "content": "When cost is a concern, and you wish to achieve a similar RPO and RTO objectives as defined in the warm standby strategy, you could consider cloud native solutions, like AWS Elastic Disaster Recovery, that take the pilot light approach and offer improved RPO and RTO targets.",
+                "upvote_count": "3",
+                "comment_id": "1267956",
+                "poster": "MrAliMohsan",
+                "timestamp": "1723964340.0"
+              }
+            ],
+            "timestamp": "1722073500.0"
+          },
+          {
+            "content": "Selected Answer: C\nAWS DRS(AWS Elastic Disaster Recovery) enables RPOs of seconds and RTOs of minutes.",
+            "comment_id": "1195020",
+            "upvote_count": "2",
+            "timestamp": "1713020460.0",
+            "poster": "abhiarns"
+          },
+          {
+            "timestamp": "1708271340.0",
+            "poster": "osmk",
+            "content": "Selected Answer: B\nhttps://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html#warm-standby",
+            "comment_id": "1153400",
+            "upvote_count": "3"
+          },
+          {
+            "timestamp": "1705699080.0",
+            "poster": "awsgeek75",
+            "comment_id": "1126976",
+            "content": "Selected Answer: C\nA: Not possible\nB: With RDS it means your failover will launch a different database engine. This is wrong in general\nD: No comments\nC: It is a disk based replication so it will be similar DB server and this is the product managed by AWS for the DR of on-prem setups.\n\nhttps://aws.amazon.com/blogs/modernizing-with-aws/how-to-set-up-disaster-recovery-for-sql-server-always-on-availability-groups-using-aws-elastic-disaster-recovery/",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "1083750",
+            "upvote_count": "3",
+            "content": "Selected Answer: C\nAWS Elastic Disaster Recovery \nIf you are considering the pilot light or warm standby strategy for disaster recovery, AWS Elastic Disaster Recovery could provide an alternative approach with improved benefits. Elastic Disaster Recovery can offer an RPO and RTO target similar to warm standby, but maintain the low-cost approach of pilot light\n\nFrom <https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_disaster_recovery.html>",
+            "timestamp": "1701284220.0",
+            "poster": "1rob"
+          },
+          {
+            "poster": "potomac",
+            "comments": [
+              {
+                "upvote_count": "3",
+                "content": "https://aws.amazon.com/blogs/architecture/disaster-recovery-dr-architecture-on-aws-part-iii-pilot-light-and-warm-standby/",
+                "comment_id": "1092530",
+                "poster": "saymolet",
+                "timestamp": "1702218000.0"
+              },
+              {
+                "timestamp": "1704120060.0",
+                "poster": "pentium75",
+                "upvote_count": "2",
+                "comment_id": "1111269",
+                "content": "We have no idea if they are using SQL Server features that require OS customization etc., so we can't assume that the app would run on RDS for SQL Server at all. We need a replica of the VM that SQL Server is currently running on, thus C."
+              }
+            ],
+            "timestamp": "1699281300.0",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nWith the pilot light approach, you replicate your data from one environment to another and provision a copy of your core workload infrastructure, not the fully functional copy of your production environment in a recovery environment.",
+            "comment_id": "1063928"
+          },
+          {
+            "timestamp": "1698224280.0",
+            "poster": "thanhnv142",
+            "comment_id": "1053585",
+            "upvote_count": "4",
+            "content": "C: Pilot light\n- In pilot light, databases are always on, thus minimize RPO (can satisfy the 30s requirement)\n- Only apps are turn off. But it can satisfy the 60 minutes requirement\n- Warm standby, of cource, can satisfy all the RPO and RTO requirements, but it is more expensive than pilot light"
+          },
+          {
+            "poster": "richguo",
+            "timestamp": "1695039060.0",
+            "content": "Selected Answer: C\nB(warm standby) is doable, but C (pilot light) is most cost effectively.\nhttps://aws.amazon.com/tw/blogs/architecture/disaster-recovery-dr-architecture-on-aws-part-iii-pilot-light-and-warm-standby/",
+            "upvote_count": "3",
+            "comment_id": "1010559"
+          },
+          {
+            "comment_id": "998683",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nThe company wants to improve... so needs something guaranteed to be better than 60 mins RTO",
+            "poster": "LazyTs",
+            "timestamp": "1693844520.0"
+          },
+          {
+            "content": "Selected Answer: B\nConfigure a warm standby Amazon RDS for SQL Server database on AWS. Configure AWS Database Migration Service (AWS DMS) to use change data capture (CDC).",
+            "comment_id": "987416",
+            "upvote_count": "3",
+            "timestamp": "1692705300.0",
+            "poster": "Guru4Cloud",
+            "comments": [
+              {
+                "comment_id": "987540",
+                "content": "Warm standby is costlier than Pilot Light",
+                "upvote_count": "3",
+                "poster": "Eminenza22",
+                "timestamp": "1692717000.0"
+              }
+            ]
+          },
+          {
+            "comment_id": "984805",
+            "upvote_count": "3",
+            "content": "Selected Answer: C\nAWS DRS enables RPOs of seconds and RTOs of minutes. Pilot light is also cheaper than warm standby.\nhttps://aws.amazon.com/disaster-recovery/",
+            "poster": "PantryRaid",
+            "timestamp": "1692396120.0"
+          },
+          {
+            "content": "C is correct. \nSince it is not only your core elements that are running all the time, warm standby is usually more costly than pilot light. Warm standby is another example of active/passive failover configuration. Servers can be left running in a minimum number of EC2 instances on the smallest sizes possible. \nRef: https://tutorialsdojo.com/backup-and-restore-vs-pilot-light-vs-warm-standby-vs-multi-site/#:~:text=Since%20it%20is%20not%20only,on%20the%20smallest%20sizes%20possible.",
+            "comment_id": "969180",
+            "upvote_count": "2",
+            "poster": "BlueAIBird",
+            "timestamp": "1690905120.0"
+          },
+          {
+            "comment_id": "956791",
+            "upvote_count": "2",
+            "content": "Selected Answer: C\nhttps://aws.amazon.com/ko/blogs/architecture/disaster-recovery-dr-architecture-on-aws-part-iii-pilot-light-and-warm-standby/\n\nIt says Pilot Light costs less than Warm Standby.",
+            "timestamp": "1689782100.0",
+            "poster": "hozy_"
+          },
+          {
+            "poster": "narddrer",
+            "comments": [
+              {
+                "comments": [
+                  {
+                    "poster": "darekw",
+                    "comments": [
+                      {
+                        "poster": "pentium75",
+                        "timestamp": "1704119940.0",
+                        "content": "Yeah, but still it doesn't make sense here, it does not support various SQL Server features.",
+                        "upvote_count": "1",
+                        "comment_id": "1111266"
+                      }
+                    ],
+                    "timestamp": "1693921680.0",
+                    "upvote_count": "2",
+                    "content": "ok, it's also fror SQL servers:\nSQL Server Change Data Capture (CDC) is a feature that enables you to capture insert, update, and delete activity on a SQL Server table,",
+                    "comment_id": "999571"
+                  }
+                ],
+                "poster": "darekw",
+                "timestamp": "1693921500.0",
+                "comment_id": "999566",
+                "upvote_count": "2",
+                "content": "Based on this link Change Data Capture (CDC) in AWS is a mechanism for tracking changes to data in DynamoDB tables. And the question refers to Microsoft SQL Server Standard"
+              }
+            ],
+            "timestamp": "1688912520.0",
+            "content": "Selected Answer: B\nhttps://stepstocloud.com/change-data-capture/?expand_article=1",
+            "comment_id": "947321",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "947311",
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nAnswer C. RPO is in seconds and RTO 5-20 min; pilot light costs less than warm standby (and of course less than active-active). https://docs.aws.amazon.com/drs/latest/userguide/failback-overview.html#recovery-objectives",
+            "timestamp": "1688911320.0",
+            "poster": "Zox42"
+          },
+          {
+            "timestamp": "1687825320.0",
+            "poster": "haoAWS",
+            "comments": [
+              {
+                "timestamp": "1687826280.0",
+                "poster": "haoAWS",
+                "upvote_count": "2",
+                "content": "Sorry for mistake, A can also make RPO very low, but A is more expensive than B.",
+                "comment_id": "934916"
+              }
+            ],
+            "content": "Selected Answer: B\nThe answer should be B. ACD cannot make the RPO for only 30 seconds.",
+            "comment_id": "934902",
+            "upvote_count": "2"
+          },
+          {
+            "content": "Selected Answer: B\nI guess this question requires two answers. I think the answers would be both B & D.",
+            "comment_id": "928593",
+            "upvote_count": "2",
+            "comments": [
+              {
+                "upvote_count": "2",
+                "content": "D does not make sense since RPO is 30 seconds, back up every night is too long.",
+                "comment_id": "934899",
+                "timestamp": "1687825200.0",
+                "poster": "haoAWS"
+              }
+            ],
+            "poster": "MrAWSAssociate",
+            "timestamp": "1687278720.0"
+          },
+          {
+            "poster": "Abrar2022",
+            "timestamp": "1687066080.0",
+            "upvote_count": "3",
+            "content": "Selected Answer: B\nKeyword: change data capture (CDC).",
+            "comment_id": "926443"
+          },
+          {
+            "content": "Selected Answer: B\nB is the correct one.\nC and D are discarted as makes no sense.\nBetween A and B is because B is RDS which is a manged service, we can use even to pay only for used resources when needed. Leveraging AWS DMS it replicates / syncs the data.",
+            "comment_id": "917578",
+            "upvote_count": "4",
+            "timestamp": "1686168480.0",
+            "poster": "alexandercamachop",
+            "comments": [
+              {
+                "content": "C makes sense.\nHowever using AWS Elastic Disaster Recovery configured to replicate disk changes is more likely to be backup & restore then pilot light.",
+                "comment_id": "921395",
+                "upvote_count": "1",
+                "timestamp": "1686569220.0",
+                "poster": "maver144"
+              }
+            ]
+          },
+          {
+            "timestamp": "1686068700.0",
+            "poster": "Bill1000",
+            "upvote_count": "2",
+            "comment_id": "916458",
+            "content": "Why 'D'? Can someone explain?\nHow can 'D' meet the 30s RPO?"
+          }
+        ],
+        "unix_timestamp": 1686068700,
+        "answers_community": [
+          "B (58%)",
+          "C (42%)"
+        ]
+      },
+      {
+        "id": "DDT2IdFhRRsJuGr6ehJL",
+        "answer_images": [],
+        "answer": "C",
+        "topic": "1",
+        "choices": {
+          "D": "Extend the file share environment to Amazon Elastic File System (Amazon EFS) with a Multi-AZ configuration. Migrate all the data to Amazon EFS.",
+          "B": "Set up an Amazon S3 File Gateway. Mount the S3 File Gateway on the existing EC2 instances.",
+          "C": "Extend the file share environment to Amazon FSx for Windows File Server with a Multi-AZ configuration. Migrate all the data to FSx for Windows File Server.",
+          "A": "Migrate all the data to Amazon S3. Set up IAM authentication for users to access files."
+        },
+        "answer_description": "",
+        "question_images": [],
+        "timestamp": "2022-10-16 09:08:00",
+        "answer_ET": "C",
+        "url": "https://www.examtopics.com/discussions/amazon/view/85574-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "isMC": true,
+        "question_text": "A company runs multiple Windows workloads on AWS. The company's employees use Windows file shares that are hosted on two Amazon EC2 instances. The file shares synchronize data between themselves and maintain duplicate copies. The company wants a highly available and durable storage solution that preserves how users currently access the files.\nWhat should a solutions architect do to meet these requirements?",
+        "exam_id": 32,
+        "question_id": 510,
+        "answers_community": [
+          "C (98%)",
+          "2%"
+        ],
+        "discussion": [
+          {
+            "timestamp": "1671873900.0",
+            "poster": "k1kavi1",
+            "comment_id": "754788",
+            "upvote_count": "21",
+            "content": "Selected Answer: C\nEFS is not supported on Windows instances\nhttps://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/AmazonEFS.html\nAmazon FSx for Windows File Server provides fully managed Microsoft Windows file servers, backed by a fully native Windows file system.\nhttps://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html"
+          },
+          {
+            "upvote_count": "8",
+            "content": "Selected Answer: C\nWindows file shares = Amazon FSx for Windows File Server\nHence, the correct answer is C",
+            "comment_id": "720179",
+            "timestamp": "1668656580.0",
+            "comments": [
+              {
+                "comment_id": "751175",
+                "upvote_count": "1",
+                "content": "Taking back this answer. As explained in the latest update.\n\n***CORRECT***\nD: Extend the file share environment to Amazon Elastic File System (Amazon EFS) with a Multi-AZ configuration. Migrate all the data to Amazon EFS.",
+                "timestamp": "1671553080.0",
+                "poster": "Buruguduystunstugudunstuy",
+                "comments": [
+                  {
+                    "timestamp": "1703491560.0",
+                    "poster": "pentium75",
+                    "content": "No, users should continue using SMB, which EFS doesn't support",
+                    "upvote_count": "7",
+                    "comment_id": "1105102"
+                  }
+                ]
+              }
+            ],
+            "poster": "Buruguduystunstugudunstuy"
+          },
+          {
+            "timestamp": "1751872860.0",
+            "poster": "Clouddon",
+            "upvote_count": "1",
+            "content": "Selected Answer: C\nAmazon FSx for Windows File Server (Multi-AZ) is purpose-built to support Windows file sharing, with native SMB, high availability, and no user experience changes, making Option C the correct choice.",
+            "comment_id": "1583947"
+          },
+          {
+            "poster": "satyaammm",
+            "timestamp": "1735746000.0",
+            "content": "Selected Answer: C\nFSx is used for windows file systems whereas EFS is used for Linux file systems.",
+            "comment_id": "1335219",
+            "upvote_count": "2"
+          },
+          {
+            "poster": "PaulGa",
+            "timestamp": "1726056120.0",
+            "upvote_count": "2",
+            "content": "Selected Answer: C\nAns C - use FSx for Windows File Server - why create extra work by migrating to EFS? Add Multi-AZ configuration for availability",
+            "comment_id": "1282074"
+          },
+          {
+            "timestamp": "1723497840.0",
+            "poster": "MatAlves",
+            "content": "Amazon EFS (Linux) and Amazon FSx (Windows) provide highly durable and available file systems that can span multiple Availability Zones. Both solutions are designed to deliver high performance, however, when choosing to use network file systems consider the access patterns. \n\nhttps://docs.aws.amazon.com/wellarchitected/latest/sap-lens/best-practice-14-3.html",
+            "upvote_count": "2",
+            "comment_id": "1264821"
+          },
+          {
+            "content": "Selected Answer: C\nFSx=Windows\nhttps://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html",
+            "comment_id": "1145360",
+            "upvote_count": "3",
+            "poster": "SMALLE",
+            "timestamp": "1707470400.0"
+          },
+          {
+            "comment_id": "1122582",
+            "upvote_count": "4",
+            "content": "Selected Answer: C\nWindows workload rules out S3 and EFS as they cannot be mounted directly on Windows. S3 File Gateway is mainly for on-prem to AWS which is not a requirement here as company is already in AWS.\n\nC meets all the requirements.",
+            "poster": "awsgeek75",
+            "timestamp": "1705241220.0"
+          },
+          {
+            "poster": "jitlathi",
+            "timestamp": "1703677860.0",
+            "content": "Selected Answer: C\nWith Amazon FSx for Windows File Server, you can enjoy a native Windows file server experience with a fully managed, scalable, and highly dependable file storage solution",
+            "comment_id": "1106753",
+            "upvote_count": "3"
+          },
+          {
+            "comment_id": "1055101",
+            "upvote_count": "2",
+            "content": "https://aws.amazon.com/fsx/windows/faqs/\nThousands of compute instances and devices can access a file system concurrently.",
+            "timestamp": "1698380340.0",
+            "poster": "Ruffyit"
+          },
+          {
+            "poster": "AWSStudyBuddy",
+            "timestamp": "1697805540.0",
+            "content": "Selected Answer: C\nWith Amazon FSx for Windows File Server, you can enjoy a native Windows file server experience with a fully managed, scalable, and highly dependable file storage solution. Rich administrative features including end-user file recovery, user quotas, and Microsoft Active Directory integration are all provided by this Windows Server-based system.",
+            "upvote_count": "2",
+            "comment_id": "1048783"
+          },
+          {
+            "content": "Selected Answer: C\nThe key reasons are:\n\nFSx for Windows provides fully managed Windows-native SMB file shares that are accessible from Windows clients.\nIt allows seamlessly migrating the existing Windows file shares to FSx shares without disrupting users.\nThe Multi-AZ configuration provides high availability and durability for file storage.\nUsers can continue to access files the same way over SMB without any changes.\nIt is optimized for Windows workloads and provides features like user quotas, ACLs, AD integration.\nData is stored on SSDs with automatic backups for resilience.",
+            "comment_id": "976840",
+            "upvote_count": "1",
+            "timestamp": "1691598900.0",
+            "poster": "Guru4Cloud"
+          },
+          {
+            "upvote_count": "2",
+            "comment_id": "975171",
+            "content": "Selected Answer: C\nThe company wants a highly available and durable storage solution that preserves how users currently access the files = Amazon FSx for Windows File Server",
+            "poster": "TariqKipkemei",
+            "timestamp": "1691468580.0"
+          },
+          {
+            "poster": "miki111",
+            "timestamp": "1689779760.0",
+            "content": "Option C is the correct answer",
+            "comment_id": "956754",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "5",
+            "comment_id": "929378",
+            "content": "Selected Answer: C\nMigrating all the data to FSx for Windows File Server allows you to preserve existing user access method and maintain compatibility with Windows file shares. Users can continue accessing files using the same method as before, without any disruptions.\n\nA: S3 is a highly durable object storage service, it is not designed to directly host Windows file shares. Implementing IAM authentication for file access would require significant changes to existing user access method.\n\nB: S3 File Gateway can provide access to Amazon S3 objects through standard file protocols, it may not be ideal solution for preserving existing user access method and maintaining Windows file shares.\n\nD: Although Amazon EFS provides highly available and durable file storage, it may not directly support the existing Windows file shares and their access method.",
+            "poster": "cookieMr",
+            "timestamp": "1687345440.0"
+          },
+          {
+            "timestamp": "1682552400.0",
+            "poster": "11pantheman11",
+            "content": "Selected Answer: C\nhttps://aws.amazon.com/fsx/windows/faqs/\n Thousands of compute instances and devices can access a file system concurrently.\n\nEFS does not support Windows",
+            "comment_id": "882089",
+            "upvote_count": "3"
+          },
+          {
+            "comment_id": "876973",
+            "content": "Selected Answer: C\nC is correct. Amazon FSx for Windows File Server.",
+            "upvote_count": "3",
+            "timestamp": "1682129160.0",
+            "poster": "cheese929"
+          },
+          {
+            "comment_id": "875218",
+            "upvote_count": "4",
+            "content": "Selected Answer: C\nEFS is not supported on Windows instances\nhttps://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/AmazonEFS.html\nAmazon FSx for Windows File Server provides fully managed Microsoft Windows file servers, backed by a fully native Windows file system.\nhttps://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html",
+            "poster": "satosis",
+            "timestamp": "1681955640.0"
+          },
+          {
+            "timestamp": "1681555860.0",
+            "poster": "cheese929",
+            "content": "Selected Answer: C\nC is correct. Amazon FSx for Windows File Server provides fully managed Microsoft Windows file servers.",
+            "upvote_count": "3",
+            "comment_id": "870844"
+          },
+          {
+            "comment_id": "768198",
+            "upvote_count": "3",
+            "content": "Selected Answer: C\nExtend the file share environment to Amazon Elastic File System (Amazon EFS) with a Multi-AZ configuration. Migrate all the data to Amazon EFS.",
+            "timestamp": "1673056320.0",
+            "poster": "SilentMilli"
+          },
+          {
+            "content": "Selected Answer: C\nhttps://aws.amazon.com/blogs/aws/amazon-fsx-for-windows-file-server-update-new-enterprise-ready-features/",
+            "upvote_count": "3",
+            "comment_id": "763486",
+            "timestamp": "1672633080.0",
+            "poster": "dan80"
+          },
+          {
+            "comments": [
+              {
+                "timestamp": "1673610540.0",
+                "comments": [
+                  {
+                    "upvote_count": "8",
+                    "comment_id": "823304",
+                    "content": "You're 100% right Ello2023. I humbly acknowledged my first answer was WRONG. I am changing my answer. \"The correct answer is Option C\". Extend the file share environment to Amazon FSx for Windows File Server with a Multi-AZ configuration. Migrate all the data to FSx for Windows File Server.",
+                    "timestamp": "1677480660.0",
+                    "poster": "Buruguduystunstugudunstuy"
+                  }
+                ],
+                "poster": "Ello2023",
+                "content": "EFS is not support by windows.",
+                "comment_id": "774408",
+                "upvote_count": "6"
+              },
+              {
+                "poster": "ronaldchow",
+                "comments": [
+                  {
+                    "poster": "Buruguduystunstugudunstuy",
+                    "timestamp": "1672176660.0",
+                    "upvote_count": "7",
+                    "comment_id": "759080",
+                    "content": "You're right Ronald Chow. Thanks! Option D is incorrect because Amazon Elastic File System (EFS) is a file storage service that is not natively compatible with the Windows operating system, and would not preserve the existing access methods for users.\n\nI am taking back my answer. \"The correct answer is Option C\". Extend the file share environment to Amazon FSx for Windows File Server with a Multi-AZ configuration. Migrate all the data to FSx for Windows File Server."
+                  }
+                ],
+                "timestamp": "1671832380.0",
+                "comment_id": "754564",
+                "upvote_count": "2",
+                "content": "EFS is for Linux only not Windows"
+              },
+              {
+                "upvote_count": "3",
+                "comment_id": "751172",
+                "content": "Option A, migrating all the data to Amazon S3 and setting up IAM authentication for user access, would not preserve the current file share access methods and would require users to access the files in a different way. \n\nOption B, setting up an Amazon S3 File Gateway, would not provide the high availability and durability needed for hosting file shares. \n\nOption C, extending the file share environment to FSx for Windows File Server, would provide the desired high availability and durability, but would also require users to access the files in a different way.",
+                "poster": "Buruguduystunstugudunstuy",
+                "timestamp": "1671552900.0"
+              }
+            ],
+            "poster": "Buruguduystunstugudunstuy",
+            "timestamp": "1671552840.0",
+            "upvote_count": "2",
+            "content": "Selected Answer: D\nThe best option to meet the requirements specified in the question is option D: Extend the file share environment to Amazon Elastic File System (Amazon EFS) with a Multi-AZ configuration. Migrate all the data to Amazon EFS.\n\nAmazon EFS is a fully managed, elastic file storage service that scales on demand. It is designed to be highly available, durable, and secure, making it well-suited for hosting file shares. By using a Multi-AZ configuration, the file share will be automatically replicated across multiple Availability Zones, providing high availability and durability for the data.\n\nTo migrate the data, you can use a variety of tools and techniques, such as Robocopy or AWS DataSync. Once the data has been migrated to EFS, you can simply update the file share configuration on the existing EC2 instances to point to the EFS file system, and users will be able to access the files in the same way they currently do.",
+            "comment_id": "751171"
+          },
+          {
+            "timestamp": "1671420720.0",
+            "poster": "career360guru",
+            "upvote_count": "1",
+            "comment_id": "749415",
+            "content": "Selected Answer: C\nOption C"
+          },
+          {
+            "poster": "Shasha1",
+            "timestamp": "1670938740.0",
+            "content": "D\nAmazon EFS is fully compatible with the SMB protocol that is used by Windows file shares, which means that users can continue to access the files in the same way they currently do. Extending the file share environment to FSx for Windows File Server with a Multi-AZ configuration would not be a suitable solution, as FSx for Windows File Server is not as scalable or cost-effective as Amazon EFS.",
+            "upvote_count": "1",
+            "comment_id": "744076"
+          },
+          {
+            "timestamp": "1669039080.0",
+            "poster": "Wpcorgan",
+            "comment_id": "723571",
+            "content": "C is correct",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "721803",
+            "content": "Selected Answer: C\nEFS is only for Linux.",
+            "upvote_count": "3",
+            "poster": "Juhith",
+            "timestamp": "1668839400.0"
+          },
+          {
+            "content": "Selected Answer: C\nEFS is only for Linux.",
+            "upvote_count": "1",
+            "comment_id": "721148",
+            "timestamp": "1668757440.0",
+            "poster": "koreanmonkey"
+          },
+          {
+            "content": "Selected Answer: C\nFSX---> SMB",
+            "upvote_count": "2",
+            "comment_id": "710628",
+            "timestamp": "1667491080.0",
+            "poster": "17Master"
+          },
+          {
+            "comment_id": "704319",
+            "upvote_count": "3",
+            "content": "Selected Answer: C\nC가 올바릅니다",
+            "poster": "cark0728",
+            "timestamp": "1666749420.0"
+          },
+          {
+            "upvote_count": "3",
+            "content": "Selected Answer: C\nFSx- Windows File Share https://docs.aws.amazon.com/fsx/latest/WindowsGuide/managing-file-shares.html",
+            "comment_id": "696049",
+            "timestamp": "1665904080.0",
+            "poster": "KVK16"
+          }
+        ],
+        "unix_timestamp": 1665904080
+      }
+    ],
+    "exam": {
+      "numberOfQuestions": 1019,
+      "id": 32,
+      "isImplemented": true,
+      "isMCOnly": true,
+      "provider": "Amazon",
+      "name": "AWS Certified Solutions Architect - Associate SAA-C03",
+      "isBeta": false,
+      "lastUpdated": "06 Aug 2025"
+    },
+    "currentPage": 102
+  },
+  "__N_SSP": true
+}

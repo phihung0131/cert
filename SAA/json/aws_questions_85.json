@@ -1,0 +1,1442 @@
+{
+  "pageProps": {
+    "questions": [
+      {
+        "id": "9diWpaaElg1VC10XQcLO",
+        "topic": "1",
+        "timestamp": "2022-10-12 12:02:00",
+        "answer_ET": "B",
+        "url": "https://www.examtopics.com/discussions/amazon/view/85264-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer_images": [],
+        "question_id": 421,
+        "question_images": [],
+        "unix_timestamp": 1665568920,
+        "exam_id": 32,
+        "question_text": "A company has an application that provides marketing services to stores. The services are based on previous purchases by store customers. The stores upload transaction data to the company through SFTP, and the data is processed and analyzed to generate new marketing offers. Some of the files can exceed 200 GB in size.\nRecently, the company discovered that some of the stores have uploaded files that contain personally identifiable information (PII) that should not have been included. The company wants administrators to be alerted if PII is shared again. The company also wants to automate remediation.\nWhat should a solutions architect do to meet these requirements with the LEAST development effort?",
+        "isMC": true,
+        "answers_community": [
+          "B (63%)",
+          "D (36%)",
+          "1%"
+        ],
+        "answer": "B",
+        "choices": {
+          "C": "Implement custom scanning algorithms in an AWS Lambda function. Trigger the function when objects are loaded into the bucket. If objects contain PII, use Amazon Simple Notification Service (Amazon SNS) to trigger a notification to the administrators to remove the objects that contain PII.",
+          "B": "Use an Amazon S3 bucket as a secure transfer point. Use Amazon Macie to scan the objects in the bucket. If objects contain PII, use Amazon Simple Notification Service (Amazon SNS) to trigger a notification to the administrators to remove the objects that contain PII.",
+          "A": "Use an Amazon S3 bucket as a secure transfer point. Use Amazon Inspector to scan the objects in the bucket. If objects contain PII, trigger an S3 Lifecycle policy to remove the objects that contain PII.",
+          "D": "Implement custom scanning algorithms in an AWS Lambda function. Trigger the function when objects are loaded into the bucket. If objects contain PII, use Amazon Simple Email Service (Amazon SES) to trigger a notification to the administrators and trigger an S3 Lifecycle policy to remove the meats that contain PII."
+        },
+        "discussion": [
+          {
+            "upvote_count": "49",
+            "poster": "Gatt",
+            "content": "I have a problem with answer B. The question says: \"automate remediation\". B says that you inform the administrator and he removes the data manually, that's not automating remediation. Very weird, that would mean that D is correct - but it's so much harder to implement.",
+            "comment_id": "716972",
+            "comments": [
+              {
+                "content": "By \"automate remediation\", I thought it meant to use Amazon Macie to automate discovery on personally identifiable information.\nhttps://aws.amazon.com/macie/\n- Discover sensitive data across your S3 environment to increase visibility and automated remediation of data security risks.",
+                "poster": "ronaldchow",
+                "upvote_count": "7",
+                "timestamp": "1671830940.0",
+                "comment_id": "754556"
+              },
+              {
+                "comment_id": "1211220",
+                "timestamp": "1715662980.0",
+                "comments": [
+                  {
+                    "comments": [
+                      {
+                        "comment_id": "1222194",
+                        "timestamp": "1717164840.0",
+                        "upvote_count": "2",
+                        "poster": "3680113",
+                        "content": "What kind of life cycle policy removes meat ?. Life cycle only removes objects that exceeds programmed time."
+                      }
+                    ],
+                    "timestamp": "1717164720.0",
+                    "comment_id": "1222193",
+                    "content": "B Correct, a bad and selfish question indeed. AWS doesn't care if they actually follow through on the standards they created, they are only interested in us answering the question right . MIND YOU ALL THE OPTIKNS REQUIRE MANUAL COMPLETION OF PROCESS.",
+                    "poster": "3680113",
+                    "upvote_count": "2"
+                  }
+                ],
+                "upvote_count": "7",
+                "content": "The answer is B because it requires the \"LEAST development effort\".\nThe confusing part is that remediation is NOT automated because the solution alerts the administrators but still requires manual action. Its a bad question.",
+                "poster": "wamy1738"
+              },
+              {
+                "upvote_count": "7",
+                "content": "Macie has file size limit and clearly question mentions 200GB filesizes are possible. Lambda is the way to go ..",
+                "poster": "Maxpayne009",
+                "comment_id": "883084",
+                "comments": [
+                  {
+                    "poster": "pentium75",
+                    "content": "You're confusing \"files to retrieve samples from\" with \"files to analyze\". Macie can analyze 20 GB files.",
+                    "upvote_count": "5",
+                    "timestamp": "1703484540.0",
+                    "comment_id": "1105049"
+                  }
+                ],
+                "timestamp": "1682634960.0"
+              },
+              {
+                "comment_id": "766836",
+                "timestamp": "1672936560.0",
+                "upvote_count": "9",
+                "poster": "Joxtat",
+                "content": "Pay attention to the entire question as in What should a solutions architect do to meet these requirements with the LEAST development effort? That is why Macie is used. Answer is B"
+              },
+              {
+                "content": "That is correct, \"Automate remediation\" is not possible if you chose the B",
+                "poster": "Horaii",
+                "upvote_count": "2",
+                "comments": [
+                  {
+                    "poster": "karbob",
+                    "content": "what about LEAST development effort on \n custom scanning algorithms and If objects contain PII",
+                    "upvote_count": "3",
+                    "timestamp": "1672868040.0",
+                    "comment_id": "766105"
+                  }
+                ],
+                "timestamp": "1669635300.0",
+                "comment_id": "729035"
+              },
+              {
+                "poster": "karbob",
+                "content": "\"The company wants administrators to be alerted \" the accessory follows the principal\nthe principale here is => wants administrators to be alerted",
+                "upvote_count": "3",
+                "timestamp": "1672867680.0",
+                "comment_id": "766104"
+              },
+              {
+                "timestamp": "1681776780.0",
+                "comment_id": "873190",
+                "poster": "acuaws",
+                "content": "the problem is... you'd have to write lambda to detect PII? AWS has a product for that and we know that's Macie",
+                "upvote_count": "14"
+              },
+              {
+                "timestamp": "1700163540.0",
+                "comment_id": "1072743",
+                "content": "D is not correct because it mention SES, not SNS.",
+                "poster": "dodino",
+                "upvote_count": "4"
+              },
+              {
+                "upvote_count": "16",
+                "poster": "RICK150",
+                "content": "\"remediation\" not necessarily means \"deletions\". Since the question stated \"The company wants administrators to be alerted \", I believe, in this case remediation can mean having automation to alert the administrator for every hit",
+                "comment_id": "877729",
+                "timestamp": "1682211420.0"
+              },
+              {
+                "poster": "pedestrianlove",
+                "content": "Yes. Why should we be concerned about the LEAST development effort if we can't even accomplish what the clients asked? I know that B is more efficient in terms of development effort, but you should prioritize your clients' requests.",
+                "upvote_count": "2",
+                "timestamp": "1700384820.0",
+                "comment_id": "1074545"
+              }
+            ],
+            "timestamp": "1668295020.0"
+          },
+          {
+            "comment_id": "717333",
+            "comments": [
+              {
+                "timestamp": "1668347040.0",
+                "comment_id": "717337",
+                "poster": "grzeev",
+                "content": "Macie automatically detects a large and growing list of sensitive data types, including personally identifiable information (PII) such as names, addresses, and credit card numbers. It also gives you constant visibility of the data security and data privacy of your data stored in Amazon S3",
+                "upvote_count": "13"
+              }
+            ],
+            "timestamp": "1668346740.0",
+            "upvote_count": "24",
+            "poster": "grzeev",
+            "content": "Selected Answer: B\nAmazon Macie is a data security and data privacy service that uses machine learning (ML) and pattern matching to discover and protect your sensitive data"
+          },
+          {
+            "comment_id": "1582525",
+            "timestamp": "1751471640.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nAmazon Macie + SNS is the least effort, fully managed, and most purpose-fit solution to scan for PII in S3 and alert administrators automatically.",
+            "poster": "Clouddon"
+          },
+          {
+            "timestamp": "1743763800.0",
+            "comment_id": "1463047",
+            "poster": "MundiChor",
+            "content": "Selected Answer: B\nAlthough I selected B on the account of \"Least Developmental Effort\", However I feel the question itself is wrong. In lieu of being a difficult and tricky question, it contradicts itself too many times.\n1. Macie has a S3 file limitation of 20 GB (in case of ZIP archive), here the files are exceeding 200 GB with no indication of breaking the file or compression.\n2. The question states that the customer wants to automate remediation; now the word remediation means \"to solve\" and automate remediation means that there should not be any manual effort. But none of the options provide any solution for that.\n\nI would rate the trust of this question pretty low.",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Selected Answer: C\nCan't be B Macie has a 5Gb limit\nC is better than D Lambda can be set up to remove data immediately and AWS state their #1 priority is security.",
+            "poster": "MPG1970",
+            "upvote_count": "1",
+            "timestamp": "1742983920.0",
+            "comment_id": "1410311"
+          },
+          {
+            "comment_id": "1365371",
+            "timestamp": "1741174500.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nYou can also leverage Macie integration with Amazon EventBridge and AWS Security Hub to monitor, process, and remediate findings by using other services, applications, and systems.",
+            "poster": "LovaP"
+          },
+          {
+            "timestamp": "1739868360.0",
+            "comment_id": "1358190",
+            "poster": "Vandaman",
+            "content": "Selected Answer: D\nThe remediation must be automated",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "1351038",
+            "timestamp": "1738601340.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nI think \"The company wants administrators to be alerted if PII is shared again\" is the key here.. so B is correct answer.",
+            "poster": "Panknil"
+          },
+          {
+            "timestamp": "1738527600.0",
+            "comment_id": "1350639",
+            "poster": "kyd0nix",
+            "content": "Selected Answer: B\nNone are correct. \nA does not alert the admins.\nB does not automate solution.\nC and D imply dev effort.",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "1348500",
+            "timestamp": "1738151100.0",
+            "upvote_count": "1",
+            "content": "Selected Answer: D\nMacie has file limitation of 5 GB whereas Custom Lambda function allows you to handle files larger than 5 GB, overcoming Macie’s limitation.",
+            "poster": "AwsAbhiKumar"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nB appears most appropriate out of the given option, however it does not address automation of remediation.\nHowever in the view of remediation, the other options do not address it either, so B is most appropriate.",
+            "poster": "Dharmarajan",
+            "comment_id": "1347515",
+            "timestamp": "1738002660.0"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "dariar",
+            "content": "Selected Answer: D\nThe good anwser is D, even if \"sensitive data\" = \"macie\". \nMacie has imits for analythins files, so 200GB won't pass :\n------\nSize of an individual file to analyze:\nAdobe Portable Document Format (.pdf) file: 1,024 MB\nApache Avro object container (.avro) file: 8 GB\nApache Parquet (.parquet) file: 8 GB\nEmail message (.eml) file: 20 GB\nGNU Zip compressed archive (.gz or .gzip) file: 8 GB\nMicrosoft Excel workbook (.xls or .xlsx) file: 512 MB\nMicrosoft Word document (.doc or .docx) file: 512 MB\nNon-binary text file: 20 GB\nTAR archive (.tar) file: 20 GB\nZIP compressed archive (.zip) file: 8 GB\n-------\nAlso, the anwser B doesn't provide an auto-remediation, the admin still needs to remove the file manually.\nVery tricky question, but I think the right fit is D.",
+            "comment_id": "1346064",
+            "timestamp": "1737715440.0"
+          },
+          {
+            "content": "Selected Answer: B\nPII + S3 == Amazon Macie",
+            "poster": "AshishDhole",
+            "upvote_count": "1",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "content": "Well this is correct but not in this situation where some file can exceed 200 GB (Macie has limit of 5GB)",
+                "poster": "AwsAbhiKumar",
+                "comment_id": "1348501",
+                "timestamp": "1738151160.0"
+              }
+            ],
+            "timestamp": "1736759640.0",
+            "comment_id": "1339845"
+          },
+          {
+            "timestamp": "1736546700.0",
+            "comment_id": "1338989",
+            "content": "Selected Answer: B\nNotificações com Amazon SNS:\n\nQuando o Macie detecta PII, ele pode ser configurado para acionar uma notificação via SNS, alertando os administradores para tomar as ações necessárias.\nAutomação parcial:\n\nEmbora o Macie não remova automaticamente os objetos, ele permite que administradores sejam informados para realizar a correção manualmente, garantindo controle sobre os dados.\nMínimo esforço de desenvolvimento:\n\nEssa abordagem utiliza serviços nativos da AWS sem necessidade de scripts ou funções personalizadas, reduzindo significativamente o tempo e o custo de implementação.",
+            "poster": "Rcosmos",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1735668720.0",
+            "comment_id": "1334970",
+            "poster": "satyaammm",
+            "content": "Selected Answer: B\nUsing Amazon Macie is most suitable for a S3 bucket and using SNS is also suitable as both of these services resolve the issues with least operational overhead.",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Selected Answer: B\nAmazon macie is used to fish out pii",
+            "poster": "oluwafemiapara",
+            "upvote_count": "1",
+            "timestamp": "1735598040.0",
+            "comment_id": "1334457"
+          },
+          {
+            "comment_id": "1325624",
+            "timestamp": "1734009780.0",
+            "upvote_count": "2",
+            "poster": "Trevisan",
+            "content": "Selected Answer: D\nI would say the answer is D - Macie maximum file size is 20GB (If a file is larger than the applicable quota, Macie doesn't analyze any data in the file. according to AWS documentation:\nhttps://docs.aws.amazon.com/macie/latest/user/macie-quotas.html\n\nAlso, B option doesn´t meet the requirement of automate remediation."
+          },
+          {
+            "timestamp": "1729441080.0",
+            "comment_id": "1300562",
+            "content": "B is closest, but Macie should trigger Lambda for remediation",
+            "poster": "rudyydmitrij",
+            "upvote_count": "3"
+          },
+          {
+            "content": "Selected Answer: D\nI would have said Ans D because questions states \"automate remeditation\". That conundrum nicely captured by 'wamy1738' 4 months ago: \n\"The answer is B because it requires the 'LEAST development effort'.\nThe confusing part is that remediation is NOT automated because the solution alerts the administrators but still requires manual action. Its a bad question.\"",
+            "poster": "PaulGa",
+            "upvote_count": "1",
+            "timestamp": "1726048080.0",
+            "comment_id": "1282042"
+          },
+          {
+            "poster": "b082cb3",
+            "content": "Can not be D because how can a lambda trigger a life cycle policy to remove PII, this is not practical and life cycle policies does not remove files by an invocationCan not be D because how can a lambda trigger a life cycle policy to remove PII, this is not practical and life cycle policies does not remove files by an invocation",
+            "upvote_count": "2",
+            "timestamp": "1721115840.0",
+            "comment_id": "1248751"
+          },
+          {
+            "content": "This is poorly worded - why does option D have \"meats\" in it?! Amazon Macie cannot handle files larger than 8GB, so it has to be option D.",
+            "poster": "KTEgghead",
+            "upvote_count": "2",
+            "comments": [
+              {
+                "upvote_count": "2",
+                "poster": "Tsige",
+                "content": "This quota applies only to the Amazon Macie console and the Amazon Macie API. There isn't a quota for the number of finding events that Macie publishes to Amazon EventBridge or the number of sensitive data discovery results that Macie creates for each run of a job.\nreference :https://docs.aws.amazon.com/macie/latest/user/macie-quotas.html",
+                "comment_id": "1290845",
+                "timestamp": "1727565000.0"
+              }
+            ],
+            "timestamp": "1718848260.0",
+            "comment_id": "1233406"
+          },
+          {
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nThis question is written incorrectly. D has the word \"meat\" in it for example. Some of the answers are written incorrectly I think or maybe the question is but the answer is B",
+            "poster": "lofzee",
+            "comment_id": "1217840",
+            "timestamp": "1716586680.0"
+          },
+          {
+            "content": "Selected Answer: B\nIt's B. This is the trickiest question I've seen so far. Here, you _must_ know precisely what these tools do because context clues won't help you. You *have* to read the question carefully; poor reading comprehension will hurt you. If you're successful at both, the answer is obvious. You need to remedy or fix the problem automatically and simply notify an admin. Macie and (Amazon SNS). The answer is B.\n\n\"Macie detects a potential issue with the security or privacy of your data, such as a bucket that becomes publicly accessible, Macie generates a finding for you to review and remediate as necessary\" - https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
+            "poster": "f04dc74",
+            "upvote_count": "4",
+            "timestamp": "1715049540.0",
+            "comment_id": "1207686"
+          },
+          {
+            "upvote_count": "2",
+            "content": "It's B. This is the trickiest question I've seen so far. Here, you _must_ know precisely what these tools do because context clues won't help you. You *have* to read the question carefully; poor reading comprehension will hurt you. If you're successful at both, the answer is obvious. You need to remedy or fix the problem automatically and simply notify an admin. Macie and (Amazon SNS). The answer is B. \n\n\"Macie detects a potential issue with the security or privacy of your data, such as a bucket that becomes publicly accessible, Macie generates a finding for you to review and remediate as necessary\" - https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
+            "poster": "f04dc74",
+            "comment_id": "1207639",
+            "timestamp": "1715041860.0"
+          },
+          {
+            "timestamp": "1714683840.0",
+            "comments": [
+              {
+                "timestamp": "1715042160.0",
+                "comment_id": "1207642",
+                "poster": "f04dc74",
+                "content": "Macie does the remediation - See my previous comment. \n\"Macie detects a potential issue with the security or privacy of your data, such as a bucket that becomes publicly accessible, Macie generates a finding for you to review and remediate as necessary\" - https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
+                "upvote_count": "2"
+              }
+            ],
+            "comment_id": "1205827",
+            "poster": "HectorCosta",
+            "content": "Selected Answer: D\nPlease note that the question requires a solution that \"AUTOMATES REMEDIATION\"\nB states: \"trigger a notification to the ADMINISTRATORS TO REMOVE the objects that contain PII\" \nThis goes against the \"AUTOMATE\" requirement",
+            "upvote_count": "1"
+          },
+          {
+            "comments": [
+              {
+                "poster": "ManikRoy",
+                "content": "Also as per the below link it seems Amazon macie can not work on files as big as 200 GB\nhttps://docs.aws.amazon.com/macie/latest/user/macie-quotas.html",
+                "upvote_count": "1",
+                "timestamp": "1713967320.0",
+                "comment_id": "1201429"
+              }
+            ],
+            "timestamp": "1713967140.0",
+            "comment_id": "1201426",
+            "poster": "ManikRoy",
+            "content": "Selected Answer: D\nOption B does not have the 'Automatic remediation' which is a criteria of the solution. \nSo have to go with D, though it is not a perfect solution.",
+            "upvote_count": "1"
+          },
+          {
+            "comments": [
+              {
+                "upvote_count": "2",
+                "content": "Macie does do remediation \nhttps://docs.aws.amazon.com/macie/latest/user/what-is-macie.html\n\nAlso the question asks for the solution with the LEAST development effort. Maybe its just me, but I would assume creating a custom scanner would take some time to develop.",
+                "poster": "softwaredev10",
+                "comment_id": "1235065",
+                "timestamp": "1719018240.0"
+              }
+            ],
+            "timestamp": "1711100580.0",
+            "comment_id": "1179976",
+            "content": "Selected Answer: D\nI'm going to with D. A is not the answer because Amazon Inspector does not detect PII. B could be except for the \"automate remediation\". C does not automate remediation. Even with the extra development effort, D is the answer that suits better the question.",
+            "poster": "JavierEF",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Selected Answer: B\nAlways prefer AWS manages solution, especially when they have a SaaS over custom solution when the ask for \"with the LEAST development effort\". Anything else doesn't really matter.\nB is the only choice as Macie is PII detection and SNS is for alerting.",
+            "poster": "awsgeek75",
+            "upvote_count": "3",
+            "timestamp": "1705233000.0",
+            "comment_id": "1122502"
+          },
+          {
+            "upvote_count": "4",
+            "poster": "JTruong",
+            "content": "Auto remediation is a Macie's feature so B is CORRECT\nhttps://aws.amazon.com/macie/#:~:text=Discover%20sensitive%20data%20across%20your,remediation%20of%20data%20security%20risks.",
+            "comment_id": "1108929",
+            "timestamp": "1703869680.0"
+          },
+          {
+            "comment_id": "1106797",
+            "timestamp": "1703681100.0",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nEach time the question asks about PII and security posture of your organization in S3, the option with Macie should be considered.\nhttps://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
+            "poster": "NicolasB"
+          },
+          {
+            "timestamp": "1703568900.0",
+            "comment_id": "1105726",
+            "content": "I am in the consideration B and D. Based on the requirement, it need to detect and notify administrator when PII data uploaded. And with LEAST development effort - option B definite an answer. However, it does not meet the automate remediation which need some extra configuration. I opt for D for the reason meeting 3 points, but development (on coding) could be extra/ also subject to the skillset and experience.\n\nAny thought?",
+            "poster": "rt_7777",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "1098719",
+            "timestamp": "1702799160.0",
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nKeywords-\nSensitive data, Alert, PII = Macie",
+            "poster": "SaurabhTiwari1"
+          },
+          {
+            "upvote_count": "3",
+            "poster": "anikolov",
+            "content": "Selected Answer: D\nAmazon Macie quotas: https://docs.aws.amazon.com/macie/latest/user/macie-quotas.html",
+            "comment_id": "1098469",
+            "comments": [
+              {
+                "poster": "anikolov",
+                "content": "On the same link above:\nSize of an individual file to analyze:\nAdobe Portable Document Format (.pdf) file: 1,024 MB\nApache Avro object container (.avro) file: 8 GB\nApache Parquet (.parquet) file: 8 GB\nEmail message (.eml) file: 20 GB\nGNU Zip compressed archive (.gz or .gzip) file: 8 GB\nMicrosoft Excel workbook (.xls or .xlsx) file: 512 MB\nMicrosoft Word document (.doc or .docx) file: 512 MB\nNon-binary text file: 20 GB\nTAR archive (.tar) file: 20 GB\nZIP compressed archive (.zip) file: 8 GB\nIf a file is larger than the applicable quota, Macie doesn't analyze any data in the file.\nand we have mention that \"Some of the files can exceed 200 GB in size.\"",
+                "upvote_count": "1",
+                "timestamp": "1706367720.0",
+                "comment_id": "1133425"
+              }
+            ],
+            "timestamp": "1702756320.0"
+          },
+          {
+            "timestamp": "1698681720.0",
+            "comment_id": "1058005",
+            "poster": "xdkonorek2",
+            "content": "Selected Answer: D\nB is incorrect because macie can't process such big files",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "3",
+            "content": "I would have picked B but D must actually be the correct answer for 2 reasons:\n- B does not automate remediation\n- Macie does not support 200GB files:\n\nSize of an Amazon S3 object to retrieve and reveal sensitive data samples from:\n Apache Avro object container (.avro) file: 70 MB\n Apache Parquet (.parquet) file: 100 MB\n CSV (.csv) file: 255 MB\n GNU Zip compressed archive (.gz or .gzip) file: 90 MB\n JSON or JSON Lines (.json or .jsonl) file: 25 MB\n Microsoft Excel workbook (.xlsx) file: 20 MB\n Non-binary text (text/plain) file: 100 MB\n TSV (.tsv) file: 75 MB\n ZIP compressed archive (.zip) file: 355 MB\n\n(source: https://docs.aws.amazon.com/macie/latest/user/macie-quotas.html)\n\nSo weird question because usually PII => Macie, but not this time because of specific constraints...",
+            "poster": "Eneiss",
+            "comment_id": "1056864",
+            "timestamp": "1698588420.0",
+            "comments": [
+              {
+                "upvote_count": "2",
+                "poster": "baku98",
+                "content": "Some quotas can be increased, while others cannot. To request an increase to a quota, use the Service Quotas console. To learn how to request an increase, see Requesting a quota increase in the Service Quotas User Guide. If a quota isn't available on the Service Quotas console, use the service limit increase form on the AWS Support Center Console to request an increase to the quota.",
+                "comment_id": "1086745",
+                "timestamp": "1701599820.0"
+              }
+            ]
+          },
+          {
+            "comment_id": "1055064",
+            "timestamp": "1698373380.0",
+            "upvote_count": "2",
+            "content": "Amazon Macie is a data security and data privacy service that uses machine learning (ML) and pattern matching to discover and protect your sensitive data",
+            "poster": "Ruffyit"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "sweetheatmn",
+            "content": "Selected Answer: B\nDespite that B does not look to automate remediation and requires admin interaction, it is the best fit as Macie is the designated service for scanning S3 and finding PII\n\ncan not be D because how can a lambda trigger a life cycle policy to remove PII, this is not practical and life cycle policies does not remove files by an invocation",
+            "comment_id": "1049313",
+            "timestamp": "1697873100.0"
+          },
+          {
+            "upvote_count": "4",
+            "poster": "GB_12345",
+            "content": "Selected Answer: D\nThe Key words are PII, 200 GB, and automate remediation\n\nA) Amazon Inspector is about software & network vulnerability detection\nB) Amazon Macie is for PII detection, but it has severe quota limitations, i.e. it will only retrieve and analyze a 25MB JSON file or 100MB text file (wonder if people save JSON as text to analyze bigger files)\nAlso it's not automatically remediating the problem files\nC) won't automatically remediate the problem files\nD) While more development effort required than using Macie, it will actually (once developed) analyze and automatically remove the bad file\n\nThis is a horrible question, and the real answer would be to break down the data into smaller chunks and use Macie on that",
+            "comment_id": "1040007",
+            "comments": [
+              {
+                "content": "B: Some quotas can be increased, while others cannot. To request an increase to a quota, use the Service Quotas console. To learn how to request an increase, see Requesting a quota increase in the Service Quotas User Guide. If a quota isn't available on the Service Quotas console, use the service limit increase form on the AWS Support Center Console to request an increase to the quota.",
+                "poster": "baku98",
+                "upvote_count": "2",
+                "timestamp": "1701599880.0",
+                "comment_id": "1086748"
+              }
+            ],
+            "timestamp": "1696985460.0"
+          },
+          {
+            "upvote_count": "2",
+            "content": "Selected Answer: D\nWhat a horrible question...it wants to automate remediation but with LEAST development effort, and then with that 200GB size...",
+            "poster": "tom_cruise",
+            "comment_id": "1028735",
+            "timestamp": "1696846380.0",
+            "comments": [
+              {
+                "upvote_count": "2",
+                "poster": "baku98",
+                "content": "B: Some quotas can be increased, while others cannot. To request an increase to a quota, use the Service Quotas console. To learn how to request an increase, see Requesting a quota increase in the Service Quotas User Guide. If a quota isn't available on the Service Quotas console, use the service limit increase form on the AWS Support Center Console to request an increase to the quota.",
+                "comment_id": "1086749",
+                "timestamp": "1701599940.0"
+              }
+            ]
+          },
+          {
+            "timestamp": "1696629540.0",
+            "comment_id": "1026975",
+            "content": "Option A, while using Amazon S3 and Amazon inspector, does'nt provide as specialized PP detection capabilities as Amazon Macie.\n\nOption C and D suggest implementing custom scanning algorithms in AWS Lambda,which would require more development effort and ongoing maintenance compared to leverage a purpose-built service like Amazon Macie.\n\nSo Option B provides an efficient and effective solution while minimizing development effort.",
+            "poster": "RSavio",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "1023456",
+            "timestamp": "1696281360.0",
+            "upvote_count": "2",
+            "poster": "awashenko",
+            "content": "Selected Answer: B\nAmazon Macie discovers sensitive data using machine learning and pattern matching, provides visibility into data security risks, and enables automated protection against those risks."
+          },
+          {
+            "upvote_count": "2",
+            "poster": "KarthikRock25",
+            "content": "B. Use an Amazon S3 bucket as a secure transfer point. Use Amazon Macie to scan the objects in the bucket. If objects contain PII, use Amazon Simple Notification Service (Amazon SNS) to trigger a notification to the administrators to remove the objects that contain PII.",
+            "comment_id": "1017544",
+            "timestamp": "1695715440.0"
+          },
+          {
+            "poster": "Its_SaKar",
+            "content": "Selected Answer: B\nPII = Macie",
+            "upvote_count": "2",
+            "timestamp": "1695493500.0",
+            "comment_id": "1015208"
+          },
+          {
+            "comment_id": "1004790",
+            "timestamp": "1694435580.0",
+            "upvote_count": "1",
+            "poster": "axelrodb",
+            "content": "Selected Answer: B\nB is the correct answer"
+          },
+          {
+            "timestamp": "1693974060.0",
+            "comment_id": "1000156",
+            "content": "Selected Answer: B\nAWS Macie\n• Amazon Macie is a fully managed data security and data privacy service\nthat uses machine learning and pattern matching to discover and protect your sensitive data in AWS.\n• Macie helps identify and alert you to sensitive data, such as personally identifiable information (PII)",
+            "poster": "RNess",
+            "upvote_count": "2"
+          },
+          {
+            "poster": "Chiquitabandita",
+            "content": "the file size and the automate remediation part cancels out B and makes the best choice out of these to be D I think.",
+            "upvote_count": "2",
+            "timestamp": "1693674900.0",
+            "comment_id": "997028"
+          },
+          {
+            "upvote_count": "1",
+            "content": "AWS has macie to discovers PII, that's true. But also stated that sometimes, the files reach up to 200 GB. Please note that for files, Amazon macie can only process uncompressed file up to 10 GB. So, I think it's D\nhttps://docs.aws.amazon.com/macie/latest/user/macie-quotas.html",
+            "poster": "Fakhrudin",
+            "comment_id": "996448",
+            "timestamp": "1693609020.0"
+          },
+          {
+            "upvote_count": "2",
+            "content": "Selected Answer: D\nFile Size 200GB, Macie cannot process\nAutomate remediation - Lambda",
+            "poster": "BrijMohan08",
+            "comment_id": "991172",
+            "timestamp": "1693101780.0",
+            "comments": []
+          },
+          {
+            "upvote_count": "1",
+            "content": "Amazon Macie is a fully managed data security and data privacy service that uses machine learning and pattern matching to discover and classify sensitive data in Amazon S3. It can automatically identify personally identifiable information (PII) in the uploaded files. By using Macie, you can avoid the need to implement custom scanning algorithms and reduce development effort , so its B",
+            "poster": "Abdou1604",
+            "comment_id": "977593",
+            "timestamp": "1691668080.0"
+          },
+          {
+            "content": "Selected Answer: B\nB is the best option.\n\nUsing an S3 bucket for secure transfer is good. Amazon Macie can scan the objects for PII automatically without custom development. SNS can notify administrators if PII is detected, allowing them to handle remediation.",
+            "poster": "Guru4Cloud",
+            "upvote_count": "1",
+            "timestamp": "1691579400.0",
+            "comment_id": "976541"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nPII is to Amazon Macie as Amazon Macie is to PII",
+            "poster": "TariqKipkemei",
+            "comment_id": "971687",
+            "timestamp": "1691124240.0"
+          },
+          {
+            "timestamp": "1689553140.0",
+            "comments": [
+              {
+                "content": "There is no auto remediation with Macie unless you use security hub (not an option) also the file size listed in the problem are not supported by Macie. it’s D",
+                "poster": "Instantqueue",
+                "upvote_count": "1",
+                "timestamp": "1696983780.0",
+                "comment_id": "1039993"
+              }
+            ],
+            "comment_id": "953735",
+            "poster": "miki111",
+            "content": "Option B is the right answer.",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1689306960.0",
+            "comment_id": "951187",
+            "content": "Selected Answer: B\nB is the correct answer although it informs administrators and does not automate completely, Amazin Macie is specially designed for PII",
+            "poster": "Kaab_B",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "unhinged22",
+            "content": "The answer is B\nThis quota applies only to the Amazon Macie console and the Amazon Macie API. There isn't a quota for the number of finding events that Macie publishes to Amazon EventBridge or the number of sensitive data discovery results that Macie creates for each run of a job",
+            "comment_id": "942183",
+            "timestamp": "1688413320.0"
+          },
+          {
+            "upvote_count": "6",
+            "content": "Selected Answer: D\nAnswer is D. \n\n1st of all because company wants to AUTOMATE REMEDIATION.\n\nSecond, Macie has a limit in the size of the file it can analyze:\nSize of an individual file to analyze:\n\nAdobe Portable Document Format (.pdf) file: 1,024 MB\n\nApache Avro object container (.avro) file: 8 GB\n\nApache Parquet (.parquet) file: 8 GB\n\nEmail message (.eml) file: 20 GB\n\nGNU Zip compressed archive (.gz or .gzip) file: 8 GB\n\nMicrosoft Excel workbook (.xls or .xlsx) file: 512 MB\n\nMicrosoft Word document (.doc or .docx) file: 512 MB\n\nNon-binary text file: 20 GB\n\nTAR archive (.tar) file: 20 GB\n\nZIP compressed archive (.zip) file: 8 GB\n\nIf a file is larger than the applicable quota, Macie doesn't analyze any data in the file.\nhttps://docs.aws.amazon.com/macie/latest/user/macie-quotas.html",
+            "poster": "live_reply_developers",
+            "comment_id": "937811",
+            "comments": [
+              {
+                "comment_id": "984444",
+                "timestamp": "1692359280.0",
+                "upvote_count": "1",
+                "poster": "slackbot",
+                "content": "do you think lambda will not timeout with such big files? 15 minutes to process 200GB of text looking for a string match?"
+              },
+              {
+                "comment_id": "1086754",
+                "timestamp": "1701600000.0",
+                "upvote_count": "1",
+                "content": "B: Some quotas can be increased, while others cannot. To request an increase to a quota, use the Service Quotas console. To learn how to request an increase, see Requesting a quota increase in the Service Quotas User Guide. If a quota isn't available on the Service Quotas console, use the service limit increase form on the AWS Support Center Console to request an increase to the quota.",
+                "poster": "baku98"
+              }
+            ],
+            "timestamp": "1688028420.0"
+          },
+          {
+            "timestamp": "1687337520.0",
+            "comment_id": "929231",
+            "poster": "cookieMr",
+            "content": "Selected Answer: B\nAmazon Macie is a managed service that automatically discovers, classifies, and protects sensitive data such as PII in AWS. By enabling Macie on S3, it can scan the uploaded objects for PII.\n\nA. Using Amazon Inspector to scan the objects in S3 is not the optimal choice for scanning PII data. Amazon Inspector is designed for host-level vulnerability assessment rather than content scanning.\n\nC. Implementing custom scanning algorithms in an AWS Lambda function would require significant development effort to handle scanning large files.\n\nD. Using SES for notification and triggering S3 Lifecycle policy may add unnecessary complexity to the solution.\n\nTherefore, the best option that meets the requirements with the least development effort is to use an S3 as a secure transfer point, utilize Amazon Macie for PII scanning, and trigger an SNS notification to the administrators (option B).",
+            "upvote_count": "3"
+          },
+          {
+            "comment_id": "928473",
+            "timestamp": "1687267080.0",
+            "upvote_count": "1",
+            "poster": "oiccic99",
+            "content": "Selected Answer: D\nI agree to who is saying that Macie do that, but 200gb of filesize and \"The company also wants to automate remediation\" are only meet with D answer, no other possibility is correct"
+          },
+          {
+            "timestamp": "1687196700.0",
+            "comment_id": "927779",
+            "content": "Selected Answer: D\nMacie sounds good, but the files are too large",
+            "poster": "Zuit",
+            "upvote_count": "1"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "thongvh",
+            "content": "Selected Answer: B\nThe company wants administrators to be alerted-> Eliminate A\nRequirements with the LEAST development effort-> Eliminate C,D.",
+            "comment_id": "910734",
+            "timestamp": "1685499600.0"
+          },
+          {
+            "comment_id": "900373",
+            "timestamp": "1684341840.0",
+            "upvote_count": "1",
+            "content": "Lambda has a memory limit of 10GB. None of the options here would work.",
+            "poster": "[Removed]"
+          },
+          {
+            "timestamp": "1682973900.0",
+            "comment_id": "886723",
+            "content": "Macie is the key for machine learning ad to identify PII",
+            "poster": "Rahulbit34",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "darkknight23",
+            "content": "Selected Answer: B\nB sounds most logical.",
+            "upvote_count": "1",
+            "timestamp": "1682635860.0",
+            "comment_id": "883090"
+          },
+          {
+            "upvote_count": "4",
+            "content": "Selected Answer: D\nfile size can exceed 200 GB which exceeds Macie quotas and it scan the file: \nhttps://docs.aws.amazon.com/macie/latest/user/macie-quotas.html \nSize of an individual file to analyze:\n\nAdobe Portable Document Format (.pdf) file: 1,024 MB\n\nApache Avro object container (.avro) file: 8 GB\n\nApache Parquet (.parquet) file: 8 GB\n\nEmail message (.eml) file: 20 GB\n\nGNU Zip compressed archive (.gz or .gzip) file: 8 GB\n\nMicrosoft Excel workbook (.xls or .xlsx) file: 512 MB\n\nMicrosoft Word document (.doc or .docx) file: 512 MB\n\nNon-binary text file: 20 GB\n\nTAR archive (.tar) file: 20 GB\n\nZIP compressed archive (.zip) file: 8 GB\n\nIf a file is larger than the applicable quota, Macie doesn't analyze any data in the file.",
+            "poster": "Maxpayne009",
+            "comment_id": "883086",
+            "timestamp": "1682635320.0"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "Kami_7ken",
+            "content": "I think B",
+            "comment_id": "881406",
+            "timestamp": "1682503140.0"
+          },
+          {
+            "timestamp": "1680937260.0",
+            "comment_id": "864479",
+            "content": "Selected Answer: D\nThe question requires a solution that meets the requirements with least development effort, not no development effort. Only D meets all the requirements, with some development effort. \nA : does not do any notification\nB and C : do not remediate automatically",
+            "poster": "cheese929",
+            "upvote_count": "2"
+          },
+          {
+            "timestamp": "1680729120.0",
+            "comment_id": "862475",
+            "poster": "piavik",
+            "content": "Selected Answer: B\nB is least development effort",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "857183",
+            "timestamp": "1680272700.0",
+            "upvote_count": "1",
+            "content": "Answer B is not the best answer because it only triggers a notification to the administrators to manually remove the objects that contain PII. This requires manual intervention and may result in a delay in removing the PII. Additionally, it does not provide automated remediation, which is one of the requirements. On the other hand, Answer D implements custom scanning algorithms in an AWS Lambda function that trigger an S3 Lifecycle policy to automatically remove the objects that contain PII. It also sends a notification to the administrators using Amazon SES. This solution provides both automated remediation and notification to the administrators, which satisfies the requirements.",
+            "poster": "linux_admin"
+          },
+          {
+            "poster": "linux_admin",
+            "content": "Selected Answer: D\nAnswer D is a better choice than Answer B because it provides the additional capability of automating remediation. In Answer B, administrators are only notified about the presence of PII in the S3 bucket, but they still have to manually remove the offending objects. In contrast, Answer D uses AWS Lambda to automatically trigger a notification to administrators via Amazon SES and remove the files with PII through an S3 Lifecycle policy. This means that the remediation process is automated and requires less manual effort from the administrators. Additionally, using Amazon SES to send notifications provides greater flexibility in terms of message content and delivery options.",
+            "upvote_count": "2",
+            "timestamp": "1680272160.0",
+            "comments": [
+              {
+                "timestamp": "1683116460.0",
+                "comment_id": "888493",
+                "poster": "xenex90",
+                "content": "I agree to Answer D becasue of sentence that The company also wants to automate remediation.",
+                "upvote_count": "1"
+              }
+            ],
+            "comment_id": "857166"
+          },
+          {
+            "timestamp": "1679485800.0",
+            "comment_id": "847013",
+            "content": "I choose B because AWS Macie can detect PII with Least effort",
+            "poster": "Oldman2023",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "822411",
+            "comments": [
+              {
+                "upvote_count": "1",
+                "poster": "PaoloRoma",
+                "content": "Agree with you, not clear to me how S3 Lifecycle Management can remove specific files with PII. When you define a S3 lifecycle rule you can set the scope of the rule with prefix and/or tag and then you can only set \"Days after object becomes non-current\" as a condition.",
+                "comment_id": "849948",
+                "timestamp": "1679735460.0"
+              }
+            ],
+            "timestamp": "1677418080.0",
+            "upvote_count": "3",
+            "poster": "WherecanIstart",
+            "content": "I think the question is vague....Macie will scan and detect sensitive data types including PII, so it points to B. But the keywords automate remediation tells the Architect that he needs to do nothing when the problem is found. Then it points to D but how would a S3 Lifecycle removes PII data? The question doesn't ask about archiving or storing for a length of time.\n\nI'm confused as to which answer is right....maybe B because Macie automates identifying of the data"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "hoazgazh",
+            "content": "Selected Answer: D\nI asked ChatGPT:\nI apologize for my previous response. You are correct that option B may not provide automatic remediation and would require manual intervention by administrators to remove the objects that contain PII. Therefore, option B would not be the best choice for meeting the requirement of automating remediation.\n\nOption D would be the best choice to meet the requirement of automating remediation with the least development effort. This option involves implementing custom scanning algorithms in an AWS Lambda function and triggering the function when objects are loaded into the S3 bucket. If objects contain PII, the Lambda function can trigger an Amazon SES notification to alert the administrators and trigger an S3 Lifecycle policy to automatically remove the objects that contain PII.\n\nTherefore, option D would be the best choice for meeting the requirement of automating remediation with the least development effort.",
+            "comment_id": "819956",
+            "timestamp": "1677200160.0"
+          },
+          {
+            "timestamp": "1675754160.0",
+            "comment_id": "800645",
+            "poster": "JiyuKim",
+            "content": "Selected Answer: B\nB\nI'm confused with D. But I think S3 lifecycle policy does NOT remove an object by being triggerd by other AWS services.",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "799905",
+            "timestamp": "1675697700.0",
+            "upvote_count": "1",
+            "poster": "Ello2023",
+            "content": "Selected Answer: B\nB. The questions asks \"with the LEAST development effort?\"It does not ask for automation, so there will be some human effort involved. Now Macies job is to scan and identify PII which it then gives to a human who has to check instead of going through lets say 100GB of data now he will only get the ones that have people's information which might only be 1GB. It simply finds the PII for you and all you have to do is make a final decision."
+          },
+          {
+            "timestamp": "1675065900.0",
+            "comment_id": "792539",
+            "content": "Selected Answer: D\nautomate remediation -> D",
+            "poster": "xxenon",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Why Amazon Macie?\nAmazon Macie discovers sensitive data using machine learning and pattern matching, provides visibility into data security risks, and enables automated protection against those risks.",
+            "poster": "kdinesh95",
+            "upvote_count": "1",
+            "timestamp": "1674397620.0",
+            "comment_id": "784389"
+          },
+          {
+            "upvote_count": "2",
+            "content": "Selected Answer: B\nTo meet these requirements with the least development effort, the solutions architect can use an Amazon S3 bucket as a secure transfer point and use Amazon Macie to scan the objects in the bucket. Amazon Macie is a security service that uses machine learning to automatically discover, classify, and protect sensitive data in AWS. By using Macie, the company can quickly and easily scan the objects in the bucket for PII, without the need to develop custom scanning algorithms. If Macie detects PII in the objects, it can trigger an Amazon Simple Notification Service (Amazon SNS) notification to the administrators, alerting them to the presence of PII in the data. The administrators can then take action to remove the objects that contain PII. This solution would require minimal development effort and would provide automated remediation for PII in the data.",
+            "poster": "SilentMilli",
+            "comment_id": "768181",
+            "timestamp": "1673054700.0"
+          },
+          {
+            "content": "Selected Answer: D\nI think question is way too confusing, Macie can do automatic remediation,why do you want admins to do it, just because of that choosing D",
+            "poster": "techhb",
+            "upvote_count": "2",
+            "timestamp": "1672789020.0",
+            "comment_id": "765112"
+          },
+          {
+            "timestamp": "1672733520.0",
+            "comment_id": "764310",
+            "poster": "spidy20",
+            "content": "Selected Answer: B\nWith Macie, we can do it with the least amount of effort.",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1672716600.0",
+            "comment_id": "764206",
+            "content": "Selected Answer: B\nfocus : LEAST development effort",
+            "poster": "Zerotn3",
+            "upvote_count": "2"
+          },
+          {
+            "upvote_count": "1",
+            "poster": "John_Zhuang",
+            "content": "Selected Answer: B\nThis question is about Amazon Macie: https://aws.amazon.com/macie/\nDiscover sensitive data across your S3 environment to increase visibility and automated remediation of data security risks.",
+            "comment_id": "762616",
+            "timestamp": "1672486680.0"
+          },
+          {
+            "timestamp": "1672476540.0",
+            "comment_id": "762571",
+            "poster": "secdaddy",
+            "content": "D \"remove the meats\" - typo in the dump ?",
+            "upvote_count": "1"
+          },
+          {
+            "poster": "pazabal",
+            "content": "Selected Answer: B\nB, S3 can be the Secure transfer point, then use Macie to scan object in the bucket for any personally identifiable info and remove them if any, which can trigger SNS to send message to admins.\nA, Inspector is a security assessment, but not designed for detecting PII\nC, this involves creating custom management algorithms in a lambda functions, which would require a great amount of dev effort.\nD, SES may be used to send a message to admins but doesn't automatically remove objects containing PII",
+            "upvote_count": "1",
+            "timestamp": "1671580860.0",
+            "comment_id": "751677"
+          },
+          {
+            "comments": [
+              {
+                "comment_id": "762574",
+                "comments": [
+                  {
+                    "upvote_count": "1",
+                    "content": "You are correct that Answer B does not meet the requirement to automate remediation. Answer B only provides a notification to administrators to manually remove the objects containing PII. However, Answer D addresses both requirements by triggering an S3 Lifecycle policy to automatically remove the objects containing PII in addition to sending a notification to administrators.\n\nTherefore, if the requirement to automate remediation is a must-have, Answer D is the correct choice, despite the higher development effort. Answer D is a more comprehensive solution that addresses both requirements, while Answer B only addresses one requirement. However, it is worth noting that Answer D will require more development effort to implement custom scanning algorithms and integrate with Amazon SES and S3 Lifecycle policies.",
+                    "poster": "Buruguduystunstugudunstuy",
+                    "comment_id": "823291",
+                    "comments": [
+                      {
+                        "timestamp": "1677480060.0",
+                        "comment_id": "823292",
+                        "content": "If both requirements are equally important, and development effort is not a constraint, then Answer D would be the correct answer because it addresses both requirements. Answer B only addresses the first requirement of alerting administrators if PII is shared again, but does not provide automation for remediation.\n\nHowever, if the focus is on minimizing development effort and the priority is more on alerting administrators than automating remediation, then Answer B could be a viable option.\n\nUltimately, the choice between Answer B and Answer D depends on the specific requirements and priorities of the company and the project. But I stick to my answer (B).",
+                        "poster": "Buruguduystunstugudunstuy",
+                        "upvote_count": "1"
+                      }
+                    ],
+                    "timestamp": "1677480060.0"
+                  }
+                ],
+                "timestamp": "1672477020.0",
+                "upvote_count": "1",
+                "content": "B doesn't meet the requirement to automate remediation. The only answer that meets both requirements is D even though it has a high development effort.\nIt's an awkward question.",
+                "poster": "secdaddy"
+              },
+              {
+                "upvote_count": "2",
+                "content": "***WRONG***\nOption A, using Amazon Inspector to scan the objects in the bucket, would not provide the desired functionality as Amazon Inspector is designed for evaluating the security and compliance of infrastructure resources, rather than the contents of objects in an S3 bucket. \n\nOption C, implementing custom scanning algorithms in an AWS Lambda function, would require more development effort compared to using Macie. \nOption D, using Amazon Simple Email Service (SES) to trigger a notification, would also require more development effort compared to using SNS.",
+                "poster": "Buruguduystunstugudunstuy",
+                "comment_id": "750495",
+                "timestamp": "1671510480.0"
+              }
+            ],
+            "timestamp": "1671510420.0",
+            "comment_id": "750494",
+            "poster": "Buruguduystunstugudunstuy",
+            "content": "Selected Answer: B\n***CORRECT***\nOption B. Use an Amazon S3 bucket as a secure transfer point. Use Amazon Macie to scan the objects in the bucket. If objects contain PII, use Amazon Simple Notification Service (Amazon SNS) to trigger a notification to the administrators to remove the objects that contain PII.\n\nAmazon Macie is a security service that uses machine learning to automatically discover, classify, and protect sensitive data in S3. You can use Macie to scan the objects in an S3 bucket and identify any that contain PII. If Macie finds objects that contain PII, you can configure it to trigger an Amazon Simple Notification Service (SNS) notification to alert the administrators. This solution requires minimal development effort, as it leverages the capabilities of Macie and SNS.",
+            "upvote_count": "2"
+          },
+          {
+            "content": "Selected Answer: B\nOption B",
+            "poster": "career360guru",
+            "upvote_count": "1",
+            "timestamp": "1671429480.0",
+            "comment_id": "749507"
+          },
+          {
+            "comment_id": "745493",
+            "timestamp": "1671055980.0",
+            "comments": [
+              {
+                "comment_id": "750332",
+                "timestamp": "1671493560.0",
+                "upvote_count": "1",
+                "content": "True, but also it says least developmental effort. Building a custom lambda goes against that notion. I'd still mark D just because of automated remediation.",
+                "poster": "aadi7"
+              }
+            ],
+            "upvote_count": "2",
+            "content": "D because it's the only way because of the automate remediation I think there's a catch here",
+            "poster": "Horaii"
+          },
+          {
+            "timestamp": "1671030540.0",
+            "comment_id": "745198",
+            "content": "How can we choose between B & D ? On B we have MACIE best way to answer to Least Dev effort but no automatic remediation .... and on D we have automatic remediation great but regarding Least Dev effort it does not meet this requirement ...",
+            "poster": "invaderfr",
+            "upvote_count": "1"
+          },
+          {
+            "timestamp": "1670935080.0",
+            "comment_id": "744004",
+            "poster": "Shasha1",
+            "content": "Answer is B \nAmazon Macie to scan the objects in the bucket. If objects contain PII, use Amazon Simple Notification Service (Amazon SNS) to trigger a notification to the administrators to remove the objects that contain PII. option A is not correct, it is because, Amazon Inspector to scan the objects in the bucket would not be suitable for detecting PII. Option D also not correct, it is because, mplementing custom scanning algorithms in an AWS Lambda function would require additional development effort. Using Amazon SES to trigger a notification to the administrators and trigger an S3 Lifecycle policy would not be necessary, as the administrators can manually remove the objects that contain PII.",
+            "upvote_count": "1"
+          },
+          {
+            "content": "Selected Answer: B\nPII = Macie",
+            "poster": "Marge_Simpson",
+            "upvote_count": "1",
+            "timestamp": "1670884980.0",
+            "comment_id": "743388"
+          },
+          {
+            "content": "Definitely D \n\nSource: https://aws.amazon.com/blogs/machine-learning/protect-pii-using-amazon-s3-object-lambda-to-process-and-modify-data-during-retrieval/\n\nIt CAN'T be B, because the remediation is not automatic (as the engineers need to fix it) - even if B is least development method, it doesn't achieve what it asks!!\n\nITS D guys please check and read the link!!",
+            "poster": "bearcandy",
+            "upvote_count": "1",
+            "timestamp": "1670796660.0",
+            "comment_id": "742145"
+          },
+          {
+            "poster": "benaws",
+            "content": "Selected Answer: D\nOnly D effectively automates remediation",
+            "upvote_count": "2",
+            "timestamp": "1670744100.0",
+            "comment_id": "741504"
+          },
+          {
+            "comment_id": "741150",
+            "timestamp": "1670694360.0",
+            "upvote_count": "1",
+            "poster": "wh1t4k3r",
+            "content": "Selected Answer: D\nBoth B and C do not provide an automated remediation\nA does not provide a notification for the admins\nI understand that it says \"less development effort\" but that does not mean you should adjust the automation requirement to manual"
+          },
+          {
+            "upvote_count": "3",
+            "poster": "Anny_Me",
+            "content": "I also think D is the right one",
+            "comment_id": "740295",
+            "timestamp": "1670606700.0"
+          },
+          {
+            "poster": "popps01",
+            "content": "I agree to achieve automate remediation answer D then",
+            "upvote_count": "2",
+            "timestamp": "1670580660.0",
+            "comment_id": "739982"
+          },
+          {
+            "timestamp": "1670218740.0",
+            "comment_id": "735684",
+            "content": "Selected Answer: D\nDDDDDDD",
+            "poster": "learner2023",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "729566",
+            "timestamp": "1669664700.0",
+            "upvote_count": "2",
+            "content": "Selected Answer: D\nD is the only choice that satisfies the conditions of the question.\n\nSource: https://aws.amazon.com/blogs/machine-learning/protect-pii-using-amazon-s3-object-lambda-to-process-and-modify-data-during-retrieval/",
+            "poster": "jhxetc"
+          },
+          {
+            "timestamp": "1669664580.0",
+            "comment_id": "729564",
+            "poster": "jhxetc",
+            "content": "Answering B only addresses the PII part of the question. It does not automate remediation. Furthermore, Macie publishes findings to EventBridge - which can trigger an SNS notification, but it would not be as straightforward as the wording of the question. \n\nI'm guessing the question and/or answer wording may vary slightly on actual tests which would make an answer including Macie the correct one. However, in this scenario, D is the option that satisfies all of the the conditions.",
+            "upvote_count": "1"
+          },
+          {
+            "comment_id": "723549",
+            "timestamp": "1669037520.0",
+            "upvote_count": "2",
+            "poster": "Wpcorgan",
+            "content": "B is correct"
+          },
+          {
+            "upvote_count": "2",
+            "poster": "kanweng",
+            "content": "Selected Answer: B\nhttps://aws.amazon.com/blogs/security/use-macie-to-discover-sensitive-data-as-part-of-automated-data-pipelines/",
+            "comment_id": "718424",
+            "timestamp": "1668478140.0"
+          },
+          {
+            "content": "Selected Answer: B\nhttps://aws.amazon.com/es/macie/faq/",
+            "poster": "17Master",
+            "upvote_count": "1",
+            "timestamp": "1667398560.0",
+            "comment_id": "709856"
+          },
+          {
+            "timestamp": "1666166580.0",
+            "comments": [
+              {
+                "content": "Here - https://aws.amazon.com/es/macie/faq/",
+                "poster": "17Master",
+                "upvote_count": "1",
+                "timestamp": "1667398500.0",
+                "comment_id": "709855"
+              }
+            ],
+            "comment_id": "698797",
+            "poster": "yd_h",
+            "content": "FYI: Macie doesn't directly integrate with SNS. \nhttps://docs.aws.amazon.com/macie/latest/user/findings-monitor.html\n\"To support integration with other services and systems, Macie publishes findings to Amazon EventBridge as finding events.\"",
+            "upvote_count": "2"
+          },
+          {
+            "comment_id": "696244",
+            "timestamp": "1665924840.0",
+            "upvote_count": "2",
+            "content": "Macie is the solution to detect PII data\n\nAnswer B",
+            "poster": "Incognito013"
+          },
+          {
+            "upvote_count": "1",
+            "content": "Selected Answer: B\nB amazon macie \nhttps://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
+            "poster": "ninjawrz",
+            "comment_id": "695579",
+            "timestamp": "1665856620.0"
+          },
+          {
+            "content": "Selected Answer: B\nGood answer is B : Amazon Macie is key\n\nhttps://aws.amazon.com/fr/macie/",
+            "poster": "masetromain",
+            "upvote_count": "2",
+            "timestamp": "1665568920.0",
+            "comment_id": "692930"
+          }
+        ],
+        "answer_description": ""
+      },
+      {
+        "id": "l5XYMvzlMuNnvKGIYy3y",
+        "url": "https://www.examtopics.com/discussions/amazon/view/109525-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "question_id": 422,
+        "answer_images": [],
+        "timestamp": "2023-05-17 13:31:00",
+        "topic": "1",
+        "answer_ET": "C",
+        "discussion": [
+          {
+            "upvote_count": "15",
+            "content": "Selected Answer: C\nAmazon AppFlow is a fully managed integration service that allows you to securely transfer data between different SaaS applications and AWS services. It provides built-in encryption options and supports encryption in transit using SSL/TLS protocols. With AppFlow, you can configure the data transfer flow from Salesforce to Amazon S3, ensuring data encryption at rest by utilizing AWS KMS CMKs.",
+            "poster": "cloudenthusiast",
+            "comment_id": "901292",
+            "timestamp": "1684419720.0"
+          },
+          {
+            "timestamp": "1692872880.0",
+            "comment_id": "989082",
+            "content": "Selected Answer: C\n° Amazon AppFlow can securely transfer data between Salesforce and Amazon S3.\n° AppFlow supports encrypting data at rest in S3 using KMS CMKs.\n° AppFlow supports encrypting data in transit using HTTPS/TLS.\n° AppFlow provides built-in support and templates for Salesforce and S3, requiring less custom configuration than solutions like Lambda, Step Functions, or custom connectors.\n° So Amazon AppFlow is the easiest way to meet all the requirements of securely transferring data between Salesforce and S3 with encryption at rest and in transit.",
+            "poster": "Guru4Cloud",
+            "upvote_count": "9"
+          },
+          {
+            "comment_id": "1261107",
+            "timestamp": "1722873300.0",
+            "upvote_count": "2",
+            "poster": "1e22522",
+            "content": "Selected Answer: C\ni do like myself some appflow flow"
+          },
+          {
+            "content": "SAAS=aws appflow",
+            "poster": "zinabu",
+            "upvote_count": "4",
+            "timestamp": "1712550900.0",
+            "comment_id": "1191357"
+          },
+          {
+            "timestamp": "1704816900.0",
+            "comment_id": "1117659",
+            "content": "Ans : C\nSalesforce --------> Amazon AppFlow -----> S3",
+            "poster": "cvoiceip",
+            "upvote_count": "3"
+          },
+          {
+            "comment_id": "962740",
+            "timestamp": "1690290420.0",
+            "upvote_count": "3",
+            "poster": "hsinchang",
+            "content": "securely transfer data between Software-as-a-Service (SaaS) applications and AWS -> AppFlow"
+          },
+          {
+            "poster": "TariqKipkemei",
+            "content": "Selected Answer: C\nWith Amazon AppFlow automate bi-directional data flows between SaaS applications and AWS services in just a few clicks",
+            "upvote_count": "2",
+            "timestamp": "1686888840.0",
+            "comment_id": "924837"
+          },
+          {
+            "upvote_count": "3",
+            "content": "Selected Answer: C\nhttps://docs.aws.amazon.com/appflow/latest/userguide/what-is-appflow.html",
+            "poster": "DrWatson",
+            "comment_id": "915453",
+            "timestamp": "1685969760.0"
+          },
+          {
+            "content": "All you need to know is that AWS AppFlow securely transfers data between different SaaS applications and AWS services",
+            "poster": "Abrar2022",
+            "upvote_count": "3",
+            "timestamp": "1685869500.0",
+            "comment_id": "914276"
+          },
+          {
+            "timestamp": "1684538160.0",
+            "comment_id": "902259",
+            "poster": "hiroohiroo",
+            "content": "Selected Answer: C\nhttps://docs.aws.amazon.com/appflow/latest/userguide/salesforce.html",
+            "upvote_count": "4"
+          },
+          {
+            "poster": "Efren",
+            "content": "Selected Answer: C\nSaas with another service, AppFlow",
+            "upvote_count": "2",
+            "timestamp": "1684323060.0",
+            "comment_id": "900048"
+          }
+        ],
+        "answer_description": "",
+        "unix_timestamp": 1684323060,
+        "exam_id": 32,
+        "question_images": [],
+        "isMC": true,
+        "answers_community": [
+          "C (100%)"
+        ],
+        "answer": "C",
+        "question_text": "A company wants to securely exchange data between its software as a service (SaaS) application Salesforce account and Amazon S3. The company must encrypt the data at rest by using AWS Key Management Service (AWS KMS) customer managed keys (CMKs). The company must also encrypt the data in transit. The company has enabled API access for the Salesforce account.",
+        "choices": {
+          "B": "Create an AWS Step Functions workflow. Define the task to transfer the data securely from Salesforce to Amazon S3.",
+          "C": "Create Amazon AppFlow flows to transfer the data securely from Salesforce to Amazon S3.",
+          "A": "Create AWS Lambda functions to transfer the data securely from Salesforce to Amazon S3.",
+          "D": "Create a custom connector for Salesforce to transfer the data securely from Salesforce to Amazon S3."
+        }
+      },
+      {
+        "id": "Vym5TWaOwo2mF5Nmdq5q",
+        "answer_ET": "B",
+        "timestamp": "2023-05-16 20:01:00",
+        "topic": "1",
+        "question_id": 423,
+        "answer_images": [],
+        "url": "https://www.examtopics.com/discussions/amazon/view/109446-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "choices": {
+          "C": "Create an Amazon CloudFront content delivery network (CDN) endpoint. Create a Network Load Balancer (NLB) behind the endpoint and listening on the TCP and UDP ports. Update the Auto Scaling group to register instances on the NLB. Update CloudFront to use the NLB as the origin.",
+          "A": "Use AWS Global Accelerator to create an accelerator. Create an Application Load Balancer (ALB) behind an accelerator endpoint that uses Global Accelerator integration and listening on the TCP and UDP ports. Update the Auto Scaling group to register instances on the ALB.",
+          "B": "Use AWS Global Accelerator to create an accelerator. Create a Network Load Balancer (NLB) behind an accelerator endpoint that uses Global Accelerator integration and listening on the TCP and UDP ports. Update the Auto Scaling group to register instances on the NLB.",
+          "D": "Create an Amazon CloudFront content delivery network (CDN) endpoint. Create an Application Load Balancer (ALB) behind the endpoint and listening on the TCP and UDP ports. Update the Auto Scaling group to register instances on the ALB. Update CloudFront to use the ALB as the origin."
+        },
+        "isMC": true,
+        "answers_community": [
+          "B (100%)"
+        ],
+        "answer": "B",
+        "question_text": "A company is developing a mobile gaming app in a single AWS Region. The app runs on multiple Amazon EC2 instances in an Auto Scaling group. The company stores the app data in Amazon DynamoDB. The app communicates by using TCP traffic and UDP traffic between the users and the servers. The application will be used globally. The company wants to ensure the lowest possible latency for all users.\n\nWhich solution will meet these requirements?",
+        "unix_timestamp": 1684260060,
+        "exam_id": 32,
+        "question_images": [],
+        "answer_description": "",
+        "discussion": [
+          {
+            "comment_id": "1191360",
+            "timestamp": "1728362340.0",
+            "upvote_count": "5",
+            "poster": "zinabu",
+            "content": "TCP/UDP/IP based communication with server =NLB \nfor global low latency communication if IP/udp/tCP based = aws global accelarator"
+          },
+          {
+            "comment_id": "1197110",
+            "timestamp": "1729155480.0",
+            "upvote_count": "3",
+            "content": "Selected Answer: B\nMobile gaming, UDP > AWS Global Accelarator + NLB",
+            "poster": "sandordini"
+          },
+          {
+            "upvote_count": "4",
+            "poster": "Mikado211",
+            "content": "Selected Answer: B\nUDP == NLB\nNLB can't be used with Cloudfront, so we have to play with AWS Global accelerator",
+            "comment_id": "1099095",
+            "timestamp": "1718636400.0"
+          },
+          {
+            "poster": "Guru4Cloud",
+            "content": "Selected Answer: B\nUse AWS Global Accelerator to create an accelerator. Create a Network Load Balancer (NLB) behind an accelerator endpoint that uses Global Accelerator integration and listening on the TCP and UDP ports. Update the Auto Scaling group to register instances on the NLB",
+            "upvote_count": "3",
+            "timestamp": "1708777500.0",
+            "comment_id": "989080"
+          },
+          {
+            "comment_id": "928172",
+            "timestamp": "1703057040.0",
+            "upvote_count": "3",
+            "poster": "TariqKipkemei",
+            "content": "Selected Answer: B\nTCP and UDP = global accelerator and Network Load Balancer"
+          },
+          {
+            "content": "Selected Answer: B\nClearly B.",
+            "poster": "antropaws",
+            "upvote_count": "2",
+            "timestamp": "1701772260.0",
+            "comment_id": "915220"
+          },
+          {
+            "upvote_count": "4",
+            "poster": "eddie5049",
+            "content": "Selected Answer: B\nNLB + Accelerator",
+            "comment_id": "903581",
+            "timestamp": "1700618100.0"
+          },
+          {
+            "comment_id": "902258",
+            "timestamp": "1700442840.0",
+            "upvote_count": "4",
+            "content": "Selected Answer: B\nAWS Global Accelerator+NLB",
+            "poster": "hiroohiroo"
+          },
+          {
+            "poster": "Efren",
+            "content": "Selected Answer: B\nUDP, Global Accelerator plus NLB",
+            "upvote_count": "2",
+            "timestamp": "1700273280.0",
+            "comment_id": "900581"
+          },
+          {
+            "upvote_count": "4",
+            "content": "Selected Answer: B\nAWS Global Accelerator is a better solution for the mobile gaming app than CloudFront",
+            "poster": "nosense",
+            "comment_id": "899470",
+            "timestamp": "1700164860.0"
+          }
+        ]
+      },
+      {
+        "id": "T7tolWc02hLDeTu2AijJ",
+        "exam_id": 32,
+        "unix_timestamp": 1684420080,
+        "question_images": [],
+        "choices": {
+          "C": "Write orders to Amazon Simple Notification Service (Amazon SNS). Subscribe the database endpoint to the SNS topic. Use EC2 instances in an Auto Scaling group behind an Application Load Balancer to read from the SNS topic.",
+          "B": "Write orders to an Amazon Simple Queue Service (Amazon SQS) queue. Use EC2 instances in an Auto Scaling group behind an Application Load Balancer to read from the SQS queue and process orders into the database.",
+          "A": "Increase the instance size of the EC2 instance when traffic is high. Write orders to Amazon Simple Notification Service (Amazon SNS). Subscribe the database endpoint to the SNS topic.",
+          "D": "Write orders to an Amazon Simple Queue Service (Amazon SQS) queue when the EC2 instance reaches CPU threshold limits. Use scheduled scaling of EC2 instances in an Auto Scaling group behind an Application Load Balancer to read from the SQS queue and process orders into the database."
+        },
+        "answer": "B",
+        "answers_community": [
+          "B (100%)"
+        ],
+        "isMC": true,
+        "question_text": "A company has an application that processes customer orders. The company hosts the application on an Amazon EC2 instance that saves the orders to an Amazon Aurora database. Occasionally when traffic is high the workload does not process orders fast enough.\n\nWhat should a solutions architect do to write the orders reliably to the database as quickly as possible?",
+        "discussion": [
+          {
+            "comment_id": "901295",
+            "timestamp": "1700324880.0",
+            "upvote_count": "12",
+            "content": "Selected Answer: B\nBy decoupling the write operation from the processing operation using SQS, you ensure that the orders are reliably stored in the queue, regardless of the processing capacity of the EC2 instances. This allows the processing to be performed at a scalable rate based on the available EC2 instances, improving the overall reliability and speed of order processing.",
+            "poster": "cloudenthusiast"
+          },
+          {
+            "upvote_count": "9",
+            "content": "IN MY EXAM",
+            "poster": "omarshaban",
+            "comment_id": "1124544",
+            "timestamp": "1721161560.0"
+          },
+          {
+            "comment_id": "989079",
+            "timestamp": "1708777440.0",
+            "upvote_count": "4",
+            "poster": "Guru4Cloud",
+            "content": "Selected Answer: B\nDecoupling the order processing from the application using Amazon SQS and leveraging Auto Scaling to handle the processing of orders based on the workload in the SQS queue is indeed the most efficient and scalable approach. This architecture addresses both reliability and performance concerns during traffic spikes."
+          },
+          {
+            "upvote_count": "3",
+            "poster": "TariqKipkemei",
+            "content": "Selected Answer: B\nWrite orders to an Amazon Simple Queue Service (Amazon SQS) queue. Use EC2 instances in an Auto Scaling group behind an Application Load Balancer to read from the SQS queue and process orders into the database.",
+            "comment_id": "928173",
+            "timestamp": "1703057220.0"
+          },
+          {
+            "upvote_count": "3",
+            "poster": "antropaws",
+            "content": "Selected Answer: B\n100% B.",
+            "comment_id": "915222",
+            "timestamp": "1701772380.0"
+          },
+          {
+            "content": "BBBBBBBBBB",
+            "poster": "omoakin",
+            "upvote_count": "3",
+            "timestamp": "1701307500.0",
+            "comment_id": "910648"
+          }
+        ],
+        "answer_description": "",
+        "topic": "1",
+        "timestamp": "2023-05-18 16:28:00",
+        "answer_ET": "B",
+        "url": "https://www.examtopics.com/discussions/amazon/view/109653-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer_images": [],
+        "question_id": 424
+      },
+      {
+        "id": "Hs1UaKrsPmclbHNlth7X",
+        "topic": "1",
+        "timestamp": "2023-05-17 10:56:00",
+        "answer_ET": "C",
+        "url": "https://www.examtopics.com/discussions/amazon/view/109501-exam-aws-certified-solutions-architect-associate-saa-c03/",
+        "answer_images": [],
+        "question_id": 425,
+        "exam_id": 32,
+        "unix_timestamp": 1684313760,
+        "question_images": [],
+        "answer": "C",
+        "answers_community": [
+          "C (100%)"
+        ],
+        "isMC": true,
+        "question_text": "An IoT company is releasing a mattress that has sensors to collect data about a user’s sleep. The sensors will send data to an Amazon S3 bucket. The sensors collect approximately 2 MB of data every night for each mattress. The company must process and summarize the data for each mattress. The results need to be available as soon as possible. Data processing will require 1 GB of memory and will finish within 30 seconds.\n\nWhich solution will meet these requirements MOST cost-effectively?",
+        "choices": {
+          "D": "Use AWS Glue with a PySpark job",
+          "C": "Use AWS Lambda with a Python script",
+          "A": "Use AWS Glue with a Scala job",
+          "B": "Use Amazon EMR with an Apache Spark script"
+        },
+        "discussion": [
+          {
+            "timestamp": "1700325000.0",
+            "comments": [
+              {
+                "upvote_count": "2",
+                "content": "but the question states \"Data processing will require 1 GB of memory and will finish within 30 seconds.\" so it can't be C as Lambda support maximum 512M",
+                "poster": "joechen2023",
+                "comment_id": "928020",
+                "comments": [
+                  {
+                    "poster": "DougZ",
+                    "content": "As it only needs 30 seconds, Lambda (max 15 mins) should be a good candidate",
+                    "upvote_count": "1",
+                    "timestamp": "1751670600.0",
+                    "comment_id": "1583261"
+                  },
+                  {
+                    "comment_id": "1146021",
+                    "timestamp": "1723276200.0",
+                    "upvote_count": "3",
+                    "poster": "BillaRanga",
+                    "content": "Lambda can support upto 10 GB, But 512M is under free tier"
+                  },
+                  {
+                    "upvote_count": "3",
+                    "poster": "nilandd44gg",
+                    "content": "C is valid.\nLambda quotas: \nMemory - 128 MB to 10,240 MB, in 1-MB increments.\n\nNote: Lambda allocates CPU power in proportion to the amount of memory configured. You can increase or decrease the memory and CPU power allocated to your function using the Memory (MB) setting. At 1,769 MB, a function has the equivalent of one vCPU.\n\nFunction timeout 900 seconds (15 minutes)\n\n4 KB, for all environment variables associated with the function, in aggregate\nhttps://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html",
+                    "comment_id": "965822",
+                    "timestamp": "1706482020.0"
+                  }
+                ],
+                "timestamp": "1703035140.0"
+              }
+            ],
+            "comment_id": "901297",
+            "poster": "cloudenthusiast",
+            "content": "Selected Answer: C\nAWS Lambda charges you based on the number of invocations and the execution time of your function. Since the data processing job is relatively small (2 MB of data), Lambda is a cost-effective choice. You only pay for the actual usage without the need to provision and maintain infrastructure.",
+            "upvote_count": "7"
+          },
+          {
+            "timestamp": "1708721340.0",
+            "comment_id": "988611",
+            "content": "Selected Answer: C\nThe data processing is lightweight, only requiring 1 GB memory and finishing in under 30 seconds. Lambda is designed for short, transient workloads like this.\nLambda scales automatically, invoking the function as needed when new data arrives. No servers to manage.\nLambda has a very low cost. You only pay for the compute time used to run the function, billed in 100ms increments. Much cheaper than provisioning EMR or Glue.\nProcessing can begin as soon as new data hits the S3 bucket by triggering the Lambda function. Provides low latency.",
+            "poster": "Guru4Cloud",
+            "upvote_count": "5"
+          },
+          {
+            "upvote_count": "4",
+            "poster": "Chiquitabandita",
+            "content": "I understand C is a common answer \"throw Lambda\" seems to be a common theme for questions that need processing under 15 minutes for the test. but in reality, can the other solutions be viable options as well?",
+            "comment_id": "1061897",
+            "timestamp": "1714790280.0",
+            "comments": [
+              {
+                "comment_id": "1092617",
+                "timestamp": "1718027760.0",
+                "upvote_count": "4",
+                "poster": "Mikado211",
+                "content": "That's the point here, technically all the options are good and will work, but since we are on a small amount of data Lambda will be the cheapest one, usually Glue or EMR will be kept for a big amount of data.\n\nHere is a topic where people did a comparison in comments : https://www.reddit.com/r/aws/comments/9umxv1/aws_glue_vs_lambda_costbenefit/"
+              }
+            ]
+          },
+          {
+            "comment_id": "1060316",
+            "timestamp": "1714624560.0",
+            "upvote_count": "4",
+            "poster": "TariqKipkemei",
+            "content": "Selected Answer: C\n\"processing will require 1 GB of memory and will finish within 30 seconds\", perfect for AWS Lambda."
+          },
+          {
+            "content": "Selected Answer: C\nI reckon C, but I would consider other well founded options.",
+            "poster": "antropaws",
+            "upvote_count": "3",
+            "timestamp": "1701772500.0",
+            "comment_id": "915226"
+          },
+          {
+            "content": "Selected Answer: C\nc anyway the MOST cost-effectively",
+            "poster": "nosense",
+            "upvote_count": "3",
+            "timestamp": "1700218560.0",
+            "comment_id": "899893"
+          }
+        ],
+        "answer_description": ""
+      }
+    ],
+    "exam": {
+      "isMCOnly": true,
+      "provider": "Amazon",
+      "id": 32,
+      "numberOfQuestions": 1019,
+      "lastUpdated": "06 Aug 2025",
+      "name": "AWS Certified Solutions Architect - Associate SAA-C03",
+      "isBeta": false,
+      "isImplemented": true
+    },
+    "currentPage": 85
+  },
+  "__N_SSP": true
+}
